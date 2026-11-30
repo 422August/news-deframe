@@ -60,7 +60,7 @@ ${categories}
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>台灣新聞立場對照與去框觀測站 · news-deframe</title>
+    <title>新聞解構工具 · news-deframe</title>
     <link>${escapeXml(`${baseUrl}/`)}</link>
     <description>每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，拆解用詞差異、關鍵動詞與事實陳述覆蓋對照。</description>
     <language>zh-Hant-TW</language>

@@ -26,7 +26,7 @@ const {
 const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
 const canonicalUrl = new URL(canonicalPath, `${siteUrl}/`).toString();
 const ogImageUrl = `${siteUrl}/og-cover.png`;
-const siteName = '台灣新聞去框觀測站 · news-deframe';
+const siteName = '新聞解構工具 · news-deframe';
 ---
 
 <!doctype html>
@@ -35,7 +35,7 @@ const siteName = '台灣新聞去框觀測站 · news-deframe';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="台灣新聞立場對照 · news-deframe RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="新聞解構工具 · news-deframe RSS" href="/rss.xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
@@ -68,8 +68,8 @@ const siteName = '台灣新聞去框觀測站 · news-deframe';
     <header class="site-header">
       <div class="container header-inner">
         <a href="/" class="brand">
-          <span class="brand-mark">去框</span>
-          <span>台灣新聞立場對照</span>
+          <span class="brand-mark">解構</span>
+          <span>新聞解構工具</span>
           <span class="brand-sub">news-deframe</span>
         </a>
         <nav class="nav-links" aria-label="主導覽">
@@ -95,7 +95,7 @@ const siteName = '台灣新聞去框觀測站 · news-deframe';
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <strong>台灣新聞去框觀測站（news-deframe）</strong>
+          <strong>新聞解構工具（news-deframe）</strong>
           <p style="margin: 4px 0 0;">
             本網站透過 GitHub Actions 每日自動分析台灣多家媒體對同一新聞事件的用詞差異、關鍵動詞與事實覆蓋對照，
             僅呈現客觀語言結構證據，不對任何媒體進行主觀立場評分或真偽判斷。

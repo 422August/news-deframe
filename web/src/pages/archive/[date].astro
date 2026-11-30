@@ -17,7 +17,7 @@ const { date } = Astro.params;
 const snapshot = getSnapshotByDate(date ?? '');
 const events = snapshot?.events ?? [];
 
-const pageTitle = `${date} 台灣新聞立場對照封存 | news-deframe`;
+const pageTitle = `${date} 歷史封存 | 新聞解構工具 · news-deframe`;
 const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體新聞事件立場與用詞框架對照報告。`;
 ---
 

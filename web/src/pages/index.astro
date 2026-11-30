@@ -14,14 +14,14 @@ const uniqueSources = Array.from(
   new Set(events.flatMap((ev) => ev.sources ?? []))
 );
 
-const pageTitle = '台灣新聞立場對照與去框觀測站 · news-deframe';
+const pageTitle = '新聞解構工具 · news-deframe';
 const pageDescription =
   '每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，透過 NLP 結構化拆解各家媒體的用詞差異、關鍵行動動詞與事實陳述覆蓋率，提供零偏見的客觀對照。';
 const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: '台灣新聞去框觀測站 · news-deframe',
+  name: '新聞解構工具 · news-deframe',
   url: `${siteUrl}/`,
   description: pageDescription,
   inLanguage: 'zh-Hant-TW',
