@@ -30,15 +30,22 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
   <nav class="breadcrumb" aria-label="麵包屑導覽">
     <a href="/">首頁</a>
     <span>/</span>
-    <span>歷史封存</span>
+    <a href="/archive">歷史封存</a>
     <span>/</span>
     <span>{date}</span>
   </nav>
 
   <section class="section" style="padding-top: 4px;">
     <div class="section-header">
-      <h2>{date} 新聞事件立場對照</h2>
-      <span class="section-note">共 {events.length} 則跨媒體熱門事件</span>
+      <div>
+        <h1 style="margin: 0; font-size: 1.25rem;">{date} 新聞事件立場對照</h1>
+        <span class="section-note">共 {events.length} 則跨媒體熱門事件（預設收合，點擊展開）</span>
+      </div>
+      {events.length > 0 && (
+        <button type="button" class="toggle-all-btn" id="toggle-all-archive">
+          全部展開
+        </button>
+      )}
     </div>
 
     {events.length === 0 ? (
@@ -46,37 +53,66 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
         <p style="margin: 0;">此日期無事件紀錄。</p>
       </div>
     ) : (
-      <div class="event-grid">
-        {events.map((ev) => (
-          <article class="event-card">
-            <div class="event-meta">
-              {ev.source_count >= 5 ? (
-                <span class="pill pill-emerald">🔥 焦點熱議 · {ev.source_count} 家媒體對照</span>
-              ) : (
-                <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
-              )}
-              <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
-              {ev.sources.map((src) => (
-                <span class="pill">{src}</span>
-              ))}
-            </div>
-            <h3 class="event-title">
-              <a href={eventHref(ev.slug)}>{ev.headline}</a>
-            </h3>
-            <p class="event-summary">{ev.neutral_summary}</p>
-            <div class="card-footer">
-              <div class="entity-tags">
-                {ev.key_entities.slice(0, 6).map((ent) => (
-                  <span class="entity-tag">#{ent}</span>
-                ))}
+      <div class="event-grid" id="archive-events-list">
+        {events.map((ev) => {
+          const shownSources = ev.sources.slice(0, 3);
+          const extraCount = Math.max(0, ev.sources.length - shownSources.length);
+          return (
+            <details class="event-card event-accordion">
+              <summary>
+                <div style="flex: 1; min-width: 0;">
+                  <div class="event-meta">
+                    {ev.source_count >= 5 ? (
+                      <span class="pill pill-emerald">🔥 焦點 · {ev.source_count} 家媒體</span>
+                    ) : (
+                      <span class="pill pill-accent">{ev.source_count} 家媒體</span>
+                    )}
+                    <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
+                    {shownSources.map((src) => (
+                      <span class="pill">{src}</span>
+                    ))}
+                    {extraCount > 0 && <span class="pill">+{extraCount}</span>}
+                  </div>
+                  <h2 class="event-title" style="margin-bottom: 0;">
+                    {ev.headline}
+                  </h2>
+                </div>
+                <span class="accordion-chevron" aria-hidden="true">▼</span>
+              </summary>
+
+              <div class="accordion-body">
+                <p class="event-summary">{ev.neutral_summary}</p>
+                <div class="card-footer">
+                  <div class="entity-tags">
+                    {ev.key_entities.slice(0, 5).map((ent) => (
+                      <span class="entity-tag">#{ent}</span>
+                    ))}
+                  </div>
+                  <a href={eventHref(ev.slug)} class="btn-link">
+                    查看完整對照表 →
+                  </a>
+                </div>
               </div>
-              <a href={eventHref(ev.slug)} class="btn-link">
-                查看完整對照 →
-              </a>
-            </div>
-          </article>
-        ))}
+            </details>
+          );
+        })}
       </div>
     )}
   </section>
+
+  <script is:inline>
+    (() => {
+      const btn = document.getElementById('toggle-all-archive');
+      const list = document.getElementById('archive-events-list');
+      if (!btn || !list) return;
+      btn.addEventListener('click', () => {
+        const items = Array.from(list.querySelectorAll('details.event-accordion'));
+        const anyClosed = items.some((el) => !el.open);
+        items.forEach((el) => {
+          el.open = anyClosed;
+        });
+        btn.textContent = anyClosed ? '全部收合' : '全部展開';
+      });
+    })();
+  </script>
 </BaseLayout>

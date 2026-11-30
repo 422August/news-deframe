@@ -5,7 +5,6 @@ import {
   eventHref,
   formatTaipeiTime,
   getAllEvents,
-  percent,
   targetTypeLabelZh,
 } from '../../lib/events';
 import type { StructuredEventResult } from '../../lib/types';
@@ -29,11 +28,11 @@ const visibleHighlights = (event.highlights ?? []).filter(
 const allEvents = getAllEvents();
 const relatedEvents = allEvents
   .filter((ev) => ev.slug !== event.slug)
-  .slice(0, 4);
+  .slice(0, 3);
 
 const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
 const canonicalPath = eventHref(event.slug);
-const pageTitle = `${event.headline} — ${event.source_count}家媒體立場與用詞對照 | news-deframe`;
+const pageTitle = `${event.headline} — ${event.source_count}家媒體對照 | 新聞解構工具`;
 const pageDescription = `${event.neutral_summary}（對照媒體：${event.sources.join('、')}）`.slice(0, 158);
 
 const jsonLd = [
@@ -97,13 +96,13 @@ const jsonLd = [
   </nav>
 
   <article>
-    <section class="hero" style="padding-top: 8px;">
+    <section class="hero" style="padding-top: 4px;">
       <div class="hero-card">
         <div class="event-meta">
           {event.source_count >= 5 ? (
-            <span class="pill pill-emerald">🔥 焦點熱議 · {event.source_count} 家媒體對照</span>
+            <span class="pill pill-emerald">🔥 焦點 · {event.source_count} 家媒體對照</span>
           ) : (
-            <span class="pill pill-accent">{event.source_count} 家媒體報導對照</span>
+            <span class="pill pill-accent">{event.source_count} 家媒體對照</span>
           )}
           <span class="pill">{event.date}</span>
           {event.sources.map((src) => (
@@ -115,14 +114,11 @@ const jsonLd = [
         <p class="hero-desc">{event.neutral_summary}</p>
 
         {visibleHighlights.length > 0 && (
-          <div style="margin-top: 16px;">
-            <strong style="font-size: 0.9rem;">核心結構差異摘要：</strong>
-            <ul class="highlights-list" style="margin-top: 6px;">
-              {visibleHighlights.map((hl) => (
-                <li>{hl}</li>
-              ))}
-            </ul>
-          </div>
+          <ul class="highlights-list" style="margin-top: 10px; margin-bottom: 0;">
+            {visibleHighlights.map((hl) => (
+              <li>{hl}</li>
+            ))}
+          </ul>
         )}
 
         <div class="stats-strip">
@@ -131,8 +127,8 @@ const jsonLd = [
             <div class="stat-lbl">對照媒體家數</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val">{event.key_entities.length}</div>
-            <div class="stat-lbl">關鍵實體數</div>
+            <div class="stat-val">{event.framing_clusters.length}</div>
+            <div class="stat-lbl">敘事框架群組</div>
           </div>
           <div class="stat-box">
             <div class="stat-val">{event.metrics.shared_claim_count}</div>
@@ -140,194 +136,243 @@ const jsonLd = [
           </div>
           <div class="stat-box">
             <div class="stat-val">{event.metrics.single_outlet_claim_count}</div>
-            <div class="stat-lbl">單一媒體獨有陳述</div>
+            <div class="stat-lbl">單一媒體獨有</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 0. 敘事框架群組總覽（先判斷報導角度大抵相同者） -->
-    {event.framing_clusters.length > 0 && (
+    <!-- 分頁切換：避免長頁面滑太久 -->
+    <div class="tabs-bar" role="tablist" aria-label="分析視圖切換">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">
+        框架群組與媒體對照（{event.articles.length}）
+      </button>
+      {event.wording_differences.length > 0 && (
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="wording">
+          用詞與動詞差異（{event.wording_differences.length}）
+        </button>
+      )}
+      {event.claims.length > 0 && (
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="claims">
+          事實陳述覆蓋（{event.claims.length}）
+        </button>
+      )}
+    </div>
+
+    <!-- Tab 1: Framing Clusters + 媒體對照表 -->
+    <div class="tab-panel" data-panel="overview">
+      {event.framing_clusters.length > 0 && (
+        <section class="panel">
+          <h2>敘事框架群組總覽（Framing Clusters）</h2>
+          <p class="panel-lead">
+            依據各媒體報導的事實覆蓋與結構特徵自動分群，先快速分辨敘事角度大抵相近的媒體。
+          </p>
+          <div class="wording-grid">
+            {event.framing_clusters.map((fc) => {
+              const clusterArticles = event.articles.filter((a) =>
+                fc.article_ids.includes(a.article_id) || fc.sources.includes(a.source)
+              );
+              return (
+                <div class="wording-card">
+                  <h3>
+                    <span>框架群組 {fc.cluster_id}</span>
+                    <span class="pill pill-accent">{fc.sources.length} 家</span>
+                  </h3>
+                  <div class="event-meta" style="margin-bottom: 6px;">
+                    {fc.sources.map((src) => (
+                      <span class="pill">{src}</span>
+                    ))}
+                  </div>
+                  {clusterArticles.length > 0 && (
+                    <ul class="highlights-list" style="margin-bottom: 0; font-size: 0.8rem;">
+                      {clusterArticles.map((art) => (
+                        <li>
+                          <strong>{art.source}：</strong>{art.title}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       <section class="panel">
-        <h2>敘事框架群組總覽（Framing Clusters）</h2>
+        <h2>各家媒體標題、用詞與框架對照表</h2>
         <p class="panel-lead">
-          依據各媒體報導的事實覆蓋與結構特徵自動分群，同一群組代表敘事角度與關注焦點大抵相近。
+          比較各媒體報導標題、導言重點與關鍵動詞／修飾語。
         </p>
-        <div class="wording-grid">
-          {event.framing_clusters.map((fc) => {
-            const clusterArticles = event.articles.filter((a) =>
-              fc.article_ids.includes(a.article_id) || fc.sources.includes(a.source)
-            );
-            return (
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>媒體來源</th>
+                <th>報導標題與導言</th>
+                <th>關鍵動詞與修飾語</th>
+                <th>群組</th>
+              </tr>
+            </thead>
+            <tbody>
+              {event.articles.map((art) => {
+                const isLongLead = (art.lead ?? '').length > 90;
+                return (
+                  <tr>
+                    <td style="white-space: nowrap;">
+                      <strong>{art.source}</strong>
+                      <div class="small-muted">{formatTaipeiTime(art.published_at)}</div>
+                      <div style="margin-top: 4px;">
+                        <a
+                          href={art.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="small-muted"
+                        >
+                          原文 ↗
+                        </a>
+                      </div>
+                    </td>
+                    <td style="min-width: 240px;">
+                      <div style="font-weight: 600; margin-bottom: 3px;">{art.title}</div>
+                      {art.lead && (
+                        isLongLead ? (
+                          <details class="claim-sources">
+                            <summary>{art.lead.slice(0, 88)}…（展開導言）</summary>
+                            <div class="small-muted" style="margin-top: 4px; line-height: 1.55;">
+                              {art.lead}
+                            </div>
+                          </details>
+                        ) : (
+                          <div class="small-muted" style="line-height: 1.5;">
+                            {art.lead}
+                          </div>
+                        )
+                      )}
+                    </td>
+                    <td style="min-width: 170px;">
+                      {art.key_verbs.length > 0 && (
+                        <div class="small-muted" style="margin-bottom: 3px;">
+                          <strong>動詞：</strong>{art.key_verbs.slice(0, 6).join('、')}
+                        </div>
+                      )}
+                      {art.evaluative_modifiers.length > 0 && (
+                        <div class="small-muted">
+                          <strong>修飾：</strong>
+                          {art.evaluative_modifiers
+                            .slice(0, 3)
+                            .map((m) => `${m.target}（${m.modifiers.join('、')}）`)
+                            .join('；')}
+                        </div>
+                      )}
+                    </td>
+                    <td style="white-space: nowrap;">
+                      {art.framing_cluster_id ? (
+                        <span class="pill">群組 {art.framing_cluster_id}</span>
+                      ) : (
+                        <span class="small-muted">—</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tab 2: 用詞與修飾語差異 -->
+    {event.wording_differences.length > 0 && (
+      <div class="tab-panel" data-panel="wording" hidden>
+        <section class="panel">
+          <h2>用詞與修飾語差異對比</h2>
+          <p class="panel-lead">
+            針對同一對象或關鍵詞，各家媒體選用的動詞與修飾語對照。
+          </p>
+          <div class="wording-grid">
+            {event.wording_differences.map((wd) => (
               <div class="wording-card">
                 <h3>
-                  <span>框架群組 {fc.cluster_id}</span>
-                  <span class="pill pill-accent">{fc.sources.length} 家媒體</span>
+                  <span>{wd.target}</span>
+                  <span class="pill" style="font-size: 0.7rem;">{targetTypeLabelZh(wd.target_type)}</span>
                 </h3>
-                <div class="event-meta" style="margin-bottom: 10px;">
-                  {fc.sources.map((src) => (
-                    <span class="pill">{src}</span>
-                  ))}
+                {Object.entries(wd.by_outlet).map(([outlet, mods]) => (
+                  <div class="wording-row">
+                    <span class="wording-outlet">{outlet}</span>
+                    <span>{mods.join('、')}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    )}
+
+    <!-- Tab 3: 事實陳述覆蓋 -->
+    {event.claims.length > 0 && (
+      <div class="tab-panel" data-panel="claims" hidden>
+        <section class="panel">
+          <div class="section-header" style="margin-bottom: 8px;">
+            <div>
+              <h2>事實陳述覆蓋對照</h2>
+              <p class="panel-lead" style="margin-bottom: 0;">
+                區分多家共同報導的共識與僅見於單一媒體的細節。
+              </p>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="filter-btn active" data-claim-filter="all">全部</button>
+              <button type="button" class="filter-btn" data-claim-filter="shared">多家共同</button>
+              <button type="button" class="filter-btn" data-claim-filter="single">單一媒體</button>
+            </div>
+          </div>
+
+          <div id="claims-list">
+            {event.claims.map((cl) => (
+              <div
+                class="claim-item"
+                data-claim-type={cl.coverage_count >= 2 ? 'shared' : 'single'}
+              >
+                <div class="claim-top">
+                  <div>
+                    <span
+                      class={
+                        cl.coverage_count >= cl.total_articles
+                          ? 'pill pill-emerald'
+                          : cl.coverage_count === 1
+                            ? 'pill pill-rose'
+                            : 'pill pill-accent'
+                      }
+                    >
+                      {coverageLabelZh(cl.coverage_category)}（{cl.coverage_count}/{cl.total_articles}）
+                    </span>
+                    <span class="small-muted" style="margin-left: 6px;">
+                      提及：{cl.outlets_present.join('、')}
+                    </span>
+                  </div>
+                  {cl.outlets_absent.length > 0 && (
+                    <span class="small-muted">未見於：{cl.outlets_absent.join('、')}</span>
+                  )}
                 </div>
-                {clusterArticles.length > 0 && (
-                  <ul class="highlights-list" style="margin-bottom: 0; font-size: 0.84rem;">
-                    {clusterArticles.map((art) => (
-                      <li>
-                        <strong>{art.source}：</strong>{art.title}
-                      </li>
-                    ))}
-                  </ul>
+                <p class="claim-rep">{cl.representative}</p>
+                {cl.source_sentences.length > 0 && (
+                  <details class="claim-sources">
+                    <summary>展開原始對應句（{cl.source_sentences.length} 筆）</summary>
+                    <ul>
+                      {cl.source_sentences.map((ss) => (
+                        <li>
+                          <strong>{ss.source}：</strong>{ss.text}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                 )}
               </div>
-            );
-          })}
-        </div>
-      </section>
-    )}
-
-    <!-- 1. 各家媒體標題、用詞與框架對照表 -->
-    <section class="panel">
-      <h2>各家媒體標題、用詞與框架對照表</h2>
-      <p class="panel-lead">
-        比較各媒體報導標題、導言重點與核心動詞／修飾語。
-      </p>
-      <div class="table-wrap">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th>媒體來源</th>
-              <th>報導標題與導言</th>
-              <th>關鍵動詞與修飾語</th>
-              <th>框架群組</th>
-            </tr>
-          </thead>
-          <tbody>
-            {event.articles.map((art) => (
-              <tr>
-                <td style="white-space: nowrap;">
-                  <strong>{art.source}</strong>
-                  <div class="small-muted">{formatTaipeiTime(art.published_at)}</div>
-                  <div style="margin-top: 6px;">
-                    <a
-                      href={art.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="small-muted"
-                    >
-                      原始報導 ↗
-                    </a>
-                  </div>
-                </td>
-                <td style="min-width: 260px;">
-                  <div style="font-weight: 600; margin-bottom: 4px;">{art.title}</div>
-                  {art.lead && (
-                    <div class="small-muted" style="line-height: 1.55;">
-                      {art.lead}
-                    </div>
-                  )}
-                </td>
-                <td style="min-width: 180px;">
-                  {art.key_verbs.length > 0 && (
-                    <div class="small-muted" style="margin-bottom: 4px;">
-                      <strong>動詞：</strong>{art.key_verbs.join('、')}
-                    </div>
-                  )}
-                  {art.evaluative_modifiers.length > 0 && (
-                    <div class="small-muted">
-                      <strong>修飾：</strong>
-                      {art.evaluative_modifiers
-                        .slice(0, 4)
-                        .map((m) => `${m.target}（${m.modifiers.join('、')}）`)
-                        .join('；')}
-                    </div>
-                  )}
-                </td>
-                <td style="white-space: nowrap;">
-                  {art.framing_cluster_label ? (
-                    <span class="pill">{art.framing_cluster_label}</span>
-                  ) : (
-                    <span class="small-muted">—</span>
-                  )}
-                </td>
-              </tr>
             ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 2. 用詞與修飾語差異對比 -->
-    {event.wording_differences.length > 0 && (
-      <section class="panel">
-        <h2>用詞與修飾語差異對比</h2>
-        <p class="panel-lead">
-          針對同一對象或關鍵詞，各家媒體選用的動詞與修飾語對照。
-        </p>
-        <div class="wording-grid">
-          {event.wording_differences.map((wd) => (
-            <div class="wording-card">
-              <h3>
-                <span>{wd.target}</span>
-                <span class="pill" style="font-size: 0.7rem;">{targetTypeLabelZh(wd.target_type)}</span>
-              </h3>
-              {Object.entries(wd.by_outlet).map(([outlet, mods]) => (
-                <div class="wording-row">
-                  <span class="wording-outlet">{outlet}</span>
-                  <span>{mods.join('、')}</span>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- 3. 事實陳述覆蓋對照 -->
-    {event.claims.length > 0 && (
-      <section class="panel">
-        <h2>事實陳述覆蓋對照</h2>
-        <p class="panel-lead">
-          顯示哪些核心事實為多數媒體共同報導，哪些僅出現在特定媒體的報導脈絡中。
-        </p>
-        {event.claims.map((cl) => (
-          <div class="claim-item">
-            <div class="claim-top">
-              <div>
-                <span
-                  class={
-                    cl.coverage_count >= cl.total_articles
-                      ? 'pill pill-emerald'
-                      : cl.coverage_count === 1
-                        ? 'pill pill-rose'
-                        : 'pill pill-accent'
-                  }
-                >
-                  {coverageLabelZh(cl.coverage_category)}（{cl.coverage_count}/{cl.total_articles}）
-                </span>
-                <span class="small-muted" style="margin-left: 8px;">
-                  提及媒體：{cl.outlets_present.join('、')}
-                </span>
-              </div>
-              {cl.outlets_absent.length > 0 && (
-                <span class="small-muted">未見於：{cl.outlets_absent.join('、')}</span>
-              )}
-            </div>
-            <p class="claim-rep">{cl.representative}</p>
-            {cl.source_sentences.length > 0 && (
-              <details class="claim-sources">
-                <summary>展開各媒體原始對應句（{cl.source_sentences.length} 筆）</summary>
-                <ul>
-                  {cl.source_sentences.map((ss) => (
-                    <li>
-                      <strong>{ss.source}：</strong>{ss.text}
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
           </div>
-        ))}
-      </section>
+        </section>
+      </div>
     )}
   </article>
 
@@ -337,20 +382,54 @@ const jsonLd = [
         <h2>其他熱門新聞對照</h2>
         <a href="/" class="btn-link">返回首頁 →</a>
       </div>
-      <div class="wording-grid">
+      <div class="archive-grid">
         {relatedEvents.map((rel) => (
-          <div class="event-card" style="padding: 16px 18px;">
+          <div class="event-card" style="padding: 12px 14px;">
             <div class="event-meta">
               <span class="pill pill-accent">{rel.source_count} 家媒體</span>
               <span class="pill">{rel.date}</span>
             </div>
-            <h3 class="event-title" style="font-size: 1.02rem;">
+            <h3 class="event-title" style="font-size: 0.92rem; margin-bottom: 4px;">
               <a href={eventHref(rel.slug)}>{rel.headline}</a>
             </h3>
-            <p class="small-muted" style="margin: 0;">{rel.neutral_summary}</p>
+            <p class="small-muted" style="margin: 0;">
+              {rel.neutral_summary.slice(0, 68)}{rel.neutral_summary.length > 68 ? '…' : ''}
+            </p>
           </div>
         ))}
       </div>
     </section>
   )}
+
+  <script is:inline>
+    (() => {
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
+      const panels = Array.from(document.querySelectorAll('.tab-panel[data-panel]'));
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => {
+            const active = b.dataset.tab === target;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach((p) => {
+            p.hidden = p.dataset.panel !== target;
+          });
+        });
+      });
+
+      const claimBtns = Array.from(document.querySelectorAll('[data-claim-filter]'));
+      const claimItems = Array.from(document.querySelectorAll('#claims-list .claim-item'));
+      claimBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.claimFilter;
+          claimBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          claimItems.forEach((el) => {
+            el.hidden = mode !== 'all' && el.dataset.claimType !== mode;
+          });
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

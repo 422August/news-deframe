@@ -13,6 +13,7 @@ const archiveDates = getAllArchiveDates();
 const uniqueSources = Array.from(
   new Set(events.flatMap((ev) => ev.sources ?? []))
 );
+const initialLimit = 12;
 
 const pageTitle = '新聞解構工具 · news-deframe';
 const pageDescription =
@@ -39,12 +40,10 @@ const jsonLd = {
 >
   <section class="hero">
     <div class="hero-card">
-      <div class="hero-eyebrow">每日自動更新 · 客觀語言結構對照</div>
+      <div class="hero-eyebrow">每日 08:00 / 20:00 自動更新 · 客觀語言結構對照</div>
       <h1>台灣熱門新聞事件 — 多家媒體立場與用詞框架對照</h1>
       <p class="hero-desc">
-        由 <strong>news-deframe</strong> 每日自動彙整台灣主要媒體報導，將同一新聞事件分群後，
-        解析各家標題與導言中的「用詞與修飾語差異」、「關鍵行動動詞」與「事實陳述覆蓋率」。
-        本平台僅呈現可驗證的語言結構證據，不對媒體打分數或評斷真偽。
+        彙整台灣多家媒體對同一事件的報導，拆解敘事群組、關鍵動詞／修飾詞與事實覆蓋率，僅呈現客觀結構證據。
       </p>
 
       <div class="stats-strip">
@@ -54,17 +53,17 @@ const jsonLd = {
         </div>
         <div class="stat-box">
           <div class="stat-val">{events.length}</div>
-          <div class="stat-lbl">本日追蹤熱門事件</div>
+          <div class="stat-lbl">本日追蹤事件</div>
         </div>
         <div class="stat-box">
           <div class="stat-val">{uniqueSources.length}</div>
-          <div class="stat-lbl">涵蓋台灣媒體來源</div>
+          <div class="stat-lbl">涵蓋媒體來源</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val" style="font-size: 1rem; padding-top: 4px;">
+          <div class="stat-val" style="font-size: 0.94rem; padding-top: 2px;">
             {formatTaipeiTime(snapshot.generated_at)}
           </div>
-          <div class="stat-lbl">最近更新時間（台灣時間）</div>
+          <div class="stat-lbl">最近更新（台灣時間）</div>
         </div>
       </div>
     </div>
@@ -74,14 +73,27 @@ const jsonLd = {
     <div class="section-header">
       <div>
         <h2>最新事件立場對照（{snapshot.date}）</h2>
-        <span class="section-note">僅收錄 3 家以上不同媒體共同報導之熱門事件（點擊事件即可展開摘要）</span>
+        <span class="section-note">點擊任一事件展開摘要，或點入看完整對照表</span>
       </div>
-      {events.length > 0 && (
+    </div>
+
+    {events.length > 0 && (
+      <div class="toolbar">
+        <input
+          type="search"
+          id="event-search"
+          class="search-input"
+          placeholder="搜尋事件關鍵字、人物或媒體…"
+          aria-label="搜尋事件"
+        />
+        <button type="button" class="filter-btn" id="filter-hot-btn">
+          只看 5+ 媒體熱議
+        </button>
         <button type="button" class="toggle-all-btn" id="toggle-all-events">
           全部展開
         </button>
-      )}
-    </div>
+      </div>
+    )}
 
     {events.length === 0 ? (
       <div class="panel">
@@ -89,94 +101,98 @@ const jsonLd = {
       </div>
     ) : (
       <div class="event-grid" id="latest-events-list">
-        {events.map((ev) => (
-          <details class="event-card event-accordion">
-            <summary>
-              <div style="flex: 1; min-width: 0;">
-                <div class="event-meta">
-                  {ev.source_count >= 5 ? (
-                    <span class="pill pill-emerald">🔥 焦點熱議 · {ev.source_count} 家媒體對照</span>
-                  ) : (
-                    <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
-                  )}
-                  <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
-                  {ev.sources.map((src) => (
-                    <span class="pill">{src}</span>
-                  ))}
-                </div>
-                <h3 class="event-title" style="margin-bottom: 0;">
-                  {ev.headline}
-                </h3>
-              </div>
-              <span class="accordion-chevron" aria-hidden="true">▼</span>
-            </summary>
-
-            <div class="accordion-body">
-              <p class="event-summary">{ev.neutral_summary}</p>
-
-              {(() => {
-                const filteredHighlights = (ev.highlights ?? []).filter(
-                  (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
-                );
-                return filteredHighlights.length > 0 && (
-                  <ul class="highlights-list">
-                    {filteredHighlights.map((hl) => (
-                      <li>{hl}</li>
+        {events.map((ev, idx) => {
+          const shownSources = ev.sources.slice(0, 3);
+          const extraCount = Math.max(0, ev.sources.length - shownSources.length);
+          const searchHaystack = `${ev.headline} ${ev.sources.join(' ')} ${ev.key_entities.join(' ')}`.toLowerCase();
+          return (
+            <details
+              class="event-card event-accordion"
+              data-source-count={ev.source_count}
+              data-search={searchHaystack}
+              data-initial-hidden={idx >= initialLimit ? 'true' : 'false'}
+              hidden={idx >= initialLimit}
+            >
+              <summary>
+                <div style="flex: 1; min-width: 0;">
+                  <div class="event-meta">
+                    {ev.source_count >= 5 ? (
+                      <span class="pill pill-emerald">🔥 焦點 · {ev.source_count} 家媒體</span>
+                    ) : (
+                      <span class="pill pill-accent">{ev.source_count} 家媒體</span>
+                    )}
+                    <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
+                    {shownSources.map((src) => (
+                      <span class="pill">{src}</span>
                     ))}
-                  </ul>
-                );
-              })()}
-
-              {ev.framing_clusters.length > 0 && (
-                <div class="small-muted" style="margin-bottom: 10px;">
-                  <strong>框架分群：</strong>
-                  {ev.framing_clusters
-                    .map((fc) => `群組 ${fc.cluster_id}（${fc.sources.join('、')}）`)
-                    .join(' ／ ')}
-                </div>
-              )}
-
-              <div class="headline-preview">
-                {ev.articles.slice(0, 3).map((art) => (
-                  <div class="headline-chip">
-                    <strong>{art.source}</strong>
-                    <span>{art.title}</span>
+                    {extraCount > 0 && <span class="pill">+{extraCount}</span>}
                   </div>
-                ))}
-              </div>
+                  <h3 class="event-title" style="margin-bottom: 0;">
+                    {ev.headline}
+                  </h3>
+                </div>
+                <span class="accordion-chevron" aria-hidden="true">▼</span>
+              </summary>
 
-              <div class="card-footer">
-                <div class="entity-tags">
-                  {ev.key_entities.slice(0, 6).map((ent) => (
-                    <span class="entity-tag">#{ent}</span>
+              <div class="accordion-body">
+                <p class="event-summary">{ev.neutral_summary}</p>
+
+                {(() => {
+                  const filteredHighlights = (ev.highlights ?? []).filter(
+                    (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
+                  );
+                  return filteredHighlights.length > 0 && (
+                    <ul class="highlights-list">
+                      {filteredHighlights.map((hl) => (
+                        <li>{hl}</li>
+                      ))}
+                    </ul>
+                  );
+                })()}
+
+                {ev.framing_clusters.length > 0 && (
+                  <div class="small-muted" style="margin-bottom: 8px;">
+                    <strong>框架分群：</strong>
+                    {ev.framing_clusters
+                      .map((fc) => `群組 ${fc.cluster_id}（${fc.sources.join('、')}）`)
+                      .join(' ／ ')}
+                  </div>
+                )}
+
+                <div class="headline-preview">
+                  {ev.articles.slice(0, 3).map((art) => (
+                    <div class="headline-chip">
+                      <strong>{art.source}</strong>
+                      <span>{art.title}</span>
+                    </div>
                   ))}
                 </div>
-                <a href={eventHref(ev.slug)} class="btn-link">
-                  查看完整框架與用詞對照表 →
-                </a>
+
+                <div class="card-footer">
+                  <div class="entity-tags">
+                    {ev.key_entities.slice(0, 5).map((ent) => (
+                      <span class="entity-tag">#{ent}</span>
+                    ))}
+                  </div>
+                  <a href={eventHref(ev.slug)} class="btn-link">
+                    查看完整對照表 →
+                  </a>
+                </div>
               </div>
-            </div>
-          </details>
-        ))}
+            </details>
+          );
+        })}
+      </div>
+    )}
+
+    {events.length > initialLimit && (
+      <div class="show-more-wrap">
+        <button type="button" class="toggle-all-btn" id="show-all-events">
+          顯示全部 {events.length} 則事件（展開其餘 {events.length - initialLimit} 則）
+        </button>
       </div>
     )}
   </section>
-
-  <script is:inline>
-    (() => {
-      const btn = document.getElementById('toggle-all-events');
-      const list = document.getElementById('latest-events-list');
-      if (!btn || !list) return;
-      btn.addEventListener('click', () => {
-        const items = Array.from(list.querySelectorAll('details.event-accordion'));
-        const anyClosed = items.some((el) => !el.open);
-        items.forEach((el) => {
-          el.open = anyClosed;
-        });
-        btn.textContent = anyClosed ? '全部收合' : '全部展開';
-      });
-    })();
-  </script>
 
   <section class="section">
     <div class="wording-grid">
@@ -192,4 +208,60 @@ const jsonLd = {
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (() => {
+      const list = document.getElementById('latest-events-list');
+      if (!list) return;
+      const items = Array.from(list.querySelectorAll('details.event-accordion'));
+      const searchInput = document.getElementById('event-search');
+      const hotBtn = document.getElementById('filter-hot-btn');
+      const toggleBtn = document.getElementById('toggle-all-events');
+      const showAllBtn = document.getElementById('show-all-events');
+
+      let hotOnly = false;
+      let showingAll = false;
+
+      function applyFilters() {
+        const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+        const filtering = Boolean(q) || hotOnly;
+        items.forEach((el) => {
+          const count = Number(el.dataset.sourceCount || '0');
+          const text = el.dataset.search || '';
+          const matchHot = !hotOnly || count >= 5;
+          const matchQuery = !q || text.includes(q);
+          const matchLimit = filtering || showingAll || el.dataset.initialHidden !== 'true';
+          el.hidden = !(matchHot && matchQuery && matchLimit);
+        });
+        if (showAllBtn) {
+          showAllBtn.hidden = filtering || showingAll;
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (hotBtn) {
+        hotBtn.addEventListener('click', () => {
+          hotOnly = !hotOnly;
+          hotBtn.classList.toggle('active', hotOnly);
+          applyFilters();
+        });
+      }
+      if (showAllBtn) {
+        showAllBtn.addEventListener('click', () => {
+          showingAll = true;
+          applyFilters();
+        });
+      }
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const visible = items.filter((el) => !el.hidden);
+          const anyClosed = visible.some((el) => !el.open);
+          visible.forEach((el) => {
+            el.open = anyClosed;
+          });
+          toggleBtn.textContent = anyClosed ? '全部收合' : '全部展開';
+        });
+      }
+    })();
+  </script>
 </BaseLayout>

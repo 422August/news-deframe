@@ -44,10 +44,10 @@ const jsonLd = {
     <span>歷史封存</span>
   </nav>
 
-  <section class="section" style="padding-top: 8px;">
+  <section class="section" style="padding-top: 4px;">
     <div class="section-header">
-      <h1>歷史每日封存</h1>
-      <span class="section-note">共收錄 {archiveDates.length} 日分析紀錄</span>
+      <h1 style="margin: 0; font-size: 1.25rem;">歷史每日封存</h1>
+      <span class="section-note">共收錄 {archiveDates.length} 日分析紀錄（保存最近 365 天）</span>
     </div>
 
     {dateSummaries.length === 0 ? (
@@ -55,22 +55,22 @@ const jsonLd = {
         <p style="margin: 0;">目前尚無歷史封存紀錄。</p>
       </div>
     ) : (
-      <div class="event-grid">
+      <div class="archive-grid">
         {dateSummaries.map((item) => (
           <article class="event-card">
             <div class="event-meta">
               <span class="pill pill-accent">{item.date}</span>
-              <span class="pill">{item.eventCount} 則熱門事件</span>
+              <span class="pill">{item.eventCount} 則事件</span>
             </div>
             {item.topHeadlines.length > 0 && (
-              <ul class="highlights-list" style="margin-bottom: 10px;">
+              <ul class="highlights-list" style="margin-bottom: 8px; font-size: 0.82rem;">
                 {item.topHeadlines.map((h) => (
                   <li>{h}</li>
                 ))}
               </ul>
             )}
             <a href={`/archive/${item.date}`} class="btn-link">
-              查看 {item.date} 完整事件列表 →
+              瀏覽 {item.date} 事件 →
             </a>
           </article>
         ))}
