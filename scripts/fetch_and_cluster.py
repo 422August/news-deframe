@@ -612,7 +612,7 @@ def prune_old_archives(
     archive_dir: Path,
     *,
     reference_date: str,
-    retention_days: int = 30,
+    retention_days: int = 365,
 ) -> list[Path]:
     """Delete archive JSON files older than *retention_days* relative to *reference_date*."""
     if retention_days <= 0 or not archive_dir.exists():
@@ -669,7 +669,7 @@ def write_events_output(
     date_str: str | None = None,
     allow_empty: bool = False,
     merge_existing: bool = True,
-    retention_days: int = 30,
+    retention_days: int = 365,
 ) -> Path | None:
     """Write ``events.json`` and ``archive/YYYY-MM-DD.json`` (merging same-day runs)."""
     taipei_now = datetime.now(_TAIPEI_TZ)
@@ -1021,7 +1021,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=_REPO_ROOT / "data" / "events.json")
     parser.add_argument("--archive-dir", type=Path, default=_REPO_ROOT / "data" / "archive")
     parser.add_argument("--date", type=str, default=None, help="Override YYYY-MM-DD output date.")
-    parser.add_argument("--retention-days", type=int, default=30, help="Delete archive files older than N days (<=0 disables).")
+    parser.add_argument("--retention-days", type=int, default=365, help="Delete archive files older than N days (<=0 disables).")
     parser.add_argument("--allow-empty", action="store_true", help="Allow overwriting with empty events list.")
     parser.add_argument("--replace-day", action="store_true", help="Overwrite same-day archive instead of merging morning/evening runs.")
     parser.add_argument("--seed-sample", action="store_true", help="Generate deterministic sample events offline.")
