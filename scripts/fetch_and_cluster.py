@@ -126,12 +126,12 @@ _SOURCE_ALIASES: dict[str, str] = {
     "聯合報": "聯合新聞網",
     "udn": "聯合新聞網",
     "ettoday新聞雲": "ETtoday",
-    "ettoday星光雲": "ETtoday",
     "中時新聞網": "中時新聞網",
     "chinatimes": "中時新聞網",
     "tvbs新聞網": "TVBS",
     "tvbs": "TVBS",
     "三立新聞網 setn.com": "三立新聞網",
+    "三立新聞": "三立新聞網",
     "setn": "三立新聞網",
     "民視新聞網": "民視",
     "ftv": "民視",
@@ -151,6 +151,7 @@ _SOURCE_ALIASES: dict[str, str] = {
     "經濟日報": "經濟日報",
     "工商時報": "工商時報",
     "東森新聞": "東森新聞",
+    "東森電視": "東森新聞",
     "華視新聞網": "華視",
     "台視新聞網": "台視",
     "newtalk新聞": "新頭殼",
@@ -165,6 +166,25 @@ _SOURCE_ALIASES: dict[str, str] = {
     "yahoo新聞": "Yahoo奇摩新聞",
     "yahoo": "Yahoo奇摩新聞",
 }
+
+# Pure entertainment / gaming / sports sub-channels excluded to focus on public affairs & finance
+_EXCLUDED_SOURCES: frozenset[str] = frozenset(
+    {
+        "噓！星聞",
+        "娛樂星聞",
+        "ETtoday星光雲",
+        "ETtoday運動雲",
+        "udn遊戲角落",
+        "4Gamers",
+        "GameApps.hk",
+        "games.gg",
+        "GNN 新聞網",
+        "巴哈姆特",
+        "Yahoo運動",
+        "自由體育",
+        "自由娛樂",
+    }
+)
 
 _PROPER_NOUN_LABELS: frozenset[str] = frozenset(
     {"PERSON", "PER", "GPE", "LOC", "ORG", "NORP", "EVENT"}
@@ -372,7 +392,7 @@ def _fetch_single_feed(
         # Reject photo-agency / photographer credits accidentally parsed as outlet names
         if any(tok in source for tok in ("©", "AFP", "AP", "REUTERS", "POOL", "via ")):
             source = cfg_source
-        if not title or source in {"Google News", "未知媒體"}:
+        if not title or source in {"Google News", "未知媒體"} or source in _EXCLUDED_SOURCES:
             continue
 
         link = (entry.get("link") or "").strip()
@@ -395,7 +415,7 @@ def _fetch_single_feed(
                 font_tag = li.find("font")
                 li_src_raw = font_tag.get_text(" ", strip=True) if font_tag else ""
                 li_title, li_src = clean_rss_title(li_title_raw, default_source=li_src_raw)
-                if li_title and li_href and li_src not in {"Google News", "未知媒體"}:
+                if li_title and li_href and li_src not in {"Google News", "未知媒體"} and li_src not in _EXCLUDED_SOURCES:
                     items.append(
                         RawNewsItem(
                             title=li_title,
@@ -463,6 +483,59 @@ def _enrich_short_leads(items: list[RawNewsItem], *, max_workers: int = 10) -> N
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
             list(pool.map(_fetch_lead, targets))
+
+
+def enrich_cluster_leads(clusters: list[list[RawNewsItem]], *, max_workers: int = 8) -> None:
+    """Decode Google News URLs and fetch lead paragraphs ONLY for surviving clustered events."""
+    import httpx
+
+    targets = [it for cl in clusters for it in cl if len(it.lead) < 60]
+    if not targets:
+        return
+
+    try:
+        from googlenewsdecoder import gnewsdecoder
+    except ImportError:
+        gnewsdecoder = None
+
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        )
+    }
+
+    with httpx.Client(
+        headers=headers,
+        timeout=5.0,
+        follow_redirects=True,
+        limits=httpx.Limits(max_connections=max_workers),
+    ) as client:
+        def _enrich_one(item: RawNewsItem) -> None:
+            url = item.url
+            if "news.google.com/rss/articles" in url and gnewsdecoder is not None:
+                try:
+                    res = gnewsdecoder(url, interval=0.1)
+                    decoded = (res or {}).get("decoded_url")
+                    if decoded:
+                        url = decoded
+                        item.url = decoded
+                except Exception:  # noqa: BLE001
+                    return
+            if "news.google.com/rss/articles" in url:
+                return
+            try:
+                resp = client.get(url)
+                if resp.status_code == 200 and "text/html" in resp.headers.get("content-type", ""):
+                    extracted = extract_lead_paragraphs(resp.text, title=item.title, max_paragraphs=2)
+                    if len(extracted) > len(item.lead):
+                        item.lead = extracted
+                        item.parsed_article = None  # invalidate title-only parse so lead is analyzed
+            except Exception:  # noqa: BLE001
+                pass
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+            list(pool.map(_enrich_one, targets))
 
 
 def fetch_taiwan_news(
@@ -1224,6 +1297,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         max_events=args.max_events,
     )
     logger.info("Found %d hot event cluster(s) with >= %d outlets.", len(clusters), args.min_sources)
+
+    if not args.no_fetch_pages and clusters:
+        enrich_cluster_leads(clusters)
 
     analyzed_events: list[dict[str, Any]] = []
     for idx, cluster_items in enumerate(clusters, start=1):

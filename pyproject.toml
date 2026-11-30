@@ -39,6 +39,7 @@ pipeline = [
     "feedparser>=6.0",
     "beautifulsoup4>=4.12",
     "httpx>=0.27",
+    "googlenewsdecoder>=0.2",
 ]
 
 [project.scripts]

@@ -39,6 +39,11 @@ export const GET: APIRoute = ({ site }) => {
       changefreq: 'monthly',
       priority: '0.6',
     },
+    {
+      loc: `${baseUrl}/tool`,
+      changefreq: 'monthly',
+      priority: '0.6',
+    },
   ];
 
   for (const d of archiveDates) {
