@@ -72,8 +72,15 @@ const jsonLd = {
 
   <section class="section">
     <div class="section-header">
-      <h2>最新事件立場對照（{snapshot.date}）</h2>
-      <span class="section-note">僅收錄 3 家以上不同媒體共同報導之熱門事件</span>
+      <div>
+        <h2>最新事件立場對照（{snapshot.date}）</h2>
+        <span class="section-note">僅收錄 3 家以上不同媒體共同報導之熱門事件（點擊事件即可展開摘要）</span>
+      </div>
+      {events.length > 0 && (
+        <button type="button" class="toggle-all-btn" id="toggle-all-events">
+          全部展開
+        </button>
+      )}
     </div>
 
     {events.length === 0 ? (
@@ -81,73 +88,95 @@ const jsonLd = {
         <p style="margin: 0;">目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。</p>
       </div>
     ) : (
-      <div class="event-grid">
+      <div class="event-grid" id="latest-events-list">
         {events.map((ev) => (
-          <article class="event-card">
-            <div class="event-meta">
-              {ev.source_count >= 5 ? (
-                <span class="pill pill-emerald">🔥 焦點熱議 · {ev.source_count} 家媒體對照</span>
-              ) : (
-                <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
-              )}
-              <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
-              {ev.sources.map((src) => (
-                <span class="pill">{src}</span>
-              ))}
-            </div>
-
-            <h3 class="event-title">
-              <a href={eventHref(ev.slug)}>{ev.headline}</a>
-            </h3>
-
-            <p class="event-summary">{ev.neutral_summary}</p>
-
-            {(() => {
-              const filteredHighlights = (ev.highlights ?? []).filter(
-                (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
-              );
-              return filteredHighlights.length > 0 && (
-                <ul class="highlights-list">
-                  {filteredHighlights.map((hl) => (
-                    <li>{hl}</li>
+          <details class="event-card event-accordion">
+            <summary>
+              <div style="flex: 1; min-width: 0;">
+                <div class="event-meta">
+                  {ev.source_count >= 5 ? (
+                    <span class="pill pill-emerald">🔥 焦點熱議 · {ev.source_count} 家媒體對照</span>
+                  ) : (
+                    <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
+                  )}
+                  <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
+                  {ev.sources.map((src) => (
+                    <span class="pill">{src}</span>
                   ))}
-                </ul>
-              );
-            })()}
-
-            {ev.framing_clusters.length > 0 && (
-              <div class="small-muted" style="margin-bottom: 10px;">
-                <strong>框架分群：</strong>
-                {ev.framing_clusters
-                  .map((fc) => `群組 ${fc.cluster_id}（${fc.sources.join('、')}）`)
-                  .join(' ／ ')}
-              </div>
-            )}
-
-            <div class="headline-preview">
-              {ev.articles.slice(0, 3).map((art) => (
-                <div class="headline-chip">
-                  <strong>{art.source}</strong>
-                  <span>{art.title}</span>
                 </div>
-              ))}
-            </div>
+                <h3 class="event-title" style="margin-bottom: 0;">
+                  {ev.headline}
+                </h3>
+              </div>
+              <span class="accordion-chevron" aria-hidden="true">▼</span>
+            </summary>
 
-            <div class="card-footer">
-              <div class="entity-tags">
-                {ev.key_entities.slice(0, 6).map((ent) => (
-                  <span class="entity-tag">#{ent}</span>
+            <div class="accordion-body">
+              <p class="event-summary">{ev.neutral_summary}</p>
+
+              {(() => {
+                const filteredHighlights = (ev.highlights ?? []).filter(
+                  (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
+                );
+                return filteredHighlights.length > 0 && (
+                  <ul class="highlights-list">
+                    {filteredHighlights.map((hl) => (
+                      <li>{hl}</li>
+                    ))}
+                  </ul>
+                );
+              })()}
+
+              {ev.framing_clusters.length > 0 && (
+                <div class="small-muted" style="margin-bottom: 10px;">
+                  <strong>框架分群：</strong>
+                  {ev.framing_clusters
+                    .map((fc) => `群組 ${fc.cluster_id}（${fc.sources.join('、')}）`)
+                    .join(' ／ ')}
+                </div>
+              )}
+
+              <div class="headline-preview">
+                {ev.articles.slice(0, 3).map((art) => (
+                  <div class="headline-chip">
+                    <strong>{art.source}</strong>
+                    <span>{art.title}</span>
+                  </div>
                 ))}
               </div>
-              <a href={eventHref(ev.slug)} class="btn-link">
-                查看完整框架與用詞對照表 →
-              </a>
+
+              <div class="card-footer">
+                <div class="entity-tags">
+                  {ev.key_entities.slice(0, 6).map((ent) => (
+                    <span class="entity-tag">#{ent}</span>
+                  ))}
+                </div>
+                <a href={eventHref(ev.slug)} class="btn-link">
+                  查看完整框架與用詞對照表 →
+                </a>
+              </div>
             </div>
-          </article>
+          </details>
         ))}
       </div>
     )}
   </section>
+
+  <script is:inline>
+    (() => {
+      const btn = document.getElementById('toggle-all-events');
+      const list = document.getElementById('latest-events-list');
+      if (!btn || !list) return;
+      btn.addEventListener('click', () => {
+        const items = Array.from(list.querySelectorAll('details.event-accordion'));
+        const anyClosed = items.some((el) => !el.open);
+        items.forEach((el) => {
+          el.open = anyClosed;
+        });
+        btn.textContent = anyClosed ? '全部收合' : '全部展開';
+      });
+    })();
+  </script>
 
   <section class="section">
     <div class="wording-grid">
