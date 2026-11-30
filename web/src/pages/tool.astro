@@ -30,40 +30,33 @@ const jsonLd = {
     <span>上傳工具</span>
   </nav>
 
-  <section class="hero" style="padding-top: 4px;">
-    <div class="hero-card">
-      <div class="hero-eyebrow">Local Browser UI & CLI · 零雲端費用 · 資料不離機</div>
-      <h1>本機自行上傳新聞分析工具（<code>--ui</code>）</h1>
-      <p class="hero-desc">
-        如果你想針對<strong>自己蒐集的文章或未收錄的新聞</strong>做比對，<code>news-deframe</code>
-        內建完整的瀏覽器拖放上傳介面與終端機工具。全部運算都在你自己的電腦上執行，無須付費伺服器、文章也不會上傳到第三方。
-      </p>
-    </div>
+  <section class="masthead" style="padding-top: 10px;">
+    <h1>本機上傳分析工具（<code>--ui</code> / CLI）</h1>
+    <p class="masthead-desc">
+      針對自己蒐集的文章或未收錄的新聞，可在本機執行內建瀏覽器上傳介面或終端機工具。運算全於本機完成，零雲端費用且資料不離機。
+    </p>
   </section>
 
   <section class="section">
-    <div class="wording-grid">
-      <div class="panel" style="margin-bottom: 0;">
-        <h2>1. 安裝與啟動瀏覽器上傳介面</h2>
-        <p class="panel-lead">支援拖放多個 <code>.txt</code> 檔、調整語意相似度門檻並匯出 JSON。</p>
-        <pre style="background: var(--surface-alt); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; margin: 0 0 8px;"><code>pip install news-deframe
+    <div class="flat-grid">
+      <div class="flat-item">
+        <h3>1. 啟動瀏覽器拖放上傳介面</h3>
+        <pre class="code-block"><code>pip install news-deframe
 news-deframe --ui</code></pre>
         <p class="small-muted" style="margin: 0;">
-          執行後會自動開啟 <code>http://127.0.0.1:8080</code>，即可直接在瀏覽器上傳 2 篇（Diff）或多篇（Analyze）新聞純文字檔。
-          首次執行時會自動下載所需語言模型。
+          執行後會開啟 <code>http://127.0.0.1:8080</code>，可拖放 2 篇或多篇 <code>.txt</code> 新聞檔、調整語意門檻並匯出 JSON。首次執行會自動下載語言模型。
         </p>
       </div>
 
-      <div class="panel" style="margin-bottom: 0;">
-        <h2>2. 終端機指令（CLI）</h2>
-        <p class="panel-lead">適合研究批次處理與自動化產出報告。</p>
-        <pre style="background: var(--surface-alt); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; margin: 0 0 8px;"><code># 兩篇報導對照
+      <div class="flat-item">
+        <h3>2. 終端機指令（CLI）</h3>
+        <pre class="code-block"><code># 兩篇報導對照
 news-deframe diff a.txt b.txt
 
 # 多篇同事件分析並輸出 JSON
 news-deframe analyze ./event_folder/ --format json -o report.json</code></pre>
         <p class="small-muted" style="margin: 0;">
-          支援繁體中文、簡體中文與英文自動偵測，無需手動指定語言參數。
+          自動偵測繁體中文、簡體中文與英文，無須額外指定語言參數。
         </p>
       </div>
     </div>

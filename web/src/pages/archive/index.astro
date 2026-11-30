@@ -44,35 +44,35 @@ const jsonLd = {
     <span>歷史封存</span>
   </nav>
 
-  <section class="section" style="padding-top: 4px;">
-    <div class="section-header">
-      <h1 style="margin: 0; font-size: 1.25rem;">歷史每日封存</h1>
-      <span class="section-note">共收錄 {archiveDates.length} 日分析紀錄（保存最近 365 天）</span>
-    </div>
+  <section class="masthead" style="padding-top: 10px;">
+    <h1>歷史每日封存</h1>
+    <p class="masthead-desc">共收錄 {archiveDates.length} 日分析紀錄（保存最近 365 天）。</p>
+  </section>
 
+  <section class="section">
     {dateSummaries.length === 0 ? (
-      <div class="panel">
-        <p style="margin: 0;">目前尚無歷史封存紀錄。</p>
-      </div>
+      <p class="small-muted">目前尚無歷史封存紀錄。</p>
     ) : (
-      <div class="archive-grid">
+      <div class="event-list">
         {dateSummaries.map((item) => (
-          <article class="event-card">
-            <div class="event-meta">
-              <span class="pill pill-accent">{item.date}</span>
-              <span class="pill">{item.eventCount} 則事件</span>
+          <div class="event-row">
+            <div class="event-row-main">
+              <a href={`/archive/${item.date}`} class="event-row-link">
+                <div class="row-meta">
+                  <span class="tag tag-accent">{item.date}</span>
+                  <span>{item.eventCount} 則事件</span>
+                </div>
+                {item.topHeadlines.length > 0 && (
+                  <div class="small-muted" style="margin-top: 2px;">
+                    {item.topHeadlines.join(' ／ ')}
+                  </div>
+                )}
+              </a>
+              <a href={`/archive/${item.date}`} class="btn-link">
+                查看 →
+              </a>
             </div>
-            {item.topHeadlines.length > 0 && (
-              <ul class="highlights-list" style="margin-bottom: 8px; font-size: 0.82rem;">
-                {item.topHeadlines.map((h) => (
-                  <li>{h}</li>
-                ))}
-              </ul>
-            )}
-            <a href={`/archive/${item.date}`} class="btn-link">
-              瀏覽 {item.date} 事件 →
-            </a>
-          </article>
+          </div>
         ))}
       </div>
     )}

@@ -35,23 +35,22 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
     <span>{date}</span>
   </nav>
 
-  <section class="section" style="padding-top: 4px;">
-    <div class="section-header">
-      <div>
-        <h1 style="margin: 0; font-size: 1.25rem;">{date} 新聞事件立場對照</h1>
-        <span class="section-note">點擊事件標題直接進入；右側「展開」可先預覽摘要</span>
-      </div>
-      {events.length > 0 && (
-        <button type="button" class="toggle-all-btn" id="toggle-all-archive">
+  <section class="masthead" style="padding-top: 10px;">
+    <h1>{date} 新聞事件立場對照</h1>
+    <p class="masthead-desc">共 {events.length} 則跨媒體熱門事件。點擊事件直接進入；右側「展開」可先預覽摘要。</p>
+  </section>
+
+  <section class="section">
+    {events.length > 0 && (
+      <div class="toolbar">
+        <button type="button" class="btn-flat" id="toggle-all-archive">
           全部展開
         </button>
-      )}
-    </div>
+      </div>
+    )}
 
     {events.length === 0 ? (
-      <div class="panel">
-        <p style="margin: 0;">此日期無事件紀錄。</p>
-      </div>
+      <p class="small-muted">此日期無事件紀錄。</p>
     ) : (
       <div class="event-list" id="archive-events-list">
         {events.map((ev) => {
@@ -61,37 +60,33 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
             <div class="event-row">
               <div class="event-row-main">
                 <a href={eventHref(ev.slug)} class="event-row-link">
-                  <div class="event-meta">
-                    {ev.source_count >= 5 ? (
-                      <span class="pill pill-emerald">🔥 焦點 · {ev.source_count} 家</span>
-                    ) : (
-                      <span class="pill pill-accent">{ev.source_count} 家媒體</span>
-                    )}
-                    <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
-                    {shownSources.map((src) => (
-                      <span class="pill">{src}</span>
-                    ))}
-                    {extraCount > 0 && <span class="pill">+{extraCount}</span>}
+                  <div class="row-meta">
+                    <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
+                      {ev.source_count} 家媒體
+                    </span>
+                    <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
+                    <span>·</span>
+                    <span>
+                      {shownSources.join('、')}{extraCount > 0 ? ` +${extraCount}` : ''}
+                    </span>
                   </div>
-                  <h2 class="event-title" style="margin-bottom: 0;">
-                    {ev.headline}
-                  </h2>
+                  <h2 class="event-title">{ev.headline}</h2>
                 </a>
                 <button
                   type="button"
                   class="expand-row-btn"
                   aria-expanded="false"
                 >
-                  展開 ▾
+                  展開
                 </button>
               </div>
 
               <div class="event-row-drawer" hidden>
                 <p class="event-summary">{ev.neutral_summary}</p>
-                <div class="card-footer">
+                <div class="row-footer">
                   <div class="entity-tags">
                     {ev.key_entities.slice(0, 5).map((ent) => (
-                      <span class="entity-tag">#{ent}</span>
+                      <span>#{ent}</span>
                     ))}
                   </div>
                   <a href={eventHref(ev.slug)} class="btn-link">
@@ -119,7 +114,7 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
         if (!rowBtn || !drawer) return;
         drawer.hidden = !expanded;
         rowBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        rowBtn.textContent = expanded ? '收合 ▴' : '展開 ▾';
+        rowBtn.textContent = expanded ? '收合' : '展開';
       }
 
       rows.forEach((row) => {

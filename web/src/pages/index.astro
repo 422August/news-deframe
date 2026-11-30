@@ -38,43 +38,23 @@ const jsonLd = {
   keywords={['台灣新聞', '新聞立場對照', '媒體框架', 'news-deframe', '語態分析']}
   jsonLd={jsonLd}
 >
-  <section class="hero">
-    <div class="hero-card">
-      <div class="hero-eyebrow">每日 08:00 / 20:00 自動更新 · 客觀語言結構對照</div>
-      <h1>台灣熱門新聞事件 — 多家媒體立場與用詞框架對照</h1>
-      <p class="hero-desc">
-        彙整台灣多家媒體對同一事件的報導，拆解敘事群組、關鍵動詞／修飾詞與事實覆蓋率，僅呈現客觀結構證據。
-      </p>
-
-      <div class="stats-strip">
-        <div class="stat-box">
-          <div class="stat-val">{snapshot.date || '—'}</div>
-          <div class="stat-lbl">最新資料日期</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val">{events.length}</div>
-          <div class="stat-lbl">本日追蹤事件</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val">{uniqueSources.length}</div>
-          <div class="stat-lbl">涵蓋媒體來源</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" style="font-size: 0.94rem; padding-top: 2px;">
-            {formatTaipeiTime(snapshot.generated_at)}
-          </div>
-          <div class="stat-lbl">最近更新（台灣時間）</div>
-        </div>
-      </div>
+  <section class="masthead">
+    <h1>台灣熱門新聞事件對照</h1>
+    <p class="masthead-desc">
+      彙整台灣多家媒體對同一事件的報導，拆解敘事群組、關鍵動詞與事實覆蓋率，僅呈現客觀語言結構差異。
+    </p>
+    <div class="meta-bar">
+      <span>日期 <strong>{snapshot.date || '—'}</strong></span>
+      <span>追蹤事件 <strong>{events.length}</strong> 則</span>
+      <span>涵蓋媒體 <strong>{uniqueSources.length}</strong> 家</span>
+      <span>更新於 <strong>{formatTaipeiTime(snapshot.generated_at)}</strong></span>
     </div>
   </section>
 
   <section class="section">
     <div class="section-header">
-      <div>
-        <h2>最新事件立場對照（{snapshot.date}）</h2>
-        <span class="section-note">點擊事件標題直接進入完整分析；右側「展開」可先預覽摘要</span>
-      </div>
+      <h2>最新事件列表（{snapshot.date}）</h2>
+      <span class="section-note">點擊事件直接閱讀完整對照；右側「展開」可先看摘要</span>
     </div>
 
     {events.length > 0 && (
@@ -86,19 +66,17 @@ const jsonLd = {
           placeholder="搜尋事件關鍵字、人物或媒體…"
           aria-label="搜尋事件"
         />
-        <button type="button" class="filter-btn" id="filter-hot-btn">
-          只看 5+ 媒體熱議
+        <button type="button" class="btn-flat" id="filter-hot-btn">
+          5+ 媒體熱議
         </button>
-        <button type="button" class="toggle-all-btn" id="toggle-all-events">
+        <button type="button" class="btn-flat" id="toggle-all-events">
           全部展開
         </button>
       </div>
     )}
 
     {events.length === 0 ? (
-      <div class="panel">
-        <p style="margin: 0;">目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。</p>
-      </div>
+      <p class="small-muted">目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。</p>
     ) : (
       <div class="event-list" id="latest-events-list">
         {events.map((ev, idx) => {
@@ -115,28 +93,24 @@ const jsonLd = {
             >
               <div class="event-row-main">
                 <a href={eventHref(ev.slug)} class="event-row-link">
-                  <div class="event-meta">
-                    {ev.source_count >= 5 ? (
-                      <span class="pill pill-emerald">🔥 焦點 · {ev.source_count} 家</span>
-                    ) : (
-                      <span class="pill pill-accent">{ev.source_count} 家媒體</span>
-                    )}
-                    <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
-                    {shownSources.map((src) => (
-                      <span class="pill">{src}</span>
-                    ))}
-                    {extraCount > 0 && <span class="pill">+{extraCount}</span>}
+                  <div class="row-meta">
+                    <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
+                      {ev.source_count} 家媒體
+                    </span>
+                    <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
+                    <span>·</span>
+                    <span>
+                      {shownSources.join('、')}{extraCount > 0 ? ` +${extraCount}` : ''}
+                    </span>
                   </div>
-                  <h3 class="event-title" style="margin-bottom: 0;">
-                    {ev.headline}
-                  </h3>
+                  <h3 class="event-title">{ev.headline}</h3>
                 </a>
                 <button
                   type="button"
                   class="expand-row-btn"
                   aria-expanded="false"
                 >
-                  展開 ▾
+                  展開
                 </button>
               </div>
 
@@ -157,7 +131,7 @@ const jsonLd = {
                 })()}
 
                 {ev.framing_clusters.length > 0 && (
-                  <div class="small-muted" style="margin-bottom: 8px;">
+                  <div class="small-muted" style="margin-bottom: 6px;">
                     <strong>框架分群：</strong>
                     {ev.framing_clusters
                       .map((fc) => `群組 ${fc.cluster_id}（${fc.sources.join('、')}）`)
@@ -165,19 +139,19 @@ const jsonLd = {
                   </div>
                 )}
 
-                <div class="headline-preview">
+                <div class="preview-list">
                   {ev.articles.slice(0, 3).map((art) => (
-                    <div class="headline-chip">
+                    <div class="preview-item">
                       <strong>{art.source}</strong>
                       <span>{art.title}</span>
                     </div>
                   ))}
                 </div>
 
-                <div class="card-footer">
+                <div class="row-footer">
                   <div class="entity-tags">
                     {ev.key_entities.slice(0, 5).map((ent) => (
-                      <span class="entity-tag">#{ent}</span>
+                      <span>#{ent}</span>
                     ))}
                   </div>
                   <a href={eventHref(ev.slug)} class="btn-link">
@@ -193,7 +167,7 @@ const jsonLd = {
 
     {events.length > initialLimit && (
       <div class="show-more-wrap">
-        <button type="button" class="toggle-all-btn" id="show-all-events">
+        <button type="button" class="btn-flat" id="show-all-events">
           顯示全部 {events.length} 則事件（展開其餘 {events.length - initialLimit} 則）
         </button>
       </div>
@@ -201,16 +175,22 @@ const jsonLd = {
   </section>
 
   <section class="section">
-    <div class="wording-grid">
-      <div class="panel" style="margin-bottom: 0;">
-        <h2>歷史每日封存</h2>
-        <p class="panel-lead">依日期瀏覽過往新聞事件的靜態分析報告（共 {archiveDates.length} 日）。</p>
-        <a href="/archive" class="btn-link">前往歷史封存專頁 →</a>
+    <div class="flat-grid">
+      <div class="flat-item" style="border-bottom: none; padding-bottom: 0;">
+        <h3>歷史每日封存</h3>
+        <p class="small-muted" style="margin: 0 0 6px;">
+          瀏覽過往新聞事件的靜態分析紀錄（共 {archiveDates.length} 日）。
+        </p>
+        <a href="/archive" class="btn-link">前往歷史封存 →</a>
       </div>
-      <div class="panel" style="margin-bottom: 0;">
-        <h2>分析方法與原則</h2>
-        <p class="panel-lead">了解語意分群、spaCy 中文 SVO 語態與修飾語對比的運作方式。</p>
-        <a href="/methodology" class="btn-link">閱讀完整分析方法 →</a>
+      <div class="flat-item" style="border-bottom: none; padding-bottom: 0;">
+        <h3>分析方法與本機工具</h3>
+        <p class="small-muted" style="margin: 0 0 6px;">
+          了解 NLP 分群與語意對比流程，或在本機使用 <code>--ui</code> 上傳分析。
+        </p>
+        <a href="/methodology" class="btn-link">分析方法 →</a>
+        <span class="small-muted" style="margin: 0 8px;">·</span>
+        <a href="/tool" class="btn-link">上傳工具 →</a>
       </div>
     </div>
   </section>
@@ -234,7 +214,7 @@ const jsonLd = {
         if (!btn || !drawer) return;
         drawer.hidden = !expanded;
         btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        btn.textContent = expanded ? '收合 ▴' : '展開 ▾';
+        btn.textContent = expanded ? '收合' : '展開';
       }
 
       rows.forEach((row) => {

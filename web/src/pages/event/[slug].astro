@@ -96,53 +96,35 @@ const jsonLd = [
   </nav>
 
   <article>
-    <section class="hero" style="padding-top: 4px;">
-      <div class="hero-card">
-        <div class="event-meta">
-          {event.source_count >= 5 ? (
-            <span class="pill pill-emerald">🔥 焦點 · {event.source_count} 家媒體對照</span>
-          ) : (
-            <span class="pill pill-accent">{event.source_count} 家媒體對照</span>
-          )}
-          <span class="pill">{event.date}</span>
-          {event.sources.map((src) => (
-            <span class="pill">{src}</span>
+    <section class="masthead" style="padding-top: 10px;">
+      <div class="row-meta" style="margin-bottom: 6px;">
+        <span class={event.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
+          {event.source_count} 家媒體對照
+        </span>
+        <span>{event.date}</span>
+        <span>·</span>
+        <span>{event.sources.join('、')}</span>
+      </div>
+
+      <h1>{event.headline}</h1>
+      <p class="masthead-desc">{event.neutral_summary}</p>
+
+      {visibleHighlights.length > 0 && (
+        <ul class="highlights-list" style="margin-top: 10px; margin-bottom: 0;">
+          {visibleHighlights.map((hl) => (
+            <li>{hl}</li>
           ))}
-        </div>
+        </ul>
+      )}
 
-        <h1>{event.headline}</h1>
-        <p class="hero-desc">{event.neutral_summary}</p>
-
-        {visibleHighlights.length > 0 && (
-          <ul class="highlights-list" style="margin-top: 10px; margin-bottom: 0;">
-            {visibleHighlights.map((hl) => (
-              <li>{hl}</li>
-            ))}
-          </ul>
-        )}
-
-        <div class="stats-strip">
-          <div class="stat-box">
-            <div class="stat-val">{event.source_count}</div>
-            <div class="stat-lbl">對照媒體家數</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">{event.framing_clusters.length}</div>
-            <div class="stat-lbl">敘事框架群組</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">{event.metrics.shared_claim_count}</div>
-            <div class="stat-lbl">多家共同陳述</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">{event.metrics.single_outlet_claim_count}</div>
-            <div class="stat-lbl">單一媒體獨有</div>
-          </div>
-        </div>
+      <div class="meta-bar">
+        <span>媒體家數 <strong>{event.source_count}</strong></span>
+        <span>框架群組 <strong>{event.framing_clusters.length}</strong></span>
+        <span>共同陳述 <strong>{event.metrics.shared_claim_count}</strong></span>
+        <span>單一媒體陳述 <strong>{event.metrics.single_outlet_claim_count}</strong></span>
       </div>
     </section>
 
-    <!-- 分頁切換：避免長頁面滑太久 -->
     <div class="tabs-bar" role="tablist" aria-label="分析視圖切換">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">
         框架群組與媒體對照（{event.articles.length}）
@@ -162,26 +144,24 @@ const jsonLd = [
     <!-- Tab 1: Framing Clusters + 媒體對照表 -->
     <div class="tab-panel" data-panel="overview">
       {event.framing_clusters.length > 0 && (
-        <section class="panel">
-          <h2>敘事框架群組總覽（Framing Clusters）</h2>
-          <p class="panel-lead">
-            依據各媒體報導的事實覆蓋與結構特徵自動分群，先快速分辨敘事角度大抵相近的媒體。
-          </p>
-          <div class="wording-grid">
+        <section class="section" style="padding-top: 6px;">
+          <div class="section-header">
+            <h2>敘事框架群組（Framing Clusters）</h2>
+            <span class="section-note">同一群組代表敘事角度與關注焦點大抵相近</span>
+          </div>
+          <div class="flat-grid">
             {event.framing_clusters.map((fc) => {
               const clusterArticles = event.articles.filter((a) =>
                 fc.article_ids.includes(a.article_id) || fc.sources.includes(a.source)
               );
               return (
-                <div class="wording-card">
+                <div class="flat-item">
                   <h3>
-                    <span>框架群組 {fc.cluster_id}</span>
-                    <span class="pill pill-accent">{fc.sources.length} 家</span>
+                    <span>群組 {fc.cluster_id}</span>
+                    <span class="tag tag-accent">{fc.sources.length} 家</span>
                   </h3>
-                  <div class="event-meta" style="margin-bottom: 6px;">
-                    {fc.sources.map((src) => (
-                      <span class="pill">{src}</span>
-                    ))}
+                  <div class="small-muted" style="margin-bottom: 6px;">
+                    {fc.sources.join('、')}
                   </div>
                   {clusterArticles.length > 0 && (
                     <ul class="highlights-list" style="margin-bottom: 0; font-size: 0.8rem;">
@@ -199,11 +179,11 @@ const jsonLd = [
         </section>
       )}
 
-      <section class="panel">
-        <h2>各家媒體標題、用詞與框架對照表</h2>
-        <p class="panel-lead">
-          比較各媒體報導標題、導言重點與關鍵動詞／修飾語。
-        </p>
+      <section class="section">
+        <div class="section-header">
+          <h2>各家媒體標題與用詞對照表</h2>
+          <span class="section-note">標題、導言重點與關鍵動詞／修飾語</span>
+        </div>
         <div class="table-wrap">
           <table class="cmp-table">
             <thead>
@@ -222,7 +202,7 @@ const jsonLd = [
                     <td style="white-space: nowrap;">
                       <strong>{art.source}</strong>
                       <div class="small-muted">{formatTaipeiTime(art.published_at)}</div>
-                      <div style="margin-top: 4px;">
+                      <div style="margin-top: 3px;">
                         <a
                           href={art.url}
                           target="_blank"
@@ -237,7 +217,7 @@ const jsonLd = [
                       <div style="font-weight: 600; margin-bottom: 3px;">{art.title}</div>
                       {art.lead && (
                         isLongLead ? (
-                          <details class="claim-sources">
+                          <details class="inline-details">
                             <summary>{art.lead.slice(0, 88)}…（展開導言）</summary>
                             <div class="small-muted" style="margin-top: 4px; line-height: 1.55;">
                               {art.lead}
@@ -268,7 +248,7 @@ const jsonLd = [
                     </td>
                     <td style="white-space: nowrap;">
                       {art.framing_cluster_id ? (
-                        <span class="pill">群組 {art.framing_cluster_id}</span>
+                        <span class="tag">群組 {art.framing_cluster_id}</span>
                       ) : (
                         <span class="small-muted">—</span>
                       )}
@@ -285,22 +265,22 @@ const jsonLd = [
     <!-- Tab 2: 用詞與修飾語差異 -->
     {event.wording_differences.length > 0 && (
       <div class="tab-panel" data-panel="wording" hidden>
-        <section class="panel">
-          <h2>用詞與修飾語差異對比</h2>
-          <p class="panel-lead">
-            針對同一對象或關鍵詞，各家媒體選用的動詞與修飾語對照。
-          </p>
-          <div class="wording-grid">
+        <section class="section" style="padding-top: 6px;">
+          <div class="section-header">
+            <h2>用詞與修飾語差異對比</h2>
+            <span class="section-note">針對同一對象或關鍵詞，各家媒體選用的動詞與修飾語</span>
+          </div>
+          <div class="flat-grid">
             {event.wording_differences.map((wd) => (
-              <div class="wording-card">
+              <div class="flat-item">
                 <h3>
                   <span>{wd.target}</span>
-                  <span class="pill" style="font-size: 0.7rem;">{targetTypeLabelZh(wd.target_type)}</span>
+                  <span class="tag">{targetTypeLabelZh(wd.target_type)}</span>
                 </h3>
                 {Object.entries(wd.by_outlet).map(([outlet, mods]) => (
                   <div class="wording-row">
                     <span class="wording-outlet">{outlet}</span>
-                    <span>{mods.join('、')}</span>
+                    <span class="small-muted">{mods.join('、')}</span>
                   </div>
                 ))}
               </div>
@@ -313,25 +293,23 @@ const jsonLd = [
     <!-- Tab 3: 事實陳述覆蓋 -->
     {event.claims.length > 0 && (
       <div class="tab-panel" data-panel="claims" hidden>
-        <section class="panel">
-          <div class="section-header" style="margin-bottom: 8px;">
+        <section class="section" style="padding-top: 6px;">
+          <div class="section-header">
             <div>
               <h2>事實陳述覆蓋對照</h2>
-              <p class="panel-lead" style="margin-bottom: 0;">
-                區分多家共同報導的共識與僅見於單一媒體的細節。
-              </p>
+              <span class="section-note">區分多家共同報導與單一媒體獨有細節</span>
             </div>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button type="button" class="filter-btn active" data-claim-filter="all">全部</button>
-              <button type="button" class="filter-btn" data-claim-filter="shared">多家共同</button>
-              <button type="button" class="filter-btn" data-claim-filter="single">單一媒體</button>
+              <button type="button" class="btn-flat active" data-claim-filter="all">全部</button>
+              <button type="button" class="btn-flat" data-claim-filter="shared">多家共同</button>
+              <button type="button" class="btn-flat" data-claim-filter="single">單一媒體</button>
             </div>
           </div>
 
           <div id="claims-list">
             {event.claims.map((cl) => (
               <div
-                class="claim-item"
+                class="claim-row"
                 data-claim-type={cl.coverage_count >= 2 ? 'shared' : 'single'}
               >
                 <div class="claim-top">
@@ -339,15 +317,15 @@ const jsonLd = [
                     <span
                       class={
                         cl.coverage_count >= cl.total_articles
-                          ? 'pill pill-emerald'
+                          ? 'tag tag-emerald'
                           : cl.coverage_count === 1
-                            ? 'pill pill-rose'
-                            : 'pill pill-accent'
+                            ? 'tag tag-rose'
+                            : 'tag tag-accent'
                       }
                     >
                       {coverageLabelZh(cl.coverage_category)}（{cl.coverage_count}/{cl.total_articles}）
                     </span>
-                    <span class="small-muted" style="margin-left: 6px;">
+                    <span class="small-muted" style="margin-left: 8px;">
                       提及：{cl.outlets_present.join('、')}
                     </span>
                   </div>
@@ -357,7 +335,7 @@ const jsonLd = [
                 </div>
                 <p class="claim-rep">{cl.representative}</p>
                 {cl.source_sentences.length > 0 && (
-                  <details class="claim-sources">
+                  <details class="inline-details">
                     <summary>展開原始對應句（{cl.source_sentences.length} 筆）</summary>
                     <ul>
                       {cl.source_sentences.map((ss) => (
@@ -382,19 +360,18 @@ const jsonLd = [
         <h2>其他熱門新聞對照</h2>
         <a href="/" class="btn-link">返回首頁 →</a>
       </div>
-      <div class="archive-grid">
+      <div class="event-list">
         {relatedEvents.map((rel) => (
-          <div class="event-card" style="padding: 12px 14px;">
-            <div class="event-meta">
-              <span class="pill pill-accent">{rel.source_count} 家媒體</span>
-              <span class="pill">{rel.date}</span>
+          <div class="event-row">
+            <div class="event-row-main">
+              <a href={eventHref(rel.slug)} class="event-row-link">
+                <div class="row-meta">
+                  <span class="tag tag-accent">{rel.source_count} 家媒體</span>
+                  <span>{rel.date}</span>
+                </div>
+                <h3 class="event-title">{rel.headline}</h3>
+              </a>
             </div>
-            <h3 class="event-title" style="font-size: 0.92rem; margin-bottom: 4px;">
-              <a href={eventHref(rel.slug)}>{rel.headline}</a>
-            </h3>
-            <p class="small-muted" style="margin: 0;">
-              {rel.neutral_summary.slice(0, 68)}{rel.neutral_summary.length > 68 ? '…' : ''}
-            </p>
           </div>
         ))}
       </div>
@@ -420,7 +397,7 @@ const jsonLd = [
       });
 
       const claimBtns = Array.from(document.querySelectorAll('[data-claim-filter]'));
-      const claimItems = Array.from(document.querySelectorAll('#claims-list .claim-item'));
+      const claimItems = Array.from(document.querySelectorAll('#claims-list .claim-row'));
       claimBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const mode = btn.dataset.claimFilter;
