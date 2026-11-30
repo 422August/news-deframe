@@ -39,7 +39,7 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
     <div class="section-header">
       <div>
         <h1 style="margin: 0; font-size: 1.25rem;">{date} 新聞事件立場對照</h1>
-        <span class="section-note">共 {events.length} 則跨媒體熱門事件（預設收合，點擊展開）</span>
+        <span class="section-note">點擊事件標題直接進入；右側「展開」可先預覽摘要</span>
       </div>
       {events.length > 0 && (
         <button type="button" class="toggle-all-btn" id="toggle-all-archive">
@@ -53,17 +53,17 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
         <p style="margin: 0;">此日期無事件紀錄。</p>
       </div>
     ) : (
-      <div class="event-grid" id="archive-events-list">
+      <div class="event-list" id="archive-events-list">
         {events.map((ev) => {
           const shownSources = ev.sources.slice(0, 3);
           const extraCount = Math.max(0, ev.sources.length - shownSources.length);
           return (
-            <details class="event-card event-accordion">
-              <summary>
-                <div style="flex: 1; min-width: 0;">
+            <div class="event-row">
+              <div class="event-row-main">
+                <a href={eventHref(ev.slug)} class="event-row-link">
                   <div class="event-meta">
                     {ev.source_count >= 5 ? (
-                      <span class="pill pill-emerald">🔥 焦點 · {ev.source_count} 家媒體</span>
+                      <span class="pill pill-emerald">🔥 焦點 · {ev.source_count} 家</span>
                     ) : (
                       <span class="pill pill-accent">{ev.source_count} 家媒體</span>
                     )}
@@ -76,11 +76,17 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
                   <h2 class="event-title" style="margin-bottom: 0;">
                     {ev.headline}
                   </h2>
-                </div>
-                <span class="accordion-chevron" aria-hidden="true">▼</span>
-              </summary>
+                </a>
+                <button
+                  type="button"
+                  class="expand-row-btn"
+                  aria-expanded="false"
+                >
+                  展開 ▾
+                </button>
+              </div>
 
-              <div class="accordion-body">
+              <div class="event-row-drawer" hidden>
                 <p class="event-summary">{ev.neutral_summary}</p>
                 <div class="card-footer">
                   <div class="entity-tags">
@@ -93,7 +99,7 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
                   </a>
                 </div>
               </div>
-            </details>
+            </div>
           );
         })}
       </div>
@@ -104,15 +110,39 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
     (() => {
       const btn = document.getElementById('toggle-all-archive');
       const list = document.getElementById('archive-events-list');
-      if (!btn || !list) return;
-      btn.addEventListener('click', () => {
-        const items = Array.from(list.querySelectorAll('details.event-accordion'));
-        const anyClosed = items.some((el) => !el.open);
-        items.forEach((el) => {
-          el.open = anyClosed;
+      if (!list) return;
+      const rows = Array.from(list.querySelectorAll('.event-row'));
+
+      function setRowExpanded(row, expanded) {
+        const rowBtn = row.querySelector('.expand-row-btn');
+        const drawer = row.querySelector('.event-row-drawer');
+        if (!rowBtn || !drawer) return;
+        drawer.hidden = !expanded;
+        rowBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        rowBtn.textContent = expanded ? '收合 ▴' : '展開 ▾';
+      }
+
+      rows.forEach((row) => {
+        const rowBtn = row.querySelector('.expand-row-btn');
+        if (!rowBtn) return;
+        rowBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const isOpen = rowBtn.getAttribute('aria-expanded') === 'true';
+          setRowExpanded(row, !isOpen);
         });
-        btn.textContent = anyClosed ? '全部收合' : '全部展開';
       });
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const anyClosed = rows.some((row) => {
+            const rowBtn = row.querySelector('.expand-row-btn');
+            return rowBtn && rowBtn.getAttribute('aria-expanded') !== 'true';
+          });
+          rows.forEach((row) => setRowExpanded(row, anyClosed));
+          btn.textContent = anyClosed ? '全部收合' : '全部展開';
+        });
+      }
     })();
   </script>
 </BaseLayout>

@@ -73,7 +73,7 @@ const jsonLd = {
     <div class="section-header">
       <div>
         <h2>最新事件立場對照（{snapshot.date}）</h2>
-        <span class="section-note">點擊任一事件展開摘要，或點入看完整對照表</span>
+        <span class="section-note">點擊事件標題直接進入完整分析；右側「展開」可先預覽摘要</span>
       </div>
     </div>
 
@@ -100,24 +100,24 @@ const jsonLd = {
         <p style="margin: 0;">目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。</p>
       </div>
     ) : (
-      <div class="event-grid" id="latest-events-list">
+      <div class="event-list" id="latest-events-list">
         {events.map((ev, idx) => {
           const shownSources = ev.sources.slice(0, 3);
           const extraCount = Math.max(0, ev.sources.length - shownSources.length);
           const searchHaystack = `${ev.headline} ${ev.sources.join(' ')} ${ev.key_entities.join(' ')}`.toLowerCase();
           return (
-            <details
-              class="event-card event-accordion"
+            <div
+              class="event-row"
               data-source-count={ev.source_count}
               data-search={searchHaystack}
               data-initial-hidden={idx >= initialLimit ? 'true' : 'false'}
               hidden={idx >= initialLimit}
             >
-              <summary>
-                <div style="flex: 1; min-width: 0;">
+              <div class="event-row-main">
+                <a href={eventHref(ev.slug)} class="event-row-link">
                   <div class="event-meta">
                     {ev.source_count >= 5 ? (
-                      <span class="pill pill-emerald">🔥 焦點 · {ev.source_count} 家媒體</span>
+                      <span class="pill pill-emerald">🔥 焦點 · {ev.source_count} 家</span>
                     ) : (
                       <span class="pill pill-accent">{ev.source_count} 家媒體</span>
                     )}
@@ -130,11 +130,17 @@ const jsonLd = {
                   <h3 class="event-title" style="margin-bottom: 0;">
                     {ev.headline}
                   </h3>
-                </div>
-                <span class="accordion-chevron" aria-hidden="true">▼</span>
-              </summary>
+                </a>
+                <button
+                  type="button"
+                  class="expand-row-btn"
+                  aria-expanded="false"
+                >
+                  展開 ▾
+                </button>
+              </div>
 
-              <div class="accordion-body">
+              <div class="event-row-drawer" hidden>
                 <p class="event-summary">{ev.neutral_summary}</p>
 
                 {(() => {
@@ -179,7 +185,7 @@ const jsonLd = {
                   </a>
                 </div>
               </div>
-            </details>
+            </div>
           );
         })}
       </div>
@@ -213,7 +219,7 @@ const jsonLd = {
     (() => {
       const list = document.getElementById('latest-events-list');
       if (!list) return;
-      const items = Array.from(list.querySelectorAll('details.event-accordion'));
+      const rows = Array.from(list.querySelectorAll('.event-row'));
       const searchInput = document.getElementById('event-search');
       const hotBtn = document.getElementById('filter-hot-btn');
       const toggleBtn = document.getElementById('toggle-all-events');
@@ -222,16 +228,36 @@ const jsonLd = {
       let hotOnly = false;
       let showingAll = false;
 
+      function setRowExpanded(row, expanded) {
+        const btn = row.querySelector('.expand-row-btn');
+        const drawer = row.querySelector('.event-row-drawer');
+        if (!btn || !drawer) return;
+        drawer.hidden = !expanded;
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        btn.textContent = expanded ? '收合 ▴' : '展開 ▾';
+      }
+
+      rows.forEach((row) => {
+        const btn = row.querySelector('.expand-row-btn');
+        if (!btn) return;
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          setRowExpanded(row, !isOpen);
+        });
+      });
+
       function applyFilters() {
         const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
         const filtering = Boolean(q) || hotOnly;
-        items.forEach((el) => {
-          const count = Number(el.dataset.sourceCount || '0');
-          const text = el.dataset.search || '';
+        rows.forEach((row) => {
+          const count = Number(row.dataset.sourceCount || '0');
+          const text = row.dataset.search || '';
           const matchHot = !hotOnly || count >= 5;
           const matchQuery = !q || text.includes(q);
-          const matchLimit = filtering || showingAll || el.dataset.initialHidden !== 'true';
-          el.hidden = !(matchHot && matchQuery && matchLimit);
+          const matchLimit = filtering || showingAll || row.dataset.initialHidden !== 'true';
+          row.hidden = !(matchHot && matchQuery && matchLimit);
         });
         if (showAllBtn) {
           showAllBtn.hidden = filtering || showingAll;
@@ -254,11 +280,12 @@ const jsonLd = {
       }
       if (toggleBtn) {
         toggleBtn.addEventListener('click', () => {
-          const visible = items.filter((el) => !el.hidden);
-          const anyClosed = visible.some((el) => !el.open);
-          visible.forEach((el) => {
-            el.open = anyClosed;
+          const visible = rows.filter((row) => !row.hidden);
+          const anyClosed = visible.some((row) => {
+            const btn = row.querySelector('.expand-row-btn');
+            return btn && btn.getAttribute('aria-expanded') !== 'true';
           });
+          visible.forEach((row) => setRowExpanded(row, anyClosed));
           toggleBtn.textContent = anyClosed ? '全部收合' : '全部展開';
         });
       }
