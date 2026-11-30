@@ -10,7 +10,7 @@ on:
       hours:
         description: "Lookback window in hours"
         required: false
-        default: "24"
+        default: "12"
       min_sources:
         description: "Minimum distinct media outlets per event"
         required: false
@@ -80,7 +80,7 @@ jobs:
 
       - name: Fetch Taiwan news, cluster events, and run news-deframe analysis
         run: |
-          HOURS="${{ github.event.inputs.hours || '24' }}"
+          HOURS="${{ github.event.inputs.hours || '12' }}"
           MIN_SOURCES="${{ github.event.inputs.min_sources || '3' }}"
           THRESHOLD="${{ github.event.inputs.distance_threshold || '0.34' }}"
           MAX_EVENTS="${{ github.event.inputs.max_events || '30' }}"

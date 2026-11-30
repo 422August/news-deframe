@@ -51,7 +51,7 @@ Vercel Static Deploy ◀── web/ (Astro SSG + SEO + RSS) ◀── data/event
 
 | Capability | Static Web (`web/`) | CLI / `--ui` | Description |
 | --- | :---: | :---: | --- |
-| **Daily Taiwan News Pipeline** | ✓ | — | Fetches major Taiwan RSS & Google News TW feeds (24h window) |
+| **Daily Taiwan News Pipeline** | ✓ | — | Fetches major Taiwan RSS & Google News TW feeds (12h half-day window) |
 | **Multilingual Event Clustering** | ✓ | — | `paraphrase-multilingual-MiniLM-L12-v2` + proper-noun overlap + `AgglomerativeClustering` (`>= 3` outlets) |
 | **Traditional Chinese Alignment** | ✓ | ✓ | 1-to-1 `zhconv` alignment before `zh_core_web_trf` + boundary repair for clean Traditional Chinese parsing |
 | **Framing Clusters** | ✓ | ✓ | Groups articles with similar structural framing profiles upfront |
@@ -98,10 +98,10 @@ pip install -e ".[pipeline]"
 
 ```bash
 python scripts/fetch_and_cluster.py \
-  --hours 24 \
+  --hours 12 \
   --min-sources 3 \
-  --distance-threshold 0.30 \
-  --max-events 15 \
+  --distance-threshold 0.34 \
+  --max-events 30 \
   --retention-days 365 \
   --output data/events.json \
   --archive-dir data/archive

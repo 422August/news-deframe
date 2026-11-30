@@ -447,7 +447,7 @@ def _enrich_short_leads(items: list[RawNewsItem], *, max_workers: int = 8) -> No
 def fetch_taiwan_news(
     feeds: Sequence[dict[str, str]] | None = None,
     *,
-    hours: int = 24,
+    hours: int = 12,
     max_articles: int = 800,
     max_per_source: int = 60,
     fetch_pages: bool = True,
@@ -1075,7 +1075,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Fetch Taiwan RSS news, cluster hot events, and run news-deframe analysis."
     )
-    parser.add_argument("--hours", type=int, default=24, help="Lookback window in hours.")
+    parser.add_argument("--hours", type=int, default=12, help="Lookback window in hours.")
     parser.add_argument("--min-sources", type=int, default=3, help="Minimum distinct outlets per event.")
     parser.add_argument(
         "--distance-threshold",
