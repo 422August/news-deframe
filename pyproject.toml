@@ -24,6 +24,7 @@ dependencies = [
     "pydantic>=2.0",
     "spacy>=3.7",
     "sentence-transformers>=2.2",
+    "zhconv>=1.4",
     "rich>=13.0",
     "click>=8.1",
 ]

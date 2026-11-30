@@ -235,6 +235,12 @@ def _extract_ner_modifiers(doc: "Doc") -> list[EntityModifier]:
             continue
 
         text = _clean_entity_surface(ent.text.strip())
+        # Trim trailing temporal adverbial character if NER absorbed it (e.g. '台中高分院今')
+        if len(ent) > 1 and (
+            getattr(ent[-1], "dep_", "") in {"nmod:tmod", "obl:tmod"}
+            or ent[-1].text in {"今", "昨", "明"}
+        ):
+            text = _clean_entity_surface(ent[:-1].text.strip())
         if len(text) < 2:
             continue
         key = (text, label)

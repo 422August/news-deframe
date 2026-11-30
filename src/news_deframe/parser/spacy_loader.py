@@ -37,8 +37,205 @@ _CJK_THRESHOLD = 0.15
 
 _lock = threading.Lock()
 _cache: dict[str, "Language"] = {}
+_t2s_cache: dict[int, int] | None = None
 
 Lang = Literal["zh", "en"]
+
+_NON_ENTITY_NER_LABELS: frozenset[str] = frozenset(
+    {"DATE", "TIME", "CARDINAL", "MONEY", "PERCENT", "QUANTITY", "ORDINAL"}
+)
+_UNIT_BOUNDARY_CHARS: frozenset[str] = frozenset({"年", "月", "日", "時", "分", "點", "元", "萬", "億"})
+
+
+def _get_t2s_table() -> dict[int, int]:
+    """Build a length-preserving 1-to-1 Traditional->Simplified character map."""
+    global _t2s_cache
+    if _t2s_cache is not None:
+        return _t2s_cache
+    try:
+        import zhconv.zhconv as zhc  # type: ignore[import]
+
+        d = zhc.getdict("zh-hans")
+        _t2s_cache = {ord(k): ord(v) for k, v in d.items() if len(k) == 1 and len(v) == 1}
+    except Exception:  # noqa: BLE001
+        _t2s_cache = {}
+    return _t2s_cache
+
+
+def _repair_zh_token_boundaries(doc_s: "Any") -> tuple[list[str], list[bool]] | None:
+    """Repair obvious Chinese segmentation boundary errors using doc_s's own detections.
+
+    Returns ``(words, spaces)`` if any token boundary was repaired, else ``None``.
+    """
+    tokens = list(doc_s)
+    if not tokens:
+        return None
+
+    # Known multi-character entity surfaces detected by NER in this document
+    ent_surfaces = sorted(
+        {
+            ent.text.strip()
+            for ent in getattr(doc_s, "ents", ())
+            if ent.label_ in {"PERSON", "PER", "ORG", "GPE"} and len(ent.text.strip()) >= 2
+        },
+        key=len,
+        reverse=True,
+    )
+
+    words: list[str] = []
+    spaces: list[bool] = []
+    changed = False
+    i = 0
+
+    while i < len(tokens):
+        tok = tokens[i]
+        text = tok.text
+        has_ws = bool(tok.whitespace_)
+
+        # Rule 1: Split numeral unit fused into following word (e.g. '18' + '日买进' -> '18日' + '买进')
+        if (
+            i > 0
+            and (tokens[i - 1].pos_ == "NUM" or tokens[i - 1].like_num)
+            and len(text) >= 2
+            and text[0] in _UNIT_BOUNDARY_CHARS
+            and not tokens[i - 1].whitespace_
+        ):
+            words.append(text[0])
+            spaces.append(False)
+            words.append(text[1:])
+            spaces.append(has_ws)
+            changed = True
+            i += 1
+            continue
+
+        # Rule 2: Repair known entity split across two adjacent tokens (e.g. '谢典' + '霖涉' -> '谢典霖' + '涉')
+        if i + 1 < len(tokens) and not has_ws:
+            next_tok = tokens[i + 1]
+            combined = text + next_tok.text
+            matched_ent = None
+            for es in ent_surfaces:
+                if es in combined and es != text and es != next_tok.text:
+                    idx = combined.find(es)
+                    # Only split if entity actually crosses the boundary between tok and next_tok
+                    if idx < len(text) < idx + len(es):
+                        matched_ent = (idx, idx + len(es))
+                        break
+            if matched_ent is not None:
+                start, end = matched_ent
+                if start > 0:
+                    words.append(combined[:start])
+                    spaces.append(False)
+                words.append(combined[start:end])
+                spaces.append(False if end < len(combined) else bool(next_tok.whitespace_))
+                if end < len(combined):
+                    words.append(combined[end:])
+                    spaces.append(bool(next_tok.whitespace_))
+                changed = True
+                i += 2
+                continue
+
+        words.append(text)
+        spaces.append(has_ws)
+        i += 1
+
+    return (words, spaces) if changed else None
+
+
+def _run_pipeline_on_tokens(raw_nlp: "Language", words: list[str], spaces: list[bool]) -> "Any":
+    """Run all post-tokenizer pipeline components on custom-repaired tokens."""
+    from spacy.tokens import Doc
+
+    doc = Doc(raw_nlp.vocab, words=words, spaces=spaces)
+    for _name, proc in raw_nlp.pipeline:
+        doc = proc(doc)
+    return doc
+
+
+def _restore_traditional_doc(raw_nlp: "Language", doc_s: "Any", orig_text: str) -> "Any":
+    """Map Simplified-parsed Doc back onto original Traditional Chinese character offsets."""
+    from spacy.tokens import Doc, Span
+
+    tokens_s = list(doc_s)
+    words_t: list[str] = []
+    spaces_t: list[bool] = []
+    offset = 0
+
+    for tok in tokens_s:
+        tlen = len(tok.text)
+        orig_slice = orig_text[offset : offset + tlen]
+        words_t.append(orig_slice if len(orig_slice) == tlen else tok.text)
+        ws_len = len(tok.whitespace_)
+        spaces_t.append(bool(ws_len))
+        offset += tlen + ws_len
+
+    doc_t = Doc(raw_nlp.vocab, words=words_t, spaces=spaces_t)
+
+    # Restore sentence boundaries first
+    for idx, tok_s in enumerate(tokens_s):
+        if idx == 0:
+            doc_t[idx].is_sent_start = True
+        elif tok_s.is_sent_start is not None:
+            doc_t[idx].is_sent_start = bool(tok_s.is_sent_start)
+
+    # Restore POS, tags, dependency heads/labels, and lemmas
+    for idx, tok_s in enumerate(tokens_s):
+        tok_t = doc_t[idx]
+        tok_t.pos = tok_s.pos
+        tok_t.tag = tok_s.tag
+        tok_t.dep = tok_s.dep
+        tok_t.head = doc_t[tok_s.head.i]
+        if tok_s.lemma_ == tok_s.text or not tok_s.lemma:
+            tok_t.lemma_ = words_t[idx]
+        else:
+            tok_t.lemma = tok_s.lemma
+
+    # Restore NER spans safely
+    spans_t: list[Span] = []
+    for ent in getattr(doc_s, "ents", ()):
+        spans_t.append(Span(doc_t, ent.start, ent.end, label=ent.label))
+    if spans_t:
+        doc_t.ents = spans_t
+
+    return doc_t
+
+
+class _TraditionalZhPipeline:
+    """Drop-in spaCy Language wrapper that parses Traditional Chinese via 1-to-1 Simplified alignment."""
+
+    def __init__(self, raw_nlp: "Language") -> None:
+        self._nlp = raw_nlp
+        self._t2s = _get_t2s_table()
+
+    def __getattr__(self, name: str):
+        return getattr(self._nlp, name)
+
+    def __call__(self, text: str) -> "Any":
+        if not self._t2s:
+            return self._nlp(text)
+
+        simp_text = text.translate(self._t2s)
+        doc_s = self._nlp(simp_text)
+
+        repaired = _repair_zh_token_boundaries(doc_s)
+        if repaired is not None:
+            words, spaces = repaired
+            doc_s = _run_pipeline_on_tokens(self._nlp, words, spaces)
+
+        return _restore_traditional_doc(self._nlp, doc_s, text)
+
+    def pipe(self, texts, batch_size: int = 16):
+        if not self._t2s:
+            yield from self._nlp.pipe(texts, batch_size=batch_size)
+            return
+
+        orig_list = list(texts)
+        simp_list = [t.translate(self._t2s) for t in orig_list]
+        for orig_text, doc_s in zip(orig_list, self._nlp.pipe(simp_list, batch_size=batch_size)):
+            repaired = _repair_zh_token_boundaries(doc_s)
+            if repaired is not None:
+                words, spaces = repaired
+                doc_s = _run_pipeline_on_tokens(self._nlp, words, spaces)
+            yield _restore_traditional_doc(self._nlp, doc_s, orig_text)
 
 # ── Public API ────────────────────────────────────────────────────────────────
 
@@ -189,7 +386,7 @@ def get_nlp_for_lang(lang: Lang) -> "Language":
                     loaded.add_pipe("news_deframe_sentencizer", before="senter")
                 else:
                     loaded.add_pipe("news_deframe_sentencizer", last=True)
-            _cache[lang] = loaded
+            _cache[lang] = _TraditionalZhPipeline(loaded) if lang == "zh" else loaded
         except ImportError as exc:
             raise RuntimeError(
                 "spaCy is not installed. Install it with:\n\n"

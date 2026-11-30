@@ -199,9 +199,14 @@ def _collect_participant_span(token: Token) -> str | None:
             ptext = getattr(prev_t, "text", "")
             ppos = getattr(prev_t, "pos_", "")
             pdep = getattr(prev_t, "dep_", "")
-            if _is_temporal_token(prev_t) or ppos in {"PUNCT", "ADP", "CCONJ", "VERB"}:
+            pent = getattr(prev_t, "ent_type_", "")
+            if (
+                _is_temporal_token(prev_t)
+                or ppos in {"PUNCT", "ADP", "CCONJ", "VERB"}
+                or pent in {"DATE", "TIME", "CARDINAL", "PERCENT", "QUANTITY", "MONEY", "ORDINAL"}
+            ):
                 break
-            if pdep in {"compound", "compound:nn", "name", "flat", "nmod", "appos", "nsubj"}:
+            if pdep in {"compound", "compound:nn", "name", "flat", "nmod", "appos"}:
                 collected_tokens.append(prev_t)
                 min_i -= 1
             else:
@@ -214,12 +219,18 @@ def _collect_participant_span(token: Token) -> str | None:
             ntext = getattr(next_t, "text", "")
             npos = getattr(next_t, "pos_", "")
             ndep = getattr(next_t, "dep_", "")
+            nent = getattr(next_t, "ent_type_", "")
             ctext = getattr(curr_t, "text", "")
-            if _is_temporal_token(next_t) or npos in {"PUNCT", "ADP", "CCONJ"}:
+            if (
+                _is_temporal_token(next_t)
+                or npos in {"PUNCT", "ADP", "CCONJ"}
+                or nent in {"DATE", "TIME", "CARDINAL", "PERCENT", "QUANTITY", "MONEY", "ORDINAL"}
+                or ntext in {"今", "昨", "明"}
+            ):
                 break
             if ntext in {"表示", "指出", "說", "認為", "強調", "呼籲", "敲槌", "受訪", "提案", "簽名", "協商", "執行", "推動"}:
                 break
-            if ndep in {"compound", "compound:nn", "name", "flat", "appos", "dobj", "ccomp"} or npos in {"NOUN", "PROPN"}:
+            if ndep in {"compound", "compound:nn", "name", "flat", "appos"}:
                 collected_tokens.append(next_t)
                 max_i += 1
             elif npos in {"VERB", "X"} and any(

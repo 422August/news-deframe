@@ -142,14 +142,30 @@ def is_valid_predicate_token(token: Token | str | None = None, text_override: st
     if not text:
         return False
 
+    # Reject tokens containing punctuation or digits (e.g. '分.', '灌3')
+    if any(unicodedata.category(ch).startswith("P") or ch.isdigit() for ch in text):
+        return False
+
     if token is not None:
         pos = getattr(token, "pos_", "")
         if pos not in {"VERB", "AUX"}:
             return False
 
+        if getattr(token, "ent_type_", "") in {"DATE", "TIME", "CARDINAL", "MONEY", "PERCENT", "QUANTITY", "ORDINAL"}:
+            return False
+
         dep = getattr(token, "dep_", "")
         if dep in _INVALID_PREDICATE_DEPS:
             return False
+
+        # Reject numeral-unit fused verbs (e.g. '18' + '日買進')
+        if lang == "zh" and getattr(token, "i", 0) > 0 and hasattr(token, "doc") and token.doc is not None:
+            try:
+                prev_tok = token.doc[token.i - 1]
+                if (getattr(prev_tok, "pos_", "") == "NUM" or getattr(prev_tok, "like_num", False)) and len(text) >= 2 and text[0] in {"年", "月", "日", "時", "分", "點"}:
+                    return False
+            except Exception:
+                pass
 
         # If token is immediately preceded by a title or title+surname (e.g. '長卓' followed by '榮泰'),
         # it is the given name in a proper noun compound, not a verb predicate
