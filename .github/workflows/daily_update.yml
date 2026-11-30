@@ -2,9 +2,9 @@ name: Daily Taiwan News Framing Update
 
 on:
   schedule:
-    # 台灣時間 (UTC+8) 每天早上 07:47 與晚上 19:47（避開整點 :00 全球排程尖峰，確保約 08:00 / 20:00 更新完成）
-    - cron: "47 23 * * *"
-    - cron: "47 11 * * *"
+    # 台灣時間 (UTC+8) 每天早上 05:47 與傍晚 17:47（避開整點 :00 全球排程尖峰，確保約 06:00 / 18:00 更新完成）
+    - cron: "47 21 * * *"
+    - cron: "47 9 * * *"
   workflow_dispatch:
     inputs:
       hours:

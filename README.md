@@ -30,7 +30,7 @@ Framing is contextual. A structural difference alone does not establish bias, in
 This repository combines two complementary ways to use `news-deframe`:
 
 1. **Automated Daily Taiwan News Site (`新聞解構工具`)**
-   * **GitHub Actions** (`.github/workflows/daily_update.yml`) runs twice daily (**08:00** & **20:00** `Asia/Taipei`) to fetch Taiwan RSS feeds, cluster hot events covered by 3+ distinct outlets, analyze them with `news-deframe`, and commit static JSON snapshots to `data/`.
+   * **GitHub Actions** (`.github/workflows/daily_update.yml`) runs twice daily (**06:00** & **18:00** `Asia/Taipei`) to fetch Taiwan RSS feeds, cluster hot events covered by 3+ distinct outlets, analyze them with `news-deframe`, and commit static JSON snapshots to `data/`.
    * **Astro + TypeScript** (`web/`) builds a pure static, SEO-friendly website (`/` homepage, `/event/[slug]` per-event comparison pages, `/archive` & `/archive/[date]`, `/methodology`, `/rss.xml`, `/sitemap.xml`, `/robots.txt`) deployed at zero cost on **Vercel**.
 2. **Local CLI, Browser UI & Python Library**
    * Run `news-deframe --ui` for a local drag-and-drop browser interface, or use `news-deframe analyze` / `news-deframe diff` on local `.txt` articles in Traditional Chinese, Simplified Chinese, or English.
@@ -115,7 +115,7 @@ Key behaviors:
 
 ### GitHub Actions Schedule (`.github/workflows/daily_update.yml`)
 
-* Runs automatically at **08:00** and **20:00** (`Asia/Taipei`, UTC `0 0 * * *` and `0 12 * * *`), plus manual **`workflow_dispatch`**.
+* Runs automatically at **05:47** and **17:47** (`Asia/Taipei`, UTC `47 21 * * *` and `47 9 * * *` so updates land around **06:00** & **18:00**), plus manual **`workflow_dispatch`**.
 * Caches `.venv` (including CPU PyTorch & `zh_core_web_trf`) and `~/.cache/huggingface` / `~/.cache/torch`.
 * Commits updated `data/` snapshots back to `main` (`permissions: contents: write`).
 
@@ -218,7 +218,7 @@ result = analyze_event_articles([
 ```text
 news-deframe/
 ├── .github/workflows/
-│   ├── daily_update.yml          # Scheduled 08:00 & 20:00 TW news fetch + analysis
+│   ├── daily_update.yml          # Scheduled 06:00 & 18:00 TW news fetch + analysis
 │   └── publish.yml               # PyPI package publishing workflow
 ├── data/
 │   ├── events.json               # Latest daily events snapshot
