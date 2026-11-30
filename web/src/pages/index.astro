@@ -115,6 +115,15 @@ const jsonLd = {
               );
             })()}
 
+            {ev.framing_clusters.length > 0 && (
+              <div class="small-muted" style="margin-bottom: 10px;">
+                <strong>框架分群：</strong>
+                {ev.framing_clusters
+                  .map((fc) => `群組 ${fc.cluster_id}（${fc.sources.join('、')}）`)
+                  .join(' ／ ')}
+              </div>
+            )}
+
             <div class="headline-preview">
               {ev.articles.slice(0, 3).map((art) => (
                 <div class="headline-chip">

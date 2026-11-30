@@ -146,6 +146,45 @@ const jsonLd = [
       </div>
     </section>
 
+    <!-- 0. 敘事框架群組總覽（先判斷報導角度大抵相同者） -->
+    {event.framing_clusters.length > 0 && (
+      <section class="panel">
+        <h2>敘事框架群組總覽（Framing Clusters）</h2>
+        <p class="panel-lead">
+          依據各媒體報導的事實覆蓋與結構特徵自動分群，同一群組代表敘事角度與關注焦點大抵相近。
+        </p>
+        <div class="wording-grid">
+          {event.framing_clusters.map((fc) => {
+            const clusterArticles = event.articles.filter((a) =>
+              fc.article_ids.includes(a.article_id) || fc.sources.includes(a.source)
+            );
+            return (
+              <div class="wording-card">
+                <h3>
+                  <span>框架群組 {fc.cluster_id}</span>
+                  <span class="pill pill-accent">{fc.sources.length} 家媒體</span>
+                </h3>
+                <div class="event-meta" style="margin-bottom: 10px;">
+                  {fc.sources.map((src) => (
+                    <span class="pill">{src}</span>
+                  ))}
+                </div>
+                {clusterArticles.length > 0 && (
+                  <ul class="highlights-list" style="margin-bottom: 0; font-size: 0.84rem;">
+                    {clusterArticles.map((art) => (
+                      <li>
+                        <strong>{art.source}：</strong>{art.title}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
     <!-- 1. 各家媒體標題、用詞與框架對照表 -->
     <section class="panel">
       <h2>各家媒體標題、用詞與框架對照表</h2>
