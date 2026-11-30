@@ -1,4 +1,5 @@
 ---
+import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 
 interface Props {
@@ -63,6 +64,7 @@ const siteName = '新聞解構工具 · news-deframe';
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
+    <Analytics />
   </head>
   <body>
     <header class="site-header">
