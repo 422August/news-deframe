@@ -73,13 +73,13 @@ _ZH_FUNCTION_SUFFIX_CHARS: frozenset[str] = frozenset(
 
 # ── Modifier dependency labels ────────────────────────────────────────────────
 
-_ENTITY_MODIFIER_DEPS: frozenset[str] = frozenset(
-    {"amod", "advmod", "nmod", "compound"}
-)
+_ENTITY_MODIFIER_DEPS: frozenset[str] = frozenset({"amod", "advmod"})
 
-_VERB_ADVERB_DEPS: frozenset[str] = frozenset({"advmod", "neg"})
+_VERB_ADVERB_DEPS: frozenset[str] = frozenset({"advmod"})
 
-_NOUN_ADJ_DEPS: frozenset[str] = frozenset({"amod", "compound:nn", "compound"})
+_NOUN_ADJ_DEPS: frozenset[str] = frozenset({"amod"})
+
+_EVALUATIVE_MODIFIER_POS: frozenset[str] = frozenset({"ADJ", "ADV"})
 
 _EVENT_NOUN_POS: frozenset[str] = frozenset({"NOUN", "PROPN"})
 
@@ -164,12 +164,20 @@ def _collect_children_modifiers(
     dep_filter: frozenset[str],
     exclude_indices: frozenset[int] | None = None,
 ) -> list[str]:
-    """Collect direct-child modifier tokens whose dep is in dep_filter."""
+    """Collect direct-child evaluative modifier tokens (ADJ/ADV, >=2 chars, non-NER-noise)."""
     exclude = exclude_indices or frozenset()
     mods: list[str] = []
     for child in root.children:
-        if child.dep_ in dep_filter and child.i not in exclude:
-            mods.append(child.text)
+        if child.dep_ not in dep_filter or child.i in exclude:
+            continue
+        if getattr(child, "pos_", None) not in _EVALUATIVE_MODIFIER_POS:
+            continue
+        if getattr(child, "ent_type_", "") in _NOISE_NER_LABELS:
+            continue
+        text = _strip_punct(child.text.strip())
+        if len(text) < 2:
+            continue
+        mods.append(text)
     return mods
 
 
@@ -184,8 +192,16 @@ def _get_entity_modifiers(entity: "Span") -> list[str]:
 
     if root.head is not root:
         for sibling in root.head.children:
-            if sibling.dep_ in _ENTITY_MODIFIER_DEPS and sibling.i < root.i:
-                modifiers.append(sibling.text)
+            if (
+                sibling.dep_ in _ENTITY_MODIFIER_DEPS
+                and sibling.i < root.i
+                and sibling.i not in span_indices
+                and getattr(sibling, "pos_", None) in _EVALUATIVE_MODIFIER_POS
+                and getattr(sibling, "ent_type_", "") not in _NOISE_NER_LABELS
+            ):
+                text = _strip_punct(sibling.text.strip())
+                if len(text) >= 2:
+                    modifiers.append(text)
 
     seen: set[str] = set()
     unique: list[str] = []
@@ -249,6 +265,8 @@ def _extract_verb_action_modifiers(doc: "Doc") -> list[EntityModifier]:
     for token in doc:
         if token.pos_ != "VERB":
             continue
+        if len(token.text.strip()) < 2:
+            continue
 
         mods = _collect_children_modifiers(token, _VERB_ADVERB_DEPS)
         if not mods:
@@ -283,7 +301,10 @@ def _extract_event_noun_modifiers(
     for token in doc:
         if token.pos_ not in _EVENT_NOUN_POS:
             continue
-        if token.text in ner_texts:
+        # Skip tokens already belonging to any NER span (including DATE/TIME/CARDINAL/PERSON/GPE)
+        if getattr(token, "ent_type_", ""):
+            continue
+        if token.text in ner_texts or len(token.text.strip()) < 2:
             continue
 
         mods = _collect_children_modifiers(token, _NOUN_ADJ_DEPS)

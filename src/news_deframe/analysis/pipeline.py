@@ -285,51 +285,22 @@ def _build_neutral_summary(
     return f"本事件共有 {len({i.source for i in items})} 家媒體（{sources_str}等）報導相關進展。"
 
 
-_TEMPORAL_NOISE: frozenset[str] = frozenset(
-    {
-        "今日", "今天", "昨日", "昨天", "明日", "明天", "今", "昨", "明",
-        "今年", "去年", "明年", "本月", "上月", "下月", "本週", "上週", "下週",
-        "日前", "目前", "稍早", "上午", "下午", "晚間", "深夜", "凌晨", "中午",
-    }
-)
-
-_FRAGMENT_TARGETS: frozenset[str] = frozenset(
-    {"分院", "地院", "高院", "公所", "分局", "免法", "單位", "人員", "人士", "民眾", "網友"}
-)
-
-_TEMPORAL_RE = re.compile(
-    r"^(?:第?[0-9一二三四五六七八九十百千萬兩\.]+)?[年月日號點分秒季屆次週]|^[0-9]+[%％]?$"
-)
-
-_PLACE_MODIFIERS: frozenset[str] = frozenset(
-    {
-        "台灣", "台北", "新北", "桃園", "台中", "台南", "高雄", "基隆", "新竹",
-        "苗栗", "彰化", "南投", "雲林", "嘉義", "屏東", "宜蘭", "花蓮", "台東",
-        "澎湖", "金門", "馬祖", "中國", "美國", "日本", "韓國",
-    }
-)
-
-
 def _is_valid_target(target: str) -> bool:
-    """Filter out single-char noise, temporal expressions, sub-word fragments, and URLs."""
+    """Structural guard: require >=2 chars and reject URL/HTML markup fragments."""
     t = target.strip()
     if len(t) < 2:
         return False
     if any(tok in t.lower() for tok in ("http", "href", "target=", "<", ">", "oc=")):
         return False
-    if t in _TEMPORAL_NOISE or t in _FRAGMENT_TARGETS or _TEMPORAL_RE.match(t):
-        return False
     return True
 
 
 def _is_valid_modifier(mod: str) -> bool:
-    """Filter out single-char tokenization fragments, temporal words, and bare place prefixes."""
+    """Structural guard: require >=2 chars and reject URL/HTML markup fragments."""
     m = mod.strip()
     if len(m) < 2:
         return False
     if any(tok in m.lower() for tok in ("http", "href", "target=", "<", ">", "oc=")):
-        return False
-    if m in _TEMPORAL_NOISE or m in _PLACE_MODIFIERS or _TEMPORAL_RE.match(m):
         return False
     return True
 
