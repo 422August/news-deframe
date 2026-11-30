@@ -79,21 +79,17 @@ TAIWAN_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "自由時報 社會", "url": "https://news.ltn.com.tw/rss/society.xml", "default_source": "自由時報"},
     {"name": "自由時報 財經", "url": "https://news.ltn.com.tw/rss/business.xml", "default_source": "自由時報"},
     {"name": "自由時報 生活", "url": "https://news.ltn.com.tw/rss/life.xml", "default_source": "自由時報"},
-    # 聯合新聞網 UDN
-    {"name": "聯合新聞網 要聞", "url": "https://udn.com/rssfeed/news/2/6638?ch=news", "default_source": "聯合新聞網"},
-    {"name": "聯合新聞網 社會", "url": "https://udn.com/rssfeed/news/2/6639?ch=news", "default_source": "聯合新聞網"},
-    {"name": "聯合新聞網 產經", "url": "https://udn.com/rssfeed/news/2/6644?ch=news", "default_source": "聯合新聞網"},
-    {"name": "聯合新聞網 國際", "url": "https://udn.com/rssfeed/news/2/7225?ch=news", "default_source": "聯合新聞網"},
+    # 聯合新聞網 UDN (keep in case of recovery, plus Yahoo / Newtalk / TNL)
     # ETtoday 新聞雲
     {"name": "ETtoday 即時", "url": "https://feeds.feedburner.com/ettoday/realtime", "default_source": "ETtoday"},
     # 公視新聞網 PTS
     {"name": "公視新聞網", "url": "https://news.pts.org.tw/xml/newsfeed.xml", "default_source": "公視"},
-    # 風傳媒 Storm Media
-    {"name": "風傳媒", "url": "https://www.storm.mg/feeds/all", "default_source": "風傳媒"},
-    # 民視新聞網 FTV
-    {"name": "民視新聞網", "url": "https://www.ftvnews.com.tw/rss/news.xml", "default_source": "民視"},
-    # 三立新聞網 SETN
-    {"name": "三立新聞網", "url": "https://www.setn.com/rss.aspx?Type=0", "default_source": "三立新聞網"},
+    # Yahoo 奇摩新聞（含多家合作媒體來源）
+    {"name": "Yahoo奇摩新聞", "url": "https://tw.news.yahoo.com/rss", "default_source": "Yahoo奇摩新聞"},
+    # 新頭殼 Newtalk
+    {"name": "新頭殼", "url": "https://newtalk.tw/rss/all", "default_source": "新頭殼"},
+    # 關鍵評論網 The News Lens
+    {"name": "關鍵評論網", "url": "https://feeds.feedburner.com/TheNewsLens", "default_source": "關鍵評論網"},
 ]
 
 _SOURCE_ALIASES: dict[str, str] = {
@@ -181,8 +177,13 @@ def normalize_source_name(raw_source: str) -> str:
     return cleaned
 
 
+_CATEGORY_SUFFIX_PATTERN = re.compile(
+    r"\s*(?:\||[-–—])\s*(?:政治|財經焦點|財經|社會|生活|國際|運動|娛樂|金融|證券|即時|焦點|地方|要聞|產經|體育)\s*$"
+)
+
+
 def clean_rss_title(raw_title: str, default_source: str = "") -> tuple[str, str]:
-    """Strip Google News trailing ' - OutletName' suffix and extract outlet name."""
+    """Strip Google News trailing ' - OutletName' suffix and category tags."""
     title = re.sub(r"\s+", " ", (raw_title or "").strip())
     source = default_source
 
@@ -195,6 +196,9 @@ def clean_rss_title(raw_title: str, default_source: str = "") -> tuple[str, str]
             title = head_candidate
             if not source or source.lower() in {"google news", "yahoo奇摩新聞"}:
                 source = src_candidate
+
+    # Strip trailing section/category markers such as "- 政治" or "| 財經焦點"
+    title = _CATEGORY_SUFFIX_PATTERN.sub("", title).strip()
 
     return title, normalize_source_name(source)
 
@@ -219,19 +223,29 @@ def extract_lead_paragraphs(
     from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(raw, "html.parser")
-    for tag in soup(["script", "style", "noscript", "aside", "nav", "footer", "header"]):
+    for tag in soup(["script", "style", "noscript", "aside", "nav", "footer", "header", "img", "figure", "figcaption", "iframe"]):
         tag.decompose()
 
     # Prefer <article> or <main> if present
     container = soup.find("article") or soup.find("main") or soup
-    paragraphs: list[str] = []
-
     p_tags = container.find_all("p")
-    candidates = [p.get_text(" ", strip=True) for p in p_tags] if p_tags else raw.splitlines()
 
+    # Google News RSS <description> is an <ol><li> link list without <p> prose — skip it
+    if not p_tags and container.find(["ol", "ul"]):
+        return ""
+
+    if p_tags:
+        candidates = [p.get_text(" ", strip=True) for p in p_tags]
+    else:
+        # Always extract plain text via BeautifulSoup so raw HTML tags never leak
+        candidates = container.get_text("\n", strip=True).splitlines()
+
+    paragraphs: list[str] = []
     norm_title = re.sub(r"\s+", "", title)
     for cand in candidates:
-        cleaned = clean_article_text(cand)
+        # Strip inline URLs if any
+        cand_no_url = re.sub(r"https?://\S+", "", cand)
+        cleaned = clean_article_text(cand_no_url)
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
         if len(cleaned) < 15:
             continue
@@ -245,9 +259,10 @@ def extract_lead_paragraphs(
             break
 
     if not paragraphs:
-        fallback = clean_article_text(soup.get_text(" ", strip=True))
+        fallback = re.sub(r"https?://\S+", "", container.get_text(" ", strip=True))
+        fallback = clean_article_text(fallback)
         fallback = re.sub(r"\s+", " ", fallback).strip()
-        if fallback and (not norm_title or re.sub(r"\s+", "", fallback) != norm_title):
+        if len(fallback) >= 15 and (not norm_title or re.sub(r"\s+", "", fallback) != norm_title):
             return fallback[:400]
         return ""
 

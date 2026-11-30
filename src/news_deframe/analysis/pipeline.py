@@ -285,6 +285,18 @@ def _build_neutral_summary(
     return f"本事件共有 {len({i.source for i in items})} 家媒體（{sources_str}等）報導相關進展。"
 
 
+def _is_valid_target(target: str) -> bool:
+    """Filter out single-letter ASCII noise and URL/HTML fragments."""
+    t = target.strip()
+    if not t:
+        return False
+    if len(t) == 1 and t.isascii():
+        return False
+    if any(tok in t.lower() for tok in ("http", "href", "target=", "<", ">", "oc=")):
+        return False
+    return True
+
+
 def _build_wording_differences(
     items: Sequence[EventArticleInput],
     parsed_by_id: dict[str, ParsedArticle],
@@ -304,7 +316,7 @@ def _build_wording_differences(
             if not em.modifiers:
                 continue
             target = em.entity_name.strip()
-            if not target:
+            if not _is_valid_target(target):
                 continue
             entry = target_map.setdefault(
                 target,
@@ -358,12 +370,14 @@ def _build_actor_framing(
     source_by_id: dict[str, str],
 ) -> list[ActorFramingComparison]:
     """Build cross-outlet actor framing comparison sorted by presence & agency gap."""
-    profiles_by_entity: dict[str, list[dict[str, Any]]] = {}
+    profiles_by_entity: dict[str, dict[str, dict[str, Any]]] = {}
     for prof in matrix.profiles:
-        profiles_by_entity.setdefault(prof.entity_name, []).append(
-            {
+        src = source_by_id.get(prof.article_id, prof.article_id)
+        bucket = profiles_by_entity.setdefault(prof.entity_name, {})
+        if src not in bucket or prof.total_mentions > bucket[src]["total_mentions"]:
+            bucket[src] = {
                 "article_id": prof.article_id,
-                "source": source_by_id.get(prof.article_id, prof.article_id),
+                "source": src,
                 "total_mentions": prof.total_mentions,
                 "subject_count": prof.subject_count,
                 "object_count": prof.object_count,
@@ -374,11 +388,12 @@ def _build_actor_framing(
                 "modifiers": list(prof.modifiers),
                 "associated_verbs": list(prof.associated_verbs),
             }
-        )
 
     comparisons: list[tuple[int, float, ActorFramingComparison]] = []
-    for idx, entity_name in enumerate(matrix.entity_names):
-        outlets = profiles_by_entity.get(entity_name, [])
+    for entity_name in matrix.entity_names:
+        if not _is_valid_target(entity_name):
+            continue
+        outlets = list(profiles_by_entity.get(entity_name, {}).values())
         active_outlets = [o for o in outlets if o["total_mentions"] > 0]
         if not active_outlets:
             continue
