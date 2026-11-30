@@ -27,7 +27,7 @@ const relatedEvents = allEvents
   .filter((ev) => ev.slug !== event.slug)
   .slice(0, 4);
 
-const siteUrl = (Astro.site?.toString() || 'https://august0422.com').replace(/\/$/, '');
+const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
 const canonicalPath = eventHref(event.slug);
 const pageTitle = `${event.headline} — ${event.source_count}家媒體立場與用詞對照 | news-deframe`;
 const pageDescription = `${event.neutral_summary}（對照媒體：${event.sources.join('、')}）`.slice(0, 158);

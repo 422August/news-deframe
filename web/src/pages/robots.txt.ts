@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://august0422.com').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
   const content = `User-agent: *
 Allow: /
 

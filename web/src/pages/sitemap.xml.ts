@@ -16,7 +16,7 @@ function escapeXml(value: string): string {
 }
 
 export const GET: APIRoute = ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://august0422.com').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
   const latest = getLatestSnapshot();
   const archiveDates = getAllArchiveDates();
   const events = getAllEvents();

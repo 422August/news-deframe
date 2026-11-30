@@ -23,7 +23,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteUrl = (Astro.site?.toString() || 'https://august0422.com').replace(/\/$/, '');
+const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
 const canonicalUrl = new URL(canonicalPath, `${siteUrl}/`).toString();
 const siteName = '台灣新聞去框觀測站 · news-deframe';
 ---

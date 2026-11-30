@@ -604,7 +604,7 @@ npm run build
 - **Root Directory**: `web`
 - **Build Command**: `npm run build`
 - **Output Directory**: `dist`
-- **Environment Variable**: `SITE_URL=https://august0422.com` (default, used for canonical URLs, `sitemap.xml`, and `robots.txt`)
+- **Environment Variable**: `SITE_URL=https://news-deframe.august0422.com` (default, used for canonical URLs, `sitemap.xml`, and `robots.txt`)
 
 ---
 
