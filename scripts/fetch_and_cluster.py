@@ -608,6 +608,36 @@ def _scan_available_dates(archive_dir: Path, current_date: str) -> list[str]:
     return sorted(dates, reverse=True)
 
 
+def prune_old_archives(
+    archive_dir: Path,
+    *,
+    reference_date: str,
+    retention_days: int = 30,
+) -> list[Path]:
+    """Delete archive JSON files older than *retention_days* relative to *reference_date*."""
+    if retention_days <= 0 or not archive_dir.exists():
+        return []
+    try:
+        ref_dt = datetime.strptime(reference_date, "%Y-%m-%d").date()
+    except ValueError:
+        return []
+
+    cutoff = ref_dt - timedelta(days=retention_days)
+    removed: list[Path] = []
+    for p in sorted(archive_dir.glob("*.json")):
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", p.stem):
+            continue
+        try:
+            file_dt = datetime.strptime(p.stem, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if file_dt < cutoff:
+            p.unlink(missing_ok=True)
+            removed.append(p)
+            logger.info("Pruned expired archive file: %s", p.name)
+    return removed
+
+
 def _merge_day_events(
     existing_events: list[dict[str, Any]],
     new_events: list[dict[str, Any]],
@@ -639,6 +669,7 @@ def write_events_output(
     date_str: str | None = None,
     allow_empty: bool = False,
     merge_existing: bool = True,
+    retention_days: int = 30,
 ) -> Path | None:
     """Write ``events.json`` and ``archive/YYYY-MM-DD.json`` (merging same-day runs)."""
     taipei_now = datetime.now(_TAIPEI_TZ)
@@ -658,6 +689,7 @@ def write_events_output(
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     archive_dir.mkdir(parents=True, exist_ok=True)
+    prune_old_archives(archive_dir, reference_date=resolved_date, retention_days=retention_days)
     archive_path = archive_dir / f"{resolved_date}.json"
 
     final_events = list(events)
@@ -989,6 +1021,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=_REPO_ROOT / "data" / "events.json")
     parser.add_argument("--archive-dir", type=Path, default=_REPO_ROOT / "data" / "archive")
     parser.add_argument("--date", type=str, default=None, help="Override YYYY-MM-DD output date.")
+    parser.add_argument("--retention-days", type=int, default=30, help="Delete archive files older than N days (<=0 disables).")
     parser.add_argument("--allow-empty", action="store_true", help="Allow overwriting with empty events list.")
     parser.add_argument("--replace-day", action="store_true", help="Overwrite same-day archive instead of merging morning/evening runs.")
     parser.add_argument("--seed-sample", action="store_true", help="Generate deterministic sample events offline.")
@@ -1005,6 +1038,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             date_str=taipei_date,
             allow_empty=True,
             merge_existing=not args.replace_day,
+            retention_days=args.retention_days,
         )
         return 0
 
@@ -1022,6 +1056,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             date_str=taipei_date,
             allow_empty=args.allow_empty,
             merge_existing=not args.replace_day,
+            retention_days=args.retention_days,
         )
         return 0
 
@@ -1065,6 +1100,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         date_str=taipei_date,
         allow_empty=args.allow_empty,
         merge_existing=not args.replace_day,
+        retention_days=args.retention_days,
     )
     return 0
 
