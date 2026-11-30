@@ -1,11 +1,1122 @@
 {
   "date": "2026-11-30",
-  "generated_at": "2026-11-30T16:45:49+08:00",
-  "event_count": 4,
+  "generated_at": "2026-11-30T18:14:48+08:00",
+  "event_count": 8,
   "available_dates": [
     "2026-11-30"
   ],
   "events": [
+    {
+      "event_id": "2026-11-30-總領事薛劍-薛劍-高市-9510a1",
+      "slug": "2026-11-30-總領事薛劍-薛劍-高市-9510a1",
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T18:14:48+08:00",
+      "headline": "揚言「斬首」高市！台灣有事論滿1年 中國駐大阪總領事離任回國",
+      "neutral_summary": "而中國駐大阪總領事薛劍直接在社群平台發文揚言「斬首」高市，引發風波 曾因日本首相高市早苗有關「台灣有事」的國會答辯",
+      "key_entities": [
+        "總領事薛劍",
+        "薛劍",
+        "高市",
+        "任期",
+        "風波",
+        "台灣事論1年 中國大阪總領事",
+        "外交官薛劍",
+        "日本網友"
+      ],
+      "source_count": 4,
+      "article_count": 4,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "新頭殼",
+        "中央社",
+        "自由時報"
+      ],
+      "highlights": [
+        "針對「總領事薛劍」的用語，Yahoo奇摩新聞使用「發文」；中央社使用「離任」；新頭殼使用「結束、離任」。",
+        "針對「薛劍」的用語，Yahoo奇摩新聞使用「結束、發布」；新頭殼使用「到任、發文」。",
+        "在識別出的 15 項事實陳述中，有 2 項獲多家媒體共同報導，13 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "揚言「斬首」高市！台灣有事論滿1年 中國駐大阪總領事離任回國",
+          "lead": "即時中心／林韋慈報導日本首相高市早苗去（2025）年在議會質詢時，因台灣問題是否會構成危機事態，表達肯定立場，「台灣有事」論引起中國跳腳。而中國駐大阪總領事薛劍直接在社群平台發文揚言「斬首」高市，引發風波。而中國駐大阪總領事館今（30）日在官網宣布，薛劍已於11月30日結束任期，離任回國。薛劍也在X上發布紀念影片，表示「再見，大阪。再見，日本」。",
+          "url": "https://tw.news.yahoo.com/%E6%8F%9A%E8%A8%80-%E6%96%AC%E9%A6%96-%E9%AB%98%E5%B8%82-%E5%8F%B0%E7%81%A3%E6%9C%89%E4%BA%8B%E8%AB%96%E6%BB%BF1%E5%B9%B4-%E4%B8%AD%E5%9C%8B%E9%A7%90%E5%A4%A7%E9%98%AA%E7%B8%BD%E9%A0%98%E4%BA%8B%E9%9B%A2%E4%BB%BB%E5%9B%9E%E5%9C%8B-094100111.html",
+          "published_at": "2026-11-30T17:41:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 17,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "揚言",
+            "斬首",
+            "離任",
+            "回國",
+            "報導",
+            "是否",
+            "表達",
+            "引起"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "表達",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "早苗"
+              ]
+            },
+            {
+              "target": "發文",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "直接"
+              ]
+            },
+            {
+              "target": "立場",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "肯定"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "台灣有事」論引起中國跳腳",
+            "表示「再見"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "中國駐大阪總領事薛劍任期屆滿離任 「砍掉骯髒的腦袋」言論曾引爆中日外交風波",
+          "lead": "中國駐大阪總領事館今天（30日）發布消息指出，總領事薛劍當日結束任期、離任回國。薛劍2021年6月到任，任期逾5年，是歷來駐大阪總領事中任期較長者。他在任內因2025年11月在社群平台X針對日本首相高市早苗的台灣相關答詢，發表「砍掉骯髒的腦袋」等言論，引發日本政府強烈抗議及朝野批評，成為中日關係近年的重大爭議事件之一。\n事件源於2025年11月7日，高市早苗在國會答詢時表示，「台灣有事」可能構成日本的「存立危機事態」，意味日本在特定情況下可能行使集體自衛權。薛劍隔日在X平台引用相關新聞報導後發文，以日文寫道「勝手に突っ込んできたその汚い首は一瞬の躊躇もなく斬ってやるしかない」（擅自伸過來的骯髒頭顱／脖子，應毫不猶豫斬掉），並附上憤怒表情符號。日本媒體與政界普遍將此解讀為對高市首相的威脅性言論。日本官房長官等官員公開指稱其「極為不當」，外務省及日本駐華大使館隨即向中方提出正式抗議，並要求刪除貼文。薛劍隨後刪除相關內容，但風波已擴大。",
+          "url": "https://newtalk.tw/news/view/2026-11-30/1074641",
+          "published_at": "2026-11-30T16:32:26+08:00",
+          "passive_ratio": 0.037,
+          "passive_count": 1,
+          "svo_count": 27,
+          "voice_markers": [
+            "為"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "引爆",
+            "發布",
+            "指出",
+            "結束",
+            "離任",
+            "回國",
+            "到任",
+            "發表"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "中方",
+              "target_type": "GPE",
+              "modifiers": [
+                "隨即"
+              ]
+            },
+            {
+              "target": "發文",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隔日"
+              ]
+            },
+            {
+              "target": "躊躇",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "一瞬の"
+              ]
+            },
+            {
+              "target": "猶豫",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "毫不"
+              ]
+            },
+            {
+              "target": "解讀",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "普遍"
+              ]
+            },
+            {
+              "target": "指稱",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "公開"
+              ]
+            },
+            {
+              "target": "不當",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "極為"
+              ]
+            },
+            {
+              "target": "提出",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨即"
+              ]
+            },
+            {
+              "target": "刪除",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨後"
+              ]
+            },
+            {
+              "target": "總領事",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "歷來"
+              ]
+            },
+            {
+              "target": "答詢",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "抗議",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "強烈"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "任期逾5年，是歷來駐大阪總領事中任期較長者",
+            "他在任內因2025年11月在社群平台X針對日本首相高市早苗的台灣相關答詢",
+            "發表「砍掉骯髒的腦袋」等言論，引發日本政府強烈抗議及朝野批評",
+            "成為中日關係近年的重大爭議事件之一",
+            "台灣有事」可能構成日本的「存立危機事態"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "中國外交官薛劍曾嗆斬首高市 離任引日網友喊：永遠不要再來",
+          "lead": "（中央社記者戴雅真東京30日專電）曾因日本首相高市早苗有關「台灣有事」的國會答辯，在社群平台揚言「斬首」的中國駐大阪總領事薛劍將離任返國。總領事館今天在官網宣布，「11月30日，薛劍總領事結束任期，離任回國」。日本網友聞訊直言「永遠不要再來日本」。",
+          "url": "https://www.cna.com.tw/news/aopl/202611300175.aspx",
+          "published_at": "2026-11-30T16:26:29+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 10,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "嗆斬",
+            "離任",
+            "引日",
+            "斬首",
+            "宣布",
+            "結束",
+            "聞訊",
+            "直言"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": [
+            "中國外交官薛劍曾嗆斬首高市 離任引日網友喊：永遠不要再來",
+            "日本網友聞訊直言「永遠不要再來日本"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "曾對高市早苗拋「斬首論」！中國駐大阪總領事薛劍卸任 日網酸：別來了",
+          "lead": "",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0zeHhrUFNFV09fNERlcFRTLTgyZ3ozWHhlT1NFTC1hYzIyejUzZXdmUDk4MnJXRGI1MnV2SHdoZmYxc1hvVy1CRU5aNmlXVXJnbDh4Rll1a0JZa19ZMzdkb3VEdXZJZ9IBa0FVX3lxTE9zVTFnaVZYTjNLTkxYOTRBMjFhVG9SQjhIUFozcFFxMTlhOEhIb3RHbVplM0RPZXlWU3UzaGRFTjM0WVVpR2QzRkVYT2xyQ3VSMGl0dGNrQkI1YjVNY0tTTk5EeTBCQVRONHhR?oc=5",
+          "published_at": "2026-11-30T16:21:09+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 1,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "卸任"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": []
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "總領事薛劍",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "發文"
+            ],
+            "中央社": [
+              "離任"
+            ],
+            "新頭殼": [
+              "結束",
+              "離任"
+            ],
+            "自由時報": [
+              "卸任"
+            ]
+          }
+        },
+        {
+          "target": "薛劍",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "結束",
+              "發布"
+            ],
+            "新頭殼": [
+              "到任",
+              "發文",
+              "刪除"
+            ]
+          }
+        },
+        {
+          "target": "風波",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "引發"
+            ],
+            "新頭殼": [
+              "擴大",
+              "引爆"
+            ]
+          }
+        },
+        {
+          "target": "高市",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "表達",
+              "斬首"
+            ],
+            "中央社": [
+              "離任"
+            ]
+          }
+        },
+        {
+          "target": "發文",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "直接"
+            ],
+            "新頭殼": [
+              "隔日"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "總領事薛劍",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發文"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "離任"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "結束",
+                "離任"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "卸任"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "任期",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "結束"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "結束"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "結束"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "高市",
+          "agency_gap": 0.6667,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 3,
+              "subject_count": 1,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.3333,
+              "patient_ratio": 0.6667,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表達",
+                "斬首"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "離任"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "風波",
+          "agency_gap": 0.5,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "擴大",
+                "引爆"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "薛劍",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "結束",
+                "發布"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "到任",
+                "發文",
+                "刪除"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台灣事論1年 中國大阪總領事",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "離任",
+                "回國"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "外交官薛劍",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "嗆斬",
+                "引日"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "官房長官官員",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "指稱"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "日本",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "行使"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "日本網友",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "聞訊",
+                "直言"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "而中國駐大阪總領事薛劍直接在社群平台發文揚言「斬首」高市，引發風波",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "而中國駐大阪總領事薛劍直接在社群平台發文揚言「斬首」高市，引發風波。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "中國駐大阪總領事薛劍任期屆滿離任 「砍掉骯髒的腦袋」言論曾引爆中日外交風波",
+              "similarity": 0.8087
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "曾因日本首相高市早苗有關「台灣有事」的國會答辯",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "／林韋慈報導日本首相高市早苗去（2025）年在議會質詢時，因台灣問題是否會構成危機事態，表達肯定立場，「台灣有事」論引起中國跳腳。",
+              "similarity": 0.7902
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "曾因日本首相高市早苗有關「台灣有事」的國會答辯，在社群平台揚言「斬首」的中國駐大阪總領事薛劍將離任返國。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "台灣有事」論引起中國跳腳",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台灣有事論滿1年 中國駐大阪總領事離任回國",
+              "similarity": 0.7215
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "／林韋慈報導日本首相高市早苗去（2025）年在議會質詢時，因台灣問題是否會構成危機事態，表達肯定立場，「台灣有事」論引起中國跳腳。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "表示「再見",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "薛劍也在X上發布紀念影片，表示「再見，大阪。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "任期逾5年，是歷來駐大阪總領事中任期較長者",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "薛劍2021年6月到任，任期逾5年，是歷來駐大阪總領事中任期較長者。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "他在任內因2025年11月在社群平台X針對日本首相高市早苗的台灣相關答詢",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "他在任內因2025年11月在社群平台X針對日本首相高市早苗的台灣相關答詢，發表「砍掉骯髒的腦袋」等言論，引發日本政府強烈抗議及朝野批評，成為中日關係近年的重大爭議事件之一。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "發表「砍掉骯髒的腦袋」等言論，引發日本政府強烈抗議及朝野批評",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "他在任內因2025年11月在社群平台X針對日本首相高市早苗的台灣相關答詢，發表「砍掉骯髒的腦袋」等言論，引發日本政府強烈抗議及朝野批評，成為中日關係近年的重大爭議事件之一。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "成為中日關係近年的重大爭議事件之一",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "他在任內因2025年11月在社群平台X針對日本首相高市早苗的台灣相關答詢，發表「砍掉骯髒的腦袋」等言論，引發日本政府強烈抗議及朝野批評，成為中日關係近年的重大爭議事件之一。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "台灣有事」可能構成日本的「存立危機事態",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "事件源於2025年11月7日，高市早苗在國會答詢時表示，「台灣有事」可能構成日本的「存立危機事態」，意味日本在特定情況下可能行使集體自衛權。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "薛劍隔日在X平台引用相關新聞報導後發文，以日文寫道「勝手に突っ込んできたその汚い首は一瞬の躊躇もなく斬ってやるしかない」（擅自伸過來的骯髒頭顱／脖子",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "薛劍隔日在X平台引用相關新聞報導後發文，以日文寫道「勝手に突っ込んできたその汚い首は一瞬の躊躇もなく斬ってやるしかない」（擅自伸過來的骯髒頭顱／脖子，應毫不猶豫斬掉），並附上憤怒表情符號。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "日本媒體與政界普遍將此解讀為對高市首相的威脅性言論",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "日本媒體與政界普遍將此解讀為對高市首相的威脅性言論。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "日本官房長官等官員公開指稱其「極為不當",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "日本官房長官等官員公開指稱其「極為不當」，外務省及日本駐華大使館隨即向中方提出正式抗議，並要求刪除貼文。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "外務省及日本駐華大使館隨即向中方提出正式抗議",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "日本官房長官等官員公開指稱其「極為不當」，外務省及日本駐華大使館隨即向中方提出正式抗議，並要求刪除貼文。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "薛劍隨後刪除相關內容",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "薛劍隨後刪除相關內容，但風波已擴大。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "中國外交官薛劍曾嗆斬首高市 離任引日網友喊：永遠不要再來",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "中國外交官薛劍曾嗆斬首高市 離任引日網友喊：永遠不要再來",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.037,
+            "mean_agent_ratio": 0.4091,
+            "mean_patient_ratio": 0.1364,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.3
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央社",
+            "自由時報"
+          ],
+          "sources": [
+            "中央社",
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2272,
+            "mean_patient_ratio": 0.0454,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1167
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3939,
+            "mean_patient_ratio": 0.2424,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.3333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0092,
+        "max_passive_ratio": 0.037,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 2,
+        "single_outlet_claim_count": 13,
+        "entity_count": 11,
+        "framing_cluster_count": 3
+      }
+    },
     {
       "event_id": "2026-11-30-謝典霖-台中高分院-抗告-098000",
       "slug": "2026-11-30-謝典霖-台中高分院-抗告-098000",
@@ -1281,6 +2392,2499 @@
         "shared_claim_count": 9,
         "single_outlet_claim_count": 6,
         "entity_count": 16,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-11-30-大客戶-淡季-產能-18b8c7",
+      "slug": "2026-11-30-大客戶-淡季-產能-18b8c7",
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T18:14:48+08:00",
+      "headline": "印能：大客戶提前拉貨 明年上半年出貨衝高、全年沒有淡季",
+      "neutral_summary": "先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會 受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫",
+      "key_entities": [
+        "大客戶",
+        "淡季",
+        "產能",
+        "I半導體及先進封裝客戶",
+        "發言人王炳坤",
+        "訂單需求",
+        "半導體封測廠客戶拉貨速度",
+        "印能科技"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "自由時報",
+        "Yahoo奇摩新聞",
+        "中央社"
+      ],
+      "highlights": [
+        "針對「產能」的用語，Yahoo奇摩新聞使用「預計」；中央社使用「滿載」。",
+        "在識別出的 9 項事實陳述中，有 4 項獲多家媒體共同報導，5 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "印能：大客戶提前拉貨 明年上半年出貨衝高、全年沒有淡季",
+          "lead": "半導體先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會，印能科技發言人王炳坤表示，受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫，主流設備產能已...…",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5658630",
+          "published_at": "2026-11-30T17:50:27+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 6,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "拉貨",
+            "出貨",
+            "沒有",
+            "表示",
+            "擴產",
+            "升溫"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "拉貨",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "提前"
+              ]
+            },
+            {
+              "target": "製程",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "先進"
+              ]
+            },
+            {
+              "target": "封裝",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "先進"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "印能：大客戶提前拉貨 明年上半年出貨衝高、全年沒有淡季",
+          "lead": "半導體先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會，印能科技發言人王炳坤表示，受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫，主流設備產能已滿載，明年甚至沒有淡季，為因應客戶需求，明年產能預計擴增至今年的2倍。",
+          "url": "https://tw.news.yahoo.com/%E5%8D%B0%E8%83%BD-%E5%A4%A7%E5%AE%A2%E6%88%B6%E6%8F%90%E5%89%8D%E6%8B%89%E8%B2%A8-%E6%98%8E%E5%B9%B4%E4%B8%8A%E5%8D%8A%E5%B9%B4%E5%87%BA%E8%B2%A8%E8%A1%9D%E9%AB%98-%E5%85%A8%E5%B9%B4%E6%B2%92%E6%9C%89%E6%B7%A1%E5%AD%A3-095027074.html",
+          "published_at": "2026-11-30T17:50:27+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 9,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "拉貨",
+            "出貨",
+            "表示",
+            "擴產",
+            "升溫",
+            "滿載",
+            "沒有",
+            "預計"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "拉貨",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "提前"
+              ]
+            },
+            {
+              "target": "擴產",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "持續"
+              ]
+            },
+            {
+              "target": "升溫",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "持續"
+              ]
+            },
+            {
+              "target": "沒有",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "甚至"
+              ]
+            },
+            {
+              "target": "製程",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "先進"
+              ]
+            },
+            {
+              "target": "封裝",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "先進"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "為因應客戶需求",
+            "明年產能預計擴增至今年的2倍"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "印能：半導體封測廠客戶拉貨速度驚人 明年沒有淡季",
+          "lead": "（中央社記者張建中新竹30日電）氣動與熱能製程方案商印能科技今天表示，半導體封測廠拉貨速度非常驚人，原訂明年全年訂單將於明年上半年完成交貨，明年營運沒有淡季，產能滿載。",
+          "url": "https://www.cna.com.tw/news/afe/202611300181.aspx",
+          "published_at": "2026-11-30T16:42:42+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 8,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "驚人",
+            "沒有",
+            "表示",
+            "原訂",
+            "完成",
+            "滿載"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "驚人",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "非常"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "印能：半導體封測廠客戶拉貨速度驚人 明年沒有淡季",
+            "半導體封測廠拉貨速度非常驚人",
+            "原訂明年全年訂單將於明年上半年完成交貨"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "產能",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "預計"
+            ],
+            "中央社": [
+              "滿載"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "I半導體及先進封裝客戶",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "擴產"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "擴產"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "大客戶",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "拉貨",
+                "出貨"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "拉貨",
+                "出貨"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "淡季",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "沒有"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "沒有"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "產能",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "預計"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "滿載"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "發言人王炳坤",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "訂單需求",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "升溫"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "升溫"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "半導體封測廠客戶拉貨速度",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "驚人",
+                "沒有"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "印能科技",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會，印能科技發言人王炳坤表示，受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫，主流設備產能已...…",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會，印能科技發言人王炳坤表示，受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫，主流設備產能已滿載，明年甚至沒有淡季，為因應客戶需求，明年產能預計擴增至今年的2倍。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會，印能科技發言人王炳坤表示，受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫，主流設備產能已...…",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會，印能科技發言人王炳坤表示，受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫，主流設備產能已滿載，明年甚至沒有淡季，為因應客戶需求，明年產能預計擴增至今年的2倍。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "印能：大客戶提前拉貨 明年上半年出貨衝高、全年沒有淡季",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "印能：大客戶提前拉貨 明年上半年出貨衝高、全年沒有淡季",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "印能：大客戶提前拉貨 明年上半年出貨衝高、全年沒有淡季",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "明年甚至沒有淡季",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "outlets_absent": [
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會，印能科技發言人王炳坤表示，受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫，主流設備產能已滿載，明年甚至沒有淡季，為因應客戶需求，明年產能預計擴增至今年的2倍。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "氣動與熱能製程方案商印能科技今天表示，半導體封測廠拉貨速度非常驚人，原訂明年全年訂單將於明年上半年完成交貨，明年營運沒有淡季，產能滿載。",
+              "similarity": 0.9477
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "為因應客戶需求",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會，印能科技發言人王炳坤表示，受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫，主流設備產能已滿載，明年甚至沒有淡季，為因應客戶需求，明年產能預計擴增至今年的2倍。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "明年產能預計擴增至今年的2倍",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "先進製程解決方案廠商印能科技（7734）今（30）日召開業績說明會，印能科技發言人王炳坤表示，受惠AI半導體及先進封裝客戶持續擴產，訂單需求持續升溫，主流設備產能已滿載，明年甚至沒有淡季，為因應客戶需求，明年產能預計擴增至今年的2倍。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "印能：半導體封測廠客戶拉貨速度驚人 明年沒有淡季",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "印能：半導體封測廠客戶拉貨速度驚人 明年沒有淡季",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "半導體封測廠拉貨速度非常驚人",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "氣動與熱能製程方案商印能科技今天表示，半導體封測廠拉貨速度非常驚人，原訂明年全年訂單將於明年上半年完成交貨，明年營運沒有淡季，產能滿載。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "原訂明年全年訂單將於明年上半年完成交貨",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "氣動與熱能製程方案商印能科技今天表示，半導體封測廠拉貨速度非常驚人，原訂明年全年訂單將於明年上半年完成交貨，明年營運沒有淡季，產能滿載。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.625,
+            "mean_patient_ratio": 0.125,
+            "entity_count_norm": 0.8,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.375,
+            "mean_patient_ratio": 0.125,
+            "entity_count_norm": 0.8,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.8,
+            "sentence_count_norm": 0.1
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 4,
+        "single_outlet_claim_count": 5,
+        "entity_count": 8,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-11-30-警消-磚牆-另人-4bc26f",
+      "slug": "2026-11-30-警消-磚牆-另人-4bc26f",
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T18:14:48+08:00",
+      "headline": "新莊建案工地牆面倒塌！2死1活埋開挖搶救 家屬奔現場痛哭",
+      "neutral_summary": "目前已救出2人，均無生命徵象 另1人持續搜救中",
+      "key_entities": [
+        "警消",
+        "磚牆",
+        "另人",
+        "市長侯友宜",
+        "新北",
+        "人員",
+        "新北市府"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "自由時報",
+        "新頭殼"
+      ],
+      "highlights": [
+        "針對「警消」的用語，Yahoo奇摩新聞使用「獲報、趕往」；新頭殼使用「搜救、救出」。",
+        "針對「磚牆」的用語，新頭殼使用「倒塌」；自由時報使用「送醫、倒塌」。",
+        "在識別出的 15 項事實陳述中，有 5 項獲多家媒體共同報導，10 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "新莊建案工地牆面倒塌！2死1活埋開挖搶救 家屬奔現場痛哭",
+          "lead": "【記者曾伯愷／新北報導】新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解，建案旁的牆面突然坍塌，3名工人遭活埋，警消獲報趕往現場拉起封鎖線搶救，據悉，目前已救出2人，均無生命徵象，緊急送醫搶救，傍晚均宣告不治，警消仍持續開挖搜尋另1人下落。新北市長侯友宜及剛以全國最高票連任議員的陳世軒以及傷者家屬趕赴現場，有工人的家屬得知噩耗趕到現場痛哭失聲，不斷喊著家人的名字，場面令人鼻酸。",
+          "url": "https://tw.news.yahoo.com/%E6%96%B0%E5%8C%97%E6%96%B0%E8%8E%8A%E5%B7%A5%E5%9C%B0%E7%89%86%E9%9D%A2%E5%80%92%E5%A1%8C-3%E4%BA%BA%E5%8F%97%E5%9B%B0%E8%AD%A6%E6%B6%88%E6%80%A5%E6%90%B6%E6%95%91-%E7%8F%BE%E5%A0%B4%E6%9B%9D%E5%85%89-074200279.html",
+          "published_at": "2026-11-30T17:43:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 22,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "倒塌",
+            "埋開",
+            "痛哭",
+            "報導",
+            "發生",
+            "坍塌",
+            "獲報",
+            "趕往"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "坍塌",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "突然"
+              ]
+            },
+            {
+              "target": "救出",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "據悉"
+              ]
+            },
+            {
+              "target": "送醫",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "緊急"
+              ]
+            },
+            {
+              "target": "喊著",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不斷"
+              ]
+            },
+            {
+              "target": "住宅",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "集合"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "新莊建案工地牆面倒塌",
+            "2死1活埋開挖搶救 家屬奔現場痛哭",
+            "3名工人遭活埋",
+            "傍晚均宣告不治",
+            "新北市長侯友宜及剛以全國最高票連任議員的陳世軒以及傷者家屬趕赴現場"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "新莊建案磚牆倒塌2人命危送醫1人仍失聯 新北市府勒令停工",
+          "lead": "新北市新莊區今天下午發生一起重大工安意外，位於新莊老街一處新建案因磚牆倒塌，疑似造成3人受困，目前救出2名人員，均無生命跡象，另1人持續搜救中，市長侯友宜已趕赴現場了解狀況，市...…",
+          "url": "https://news.ltn.com.tw/news/society/breakingnews/5658594",
+          "published_at": "2026-11-30T17:39:08+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 14,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "倒塌",
+            "命危",
+            "送醫",
+            "失聯",
+            "勒令",
+            "停工",
+            "發生",
+            "疑似"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "搜救",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "持續"
+              ]
+            },
+            {
+              "target": "意外",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "重大"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "新莊建案磚牆倒塌2人命危送醫1人仍失聯",
+            "新北市府勒令停工",
+            "疑似造成3人受困"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "新莊建案磚牆倒塌3人受困！警消搬土石搜救 已救出1人命危送醫",
+          "lead": "新北市新莊區新莊路184號一處新建案，今日下午14時許傳出磚牆倒塌意外，並傳出有3人因此受困，警消獲報趕抵現場，立即將相關土石移開，目前暫時還沒找到失聯的人員。\n消防通報指出，新莊路184號對面新建案，發生磚牆倒塌疑似3人受困，警消到場後，發現約3公尺高的土牆倒塌，目前正搶移上方土石及磚塊，避免阻礙救援。",
+          "url": "https://newtalk.tw/news/view/2026-11-30/1074588",
+          "published_at": "2026-11-30T16:38:05+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 22,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "倒塌",
+            "受困",
+            "搜救",
+            "救出",
+            "命危",
+            "送醫",
+            "傳出",
+            "獲報"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "受困",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "因此"
+              ]
+            },
+            {
+              "target": "移開",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "立即"
+              ]
+            },
+            {
+              "target": "找到",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "暫時"
+              ]
+            },
+            {
+              "target": "土石",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "發生磚牆倒塌疑似3人受困",
+            "新莊路184號對面新建案",
+            "立即將相關土石移開",
+            "目前暫時還沒找到失聯的人員",
+            "警消到場後，發現約3公尺高的土牆倒塌"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "警消",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "獲報",
+              "趕往",
+              "搜尋",
+              "下落"
+            ],
+            "新頭殼": [
+              "搜救",
+              "救出",
+              "命危",
+              "送醫"
+            ]
+          }
+        },
+        {
+          "target": "磚牆",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "新頭殼": [
+              "倒塌"
+            ],
+            "自由時報": [
+              "送醫",
+              "倒塌"
+            ]
+          }
+        },
+        {
+          "target": "另人",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "搜尋"
+            ],
+            "自由時報": [
+              "搜救"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "另人",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "搜尋"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "搜救"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "磚牆",
+          "agency_gap": 0.5,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "倒塌"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "送醫",
+                "倒塌"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "警消",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 4,
+              "subject_count": 4,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "獲報",
+                "趕往",
+                "搜尋",
+                "下落"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 7,
+              "subject_count": 7,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "搜救",
+                "救出",
+                "命危",
+                "送醫",
+                "獲報",
+                "趕抵",
+                "發現"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "人員",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "救出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "市長侯友宜",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 4,
+              "subject_count": 4,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "趕赴",
+                "了解"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "新北",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "勒令",
+                "發生"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "新北市府",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "勒令"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "目前已救出2人，均無生命徵象",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解，建案旁的牆面突然坍塌，3名工人遭活埋，警消獲報趕往現場拉起封鎖線搶救，據悉，目前已救出2人，均無生命徵象，緊急送醫搶救，傍晚均宣告不治，警消仍持續開挖搜尋另1人下落。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "新北市新莊區今天下午發生一起重大工安意外，位於新莊老街一處新建案因磚牆倒塌，疑似造成3人受困，目前救出2名人員，均無生命跡象，另1人持續搜救中，市長侯友宜已趕赴現場了解狀況，市...…",
+              "similarity": 0.9509
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "另1人持續搜救中",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解，建案旁的牆面突然坍塌，3名工人遭活埋，警消獲報趕往現場拉起封鎖線搶救，據悉，目前已救出2人，均無生命徵象，緊急送醫搶救，傍晚均宣告不治，警消仍持續開挖搜尋另1人下落。",
+              "similarity": 0.8673
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "新北市新莊區今天下午發生一起重大工安意外，位於新莊老街一處新建案因磚牆倒塌，疑似造成3人受困，目前救出2名人員，均無生命跡象，另1人持續搜救中，市長侯友宜已趕赴現場了解狀況，市...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "警消獲報趕抵現場",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解，建案旁的牆面突然坍塌，3名工人遭活埋，警消獲報趕往現場拉起封鎖線搶救，據悉，目前已救出2人，均無生命徵象，緊急送醫搶救，傍晚均宣告不治，警消仍持續開挖搜尋另1人下落。",
+              "similarity": 0.8648
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "新北市新莊區新莊路184號一處新建案，今日下午14時許傳出磚牆倒塌意外，並傳出有3人因此受困，警消獲報趕抵現場，立即將相關土石移開，目前暫時還沒找到失聯的人員。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "緊急送醫搶救",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解，建案旁的牆面突然坍塌，3名工人遭活埋，警消獲報趕往現場拉起封鎖線搶救，據悉，目前已救出2人，均無生命徵象，緊急送醫搶救，傍晚均宣告不治，警消仍持續開挖搜尋另1人下落。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "警消搬土石搜救 已救出1人命危送醫",
+              "similarity": 0.7754
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解，建案旁的牆面突然坍塌，3名工人遭活埋，警消獲報趕往現場拉起封鎖線搶救，據悉，目前已救出2人，均無生命徵象，緊急送醫搶救，傍晚均宣告不治，警消仍持續開挖搜尋另1人下落。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "新北市新莊區今天下午發生一起重大工安意外，位於新莊老街一處新建案因磚牆倒塌，疑似造成3人受困，目前救出2名人員，均無生命跡象，另1人持續搜救中，市長侯友宜已趕赴現場了解狀況，市...…",
+              "similarity": 0.7595
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "發生磚牆倒塌疑似3人受困",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "消防通報指出，新莊路184號對面新建案，發生磚牆倒塌疑似3人受困，警消到場後，發現約3公尺高的土牆倒塌，目前正搶移上方土石及磚塊，避免阻礙救援。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "新北市新莊區新莊路184號一處新建案，今日下午14時許傳出磚牆倒塌意外，並傳出有3人因此受困，警消獲報趕抵現場，立即將相關土石移開，目前暫時還沒找到失聯的人員。",
+              "similarity": 0.9132
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "新莊建案磚牆倒塌3人受困！",
+              "similarity": 0.9103
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "新莊建案工地牆面倒塌",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新莊建案工地牆面倒塌！",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解，建案旁的牆面突然坍塌，3名工人遭活埋，警消獲報趕往現場拉起封鎖線搶救，據悉，目前已救出2人，均無生命徵象，緊急送醫搶救，傍晚均宣告不治，警消仍持續開挖搜尋另1人下落。",
+              "similarity": 0.8405
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "新莊路184號對面新建案",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "新北市新莊區新莊路184號一處新建案，今日下午14時許傳出磚牆倒塌意外，並傳出有3人因此受困，警消獲報趕抵現場，立即將相關土石移開，目前暫時還沒找到失聯的人員。",
+              "similarity": 0.8079
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "消防通報指出，新莊路184號對面新建案，發生磚牆倒塌疑似3人受困，警消到場後，發現約3公尺高的土牆倒塌，目前正搶移上方土石及磚塊，避免阻礙救援。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "2死1活埋開挖搶救 家屬奔現場痛哭",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "2死1活埋開挖搶救 家屬奔現場痛哭",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "3名工人遭活埋",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解，建案旁的牆面突然坍塌，3名工人遭活埋，警消獲報趕往現場拉起封鎖線搶救，據悉，目前已救出2人，均無生命徵象，緊急送醫搶救，傍晚均宣告不治，警消仍持續開挖搜尋另1人下落。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "傍晚均宣告不治",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市新莊區一處集合住宅建案工地今天下午突發生意外，據了解，建案旁的牆面突然坍塌，3名工人遭活埋，警消獲報趕往現場拉起封鎖線搶救，據悉，目前已救出2人，均無生命徵象，緊急送醫搶救，傍晚均宣告不治，警消仍持續開挖搜尋另1人下落。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "新北市長侯友宜及剛以全國最高票連任議員的陳世軒以及傷者家屬趕赴現場",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市長侯友宜及剛以全國最高票連任議員的陳世軒以及傷者家屬趕赴現場，有工人的家屬得知噩耗趕到現場痛哭失聲，不斷喊著家人的名字，場面令人鼻酸。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "有工人的家屬得知噩耗趕到現場痛哭失聲",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "新北市長侯友宜及剛以全國最高票連任議員的陳世軒以及傷者家屬趕赴現場，有工人的家屬得知噩耗趕到現場痛哭失聲，不斷喊著家人的名字，場面令人鼻酸。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "新莊建案磚牆倒塌2人命危送醫1人仍失聯",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "新莊建案磚牆倒塌2人命危送醫1人仍失聯",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "新北市府勒令停工",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "新北市府勒令停工",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5714,
+            "mean_patient_ratio": 0.2857,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.1429,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.1429,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.2
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 5,
+        "single_outlet_claim_count": 10,
+        "entity_count": 7,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-11-30-彭婉如-李晏榕-婦女保障-086bb8",
+      "slug": "2026-11-30-彭婉如-李晏榕-婦女保障-086bb8",
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T18:14:48+08:00",
+      "headline": "婦女保障改任一性別保障 范雲：對彭婉如的承諾",
+      "neutral_summary": "婦女保障改任一性別保障 范雲：對彭婉如的承諾",
+      "key_entities": [
+        "彭婉如",
+        "李晏榕",
+        "婦女保障",
+        "民進黨",
+        "各政黨",
+        "國民黨",
+        "范雲"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "新頭殼",
+        "自由時報"
+      ],
+      "highlights": [
+        "針對「彭婉如」的用語，新頭殼使用「逝世、奔走」；自由時報使用「追憶」。",
+        "在識別出的 15 項事實陳述中，有 1 項獲多家媒體共同報導，14 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "婦女保障改任一性別保障 范雲：對彭婉如的承諾",
+          "lead": "（中央社記者陳俊華台北30日電）民進黨立委范雲今天說，今年九合一選舉是最後一次適用「1/4婦女保障」，去年已修法改為「1/3任一性別保障」，新制將在2030年地方選舉適用；她對這項改革很執著努力，因為這是對民進黨婦女發展部前主任彭婉如的承諾。",
+          "url": "https://tw.news.yahoo.com/%E5%A9%A6%E5%A5%B3%E4%BF%9D%E9%9A%9C%E6%94%B9%E4%BB%BB-%E6%80%A7%E5%88%A5%E4%BF%9D%E9%9A%9C-%E8%8C%83%E9%9B%B2-%E5%B0%8D%E5%BD%AD%E5%A9%89%E5%A6%82%E7%9A%84%E6%89%BF%E8%AB%BE-093921351.html",
+          "published_at": "2026-11-30T17:39:21+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 5,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "改任",
+            "說",
+            "適用",
+            "改為"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": [
+            "今年九合一選舉是最後一次適用「1/4婦女保障",
+            "去年已修法改為「1/3任一性別保障",
+            "她對這項改革很執著努力",
+            "因為這是對民進黨婦女發展部前主任彭婉如的承諾"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "彭婉如逝世30週年 民進黨籲各黨推動1/3性別保障改革",
+          "lead": "九合一地方選舉落幕，今（30）日適逢台灣女權日，也是民進黨首任婦女部主任彭婉如逝世30週年的日子。民進黨性平部主任李晏榕表示，本屆全國不分黨派的女性議員比例首度突破4成，女性縣市首長比例亦達45.5%，這些跨黨派的女性參政成果，正是30年前彭婉如推動「1/4婦女保障名額」及婦運前輩長年努力所奠定基礎的展現。李晏榕強調，雖然如此，但鄉鎮市長與鄉鎮市民代表女性當選比例仍未達3成，顯示女性參政的城鄉與層級差距尚待克服，民進黨特別呼籲各政黨啟動黨內性別保障名額改革，共同邁向1/3性別比例保障的新階段。\n李晏榕指出，1996年11月30日，彭婉如為爭取民進黨通過「婦女參政四分之一保障條款」奔走遊說，卻不幸於當晚遇害。翌日，民進黨全國黨員代表大會通過該條款，國民黨其後亦跟進黨內改革。1999年，在婦女團體及各界共同努力下，四分之一的婦女保障名額正式納入《地方制度法》。這場始於民進黨內的制度改革，逐步改變台灣的政治樣貌，也為不同世代、不同黨派的女性開拓了參政空間。",
+          "url": "https://newtalk.tw/news/view/2026-11-30/1074651",
+          "published_at": "2026-11-30T17:13:30+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 19,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "逝世",
+            "推動",
+            "落幕",
+            "適逢",
+            "表示",
+            "突破",
+            "強調",
+            "顯示"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "婦女部",
+              "target_type": "ORG",
+              "modifiers": [
+                "首任"
+              ]
+            },
+            {
+              "target": "呼籲",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "特別"
+              ]
+            },
+            {
+              "target": "邁向",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "共同"
+              ]
+            },
+            {
+              "target": "改革",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "其後"
+              ]
+            },
+            {
+              "target": "努力",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "共同"
+              ]
+            },
+            {
+              "target": "納入",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "正式"
+              ]
+            },
+            {
+              "target": "改變",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "逐步"
+              ]
+            },
+            {
+              "target": "成果",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "跨黨派"
+              ]
+            },
+            {
+              "target": "世代",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不同"
+              ]
+            },
+            {
+              "target": "黨派",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不同"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "國民黨其後亦跟進黨內改革",
+            "本屆全國不分黨派的女性議員比例首度突破4成",
+            "民進黨籲各黨推動1/3性別保障改革",
+            "今（30）日適逢台灣女權日",
+            "也是民進黨首任婦女部主任彭婉如逝世30週年的日子"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "追憶彭婉如！接棒「平權路」范雲：2030地方選舉邁入1/3單一性別保障",
+          "lead": "2026全國縣市議員女性當選席次總計371席，整體佔比達到40.37%（約四成），創下歷史新高。今日恰逢窮盡一生推動兩性平權、女性參政權的彭婉如逝世30週年紀念日，民進黨立委范...…",
+          "url": "https://news.ltn.com.tw/news/politics/breakingnews/5658505",
+          "published_at": "2026-11-30T16:45:53+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 5,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "追憶",
+            "接棒",
+            "總計",
+            "創下",
+            "推動"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "性別",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "單一"
+              ]
+            },
+            {
+              "target": "平權",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "兩性"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "追憶彭婉如",
+            "縣市議員女性當選席次總計371席",
+            "整體佔比達到40.37%（約四成）",
+            "今日恰逢窮盡一生推動兩性平權、女性參政權的彭婉如逝世30週年紀念日"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "彭婉如",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "新頭殼": [
+              "逝世",
+              "奔走"
+            ],
+            "自由時報": [
+              "追憶"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "彭婉如",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "逝世",
+                "奔走"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "追憶"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "各政黨",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呼籲"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "國民黨",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "改革"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "婦女保障",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "改任",
+                "適用"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "李晏榕",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示",
+                "強調",
+                "指出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "民進黨",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呼籲",
+                "通過"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "范雲",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "說"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "婦女保障改任一性別保障 范雲：對彭婉如的承諾",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "婦女保障改任一性別保障 范雲：對彭婉如的承諾",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "接棒「平權路」范雲：2030地方選舉邁入1/3單一性別保障",
+              "similarity": 0.7114
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "國民黨其後亦跟進黨內改革",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "翌日，民進黨全國黨員代表大會通過該條款，國民黨其後亦跟進黨內改革。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "這場始於民進黨內的制度改革，逐步改變台灣的政治樣貌，也為不同世代、不同黨派的女性開拓了參政空間。",
+              "similarity": 0.7893
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "本屆全國不分黨派的女性議員比例首度突破4成",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "民進黨性平部主任李晏榕表示，本屆全國不分黨派的女性議員比例首度突破4成，女性縣市首長比例亦達45.5%，這些跨黨派的女性參政成果，正是30年前彭婉如推動「1/4婦女保障名額」及婦運前輩長年努力所奠定基礎的展現。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "這場始於民進黨內的制度改革，逐步改變台灣的政治樣貌，也為不同世代、不同黨派的女性開拓了參政空間。",
+              "similarity": 0.7045
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "今年九合一選舉是最後一次適用「1/4婦女保障",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "民進黨立委范雲今天說，今年九合一選舉是最後一次適用「1/4婦女保障」，去年已修法改為「1/3任一性別保障」，新制將在2030年地方選舉適用；她對這項改革很執著努力，因為這是對民進黨婦女發展部前主任彭婉如的承諾。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "去年已修法改為「1/3任一性別保障",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "民進黨立委范雲今天說，今年九合一選舉是最後一次適用「1/4婦女保障」，去年已修法改為「1/3任一性別保障」，新制將在2030年地方選舉適用；她對這項改革很執著努力，因為這是對民進黨婦女發展部前主任彭婉如的承諾。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "她對這項改革很執著努力",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "民進黨立委范雲今天說，今年九合一選舉是最後一次適用「1/4婦女保障」，去年已修法改為「1/3任一性別保障」，新制將在2030年地方選舉適用；她對這項改革很執著努力，因為這是對民進黨婦女發展部前主任彭婉如的承諾。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "因為這是對民進黨婦女發展部前主任彭婉如的承諾",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "民進黨立委范雲今天說，今年九合一選舉是最後一次適用「1/4婦女保障」，去年已修法改為「1/3任一性別保障」，新制將在2030年地方選舉適用；她對這項改革很執著努力，因為這是對民進黨婦女發展部前主任彭婉如的承諾。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "民進黨籲各黨推動1/3性別保障改革",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "民進黨籲各黨推動1/3性別保障改革",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "今（30）日適逢台灣女權日",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "地方選舉落幕，今（30）日適逢台灣女權日，也是民進黨首任婦女部主任彭婉如逝世30週年的日子。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "也是民進黨首任婦女部主任彭婉如逝世30週年的日子",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "地方選舉落幕，今（30）日適逢台灣女權日，也是民進黨首任婦女部主任彭婉如逝世30週年的日子。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "女性縣市首長比例亦達45.5%",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "民進黨性平部主任李晏榕表示，本屆全國不分黨派的女性議員比例首度突破4成，女性縣市首長比例亦達45.5%，這些跨黨派的女性參政成果，正是30年前彭婉如推動「1/4婦女保障名額」及婦運前輩長年努力所奠定基礎的展現。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "這些跨黨派的女性參政成果",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "民進黨性平部主任李晏榕表示，本屆全國不分黨派的女性議員比例首度突破4成，女性縣市首長比例亦達45.5%，這些跨黨派的女性參政成果，正是30年前彭婉如推動「1/4婦女保障名額」及婦運前輩長年努力所奠定基礎的展現。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "女性縣市首長比例亦正是30年前彭婉如推動「1/4婦女保障名額」及婦運前輩長年努力所奠定基礎的展現",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "民進黨性平部主任李晏榕表示，本屆全國不分黨派的女性議員比例首度突破4成，女性縣市首長比例亦達45.5%，這些跨黨派的女性參政成果，正是30年前彭婉如推動「1/4婦女保障名額」及婦運前輩長年努力所奠定基礎的展現。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "雖然如此，但鄉鎮市長與鄉鎮市民代表女性當選比例仍未達3成",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "李晏榕強調，雖然如此，但鄉鎮市長與鄉鎮市民代表女性當選比例仍未達3成，顯示女性參政的城鄉與層級差距尚待克服，民進黨特別呼籲各政黨啟動黨內性別保障名額改革，共同邁向1/3性別比例保障的新階段。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "民進黨特別呼籲各政黨啟動黨內性別保障名額改革",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "李晏榕強調，雖然如此，但鄉鎮市長與鄉鎮市民代表女性當選比例仍未達3成，顯示女性參政的城鄉與層級差距尚待克服，民進黨特別呼籲各政黨啟動黨內性別保障名額改革，共同邁向1/3性別比例保障的新階段。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5714,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.3333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.2
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2143,
+            "mean_patient_ratio": 0.0714,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 14,
+        "entity_count": 7,
         "framing_cluster_count": 3
       }
     },
