@@ -136,8 +136,12 @@ _SOURCE_ALIASES: dict[str, str] = {
     "民視新聞網": "民視",
     "ftv": "民視",
     "公視新聞網": "公視",
+    "公視新聞": "公視",
     "pts": "公視",
     "公視新聞網 pnn": "公視",
+    "rti 中央廣播電臺": "中央廣播電台",
+    "中央廣播電臺": "中央廣播電台",
+    "中央廣播電台": "中央廣播電台",
     "風傳媒": "風傳媒",
     "storm": "風傳媒",
     "鏡週刊 mirror media": "鏡週刊",
@@ -152,11 +156,14 @@ _SOURCE_ALIASES: dict[str, str] = {
     "newtalk新聞": "新頭殼",
     "新頭殼newtalk": "新頭殼",
     "菱傳媒": "菱傳媒",
+    "太報 taisounds": "太報",
     "太報": "太報",
     "nownews今日新聞": "NOWnews",
     "nownews": "NOWnews",
     "yahoo奇摩新聞": "Yahoo奇摩新聞",
     "yahoo奇摩（即時新聞）": "Yahoo奇摩新聞",
+    "yahoo新聞": "Yahoo奇摩新聞",
+    "yahoo": "Yahoo奇摩新聞",
 }
 
 _PROPER_NOUN_LABELS: frozenset[str] = frozenset(
@@ -350,14 +357,21 @@ def _fetch_single_feed(
             continue
 
         raw_title = entry.get("title", "")
-        entry_source = ""
-        if hasattr(entry, "source") and isinstance(entry.source, dict):
-            entry_source = entry.source.get("title", "")
-        elif hasattr(entry, "source") and hasattr(entry.source, "title"):
-            entry_source = str(entry.source.title)
+        cfg_source = feed_cfg.get("default_source", "")
+        is_aggregator = cfg_source in {"Google News", "Yahoo奇摩新聞"}
 
-        default_src = entry_source or feed_cfg.get("default_source", "")
+        entry_source = ""
+        if is_aggregator:
+            if hasattr(entry, "source") and isinstance(entry.source, dict):
+                entry_source = entry.source.get("title", "")
+            elif hasattr(entry, "source") and hasattr(entry.source, "title"):
+                entry_source = str(entry.source.title)
+
+        default_src = entry_source or cfg_source
         title, source = clean_rss_title(raw_title, default_source=default_src)
+        # Reject photo-agency / photographer credits accidentally parsed as outlet names
+        if any(tok in source for tok in ("©", "AFP", "AP", "REUTERS", "POOL", "via ")):
+            source = cfg_source
         if not title or source in {"Google News", "未知媒體"}:
             continue
 
@@ -743,26 +757,63 @@ def prune_old_archives(
     return removed
 
 
+def _event_bigrams(text: str) -> set[str]:
+    cleaned = re.sub(r"[\s\W_]+", "", (text or "").lower())
+    if len(cleaned) < 2:
+        return {cleaned} if cleaned else set()
+    return {cleaned[i : i + 2] for i in range(len(cleaned) - 1)}
+
+
+def _is_same_day_duplicate(ev_a: dict[str, Any], ev_b: dict[str, Any]) -> bool:
+    """Return True if two same-day events describe the same news story across runs."""
+    if ev_a.get("slug") == ev_b.get("slug"):
+        return True
+
+    h_a = re.sub(r"[\s\W_]+", "", str(ev_a.get("headline", "")).lower())
+    h_b = re.sub(r"[\s\W_]+", "", str(ev_b.get("headline", "")).lower())
+    if h_a and h_a == h_b:
+        return True
+
+    # URL overlap between articles
+    urls_a = {normalize_url(a.get("url", "")) for a in ev_a.get("articles", []) if a.get("url")}
+    urls_b = {normalize_url(a.get("url", "")) for a in ev_b.get("articles", []) if a.get("url")}
+    if urls_a and urls_b and len(urls_a & urls_b) >= 1:
+        return True
+
+    # Character bigram Jaccard similarity on headline
+    bg_a = _event_bigrams(str(ev_a.get("headline", "")))
+    bg_b = _event_bigrams(str(ev_b.get("headline", "")))
+    if bg_a and bg_b:
+        jacc = len(bg_a & bg_b) / len(bg_a | bg_b)
+        if jacc >= 0.45:
+            return True
+        ents_a = set(ev_a.get("key_entities", []))
+        ents_b = set(ev_b.get("key_entities", []))
+        if len(ents_a & ents_b) >= 2 and jacc >= 0.25:
+            return True
+
+    return False
+
+
 def _merge_day_events(
     existing_events: list[dict[str, Any]],
     new_events: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Merge same-day runs (e.g. morning 08:00 + evening 20:00) without losing earlier events."""
-    by_slug: dict[str, dict[str, Any]] = {}
-    for ev in existing_events:
-        slug = ev.get("slug")
-        if slug:
-            by_slug[slug] = ev
-    for ev in new_events:
-        slug = ev.get("slug")
-        if slug:
-            by_slug[slug] = ev
-
-    merged = list(by_slug.values())
-    merged.sort(
+    """Merge same-day runs (e.g. morning 08:00 + evening 20:00) and collapse duplicates."""
+    # Process newer run first, then older events; keep the version with more outlets (tie-break newer)
+    combined = list(new_events) + list(existing_events)
+    combined.sort(
         key=lambda ev: (int(ev.get("source_count", 0)), str(ev.get("updated_at", ""))),
         reverse=True,
     )
+
+    merged: list[dict[str, Any]] = []
+    for ev in combined:
+        if not ev.get("slug"):
+            continue
+        if any(_is_same_day_duplicate(ev, kept) for kept in merged):
+            continue
+        merged.append(ev)
     return merged
 
 
