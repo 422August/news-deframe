@@ -40,6 +40,11 @@ export const GET: APIRoute = ({ site }) => {
       priority: '0.6',
     },
     {
+      loc: `${baseUrl}/author`,
+      changefreq: 'monthly',
+      priority: '0.6',
+    },
+    {
       loc: `${baseUrl}/tool`,
       changefreq: 'monthly',
       priority: '0.6',

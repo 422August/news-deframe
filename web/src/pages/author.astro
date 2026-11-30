@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+const pageTitle = '作者介紹與編輯室說明 | 新聞解構工具 · news-deframe';
+const pageDescription =
+  '認識新聞解構工具（news-deframe）作者 August0422——高中三年級學生，曾任軟體研究社社長與服裝儀容委員會學生代表，長期關注社會議題、法律與公共媒體識讀。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${siteUrl}/author`,
+  inLanguage: 'zh-Hant-TW',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'August0422',
+    description:
+      '就讀高中三年級，曾任軟體研究社社長、服裝儀容委員會學生代表，長期關注社會議題與法律。',
+    url: 'https://blog.august0422.com/',
+    sameAs: [
+      'https://github.com/422August',
+      'https://www.threads.net/@yschou.4040',
+      'https://blog.august0422.com/',
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/author"
+  ogType="website"
+  keywords={['August0422', 'news-deframe', '公民媒體', '新聞識讀', 'yschou.4040']}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label="麵包屑導覽">
+    <a href="/">頭版今日</a>
+    <span>/</span>
+    <span>作者介紹</span>
+  </nav>
+
+  <section class="masthead" style="padding-top: 10px;">
+    <div class="row-meta" style="margin-bottom: 4px;">
+      <span>EDITOR &amp; CREATOR</span>
+      <span>·</span>
+      <span>發起人與編整說明</span>
+    </div>
+    <h1>作者介紹</h1>
+    <p class="lead-quote">
+      把新聞還給結構與事實本身——不替讀者做價值審判，只把不同媒體如何陳述同一件事並列於陽光之下。
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="broadsheet-cols">
+      <div>
+        <div class="section-header">
+          <h2>關於作者</h2>
+          <span class="section-note">發起與維護</span>
+        </div>
+
+        <h3 style="font-family: var(--font-serif); font-size: 1.15rem; margin: 4px 0 4px;">
+          August0422
+        </h3>
+        <p class="small-muted" style="margin: 0 0 14px;">
+          高中三年級在學 · 前軟體研究社社長 · 前服裝儀容委員會學生代表
+        </p>
+
+        <p style="margin: 0 0 12px;">
+          目前就讀高中三年級，曾任校內軟體研究社社長及服裝儀容委員會學生代表，長期關注台灣社會議題、法律與制度討論。
+        </p>
+
+        <p style="margin: 0 0 12px;">
+          結合軟體開發實務與對公共事務的觀察，發起並維護「新聞解構工具（<code>news-deframe</code>）」，希望以中立、可檢驗的語言結構對照取代立場標籤，協助讀者在多方報導之間辨識事實覆蓋與用詞差異。
+        </p>
+
+        <div style="margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);">
+          <div class="small-muted" style="margin-bottom: 6px;">
+            <strong>公開連結與聯絡管道</strong>
+          </div>
+          <ul class="highlights-list" style="margin-bottom: 0;">
+            <li>
+              <strong>個人部落格：</strong>
+              <a href="https://blog.august0422.com/" target="_blank" rel="noopener noreferrer">
+                blog.august0422.com
+              </a>
+            </li>
+            <li>
+              <strong>GitHub：</strong>
+              <a href="https://github.com/422August" target="_blank" rel="noopener noreferrer">
+                github.com/422August
+              </a>
+              <span class="small-muted">（專案：<a href="https://github.com/422August/news-deframe" target="_blank" rel="noopener noreferrer">news-deframe</a>）</span>
+            </li>
+            <li>
+              <strong>Threads：</strong>
+              <a href="https://www.threads.net/@yschou.4040" target="_blank" rel="noopener noreferrer">
+                @yschou.4040
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="broadsheet-col-aside">
+        <div class="section-header">
+          <h2>公民編輯立場</h2>
+        </div>
+
+        <p class="small-muted" style="margin: 0 0 10px;">
+          <strong>1. 中立呈現，而非裁判立場</strong><br />
+          不為任何一家媒體貼上政治標籤或客觀分數，僅呈現句法動詞、修飾詞彙與事實覆蓋率的差異證據。
+        </p>
+
+        <p class="small-muted" style="margin: 0 0 10px;">
+          <strong>2. 演算法與資料全面開源</strong><br />
+          從新聞聚合、向量分群到中文依存句法解析腳本皆公開透明，歡迎公民檢視、修正與在本機自行驗證。
+        </p>
+
+        <p class="small-muted" style="margin: 0 0 10px;">
+          <strong>3. 尊重原創報導</strong><br />
+          僅收錄公開 RSS 摘要與標題進行結構對照，並於每筆事件附帶原文出處連結，鼓勵讀者回到原媒體閱讀完整報導。
+        </p>
+
+        <p class="small-muted" style="margin: 0;">
+          <a href="/methodology" class="btn-link">閱讀完整技術方法 →</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

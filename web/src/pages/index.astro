@@ -38,23 +38,32 @@ const jsonLd = {
   keywords={['台灣新聞', '新聞立場對照', '媒體框架', 'news-deframe', '語態分析']}
   jsonLd={jsonLd}
 >
-  <section class="masthead">
-    <h1>台灣熱門新聞事件對照</h1>
-    <p class="masthead-desc">
-      彙整台灣多家媒體對同一事件的報導，拆解敘事群組、關鍵動詞與事實覆蓋率，僅呈現客觀語言結構差異。
+  <section class="broadsheet-plate">
+    <div class="broadsheet-kicker">Taiwan Public Media Literacy Monitor · Civic Edition</div>
+    <h1 class="broadsheet-title">新聞解構專刊</h1>
+    <p class="broadsheet-sub">
+      彙整台灣多家媒體對同一公共事件的報導，並列拆解敘事分群、動詞選字與事實覆蓋率——不評分、不預設立場，把判斷權交回公民。
     </p>
-    <div class="meta-bar">
-      <span>日期 <strong>{snapshot.date || '—'}</strong></span>
-      <span>追蹤事件 <strong>{events.length}</strong> 則</span>
-      <span>涵蓋媒體 <strong>{uniqueSources.length}</strong> 家</span>
-      <span>更新於 <strong>{formatTaipeiTime(snapshot.generated_at)}</strong></span>
+    <div class="dateline-bar">
+      <div class="dateline-group">
+        <span>發行日 <strong>{snapshot.date || '—'}</strong></span>
+        <span>·</span>
+        <span>編整時間 <strong>{formatTaipeiTime(snapshot.generated_at)}</strong></span>
+      </div>
+      <div class="dateline-group">
+        <span>焦點事件 <strong>{events.length}</strong> 則</span>
+        <span>·</span>
+        <span>對照媒體 <strong>{uniqueSources.length}</strong> 家</span>
+        <span>·</span>
+        <span>免費開源公民專案</span>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="section-header">
-      <h2>最新事件列表（{snapshot.date}）</h2>
-      <span class="section-note">點擊事件直接閱讀完整對照；右側「展開」可先看摘要</span>
+      <h2>今日新聞對照目錄（{snapshot.date}）</h2>
+      <span class="section-note">點擊新聞標題直接閱讀完整版面；右側「展開」可預覽摘要</span>
     </div>
 
     {events.length > 0 && (
@@ -63,11 +72,11 @@ const jsonLd = {
           type="search"
           id="event-search"
           class="search-input"
-          placeholder="搜尋事件關鍵字、人物或媒體…"
+          placeholder="依關鍵字、人物、機構或媒體名稱檢索…"
           aria-label="搜尋事件"
         />
         <button type="button" class="btn-flat" id="filter-hot-btn">
-          5+ 媒體熱議
+          5+ 媒體聚焦
         </button>
         <button type="button" class="btn-flat" id="toggle-all-events">
           全部展開
@@ -155,7 +164,7 @@ const jsonLd = {
                     ))}
                   </div>
                   <a href={eventHref(ev.slug)} class="btn-link">
-                    查看完整對照表 →
+                    翻閱完整對照版 →
                   </a>
                 </div>
               </div>
@@ -168,7 +177,7 @@ const jsonLd = {
     {events.length > initialLimit && (
       <div class="show-more-wrap">
         <button type="button" class="btn-flat" id="show-all-events">
-          顯示全部 {events.length} 則事件（展開其餘 {events.length - initialLimit} 則）
+          檢視今日全部 {events.length} 則新聞（展開其餘 {events.length - initialLimit} 則）
         </button>
       </div>
     )}
@@ -177,20 +186,22 @@ const jsonLd = {
   <section class="section">
     <div class="flat-grid">
       <div class="flat-item" style="border-bottom: none; padding-bottom: 0;">
-        <h3>歷史每日封存</h3>
+        <h3>歷史每日報庫</h3>
         <p class="small-muted" style="margin: 0 0 6px;">
-          瀏覽過往新聞事件的靜態分析紀錄（共 {archiveDates.length} 日）。
+          查閱過往每日跨媒體立場對照存檔（累計 {archiveDates.length} 日，保留一年）。
         </p>
-        <a href="/archive" class="btn-link">前往歷史封存 →</a>
+        <a href="/archive" class="btn-link">前往歷史報庫 →</a>
       </div>
       <div class="flat-item" style="border-bottom: none; padding-bottom: 0;">
-        <h3>分析方法與本機工具</h3>
+        <h3>公民精神與解構方法</h3>
         <p class="small-muted" style="margin: 0 0 6px;">
-          了解 NLP 分群與語意對比流程，或在本機使用 <code>--ui</code> 上傳分析。
+          了解開源 NLP 分析流程、專案作者背景與本機離線上傳工具。
         </p>
-        <a href="/methodology" class="btn-link">分析方法 →</a>
+        <a href="/author" class="btn-link">作者介紹 →</a>
         <span class="small-muted" style="margin: 0 8px;">·</span>
-        <a href="/tool" class="btn-link">上傳工具 →</a>
+        <a href="/methodology" class="btn-link">解構方法 →</a>
+        <span class="small-muted" style="margin: 0 8px;">·</span>
+        <a href="/tool" class="btn-link">本機工具 →</a>
       </div>
     </div>
   </section>

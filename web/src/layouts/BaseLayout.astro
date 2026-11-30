@@ -28,6 +28,14 @@ const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com'
 const canonicalUrl = new URL(canonicalPath, `${siteUrl}/`).toString();
 const ogImageUrl = `${siteUrl}/og-cover.png`;
 const siteName = '新聞解構工具 · news-deframe';
+
+const navItems = [
+  { href: '/', label: '今日專刊', match: '/' },
+  { href: '/archive', label: '歷史報庫', match: '/archive' },
+  { href: '/methodology', label: '解構方法', match: '/methodology' },
+  { href: '/author', label: '作者介紹', match: '/author' },
+  { href: '/tool', label: '本機工具', match: '/tool' },
+];
 ---
 
 <!doctype html>
@@ -44,6 +52,12 @@ const siteName = '新聞解構工具 · news-deframe';
         } catch {}
       })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="新聞解構工具 · news-deframe RSS" href="/rss.xml" />
     <title>{title}</title>
@@ -80,14 +94,21 @@ const siteName = '新聞解構工具 · news-deframe';
       <div class="container header-inner">
         <a href="/" class="brand">
           <span>新聞解構工具</span>
-          <span class="brand-sub">news-deframe</span>
+          <span class="brand-sub">Civic Media Edition</span>
         </a>
         <div class="nav-right">
           <nav class="nav-links" aria-label="主導覽">
-            <a href="/">今日事件</a>
-            <a href="/archive">封存</a>
-            <a href="/methodology">方法</a>
-            <a href="/tool">上傳工具</a>
+            {navItems.map((item) => {
+              const isCurrent =
+                item.match === '/'
+                  ? canonicalPath === '/'
+                  : canonicalPath.startsWith(item.match);
+              return (
+                <a href={item.href} aria-current={isCurrent ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              );
+            })}
             <a href="/rss.xml">RSS</a>
             <a
               href="https://github.com/422August/news-deframe"
@@ -111,10 +132,10 @@ const siteName = '新聞解構工具 · news-deframe';
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <strong>新聞解構工具（news-deframe）</strong> — 每日自動拆解台灣多家媒體對同一事件的用詞差異與事實覆蓋，不評分、不帶風向。
+          <strong>新聞解構工具（news-deframe）</strong> — 公共媒體素養計畫：每日拆解台灣多家媒體對同一事件的用詞結構與事實覆蓋，不打分數、不代讀者下結論。
         </div>
         <div style="white-space: nowrap;">
-          <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a>
+          <a href="/author">作者介紹</a> · <a href="/methodology">解構方法</a> · <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a>
         </div>
       </div>
     </footer>
