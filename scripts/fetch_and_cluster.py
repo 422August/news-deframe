@@ -75,11 +75,13 @@ TAIWAN_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "中央社 生活", "url": "https://feeds.feedburner.com/rsscna/lifehealth", "default_source": "中央社"},
     {"name": "中央社 國際", "url": "https://feeds.feedburner.com/rsscna/intworld", "default_source": "中央社"},
     # 自由時報 LTN
+    {"name": "自由時報 即時", "url": "https://news.ltn.com.tw/rss/all.xml", "default_source": "自由時報"},
     {"name": "自由時報 政治", "url": "https://news.ltn.com.tw/rss/politics.xml", "default_source": "自由時報"},
     {"name": "自由時報 社會", "url": "https://news.ltn.com.tw/rss/society.xml", "default_source": "自由時報"},
     {"name": "自由時報 財經", "url": "https://news.ltn.com.tw/rss/business.xml", "default_source": "自由時報"},
     {"name": "自由時報 生活", "url": "https://news.ltn.com.tw/rss/life.xml", "default_source": "自由時報"},
     {"name": "自由時報 國際", "url": "https://news.ltn.com.tw/rss/world.xml", "default_source": "自由時報"},
+    {"name": "自由時報 地方", "url": "https://news.ltn.com.tw/rss/local.xml", "default_source": "自由時報"},
     # ETtoday 新聞雲
     {"name": "ETtoday 即時", "url": "https://feeds.feedburner.com/ettoday/realtime", "default_source": "ETtoday"},
     # 公視新聞網 PTS
@@ -99,6 +101,18 @@ TAIWAN_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "科技新報", "url": "https://technews.tw/feed/", "default_source": "科技新報"},
     # 報導者 The Reporter
     {"name": "報導者", "url": "https://www.twreporter.org/a/rss2.xml", "default_source": "報導者"},
+    # 天下雜誌 / 遠見雜誌 / 經理人 / iThome / 泛科學 / 苦勞網
+    {"name": "天下雜誌", "url": "https://www.cw.com.tw/RSS/cw_content.xml", "default_source": "天下雜誌"},
+    {"name": "遠見雜誌", "url": "https://www.gvm.com.tw/rss/", "default_source": "遠見雜誌"},
+    {"name": "經理人", "url": "https://www.managertoday.com.tw/rss", "default_source": "經理人"},
+    {"name": "iThome", "url": "https://www.ithome.com.tw/rss", "default_source": "iThome"},
+    {"name": "泛科學", "url": "https://pansci.asia/feed", "default_source": "泛科學"},
+    {"name": "苦勞網", "url": "https://www.coolloud.org.tw/rss.xml", "default_source": "苦勞網"},
+    # 國際繁中媒體（BBC / DW / RFI / VOA）
+    {"name": "BBC中文", "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml", "default_source": "BBC中文"},
+    {"name": "DW德國之聲", "url": "https://rss.dw.com/xml/rss-chi-all", "default_source": "德國之聲"},
+    {"name": "RFI法廣", "url": "https://www.rfi.fr/tw/rss", "default_source": "法廣RFI"},
+    {"name": "VOA美國之音", "url": "https://www.voacantonese.com/api/", "default_source": "美國之音"},
 ]
 
 _SOURCE_ALIASES: dict[str, str] = {
@@ -352,6 +366,35 @@ def _fetch_single_feed(
             continue
 
         summary_html = entry.get("summary") or entry.get("description") or ""
+        if feed_cfg.get("default_source") == "Google News" and "<li" in summary_html.lower():
+            # Unpack Google News <ol><li> multi-outlet links into clean plain-text items
+            from bs4 import BeautifulSoup
+
+            gn_soup = BeautifulSoup(summary_html, "html.parser")
+            unpacked_any = False
+            for li in gn_soup.find_all("li"):
+                a_tag = li.find("a")
+                if not a_tag:
+                    continue
+                li_title_raw = a_tag.get_text(" ", strip=True)
+                li_href = (a_tag.get("href") or "").strip()
+                font_tag = li.find("font")
+                li_src_raw = font_tag.get_text(" ", strip=True) if font_tag else ""
+                li_title, li_src = clean_rss_title(li_title_raw, default_source=li_src_raw)
+                if li_title and li_href and li_src not in {"Google News", "未知媒體"}:
+                    items.append(
+                        RawNewsItem(
+                            title=li_title,
+                            lead="",
+                            source=li_src,
+                            url=li_href,
+                            published_at=pub_dt,
+                        )
+                    )
+                    unpacked_any = True
+            if unpacked_any:
+                continue
+
         lead = extract_lead_paragraphs(summary_html, title=title, max_paragraphs=2)
 
         items.append(
@@ -405,7 +448,8 @@ def fetch_taiwan_news(
     feeds: Sequence[dict[str, str]] | None = None,
     *,
     hours: int = 24,
-    max_articles: int = 450,
+    max_articles: int = 800,
+    max_per_source: int = 60,
     fetch_pages: bool = True,
     now: datetime | None = None,
 ) -> list[RawNewsItem]:
@@ -431,9 +475,10 @@ def fetch_taiwan_news(
             time.sleep(0.5)
         raw_items.extend(_fetch_single_feed(cfg, now=ref_now, hours=hours))
 
-    # Deduplicate by normalized URL and (source, normalized title)
+    # Deduplicate by normalized URL and (source, normalized title), then balance across sources
     seen_urls: set[str] = set()
     seen_titles: set[tuple[str, str]] = set()
+    source_counts: Counter[str] = Counter()
     deduped: list[RawNewsItem] = []
 
     raw_items.sort(key=lambda x: x.published_at, reverse=True)
@@ -442,8 +487,11 @@ def fetch_taiwan_news(
         norm_t = re.sub(r"\s+", "", item.title)
         if norm_u in seen_urls or (item.source, norm_t) in seen_titles:
             continue
+        if source_counts[item.source] >= max_per_source:
+            continue
         seen_urls.add(norm_u)
         seen_titles.add((item.source, norm_t))
+        source_counts[item.source] += 1
         deduped.append(item)
 
     capped = deduped[:max_articles]
@@ -1036,7 +1084,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="Cosine distance threshold for AgglomerativeClustering.",
     )
     parser.add_argument("--entity-weight", type=float, default=0.25, help="Proper noun overlap weight [0, 1].")
-    parser.add_argument("--max-articles", type=int, default=450, help="Max articles to embed/cluster.")
+    parser.add_argument("--max-articles", type=int, default=800, help="Max articles to embed/cluster.")
     parser.add_argument("--max-events", type=int, default=30, help="Max events to output.")
     parser.add_argument("--no-fetch-pages", action="store_true", help="Skip fetching article HTML pages.")
     parser.add_argument("--output", type=Path, default=_REPO_ROOT / "data" / "events.json")
