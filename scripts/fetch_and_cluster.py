@@ -608,6 +608,29 @@ def _scan_available_dates(archive_dir: Path, current_date: str) -> list[str]:
     return sorted(dates, reverse=True)
 
 
+def _merge_day_events(
+    existing_events: list[dict[str, Any]],
+    new_events: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Merge same-day runs (e.g. morning 08:00 + evening 20:00) without losing earlier events."""
+    by_slug: dict[str, dict[str, Any]] = {}
+    for ev in existing_events:
+        slug = ev.get("slug")
+        if slug:
+            by_slug[slug] = ev
+    for ev in new_events:
+        slug = ev.get("slug")
+        if slug:
+            by_slug[slug] = ev
+
+    merged = list(by_slug.values())
+    merged.sort(
+        key=lambda ev: (int(ev.get("source_count", 0)), str(ev.get("updated_at", ""))),
+        reverse=True,
+    )
+    return merged
+
+
 def write_events_output(
     events: list[dict[str, Any]],
     *,
@@ -615,8 +638,9 @@ def write_events_output(
     archive_dir: Path,
     date_str: str | None = None,
     allow_empty: bool = False,
+    merge_existing: bool = True,
 ) -> Path | None:
-    """Write ``events.json`` and ``archive/YYYY-MM-DD.json``."""
+    """Write ``events.json`` and ``archive/YYYY-MM-DD.json`` (merging same-day runs)."""
     taipei_now = datetime.now(_TAIPEI_TZ)
     resolved_date = date_str or taipei_now.strftime("%Y-%m-%d")
 
@@ -634,21 +658,37 @@ def write_events_output(
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     archive_dir.mkdir(parents=True, exist_ok=True)
+    archive_path = archive_dir / f"{resolved_date}.json"
+
+    final_events = list(events)
+    if merge_existing and archive_path.exists():
+        try:
+            prev_payload = json.loads(archive_path.read_text(encoding="utf-8"))
+            prev_events = prev_payload.get("events", [])
+            if isinstance(prev_events, list) and prev_events:
+                final_events = _merge_day_events(prev_events, final_events)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Could not merge existing %s: %s", archive_path, exc)
 
     available_dates = _scan_available_dates(archive_dir, resolved_date)
     payload = {
         "date": resolved_date,
         "generated_at": taipei_now.isoformat(timespec="seconds"),
-        "event_count": len(events),
+        "event_count": len(final_events),
         "available_dates": available_dates,
-        "events": events,
+        "events": final_events,
     }
 
     serialized = json.dumps(payload, ensure_ascii=False, indent=2)
     output_path.write_text(serialized, encoding="utf-8")
-    archive_path = archive_dir / f"{resolved_date}.json"
     archive_path.write_text(serialized, encoding="utf-8")
-    logger.info("Wrote %d event(s) to %s and %s.", len(events), output_path, archive_path)
+    logger.info(
+        "Wrote %d event(s) (%d new) to %s and %s.",
+        len(final_events),
+        len(events),
+        output_path,
+        archive_path,
+    )
     return archive_path
 
 
@@ -950,6 +990,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--archive-dir", type=Path, default=_REPO_ROOT / "data" / "archive")
     parser.add_argument("--date", type=str, default=None, help="Override YYYY-MM-DD output date.")
     parser.add_argument("--allow-empty", action="store_true", help="Allow overwriting with empty events list.")
+    parser.add_argument("--replace-day", action="store_true", help="Overwrite same-day archive instead of merging morning/evening runs.")
     parser.add_argument("--seed-sample", action="store_true", help="Generate deterministic sample events offline.")
     args = parser.parse_args(argv)
 
@@ -963,6 +1004,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             archive_dir=args.archive_dir,
             date_str=taipei_date,
             allow_empty=True,
+            merge_existing=not args.replace_day,
         )
         return 0
 
@@ -979,6 +1021,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             archive_dir=args.archive_dir,
             date_str=taipei_date,
             allow_empty=args.allow_empty,
+            merge_existing=not args.replace_day,
         )
         return 0
 
@@ -1021,6 +1064,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         archive_dir=args.archive_dir,
         date_str=taipei_date,
         allow_empty=args.allow_empty,
+        merge_existing=not args.replace_day,
     )
     return 0
 

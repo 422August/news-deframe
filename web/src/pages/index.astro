@@ -90,7 +90,7 @@ const jsonLd = {
               ) : (
                 <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
               )}
-              <span class="pill">{ev.date}</span>
+              <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
               {ev.sources.map((src) => (
                 <span class="pill">{src}</span>
               ))}

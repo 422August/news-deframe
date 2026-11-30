@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   eventHref,
+  formatTaipeiTime,
   getAllArchiveDates,
   getSnapshotByDate,
 } from '../../lib/events';
@@ -49,7 +50,12 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
         {events.map((ev) => (
           <article class="event-card">
             <div class="event-meta">
-              <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
+              {ev.source_count >= 5 ? (
+                <span class="pill pill-emerald">🔥 焦點熱議 · {ev.source_count} 家媒體對照</span>
+              ) : (
+                <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
+              )}
+              <span class="pill">{formatTaipeiTime(ev.updated_at || ev.date)}</span>
               {ev.sources.map((src) => (
                 <span class="pill">{src}</span>
               ))}
