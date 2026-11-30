@@ -18,11 +18,11 @@ on:
       distance_threshold:
         description: "AgglomerativeClustering cosine distance threshold"
         required: false
-        default: "0.30"
+        default: "0.34"
       max_events:
         description: "Maximum hot events to output"
         required: false
-        default: "15"
+        default: "30"
 
 permissions:
   contents: write
@@ -82,8 +82,8 @@ jobs:
         run: |
           HOURS="${{ github.event.inputs.hours || '24' }}"
           MIN_SOURCES="${{ github.event.inputs.min_sources || '3' }}"
-          THRESHOLD="${{ github.event.inputs.distance_threshold || '0.30' }}"
-          MAX_EVENTS="${{ github.event.inputs.max_events || '15' }}"
+          THRESHOLD="${{ github.event.inputs.distance_threshold || '0.34' }}"
+          MAX_EVENTS="${{ github.event.inputs.max_events || '30' }}"
 
           .venv/bin/python scripts/fetch_and_cluster.py \
             --hours "$HOURS" \

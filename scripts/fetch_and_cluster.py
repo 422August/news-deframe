@@ -79,17 +79,26 @@ TAIWAN_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "自由時報 社會", "url": "https://news.ltn.com.tw/rss/society.xml", "default_source": "自由時報"},
     {"name": "自由時報 財經", "url": "https://news.ltn.com.tw/rss/business.xml", "default_source": "自由時報"},
     {"name": "自由時報 生活", "url": "https://news.ltn.com.tw/rss/life.xml", "default_source": "自由時報"},
-    # 聯合新聞網 UDN (keep in case of recovery, plus Yahoo / Newtalk / TNL)
+    {"name": "自由時報 國際", "url": "https://news.ltn.com.tw/rss/world.xml", "default_source": "自由時報"},
     # ETtoday 新聞雲
     {"name": "ETtoday 即時", "url": "https://feeds.feedburner.com/ettoday/realtime", "default_source": "ETtoday"},
     # 公視新聞網 PTS
     {"name": "公視新聞網", "url": "https://news.pts.org.tw/xml/newsfeed.xml", "default_source": "公視"},
-    # Yahoo 奇摩新聞（含多家合作媒體來源）
+    # 中央廣播電台 RTI
+    {"name": "中央廣播電台", "url": "https://www.rti.org.tw/rss", "default_source": "中央廣播電台"},
+    # Yahoo 奇摩新聞（綜合 + 政治 + 財經 + 社會）
     {"name": "Yahoo奇摩新聞", "url": "https://tw.news.yahoo.com/rss", "default_source": "Yahoo奇摩新聞"},
+    {"name": "Yahoo奇摩新聞 政治", "url": "https://tw.news.yahoo.com/rss/politics", "default_source": "Yahoo奇摩新聞"},
+    {"name": "Yahoo奇摩新聞 財經", "url": "https://tw.news.yahoo.com/rss/finance", "default_source": "Yahoo奇摩新聞"},
+    {"name": "Yahoo奇摩新聞 社會", "url": "https://tw.news.yahoo.com/rss/society", "default_source": "Yahoo奇摩新聞"},
     # 新頭殼 Newtalk
     {"name": "新頭殼", "url": "https://newtalk.tw/rss/all", "default_source": "新頭殼"},
     # 關鍵評論網 The News Lens
     {"name": "關鍵評論網", "url": "https://feeds.feedburner.com/TheNewsLens", "default_source": "關鍵評論網"},
+    # 科技新報 TechNews
+    {"name": "科技新報", "url": "https://technews.tw/feed/", "default_source": "科技新報"},
+    # 報導者 The Reporter
+    {"name": "報導者", "url": "https://www.twreporter.org/a/rss2.xml", "default_source": "報導者"},
 ]
 
 _SOURCE_ALIASES: dict[str, str] = {
@@ -196,6 +205,9 @@ def clean_rss_title(raw_title: str, default_source: str = "") -> tuple[str, str]
             title = head_candidate
             if not source or source.lower() in {"google news", "yahoo奇摩新聞"}:
                 source = src_candidate
+
+    # Strip leading bracketed category tags such as "[國際] "
+    title = re.sub(r"^\[[^\]]{1,8}\]\s*", "", title)
 
     # Strip trailing section/category markers such as "- 政治" or "| 財經焦點"
     title = _CATEGORY_SUFFIX_PATTERN.sub("", title).strip()
@@ -393,22 +405,31 @@ def fetch_taiwan_news(
     feeds: Sequence[dict[str, str]] | None = None,
     *,
     hours: int = 24,
-    max_articles: int = 240,
+    max_articles: int = 450,
     fetch_pages: bool = True,
     now: datetime | None = None,
 ) -> list[RawNewsItem]:
     """Fetch, filter (past *hours*), deduplicate, and enrich Taiwan news items."""
     ref_now = now or datetime.now(timezone.utc)
     feed_list = list(feeds or TAIWAN_RSS_FEEDS)
+    google_feeds = [f for f in feed_list if "news.google.com" in f["url"]]
+    other_feeds = [f for f in feed_list if "news.google.com" not in f["url"]]
     raw_items: list[RawNewsItem] = []
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         futures = [
             pool.submit(_fetch_single_feed, cfg, now=ref_now, hours=hours)
-            for cfg in feed_list
+            for cfg in other_feeds
         ]
         for fut in concurrent.futures.as_completed(futures):
             raw_items.extend(fut.result())
+
+    # Fetch Google News feeds sequentially with brief spacing to avoid 429 rate limits
+    import time
+    for idx, cfg in enumerate(google_feeds):
+        if idx > 0:
+            time.sleep(0.5)
+        raw_items.extend(_fetch_single_feed(cfg, now=ref_now, hours=hours))
 
     # Deduplicate by normalized URL and (source, normalized title)
     seen_urls: set[str] = set()
@@ -528,10 +549,10 @@ def _build_combined_feature_matrix(
 def cluster_news_events(
     items: list[RawNewsItem],
     *,
-    distance_threshold: float = 0.30,
+    distance_threshold: float = 0.34,
     min_sources: int = 3,
     entity_weight: float = 0.25,
-    max_events: int = 15,
+    max_events: int = 30,
     embed_fn: Callable[[list[str]], np.ndarray] | None = None,
     entity_extractor: Callable[[list[RawNewsItem]], None] | None = None,
 ) -> list[list[RawNewsItem]]:
@@ -1011,12 +1032,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--distance-threshold",
         type=float,
-        default=0.30,
+        default=0.34,
         help="Cosine distance threshold for AgglomerativeClustering.",
     )
     parser.add_argument("--entity-weight", type=float, default=0.25, help="Proper noun overlap weight [0, 1].")
-    parser.add_argument("--max-articles", type=int, default=240, help="Max articles to embed/cluster.")
-    parser.add_argument("--max-events", type=int, default=15, help="Max events to output.")
+    parser.add_argument("--max-articles", type=int, default=450, help="Max articles to embed/cluster.")
+    parser.add_argument("--max-events", type=int, default=30, help="Max events to output.")
     parser.add_argument("--no-fetch-pages", action="store_true", help="Skip fetching article HTML pages.")
     parser.add_argument("--output", type=Path, default=_REPO_ROOT / "data" / "events.json")
     parser.add_argument("--archive-dir", type=Path, default=_REPO_ROOT / "data" / "archive")
