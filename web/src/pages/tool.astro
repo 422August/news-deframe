@@ -43,7 +43,7 @@ const jsonLd = {
         <h3>1. 啟動瀏覽器拖放上傳介面</h3>
         <pre class="code-block"><code>pip install news-deframe
 news-deframe --ui</code></pre>
-        <p class="small-muted" style="margin: 0;">
+        <p class="body-muted">
           執行後會開啟 <code>http://127.0.0.1:8080</code>，可拖放 2 篇或多篇 <code>.txt</code> 新聞檔、調整語意門檻並匯出 JSON。首次執行會自動下載語言模型。
         </p>
       </div>
@@ -55,7 +55,7 @@ news-deframe diff a.txt b.txt
 
 # 多篇同事件分析並輸出 JSON
 news-deframe analyze ./event_folder/ --format json -o report.json</code></pre>
-        <p class="small-muted" style="margin: 0;">
+        <p class="body-muted">
           自動偵測繁體中文、簡體中文與英文，無須額外指定語言參數。
         </p>
       </div>

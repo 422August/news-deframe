@@ -41,7 +41,7 @@ const jsonLd = {
     <div class="flat-grid">
       <div class="flat-item">
         <h3>1. 跨媒體事件分群</h3>
-        <p class="small-muted" style="margin: 0;">
+        <p class="body-muted">
           每半天抓取台灣主要媒體 RSS 與 Google News 台灣版，使用多語語意模型
           <code>paraphrase-multilingual-MiniLM-L12-v2</code> 結合 spaCy 專有名詞重疊度，
           以 <code>AgglomerativeClustering</code> 自動分群，只收錄至少 3 家不同媒體報導的事件。
@@ -50,7 +50,7 @@ const jsonLd = {
 
       <div class="flat-item">
         <h3>2. 關鍵動詞與敘事結構（SVO）</h3>
-        <p class="small-muted" style="margin: 0;">
+        <p class="body-muted">
           將繁體中文等長對齊至簡體進行 <code>zh_core_web_trf</code> 依存句法分析，再還原為原始繁體文字，
           擷取各家媒體對同一人物或機構所採用的關鍵動詞與敘事角度。
         </p>
@@ -58,7 +58,7 @@ const jsonLd = {
 
       <div class="flat-item">
         <h3>3. 修飾語與用詞選字對比</h3>
-        <p class="small-muted" style="margin: 0;">
+        <p class="body-muted">
           從句法依存關係中萃取形容詞與副詞修飾語（<code>amod</code>、<code>advmod</code>），
           並排除名詞複合碎片與時間詞，只呈現跨媒體真正存在用詞差異的項目。
         </p>
@@ -66,7 +66,7 @@ const jsonLd = {
 
       <div class="flat-item">
         <h3>4. 事實陳述覆蓋率</h3>
-        <p class="small-muted" style="margin: 0;">
+        <p class="body-muted">
           將各篇報導拆解為原子命題並進行等價驗證分群，區分「多數共同報導」、「過半媒體報導」、「少數媒體報導」與「單一媒體獨有」。
         </p>
       </div>
