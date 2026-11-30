@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "generated_at": "2026-11-30T16:38:14+08:00",
+  "generated_at": "2026-11-30T16:45:49+08:00",
   "event_count": 4,
   "available_dates": [
     "2026-11-30"
@@ -10,7 +10,7 @@
       "event_id": "2026-11-30-謝典霖-台中高分院-抗告-098000",
       "slug": "2026-11-30-謝典霖-台中高分院-抗告-098000",
       "date": "2026-11-30",
-      "updated_at": "2026-11-30T16:38:14+08:00",
+      "updated_at": "2026-11-30T16:45:48+08:00",
       "headline": "快訊》議長連任夢幾乎碎了！ 台中高分院駁回抗告 謝典霖確定延押2月",
       "neutral_summary": "台中高分院駁回抗告 謝典霖確定延押2月 確定延長羈押禁見2月",
       "key_entities": [
@@ -18,10 +18,10 @@
         "台中高分院",
         "抗告",
         "家屬",
+        "30日駁回謝典霖",
         "人涉嫌違反",
         "台中高分院今",
-        "彰化地院",
-        "彰化縣議員"
+        "彰化地院"
       ],
       "source_count": 4,
       "article_count": 4,
@@ -34,17 +34,17 @@
       "highlights": [
         "被動語態使用比例介於 新頭殼（0%）至 Yahoo奇摩新聞（14%）之間。",
         "在關鍵行動者「抗告」的主體性呈現上，Yahoo奇摩新聞 將其置於主動主詞的比例為 100%，中央社 則為 0%（差異 100%）。",
-        "針對「分院」的修飾用語，Yahoo奇摩新聞使用「高」；新頭殼使用「高」；中央社使用「台中、高」。",
+        "針對「謝典霖」的修飾用語，Yahoo奇摩新聞使用「連任、延押」；中央社使用「霖涉、賄選」；新頭殼使用「連任、延押」。",
         "在識別出的 15 項事實陳述中，有 9 項獲多家媒體共同報導，6 項僅見於單一媒體報導。"
       ],
       "articles": [
         {
           "article_id": "Yahoo奇摩新聞",
           "source": "Yahoo奇摩新聞",
-          "title": "快訊》議長連任夢幾乎碎了！ 台中高分院駁回抗告 謝典霖確定延押2月",
+          "title": "議長連任夢幾乎碎了！ 台中高分院駁回抗告 謝典霖確定延押2月",
           "lead": "[Newtalk新聞] 目前涉嫌餐會賄選而被羈押禁見至今的彰化縣議會議長謝典霖，雖然在本月28日順利連任「彰化縣議員」。不過，由於謝典霖不滿台灣彰化地方法院（彰化地院）延長羈押禁見2月之裁定，遂向台灣高等法院台中分院（下稱台中高分院）提出抗告。不過，台中高分院今（30）日駁回謝典霖抗告，確定延長羈押禁見2月，而他的議長連任夢幾乎可說是碾碎了。 由於彰化縣議會今年6月間於溪湖舉行的餐敘活動引發賄選爭議，先前台灣彰化地方檢察署（下稱彰化地檢）對彰化縣議會議長謝典霖等人展開搜索，經訊問後，認定謝典霖等人涉嫌違反《公職人員選舉罷免法》第99條第1項投票...",
           "url": "https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E8%AD%B0%E9%95%B7%E9%80%A3%E4%BB%BB%E5%A4%A2%E5%B9%BE%E4%B9%8E%E7%A2%8E%E4%BA%86-%E5%8F%B0%E4%B8%AD%E9%AB%98%E5%88%86%E9%99%A2%E9%A7%81%E5%9B%9E%E6%8A%97%E5%91%8A-%E8%AC%9D%E5%85%B8%E9%9C%96%E7%A2%BA%E5%AE%9A%E5%BB%B6%E6%8A%BC2%E6%9C%88-080353840.html",
-          "published_at": "2026-11-30T16:03:53+08:00",
+          "published_at": "2026-11-30T16:34:33+08:00",
           "passive_ratio": 0.1429,
           "passive_count": 2,
           "svo_count": 14,
@@ -69,17 +69,7 @@
               "target": "彰化縣議員",
               "target_type": "GPE",
               "modifiers": [
-                "雖然",
                 "順利"
-              ]
-            },
-            {
-              "target": "台灣高等法院台中分院",
-              "target_type": "ORG",
-              "modifiers": [
-                "不",
-                "過",
-                "遂"
               ]
             },
             {
@@ -100,46 +90,13 @@
               "target": "連任",
               "target_type": "VERB_ACTION",
               "modifiers": [
-                "雖然",
                 "順利"
-              ]
-            },
-            {
-              "target": "滿",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "不"
-              ]
-            },
-            {
-              "target": "提出",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "不",
-                "過",
-                "遂"
-              ]
-            },
-            {
-              "target": "抗告",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "不",
-                "過"
-              ]
-            },
-            {
-              "target": "延長",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "確定"
               ]
             },
             {
               "target": "碾碎",
               "target_type": "VERB_ACTION",
               "modifiers": [
-                "而",
                 "幾乎"
               ]
             },
@@ -148,13 +105,6 @@
               "target_type": "VERB_ACTION",
               "modifiers": [
                 "先前"
-              ]
-            },
-            {
-              "target": "連任",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "議長"
               ]
             }
           ],
@@ -188,24 +138,7 @@
               "target": "彰化縣議員",
               "target_type": "GPE",
               "modifiers": [
-                "雖然",
                 "順利"
-              ]
-            },
-            {
-              "target": "台灣高等法院台中分院",
-              "target_type": "ORG",
-              "modifiers": [
-                "不",
-                "過",
-                "遂"
-              ]
-            },
-            {
-              "target": "台灣彰化地方檢察署",
-              "target_type": "ORG",
-              "modifiers": [
-                "先前"
               ]
             },
             {
@@ -226,54 +159,14 @@
               "target": "連任",
               "target_type": "VERB_ACTION",
               "modifiers": [
-                "雖然",
                 "順利"
-              ]
-            },
-            {
-              "target": "滿",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "不"
-              ]
-            },
-            {
-              "target": "提出",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "不",
-                "過",
-                "遂"
-              ]
-            },
-            {
-              "target": "抗告",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "不",
-                "過"
               ]
             },
             {
               "target": "碾碎",
               "target_type": "VERB_ACTION",
               "modifiers": [
-                "而",
                 "幾乎"
-              ]
-            },
-            {
-              "target": "展開",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "先前"
-              ]
-            },
-            {
-              "target": "聲請",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "遂"
               ]
             }
           ],
@@ -302,53 +195,7 @@
             "聲請",
             "裁定"
           ],
-          "evaluative_modifiers": [
-            {
-              "target": "抗告",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "不得",
-                "再"
-              ]
-            },
-            {
-              "target": "分院",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "台中",
-                "高"
-              ]
-            },
-            {
-              "target": "會",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "彰化",
-                "縣議"
-              ]
-            },
-            {
-              "target": "議長",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "會"
-              ]
-            },
-            {
-              "target": "地院",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "彰化"
-              ]
-            },
-            {
-              "target": "嫌疑",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "犯罪"
-              ]
-            }
-          ],
+          "evaluative_modifiers": [],
           "unique_claims": [
             "彰檢聲請延押",
             "謝典霖提出抗告",
@@ -388,48 +235,6 @@
               "modifiers": [
                 "並裁"
               ]
-            },
-            {
-              "target": "滿",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "不"
-              ]
-            },
-            {
-              "target": "連霸",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "議長"
-              ]
-            },
-            {
-              "target": "分院",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "高"
-              ]
-            },
-            {
-              "target": "公款",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "A"
-              ]
-            },
-            {
-              "target": "17日",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "9月"
-              ]
-            },
-            {
-              "target": "12日",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "11月"
-              ]
             }
           ],
           "unique_claims": [
@@ -440,119 +245,68 @@
       ],
       "wording_differences": [
         {
-          "target": "分院",
-          "target_type": "EVENT_NOUN",
+          "target": "謝典霖",
+          "target_type": "ACTOR_VERB",
           "by_outlet": {
             "Yahoo奇摩新聞": [
-              "高"
-            ],
-            "新頭殼": [
-              "高"
+              "連任",
+              "延押",
+              "駁回"
             ],
             "中央社": [
-              "台中",
-              "高"
+              "霖涉",
+              "賄選",
+              "延押",
+              "提抗"
+            ],
+            "新頭殼": [
+              "連任",
+              "延押",
+              "展開",
+              "羈押"
             ],
             "自由時報": [
-              "高"
+              "延押"
+            ]
+          }
+        },
+        {
+          "target": "台中高分院",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "駁回",
+              "抗告"
+            ],
+            "中央社": [
+              "駁回",
+              "認為"
+            ],
+            "新頭殼": [
+              "駁回",
+              "抗告"
+            ],
+            "自由時報": [
+              "裁定"
             ]
           }
         },
         {
           "target": "抗告",
-          "target_type": "VERB_ACTION",
+          "target_type": "ACTOR_VERB",
           "by_outlet": {
             "Yahoo奇摩新聞": [
-              "不",
-              "過"
-            ],
-            "新頭殼": [
-              "不",
-              "過"
+              "提出"
             ],
             "中央社": [
-              "不得",
-              "再"
-            ]
-          }
-        },
-        {
-          "target": "地院",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "彰化"
+              "提出",
+              "駁回"
             ],
             "新頭殼": [
-              "彰化"
-            ],
-            "中央社": [
-              "彰化"
-            ]
-          }
-        },
-        {
-          "target": "滿",
-          "target_type": "VERB_ACTION",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "不"
-            ],
-            "新頭殼": [
-              "不"
+              "提出"
             ],
             "自由時報": [
-              "不"
-            ]
-          }
-        },
-        {
-          "target": "28日",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "本月"
-            ],
-            "新頭殼": [
-              "本月"
-            ]
-          }
-        },
-        {
-          "target": "6月",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "今年"
-            ],
-            "新頭殼": [
-              "今年"
-            ]
-          }
-        },
-        {
-          "target": "免法",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "舉罷"
-            ],
-            "新頭殼": [
-              "舉罷"
-            ]
-          }
-        },
-        {
-          "target": "典霖",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "會議",
-              "長謝"
-            ],
-            "新頭殼": [
-              "會議",
-              "長謝"
+              "提出"
             ]
           }
         }
@@ -627,22 +381,22 @@
         },
         {
           "entity_name": "謝典霖",
-          "agency_gap": 0.5,
+          "agency_gap": 0.4,
           "outlets": [
             {
               "article_id": "Yahoo奇摩新聞",
               "source": "Yahoo奇摩新聞",
-              "total_mentions": 3,
-              "subject_count": 2,
+              "total_mentions": 4,
+              "subject_count": 3,
               "object_count": 1,
               "passive_count": 0,
-              "agent_ratio": 0.6667,
-              "patient_ratio": 0.3333,
+              "agent_ratio": 0.75,
+              "patient_ratio": 0.25,
               "passive_ratio": 0.0,
               "modifiers": [],
               "associated_verbs": [
-                "延押",
                 "連任",
+                "延押",
                 "駁回"
               ]
             },
@@ -668,17 +422,17 @@
             {
               "article_id": "新頭殼",
               "source": "新頭殼",
-              "total_mentions": 4,
-              "subject_count": 2,
+              "total_mentions": 5,
+              "subject_count": 3,
               "object_count": 2,
               "passive_count": 0,
-              "agent_ratio": 0.5,
-              "patient_ratio": 0.5,
+              "agent_ratio": 0.6,
+              "patient_ratio": 0.4,
               "passive_ratio": 0.0,
               "modifiers": [],
               "associated_verbs": [
-                "延押",
                 "連任",
+                "延押",
                 "展開",
                 "羈押"
               ]
@@ -765,6 +519,42 @@
               "modifiers": [],
               "associated_verbs": [
                 "裁定"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "30日駁回謝典霖",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "抗告"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "抗告"
               ]
             }
           ]
@@ -892,7 +682,6 @@
               "patient_ratio": 1.0,
               "passive_ratio": 0.0,
               "modifiers": [
-                "雖然",
                 "順利"
               ],
               "associated_verbs": [
@@ -910,7 +699,6 @@
               "patient_ratio": 1.0,
               "passive_ratio": 0.0,
               "modifiers": [
-                "雖然",
                 "順利"
               ],
               "associated_verbs": [
@@ -987,29 +775,6 @@
               "modifiers": [],
               "associated_verbs": [
                 "乎碎"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "台灣彰化地方檢察署",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [
-                "先前"
-              ],
-              "associated_verbs": [
-                "展開"
               ]
             }
           ]
@@ -1466,8 +1231,8 @@
           ],
           "centroid_description": {
             "passive_ratio": 0.0,
-            "mean_agent_ratio": 0.5,
-            "mean_patient_ratio": 0.2333,
+            "mean_agent_ratio": 0.5375,
+            "mean_patient_ratio": 0.2125,
             "entity_count_norm": 1.0,
             "sentence_count_norm": 0.3333
           }
@@ -1485,8 +1250,8 @@
           ],
           "centroid_description": {
             "passive_ratio": 0.0454,
-            "mean_agent_ratio": 0.2555,
-            "mean_patient_ratio": 0.1111,
+            "mean_agent_ratio": 0.2396,
+            "mean_patient_ratio": 0.1041,
             "entity_count_norm": 1.0,
             "sentence_count_norm": 0.1333
           }
@@ -1502,8 +1267,8 @@
           ],
           "centroid_description": {
             "passive_ratio": 0.1429,
-            "mean_agent_ratio": 0.3778,
-            "mean_patient_ratio": 0.1556,
+            "mean_agent_ratio": 0.4219,
+            "mean_patient_ratio": 0.1406,
             "entity_count_norm": 1.0,
             "sentence_count_norm": 0.2333
           }
@@ -1515,2072 +1280,21 @@
         "min_passive_ratio": 0.0,
         "shared_claim_count": 9,
         "single_outlet_claim_count": 6,
-        "entity_count": 15,
+        "entity_count": 16,
         "framing_cluster_count": 3
       }
     },
     {
-      "event_id": "2026-11-30-郭哲榮-台股-摩爾投顧分析師郭哲榮-fadd91",
-      "slug": "2026-11-30-郭哲榮-台股-摩爾投顧分析師郭哲榮-fadd91",
+      "event_id": "2026-11-30-配息-群益台灣精選高息-本次除息的投資人-ef1e38",
+      "slug": "2026-11-30-配息-群益台灣精選高息-本次除息的投資人-ef1e38",
       "date": "2026-11-30",
-      "updated_at": "2026-11-30T16:38:14+08:00",
-      "headline": "台股強逾1,800點重返4萬1！郭哲榮點名三大利多 揭AI與資安雙引擎支撐後市",
-      "neutral_summary": "九合一地方選舉落幕，隨著市場不確定性消散，加上美股感恩節假期前後科技股回暖，台股今（30）日買盤全面回籠，加權指數開高走高，盤中最高觸及 41,208.27 點，一度大漲逾 1,900 點，終場大漲 1,811.47 點或 4.61%，收在 41,119.55 點，創台股史上第四大單日漲點，成交金額達 9,955.97 億元，逼近兆元大關。",
-      "key_entities": [
-        "郭哲榮",
-        "台股",
-        "摩爾投顧分析師郭哲榮",
-        "多頭歸隊",
-        "普漲格局",
-        "波段格局"
-      ],
-      "source_count": 3,
-      "article_count": 3,
-      "sources": [
-        "自由時報",
-        "Yahoo奇摩新聞",
-        "新頭殼"
-      ],
-      "highlights": [
-        "被動語態使用比例介於 自由時報（0%）至 新頭殼（6%）之間。",
-        "針對「大漲」的修飾用語，Yahoo奇摩新聞使用「今、強勢」；新頭殼使用「終場」。",
-        "在識別出的 15 項事實陳述中，有 0 項獲多家媒體共同報導，15 項僅見於單一媒體報導。"
-      ],
-      "articles": [
-        {
-          "article_id": "自由時報",
-          "source": "自由時報",
-          "title": "台股狂飆1811點創史上第4大！投信連5買「這檔」12.9萬張 47萬股東卻笑不出來",
-          "lead": "〔財經頻道／綜合報導〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5658501",
-          "published_at": "2026-11-30T16:25:05+08:00",
-          "passive_ratio": 0.0,
-          "passive_count": 0,
-          "svo_count": 6,
-          "voice_markers": [],
-          "framing_cluster_id": 3,
-          "framing_cluster_label": "Framing Cluster 3",
-          "key_verbs": [
-            "狂飆",
-            "買",
-            "發威",
-            "帶動",
-            "揚下",
-            "收復"
-          ],
-          "evaluative_modifiers": [
-            {
-              "target": "發威",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "積電"
-              ]
-            },
-            {
-              "target": "報導",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "綜合"
-              ]
-            },
-            {
-              "target": "櫃齊",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "上市"
-              ]
-            }
-          ],
-          "unique_claims": [
-            "台股狂飆1811點創史上第4大",
-            "投信連5買「這檔」12.9萬張 47萬股東卻笑不出來",
-            "〕台股週一（30日）在台積電發威大漲100元",
-            "帶動近1500家上市櫃齊揚下",
-            "終場指數大漲1811點"
-          ]
-        },
-        {
-          "article_id": "Yahoo奇摩新聞",
-          "source": "Yahoo奇摩新聞",
-          "title": "台股強逾1,800點重返4萬1！郭哲榮點名三大利多 揭AI與資安雙引擎支撐後市",
-          "lead": "台北股市今（30）日盤中強勢大漲逾1,700點，一舉重返41,000點大關。摩爾投顧分析師郭哲榮午間發布最新盤中觀察指出，台股上周末夜盤一度重挫1,881點下探33,000點，市場一度陷入恐慌，如今大盤展現強勁反彈走勢，印證先前預期「多頭歸隊」的波段格局，其個人持有2.3億元的元大台灣50（0050）部位單日帳面亦回血超過千萬元。\n針對今日台股大幅反彈的總經面關鍵，郭哲榮分析主要受惠於國際傳來三項重大利多。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%BC%B7%E9%80%BE1-800%E9%BB%9E%E9%87%8D%E8%BF%944%E8%90%AC1-%E9%83%AD%E5%93%B2%E6%A6%AE%E9%BB%9E%E5%90%8D%E4%B8%89%E5%A4%A7%E5%88%A9%E5%A4%9A-%E6%8F%ADai%E8%88%87%E8%B3%87%E5%AE%89%E9%9B%99%E5%BC%95%E6%93%8E%E6%94%AF%E6%92%90%E5%BE%8C%E5%B8%82-080647601.html",
-          "published_at": "2026-11-30T16:06:47+08:00",
-          "passive_ratio": 0.0,
-          "passive_count": 0,
-          "svo_count": 16,
-          "voice_markers": [],
-          "framing_cluster_id": 1,
-          "framing_cluster_label": "Framing Cluster 1",
-          "key_verbs": [
-            "強逾",
-            "重返",
-            "點名",
-            "揭A",
-            "發布",
-            "觀察",
-            "指出",
-            "重挫"
-          ],
-          "evaluative_modifiers": [
-            {
-              "target": "舉",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "一"
-              ]
-            },
-            {
-              "target": "重挫",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "一度"
-              ]
-            },
-            {
-              "target": "陷入",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "一度"
-              ]
-            },
-            {
-              "target": "展現",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "大盤"
-              ]
-            },
-            {
-              "target": "預期",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "先前"
-              ]
-            },
-            {
-              "target": "回血",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "亦"
-              ]
-            },
-            {
-              "target": "反彈",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "大幅"
-              ]
-            },
-            {
-              "target": "受惠",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "主要"
-              ]
-            },
-            {
-              "target": "利多",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "三大"
-              ]
-            },
-            {
-              "target": "引擎",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "安雙"
-              ]
-            },
-            {
-              "target": "支撐",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "I",
-                "引擎"
-              ]
-            },
-            {
-              "target": "大漲",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "今",
-                "強勢"
-              ]
-            }
-          ],
-          "unique_claims": [
-            "台股強逾1,800點重返4萬1！",
-            "郭哲榮點名三大利多 揭AI與資安雙引擎支撐後市",
-            "今（30）日盤中強勢大漲逾1",
-            "台股上周末夜盤一度重挫1",
-            "如今大盤展現強勁反彈走勢"
-          ]
-        },
-        {
-          "article_id": "新頭殼",
-          "source": "新頭殼",
-          "title": "台股選後強勢反攻！大漲1,811點、創史上第四大漲點 外資終結連10賣",
-          "lead": "九合一地方選舉落幕，隨著市場不確定性消散，加上美股感恩節假期前後科技股回暖，台股今（30）日買盤全面回籠，加權指數開高走高，盤中最高觸及 41,208.27 點，一度大漲逾 1,900 點，終場大漲 1,811.47 點或 4.61%，收在 41,119.55 點，創台股史上第四大單日漲點，成交金額達 9,955.97 億元，逼近兆元大關。\n中小型股表現更為強勁，櫃買指數（OTC）終場大漲 6.06%，收在 303.09 點，重新站回 300 點大關，成交金額達 1,729.68 億元，漲幅更勝集中市場。觀察上市個股表現，今日共有 804 檔上漲、238 檔下跌、68 檔持平，上漲家數約為下跌家數的 3.4 倍，呈現普漲格局。",
-          "url": "https://newtalk.tw/news/view/2026-11-30/1074624",
-          "published_at": "2026-11-30T15:21:50+08:00",
-          "passive_ratio": 0.0556,
-          "passive_count": 1,
-          "svo_count": 18,
-          "voice_markers": [
-            "為"
-          ],
-          "framing_cluster_id": 2,
-          "framing_cluster_label": "Framing Cluster 2",
-          "key_verbs": [
-            "反攻",
-            "結連",
-            "賣",
-            "落幕",
-            "消散",
-            "回暖",
-            "回籠",
-            "走高"
-          ],
-          "evaluative_modifiers": [
-            {
-              "target": "反攻",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "強勢"
-              ]
-            },
-            {
-              "target": "結連",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "外資",
-                "終"
-              ]
-            },
-            {
-              "target": "消散",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "隨著市"
-              ]
-            },
-            {
-              "target": "回暖",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "加上"
-              ]
-            },
-            {
-              "target": "回籠",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "全面"
-              ]
-            },
-            {
-              "target": "大漲",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "終場"
-              ]
-            },
-            {
-              "target": "強勁",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "更"
-              ]
-            },
-            {
-              "target": "站回",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "重新"
-              ]
-            },
-            {
-              "target": "勝",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "更"
-              ]
-            },
-            {
-              "target": "選後",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "台股"
-              ]
-            },
-            {
-              "target": "漲點",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "大"
-              ]
-            },
-            {
-              "target": "選舉",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "地方"
-              ]
-            }
-          ],
-          "unique_claims": [
-            "終場大漲 1",
-            "創台股史上第四大單日漲點",
-            "台股今（30）日買盤全面回籠",
-            "加權指數開高走高",
-            "811.47 點或 4.61%"
-          ]
-        }
-      ],
-      "wording_differences": [
-        {
-          "target": "大漲",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "今",
-              "強勢"
-            ],
-            "新頭殼": [
-              "終場"
-            ]
-          }
-        },
-        {
-          "target": "格局",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "波段"
-            ],
-            "新頭殼": [
-              "普漲"
-            ]
-          }
-        },
-        {
-          "target": "大關",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "點"
-            ],
-            "新頭殼": [
-              "點"
-            ]
-          }
-        },
-        {
-          "target": "個人",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "其"
-            ]
-          }
-        },
-        {
-          "target": "個股",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "新頭殼": [
-              "上市"
-            ]
-          }
-        },
-        {
-          "target": "假期",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "新頭殼": [
-              "美股",
-              "節"
-            ]
-          }
-        },
-        {
-          "target": "分析",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "投顧"
-            ]
-          }
-        },
-        {
-          "target": "利多",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "三大"
-            ]
-          }
-        }
-      ],
-      "actor_framing": [
-        {
-          "entity_name": "台股",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "強逾"
-              ]
-            },
-            {
-              "article_id": "自由時報",
-              "source": "自由時報",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "狂飆"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "多頭歸隊",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "歸隊"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "摩爾投顧分析師郭哲榮",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "total_mentions": 3,
-              "subject_count": 3,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "發布",
-                "觀察",
-                "指出"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "普漲格局",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "total_mentions": 1,
-              "subject_count": 0,
-              "object_count": 1,
-              "passive_count": 0,
-              "agent_ratio": 0.0,
-              "patient_ratio": 1.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "呈現"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "波段格局",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "total_mentions": 1,
-              "subject_count": 0,
-              "object_count": 1,
-              "passive_count": 0,
-              "agent_ratio": 0.0,
-              "patient_ratio": 1.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "印證"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "郭哲榮",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "total_mentions": 6,
-              "subject_count": 6,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "點名",
-                "揭A",
-                "分析"
-              ]
-            }
-          ]
-        }
-      ],
-      "claims": [
-        {
-          "cluster_id": "C01",
-          "representative": "終場大漲 1",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "新頭殼"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "地方選舉落幕，隨著市場不確定性消散，加上美股感恩節假期前後科技股回暖，台股今（30）日買盤全面回籠，加權指數開高走高，盤中最高觸及 41,208.27 點，一度大漲逾 1,900 點，終場大漲 1,811.47 點或 4.61%，收在 41,119.55 點，創台股史上第四大單日漲點，成交金額達 9,955.97 億元，逼近兆元大關",
-              "similarity": 1.0
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "大漲1,811點、創史上第四大漲點 外資終結連10賣",
-              "similarity": 0.929
-            }
-          ]
-        },
-        {
-          "cluster_id": "C02",
-          "representative": "創台股史上第四大單日漲點",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "新頭殼"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "大漲1,811點、創史上第四大漲點 外資終結連10賣",
-              "similarity": 0.6271
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "地方選舉落幕，隨著市場不確定性消散，加上美股感恩節假期前後科技股回暖，台股今（30）日買盤全面回籠，加權指數開高走高，盤中最高觸及 41,208.27 點，一度大漲逾 1,900 點，終場大漲 1,811.47 點或 4.61%，收在 41,119.55 點，創台股史上第四大單日漲點，成交金額達 9,955.97 億元，逼近兆元大關",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C03",
-          "representative": "台股狂飆1811點創史上第4大",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "自由時報"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "自由時報",
-              "source": "自由時報",
-              "text": "台股狂飆1811點創史上第4大！",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C04",
-          "representative": "投信連5買「這檔」12.9萬張 47萬股東卻笑不出來",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "自由時報"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "自由時報",
-              "source": "自由時報",
-              "text": "投信連5買「這檔」12.9萬張 47萬股東卻笑不出來",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C05",
-          "representative": "〕台股週一（30日）在台積電發威大漲100元",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "自由時報"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "自由時報",
-              "source": "自由時報",
-              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C06",
-          "representative": "帶動近1500家上市櫃齊揚下",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "自由時報"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "自由時報",
-              "source": "自由時報",
-              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C07",
-          "representative": "終場指數大漲1811點",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "自由時報"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "自由時報",
-              "source": "自由時報",
-              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C08",
-          "representative": "指數收復4萬1",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "自由時報"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "自由時報",
-              "source": "自由時報",
-              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C09",
-          "representative": "而投信則大買116.02億元",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "自由時報"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "自由時報",
-              "source": "自由時報",
-              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C10",
-          "representative": "台股強逾1,800點重返4萬1！",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "台股強逾1,800點重返4萬1！",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C11",
-          "representative": "郭哲榮點名三大利多 揭AI與資安雙引擎支撐後市",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "郭哲榮點名三大利多 揭AI與資安雙引擎支撐後市",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C12",
-          "representative": "今（30）日盤中強勢大漲逾1",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "今（30）日盤中強勢大漲逾1,700點，一舉重返41,000點大關。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C13",
-          "representative": "台股上周末夜盤一度重挫1",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "摩爾投顧分析師郭哲榮午間發布最新盤中觀察指出，台股上周末夜盤一度重挫1,881點下探33,000點，市場一度陷入恐慌，如今大盤展現強勁反彈走勢，印證先前預期「多頭歸隊」的波段格局，其個人持有2.3億元的元大台灣50（0050）部位單日帳面亦回血超過千萬元。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C14",
-          "representative": "如今大盤展現強勁反彈走勢",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "摩爾投顧分析師郭哲榮午間發布最新盤中觀察指出，台股上周末夜盤一度重挫1,881點下探33,000點，市場一度陷入恐慌，如今大盤展現強勁反彈走勢，印證先前預期「多頭歸隊」的波段格局，其個人持有2.3億元的元大台灣50（0050）部位單日帳面亦回血超過千萬元。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C15",
-          "representative": "其個人持有2.3億元的元大台灣50（0050）部位單日帳面亦回血超過千萬元",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "摩爾投顧分析師郭哲榮午間發布最新盤中觀察指出，台股上周末夜盤一度重挫1,881點下探33,000點，市場一度陷入恐慌，如今大盤展現強勁反彈走勢，印證先前預期「多頭歸隊」的波段格局，其個人持有2.3億元的元大台灣50（0050）部位單日帳面亦回血超過千萬元。",
-              "similarity": 1.0
-            }
-          ]
-        }
-      ],
-      "framing_clusters": [
-        {
-          "cluster_id": 1,
-          "label": "Framing Cluster 1",
-          "article_ids": [
-            "Yahoo奇摩新聞"
-          ],
-          "sources": [
-            "Yahoo奇摩新聞"
-          ],
-          "centroid_description": {
-            "passive_ratio": 0.0,
-            "mean_agent_ratio": 0.6667,
-            "mean_patient_ratio": 0.1667,
-            "entity_count_norm": 0.6,
-            "sentence_count_norm": 0.2333
-          }
-        },
-        {
-          "cluster_id": 2,
-          "label": "Framing Cluster 2",
-          "article_ids": [
-            "新頭殼"
-          ],
-          "sources": [
-            "新頭殼"
-          ],
-          "centroid_description": {
-            "passive_ratio": 0.0556,
-            "mean_agent_ratio": 0.0,
-            "mean_patient_ratio": 0.1667,
-            "entity_count_norm": 0.6,
-            "sentence_count_norm": 0.2333
-          }
-        },
-        {
-          "cluster_id": 3,
-          "label": "Framing Cluster 3",
-          "article_ids": [
-            "自由時報"
-          ],
-          "sources": [
-            "自由時報"
-          ],
-          "centroid_description": {
-            "passive_ratio": 0.0,
-            "mean_agent_ratio": 0.1667,
-            "mean_patient_ratio": 0.0,
-            "entity_count_norm": 0.6,
-            "sentence_count_norm": 0.1333
-          }
-        }
-      ],
-      "metrics": {
-        "avg_passive_ratio": 0.0185,
-        "max_passive_ratio": 0.0556,
-        "min_passive_ratio": 0.0,
-        "shared_claim_count": 0,
-        "single_outlet_claim_count": 15,
-        "entity_count": 6,
-        "framing_cluster_count": 3
-      }
-    },
-    {
-      "event_id": "2026-11-30-李靚蕾-台北地方法院-北院-382f58",
-      "slug": "2026-11-30-李靚蕾-台北地方法院-北院-382f58",
-      "date": "2026-11-30",
-      "updated_at": "2026-11-30T16:38:14+08:00",
-      "headline": "離婚官司未平！李靚蕾現身法院協商 王力宏疑「耍特權」走密道閃人",
-      "neutral_summary": "王力宏由法警帶領 今（30）日上午雙方在律師陪同下現身台北地方法院協商",
-      "key_entities": [
-        "李靚蕾",
-        "台北地方法院",
-        "北院",
-        "王力宏",
-        "台北地院",
-        "場記者",
-        "法院",
-        "美國紐約法院"
-      ],
-      "source_count": 3,
-      "article_count": 3,
-      "sources": [
-        "Yahoo奇摩新聞",
-        "中央社",
-        "新頭殼"
-      ],
-      "highlights": [
-        "被動語態使用比例介於 Yahoo奇摩新聞（0%）至 中央社（9%）之間。",
-        "針對「上午」的修飾用語，Yahoo奇摩新聞使用「日」；新頭殼使用「30」。",
-        "在識別出的 15 項事實陳述中，有 3 項獲多家媒體共同報導，12 項僅見於單一媒體報導。"
-      ],
-      "articles": [
-        {
-          "article_id": "Yahoo奇摩新聞",
-          "source": "Yahoo奇摩新聞",
-          "title": "王力宏也有法院VIP通道？竟獲法警護送「這1密道」 閃記者",
-          "lead": "社會中心／張祐嘉報導歌手王力宏與前妻李靚蕾離婚後官司仍未落幕，今（30）日上午雙方在律師陪同下現身台北地方法院協商，從上午9點左右談到約上午11點。沒想到協商結束後，李靚蕾離開法院時一度走錯方向，從樓梯下來後先往左側的門走，直到門前才發現未開放通行，隨後改往右側經安檢門離開。而王力宏則在法警及法院人員陪同下，搭電梯前往地下室，通過一般民眾無法進出的管制門，再從法務部大門離開，成功避開守候在法院正門外的媒體，特殊離場方式讓現場記者相當錯愕。",
-          "url": "https://tw.news.yahoo.com/%E7%8E%8B%E5%8A%9B%E5%AE%8F%E4%B9%9F%E6%9C%89%E6%B3%95%E9%99%A2vip%E9%80%9A%E9%81%93-%E7%AB%9F%E7%8D%B2%E6%B3%95%E8%AD%A6%E8%AD%B7%E9%80%81-%E9%80%991%E5%AF%86%E9%81%93-%E9%96%83%E8%A8%98%E8%80%85-072018082.html",
-          "published_at": "2026-11-30T16:15:55+08:00",
-          "passive_ratio": 0.0,
-          "passive_count": 0,
-          "svo_count": 13,
-          "voice_markers": [],
-          "framing_cluster_id": 3,
-          "framing_cluster_label": "Framing Cluster 3",
-          "key_verbs": [
-            "VIP",
-            "送",
-            "報導",
-            "落幕",
-            "現身",
-            "協商",
-            "走錯",
-            "改往"
-          ],
-          "evaluative_modifiers": [
-            {
-              "target": "有",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "也"
-              ]
-            },
-            {
-              "target": "獲法",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "竟"
-              ]
-            },
-            {
-              "target": "落幕",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "仍",
-                "未"
-              ]
-            },
-            {
-              "target": "想到",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "沒"
-              ]
-            },
-            {
-              "target": "走錯",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "一度"
-              ]
-            },
-            {
-              "target": "下來",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "從樓梯"
-              ]
-            },
-            {
-              "target": "發現",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "才"
-              ]
-            },
-            {
-              "target": "開",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "未"
-              ]
-            },
-            {
-              "target": "改往",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "隨後"
-              ]
-            },
-            {
-              "target": "搭",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "而"
-              ]
-            },
-            {
-              "target": "進出",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "無法"
-              ]
-            },
-            {
-              "target": "離開",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "再"
-              ]
-            }
-          ],
-          "unique_claims": [
-            "王力宏也有法院VIP通道",
-            "竟獲法警護送「這1密道」 閃記者",
-            "從上午9點左右談到約上午11點",
-            "從樓梯下來後先往左側的門走，直到門前才發現未開放通行",
-            "隨後改往右側經安檢門離開"
-          ]
-        },
-        {
-          "article_id": "中央社",
-          "source": "中央社",
-          "title": "王力宏赴北院協商走密道遭疑耍特權 北院道歉認處置不當",
-          "lead": "（中央社記者李念庭台北30日電）歌手王力宏與前妻李靚蕾今天赴台北地院協商，王力宏由法警帶領，自地下通道離開，躲避媒體拍攝，遭質疑「耍特權」。北院表示，處置確有不當，將深自檢討。",
-          "url": "https://www.cna.com.tw/news/asoc/202611300145.aspx",
-          "published_at": "2026-11-30T15:25:24+08:00",
-          "passive_ratio": 0.0909,
-          "passive_count": 1,
-          "svo_count": 11,
-          "voice_markers": [
-            "遭"
-          ],
-          "framing_cluster_id": 1,
-          "framing_cluster_label": "Framing Cluster 1",
-          "key_verbs": [
-            "協商",
-            "道歉",
-            "帶領",
-            "離開",
-            "躲避",
-            "質疑",
-            "耍特權",
-            "表示"
-          ],
-          "evaluative_modifiers": [
-            {
-              "target": "當",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "不"
-              ]
-            },
-            {
-              "target": "檢討",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "將",
-                "深",
-                "自"
-              ]
-            },
-            {
-              "target": "宏與",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "王力"
-              ]
-            },
-            {
-              "target": "地院",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "台北"
-              ]
-            }
-          ],
-          "unique_claims": [
-            "王力宏赴北院協商走密道遭疑耍特權 北院道歉認處置不當",
-            "自地下通道離開",
-            "遭質疑「耍特權",
-            "處置確有不當"
-          ]
-        },
-        {
-          "article_id": "新頭殼",
-          "source": "新頭殼",
-          "title": "離婚官司未平！李靚蕾現身法院協商 王力宏疑「耍特權」走密道閃人",
-          "lead": "歌手王力宏與前妻李靚蕾在2021年離婚後，雙方展開官司戰。今(30)日上午王力宏與李靚蕾在律師陪同下身台北地方法院，協商結束後，李靚蕾下樓坐上車離開，王力宏卻是讓法警護送，走法院內部門禁通道閃人。\n王力宏與李靚蕾於2021年間爆發離婚風波，當時李靚蕾長文踢爆王力宏有砲友、召妓等醜聞，隨後雙方在美國、台灣展開官司戰。2023年7月間美國紐約法院判准2人離婚。但王力宏不滿李靚蕾讓他無法順利見到家人，向台北地院聲請強制執行，當時2人也現身地院面對面交鋒。",
-          "url": "https://newtalk.tw/news/view/2026-11-30/1074605",
-          "published_at": "2026-11-30T14:31:29+08:00",
-          "passive_ratio": 0.0,
-          "passive_count": 0,
-          "svo_count": 15,
-          "voice_markers": [],
-          "framing_cluster_id": 2,
-          "framing_cluster_label": "Framing Cluster 2",
-          "key_verbs": [
-            "未平",
-            "現身",
-            "閃人",
-            "離婚",
-            "下身",
-            "離開",
-            "送",
-            "爆發"
-          ],
-          "evaluative_modifiers": [
-            {
-              "target": "台灣展開官",
-              "target_type": "FAC",
-              "modifiers": [
-                "隨後"
-              ]
-            },
-            {
-              "target": "坐",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "下樓"
-              ]
-            },
-            {
-              "target": "閃人",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "通道"
-              ]
-            },
-            {
-              "target": "踢爆",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "當時",
-                "長文"
-              ]
-            },
-            {
-              "target": "司戰",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "隨後"
-              ]
-            },
-            {
-              "target": "滿",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "但",
-                "不"
-              ]
-            },
-            {
-              "target": "見到",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "無法",
-                "順利"
-              ]
-            },
-            {
-              "target": "執行",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "強制"
-              ]
-            },
-            {
-              "target": "交鋒",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "當時",
-                "也",
-                "對面"
-              ]
-            },
-            {
-              "target": "官司",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "離婚"
-              ]
-            },
-            {
-              "target": "宏與",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "王力"
-              ]
-            },
-            {
-              "target": "30",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "今("
-              ]
-            }
-          ],
-          "unique_claims": [
-            "王力宏與李靚蕾於2021年間爆發離婚風波",
-            "協商結束後，李靚蕾下樓坐上車離開",
-            "走法院內部門禁通道閃人",
-            "當時李靚蕾長文踢爆王力宏有砲友、召妓等醜聞",
-            "隨後雙方在美國、台灣展開官司戰"
-          ]
-        }
-      ],
-      "wording_differences": [
-        {
-          "target": "上午",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "日"
-            ],
-            "新頭殼": [
-              "30"
-            ]
-          }
-        },
-        {
-          "target": "地院",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "中央社": [
-              "台北"
-            ],
-            "新頭殼": [
-              "台北"
-            ]
-          }
-        },
-        {
-          "target": "宏與",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "中央社": [
-              "王力"
-            ],
-            "新頭殼": [
-              "王力"
-            ]
-          }
-        },
-        {
-          "target": "11",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "上午"
-            ]
-          }
-        },
-        {
-          "target": "30",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "新頭殼": [
-              "今("
-            ]
-          }
-        },
-        {
-          "target": "7月",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "新頭殼": [
-              "2023年"
-            ]
-          }
-        },
-        {
-          "target": "9點",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "上午"
-            ]
-          }
-        },
-        {
-          "target": "下來",
-          "target_type": "VERB_ACTION",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "從樓梯"
-            ]
-          }
-        }
-      ],
-      "actor_framing": [
-        {
-          "entity_name": "李靚蕾",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "走錯"
-              ]
-            },
-            {
-              "article_id": "中央社",
-              "source": "中央社",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "協商"
-              ]
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "total_mentions": 2,
-              "subject_count": 2,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "現身",
-                "離開"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "台北地方法院",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "total_mentions": 1,
-              "subject_count": 0,
-              "object_count": 1,
-              "passive_count": 0,
-              "agent_ratio": 0.0,
-              "patient_ratio": 1.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "現身"
-              ]
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "total_mentions": 1,
-              "subject_count": 0,
-              "object_count": 1,
-              "passive_count": 0,
-              "agent_ratio": 0.0,
-              "patient_ratio": 1.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "下身"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "北院",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "中央社",
-              "source": "中央社",
-              "total_mentions": 2,
-              "subject_count": 2,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "道歉",
-                "表示"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "台北地院",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "聲請"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "場記者",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "total_mentions": 1,
-              "subject_count": 0,
-              "object_count": 1,
-              "passive_count": 0,
-              "agent_ratio": 0.0,
-              "patient_ratio": 1.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "讓現"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "法院",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "total_mentions": 1,
-              "subject_count": 0,
-              "object_count": 1,
-              "passive_count": 0,
-              "agent_ratio": 0.0,
-              "patient_ratio": 1.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "現身"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "王力宏",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "中央社",
-              "source": "中央社",
-              "total_mentions": 2,
-              "subject_count": 2,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "協商",
-                "帶領"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "美國紐約法院",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "判准"
-              ]
-            }
-          ]
-        }
-      ],
-      "claims": [
-        {
-          "cluster_id": "C01",
-          "representative": "王力宏由法警帶領",
-          "coverage_count": 3,
-          "total_articles": 3,
-          "coverage_ratio": 1.0,
-          "coverage_category": "Widely shared",
-          "outlets_present": [
-            "Yahoo奇摩新聞",
-            "中央社",
-            "新頭殼"
-          ],
-          "outlets_absent": [],
-          "source_sentences": [
-            {
-              "article_id": "中央社",
-              "source": "中央社",
-              "text": "歌手王力宏與前妻李靚蕾今天赴台北地院協商，王力宏由法警帶領，自地下通道離開，躲避媒體拍攝，遭質疑「耍特權」。",
-              "similarity": 1.0
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "王力宏卻是讓法警護送，走法院內部門禁通道閃人",
-              "similarity": 0.9209
-            },
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "而王力宏則在法警及法院人員陪同下，搭電梯前往地下室，通過一般民眾無法進出的管制門，再從法務部大門離開，成功避開守候在法院正門外的媒體，特殊離場方式讓現場記者相當錯愕。",
-              "similarity": 0.9163
-            }
-          ]
-        },
-        {
-          "cluster_id": "C02",
-          "representative": "今（30）日上午雙方在律師陪同下現身台北地方法院協商",
-          "coverage_count": 2,
-          "total_articles": 3,
-          "coverage_ratio": 0.6667,
-          "coverage_category": "Commonly reported",
-          "outlets_present": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "outlets_absent": [
-            "中央社"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "歌手王力宏與前妻李靚蕾離婚後官司仍未落幕，今（30）日上午雙方在律師陪同下現身台北地方法院協商，從上午9點左右談到約上午11點。",
-              "similarity": 1.0
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "今(30)日上午王力宏與李靚蕾在律師陪同下身台北地方法院，協商結束後，李靚蕾下樓坐上車離開",
-              "similarity": 0.8579
-            }
-          ]
-        },
-        {
-          "cluster_id": "C03",
-          "representative": "歌手王力宏與前妻李靚蕾今天赴台北地院協商",
-          "coverage_count": 2,
-          "total_articles": 3,
-          "coverage_ratio": 0.6667,
-          "coverage_category": "Commonly reported",
-          "outlets_present": [
-            "中央社",
-            "新頭殼"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "中央社",
-              "source": "中央社",
-              "text": "歌手王力宏與前妻李靚蕾今天赴台北地院協商，王力宏由法警帶領，自地下通道離開，躲避媒體拍攝，遭質疑「耍特權」。",
-              "similarity": 1.0
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "李靚蕾現身法院協商 王力宏疑「耍特權」走密道閃人",
-              "similarity": 0.7765
-            }
-          ]
-        },
-        {
-          "cluster_id": "C04",
-          "representative": "王力宏與李靚蕾於2021年間爆發離婚風波",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "新頭殼"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "中央社"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "王力宏與前妻李靚蕾在2021年離婚後，雙方展開官司戰。",
-              "similarity": 0.8411
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "王力宏與李靚蕾於2021年間爆發離婚風波，當時李靚蕾長文踢爆王力宏有砲友、召妓等醜聞，隨後雙方在美國、台灣展開官司戰。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C05",
-          "representative": "王力宏也有法院VIP通道",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "中央社",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "王力宏也有法院VIP通道？",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C06",
-          "representative": "竟獲法警護送「這1密道」 閃記者",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "中央社",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "竟獲法警護送「這1密道」 閃記者",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C07",
-          "representative": "從上午9點左右談到約上午11點",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "中央社",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "歌手王力宏與前妻李靚蕾離婚後官司仍未落幕，今（30）日上午雙方在律師陪同下現身台北地方法院協商，從上午9點左右談到約上午11點。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C08",
-          "representative": "從樓梯下來後先往左側的門走，直到門前才發現未開放通行",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "中央社",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "沒想到協商結束後，李靚蕾離開法院時一度走錯方向，從樓梯下來後先往左側的門走，直到門前才發現未開放通行，隨後改往右側經安檢門離開。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C09",
-          "representative": "隨後改往右側經安檢門離開",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "中央社",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "沒想到協商結束後，李靚蕾離開法院時一度走錯方向，從樓梯下來後先往左側的門走，直到門前才發現未開放通行，隨後改往右側經安檢門離開。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C10",
-          "representative": "通過一般民眾無法進出的管制門",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "中央社",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "而王力宏則在法警及法院人員陪同下，搭電梯前往地下室，通過一般民眾無法進出的管制門，再從法務部大門離開，成功避開守候在法院正門外的媒體，特殊離場方式讓現場記者相當錯愕。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C11",
-          "representative": "再從法務部大門離開",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "中央社",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "而王力宏則在法警及法院人員陪同下，搭電梯前往地下室，通過一般民眾無法進出的管制門，再從法務部大門離開，成功避開守候在法院正門外的媒體，特殊離場方式讓現場記者相當錯愕。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C12",
-          "representative": "成功避開守候在法院正門外的媒體",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "中央社",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "而王力宏則在法警及法院人員陪同下，搭電梯前往地下室，通過一般民眾無法進出的管制門，再從法務部大門離開，成功避開守候在法院正門外的媒體，特殊離場方式讓現場記者相當錯愕。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C13",
-          "representative": "特殊離場方式讓現場記者相當錯愕",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "中央社",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "而王力宏則在法警及法院人員陪同下，搭電梯前往地下室，通過一般民眾無法進出的管制門，再從法務部大門離開，成功避開守候在法院正門外的媒體，特殊離場方式讓現場記者相當錯愕。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C14",
-          "representative": "王力宏赴北院協商走密道遭疑耍特權 北院道歉認處置不當",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "中央社"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "中央社",
-              "source": "中央社",
-              "text": "王力宏赴北院協商走密道遭疑耍特權 北院道歉認處置不當",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C15",
-          "representative": "自地下通道離開",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "中央社"
-          ],
-          "outlets_absent": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "中央社",
-              "source": "中央社",
-              "text": "歌手王力宏與前妻李靚蕾今天赴台北地院協商，王力宏由法警帶領，自地下通道離開，躲避媒體拍攝，遭質疑「耍特權」。",
-              "similarity": 1.0
-            }
-          ]
-        }
-      ],
-      "framing_clusters": [
-        {
-          "cluster_id": 1,
-          "label": "Framing Cluster 1",
-          "article_ids": [
-            "中央社"
-          ],
-          "sources": [
-            "中央社"
-          ],
-          "centroid_description": {
-            "passive_ratio": 0.0909,
-            "mean_agent_ratio": 0.375,
-            "mean_patient_ratio": 0.0,
-            "entity_count_norm": 0.8,
-            "sentence_count_norm": 0.1333
-          }
-        },
-        {
-          "cluster_id": 2,
-          "label": "Framing Cluster 2",
-          "article_ids": [
-            "新頭殼"
-          ],
-          "sources": [
-            "新頭殼"
-          ],
-          "centroid_description": {
-            "passive_ratio": 0.0,
-            "mean_agent_ratio": 0.375,
-            "mean_patient_ratio": 0.25,
-            "entity_count_norm": 0.8,
-            "sentence_count_norm": 0.3667
-          }
-        },
-        {
-          "cluster_id": 3,
-          "label": "Framing Cluster 3",
-          "article_ids": [
-            "Yahoo奇摩新聞"
-          ],
-          "sources": [
-            "Yahoo奇摩新聞"
-          ],
-          "centroid_description": {
-            "passive_ratio": 0.0,
-            "mean_agent_ratio": 0.125,
-            "mean_patient_ratio": 0.25,
-            "entity_count_norm": 0.8,
-            "sentence_count_norm": 0.2
-          }
-        }
-      ],
-      "metrics": {
-        "avg_passive_ratio": 0.0303,
-        "max_passive_ratio": 0.0909,
-        "min_passive_ratio": 0.0,
-        "shared_claim_count": 3,
-        "single_outlet_claim_count": 12,
-        "entity_count": 8,
-        "framing_cluster_count": 3
-      }
-    },
-    {
-      "event_id": "2026-11-30-配息-第15次配息期前公告-本次除息的投資人-a24cf3",
-      "slug": "2026-11-30-配息-第15次配息期前公告-本次除息的投資人-a24cf3",
-      "date": "2026-11-30",
-      "updated_at": "2026-11-30T16:38:14+08:00",
-      "headline": "155萬股民注意！ 00919配息出爐 連4季創新高",
-      "neutral_summary": "預估每受益權單位配發1.25元 以今日收盤價28.92元",
+      "updated_at": "2026-11-30T16:45:49+08:00",
+      "headline": "00919配息出爐！每股配1.25元創新高 股民嗨翻",
+      "neutral_summary": "預估每受益權單位配發1.25元",
       "key_entities": [
         "配息",
-        "第15次配息期前公告",
-        "本次除息的投資人",
         "群益台灣精選高息",
-        "群益台灣精選高息ETF"
+        "本次除息的投資人"
       ],
       "source_count": 3,
       "article_count": 3,
@@ -3590,128 +1304,47 @@
         "新頭殼"
       ],
       "highlights": [
-        "針對「配息」的修飾用語，Yahoo奇摩新聞使用「ETF」；新頭殼使用「新」。",
-        "在識別出的 15 項事實陳述中，有 5 項獲多家媒體共同報導，10 項僅見於單一媒體報導。"
+        "在識別出的 15 項事實陳述中，有 1 項獲多家媒體共同報導，14 項僅見於單一媒體報導。"
       ],
       "articles": [
         {
           "article_id": "Yahoo奇摩新聞",
           "source": "Yahoo奇摩新聞",
-          "title": "155萬股民注意！ 00919配息出爐 連4季創新高",
-          "lead": "高股息ETF配息再傳好消息！擁有約155.2萬名受益人的群益台灣精選高息ETF（00919），今（30）日公布第15次配息期前公告，預估每受益權單位配發1.25元，連續第4季刷新配息紀錄。以今日收盤價28.92元計算，單季配息率約4.32%，預估年化配息率達17.29%，也是連續15季維持年化配息率10%以上，吸引存股族關注。",
-          "url": "https://tw.stock.yahoo.com/news/155%E8%90%AC%E8%82%A1%E6%B0%91%E6%B3%A8%E6%84%8F-00919%E9%85%8D%E6%81%AF%E5%87%BA%E7%88%90-%E9%80%A34%E5%AD%A3%E5%89%B5%E6%96%B0%E9%AB%98-080600165.html",
-          "published_at": "2026-11-30T16:06:00+08:00",
+          "title": "155萬股民領紅包！00919豪配1.25元、年化配息率衝17% 「這天」前上車都有份",
+          "lead": "[FTNN新聞網]記者陳思穎／綜合報導採季配息、受益人數高達155.24萬人的群益台灣精選高息（00919）今（30）日公布最新配息評價，每股配息1.25元，持有一張可分...",
+          "url": "https://tw.stock.yahoo.com/news/155%E8%90%AC%E8%82%A1%E6%B0%91%E9%A0%98%E7%B4%85%E5%8C%85-00919%E8%B1%AA%E9%85%8D1-25%E5%85%83-%E5%B9%B4%E5%8C%96%E9%85%8D%E6%81%AF%E7%8E%87%E8%A1%9D17-%E9%80%99%E5%A4%A9-083000538.html",
+          "published_at": "2026-11-30T16:30:00+08:00",
           "passive_ratio": 0.0,
           "passive_count": 0,
-          "svo_count": 9,
+          "svo_count": 2,
           "voice_markers": [],
           "framing_cluster_id": 3,
           "framing_cluster_label": "Framing Cluster 3",
           "key_verbs": [
-            "注意",
             "公布",
-            "預估",
-            "刷新",
-            "計算",
-            "維持",
-            "吸引",
-            "關注"
+            "分."
           ],
           "evaluative_modifiers": [
-            {
-              "target": "傳",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "再"
-              ]
-            },
-            {
-              "target": "維持",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "也"
-              ]
-            },
-            {
-              "target": "出爐",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "配息"
-              ]
-            },
             {
               "target": "配息",
               "target_type": "EVENT_NOUN",
               "modifiers": [
-                "ETF"
+                "年化"
               ]
             },
             {
-              "target": "消息",
+              "target": "評價",
               "target_type": "EVENT_NOUN",
               "modifiers": [
-                "好"
-              ]
-            },
-            {
-              "target": "高息ETF",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "群益",
-                "台灣",
-                "精選"
-              ]
-            },
-            {
-              "target": "日",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "今"
-              ]
-            },
-            {
-              "target": "期前",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "配息"
-              ]
-            },
-            {
-              "target": "公告",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "期前"
-              ]
-            },
-            {
-              "target": "益權",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "受"
-              ]
-            },
-            {
-              "target": "配發",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "益權",
-                "單位"
-              ]
-            },
-            {
-              "target": "紀錄",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "配息"
+                "最新"
               ]
             }
           ],
           "unique_claims": [
-            "00919配息出爐 連4季創新高",
-            "擁有約155.2萬名受益人的群益台灣精選高息ETF（00919）",
-            "今（30）日公布第15次配息期前公告",
-            "也是連續15季維持年化配息率10%以上",
-            "吸引存股族關注"
+            "155萬股民領紅包！",
+            "00919豪配1.25元、年化配息率衝17% 「這天」前上車都有份",
+            "採季配息、受益人數高達155.24萬人的群益台灣精選高息（00919）今（30）日公布最新配息評價",
+            "持有一張可分"
           ]
         },
         {
@@ -3736,28 +1369,6 @@
           ],
           "evaluative_modifiers": [
             {
-              "target": "受",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "每"
-              ]
-            },
-            {
-              "target": "創",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "再"
-              ]
-            },
-            {
-              "target": "頻道",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "〔財",
-                "經"
-              ]
-            },
-            {
               "target": "報導",
               "target_type": "EVENT_NOUN",
               "modifiers": [
@@ -3765,49 +1376,10 @@
               ]
             },
             {
-              "target": "高息",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "群益",
-                "台灣",
-                "精選"
-              ]
-            },
-            {
-              "target": "30日",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "今"
-              ]
-            },
-            {
-              "target": "期前",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "配息"
-              ]
-            },
-            {
-              "target": "公告",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "期前"
-              ]
-            },
-            {
-              "target": "配發",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "益權",
-                "單位"
-              ]
-            },
-            {
               "target": "新高",
               "target_type": "EVENT_NOUN",
               "modifiers": [
-                "單季",
-                "配息"
+                "單季"
               ]
             }
           ],
@@ -3843,92 +1415,10 @@
           ],
           "evaluative_modifiers": [
             {
-              "target": "配",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "最新"
-              ]
-            },
-            {
-              "target": "創",
-              "target_type": "VERB_ACTION",
-              "modifiers": [
-                "再"
-              ]
-            },
-            {
-              "target": "化息率",
+              "target": "配息率",
               "target_type": "EVENT_NOUN",
               "modifiers": [
-                "年"
-              ]
-            },
-            {
-              "target": "15日",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "12",
-                "/"
-              ]
-            },
-            {
-              "target": "氣",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "人"
-              ]
-            },
-            {
-              "target": "股息",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "氣",
-                "高"
-              ]
-            },
-            {
-              "target": "高息",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "群益",
-                "台灣",
-                "精選"
-              ]
-            },
-            {
-              "target": "日",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "今"
-              ]
-            },
-            {
-              "target": "期前",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "配息"
-              ]
-            },
-            {
-              "target": "公告",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "期前"
-              ]
-            },
-            {
-              "target": "配息",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "新"
-              ]
-            },
-            {
-              "target": "價",
-              "target_type": "EVENT_NOUN",
-              "modifiers": [
-                "今日",
-                "收盤"
+                "單季"
               ]
             }
           ],
@@ -3937,132 +1427,25 @@
             "12/15日最後上車",
             "近 155.2 萬名受益人的人氣高股息 ETF 群益台灣精選高息（00919）",
             "今（30）日公布第 15 次配息期前公告",
-            "連 15 季維持在 10% 以上"
+            "連 4 季刷新配息紀錄"
           ]
         }
       ],
-      "wording_differences": [
-        {
-          "target": "配息",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "ETF"
-            ],
-            "新頭殼": [
-              "新"
-            ]
-          }
-        },
-        {
-          "target": "公告",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "期前"
-            ],
-            "自由時報": [
-              "期前"
-            ],
-            "新頭殼": [
-              "期前"
-            ]
-          }
-        },
-        {
-          "target": "期前",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "配息"
-            ],
-            "自由時報": [
-              "配息"
-            ],
-            "新頭殼": [
-              "配息"
-            ]
-          }
-        },
-        {
-          "target": "價",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "今日",
-              "收盤"
-            ],
-            "新頭殼": [
-              "今日",
-              "收盤"
-            ]
-          }
-        },
-        {
-          "target": "創",
-          "target_type": "VERB_ACTION",
-          "by_outlet": {
-            "自由時報": [
-              "再"
-            ],
-            "新頭殼": [
-              "再"
-            ]
-          }
-        },
-        {
-          "target": "日",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "今"
-            ],
-            "新頭殼": [
-              "今"
-            ]
-          }
-        },
-        {
-          "target": "配息率",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "單季"
-            ],
-            "新頭殼": [
-              "單季"
-            ]
-          }
-        },
-        {
-          "target": "配發",
-          "target_type": "EVENT_NOUN",
-          "by_outlet": {
-            "Yahoo奇摩新聞": [
-              "益權",
-              "單位"
-            ],
-            "自由時報": [
-              "益權",
-              "單位"
-            ]
-          }
-        }
-      ],
+      "wording_differences": [],
       "actor_framing": [
         {
-          "entity_name": "第15次配息期前公告",
+          "entity_name": "群益台灣精選高息",
           "agency_gap": 0.0,
           "outlets": [
             {
               "article_id": "Yahoo奇摩新聞",
               "source": "Yahoo奇摩新聞",
               "total_mentions": 1,
-              "subject_count": 0,
-              "object_count": 1,
+              "subject_count": 1,
+              "object_count": 0,
               "passive_count": 0,
-              "agent_ratio": 0.0,
-              "patient_ratio": 1.0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
               "passive_ratio": 0.0,
               "modifiers": [],
               "associated_verbs": [
@@ -4070,14 +1453,14 @@
               ]
             },
             {
-              "article_id": "自由時報",
-              "source": "自由時報",
+              "article_id": "新頭殼",
+              "source": "新頭殼",
               "total_mentions": 1,
-              "subject_count": 0,
-              "object_count": 1,
+              "subject_count": 1,
+              "object_count": 0,
               "passive_count": 0,
-              "agent_ratio": 0.0,
-              "patient_ratio": 1.0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
               "passive_ratio": 0.0,
               "modifiers": [],
               "associated_verbs": [
@@ -4144,71 +1527,24 @@
               ]
             }
           ]
-        },
-        {
-          "entity_name": "群益台灣精選高息",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "公布"
-              ]
-            }
-          ]
-        },
-        {
-          "entity_name": "群益台灣精選高息ETF",
-          "agency_gap": 0.0,
-          "outlets": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "total_mentions": 1,
-              "subject_count": 1,
-              "object_count": 0,
-              "passive_count": 0,
-              "agent_ratio": 1.0,
-              "patient_ratio": 0.0,
-              "passive_ratio": 0.0,
-              "modifiers": [],
-              "associated_verbs": [
-                "公布"
-              ]
-            }
-          ]
         }
       ],
       "claims": [
         {
           "cluster_id": "C01",
           "representative": "預估每受益權單位配發1.25元",
-          "coverage_count": 3,
+          "coverage_count": 2,
           "total_articles": 3,
-          "coverage_ratio": 1.0,
-          "coverage_category": "Widely shared",
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
           "outlets_present": [
-            "Yahoo奇摩新聞",
             "新頭殼",
             "自由時報"
           ],
-          "outlets_absent": [],
+          "outlets_absent": [
+            "Yahoo奇摩新聞"
+          ],
           "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "擁有約155.2萬名受益人的群益台灣精選高息ETF（00919），今（30）日公布第15次配息期前公告，預估每受益權單位配發1.25元，連續第4季刷新配息紀錄。",
-              "similarity": 1.0
-            },
             {
               "article_id": "自由時報",
               "source": "自由時報",
@@ -4225,237 +1561,98 @@
         },
         {
           "cluster_id": "C02",
-          "representative": "以今日收盤價28.92元",
-          "coverage_count": 2,
+          "representative": "155萬股民領紅包！",
+          "coverage_count": 1,
           "total_articles": 3,
-          "coverage_ratio": 0.6667,
-          "coverage_category": "Commonly reported",
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
           "outlets_present": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
+            "Yahoo奇摩新聞"
           ],
           "outlets_absent": [
+            "新頭殼",
             "自由時報"
           ],
           "source_sentences": [
             {
               "article_id": "Yahoo奇摩新聞",
               "source": "Yahoo奇摩新聞",
-              "text": "以今日收盤價28.92元",
+              "text": "155萬股民領紅包！",
               "similarity": 1.0
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "以今日收盤價 28.92 元",
-              "similarity": 0.9798
             }
           ]
         },
         {
           "cluster_id": "C03",
-          "representative": "連續第4季刷新配息紀錄",
-          "coverage_count": 2,
+          "representative": "00919豪配1.25元、年化配息率衝17% 「這天」前上車都有份",
+          "coverage_count": 1,
           "total_articles": 3,
-          "coverage_ratio": 0.6667,
-          "coverage_category": "Commonly reported",
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
           "outlets_present": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
+            "Yahoo奇摩新聞"
           ],
           "outlets_absent": [
+            "新頭殼",
             "自由時報"
           ],
           "source_sentences": [
             {
               "article_id": "Yahoo奇摩新聞",
               "source": "Yahoo奇摩新聞",
-              "text": "擁有約155.2萬名受益人的群益台灣精選高息ETF（00919），今（30）日公布第15次配息期前公告，預估每受益權單位配發1.25元，連續第4季刷新配息紀錄。",
+              "text": "00919豪配1.25元、年化配息率衝17% 「這天」前上車都有份",
               "similarity": 1.0
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "近 155.2 萬名受益人的人氣高股息 ETF 群益台灣精選高息（00919），今（30）日公布第 15 次配息期前公告，預估每受益權單位配 1.25 元，連 4 季刷新配息紀錄。",
-              "similarity": 0.9682
             }
           ]
         },
         {
           "cluster_id": "C04",
-          "representative": "單季配息率約4.32%",
-          "coverage_count": 2,
+          "representative": "採季配息、受益人數高達155.24萬人的群益台灣精選高息（00919）今（30）日公布最新配息評價",
+          "coverage_count": 1,
           "total_articles": 3,
-          "coverage_ratio": 0.6667,
-          "coverage_category": "Commonly reported",
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
           "outlets_present": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
+            "Yahoo奇摩新聞"
           ],
           "outlets_absent": [
+            "新頭殼",
             "自由時報"
           ],
           "source_sentences": [
             {
               "article_id": "Yahoo奇摩新聞",
               "source": "Yahoo奇摩新聞",
-              "text": "計算，單季配息率約4.32%，預估年化配息率達17.29%，也是連續15季維持年化配息率10%以上，吸引存股族關注。",
+              "text": "採季配息、受益人數高達155.24萬人的群益台灣精選高息（00919）今（30）日公布最新配息評價，每股配息1.25元，持有一張可分...",
               "similarity": 1.0
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "計算，單季配息率約 4.32%，年化配息率達 17.29%，連 15 季維持在 10% 以上",
-              "similarity": 0.9652
             }
           ]
         },
         {
           "cluster_id": "C05",
-          "representative": "年化配息率達 17.29%",
-          "coverage_count": 2,
+          "representative": "持有一張可分",
+          "coverage_count": 1,
           "total_articles": 3,
-          "coverage_ratio": 0.6667,
-          "coverage_category": "Commonly reported",
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
           "outlets_present": [
-            "Yahoo奇摩新聞",
-            "新頭殼"
+            "Yahoo奇摩新聞"
           ],
           "outlets_absent": [
+            "新頭殼",
             "自由時報"
           ],
           "source_sentences": [
             {
               "article_id": "Yahoo奇摩新聞",
               "source": "Yahoo奇摩新聞",
-              "text": "計算，單季配息率約4.32%，預估年化配息率達17.29%，也是連續15季維持年化配息率10%以上，吸引存股族關注。",
-              "similarity": 0.9569
-            },
-            {
-              "article_id": "新頭殼",
-              "source": "新頭殼",
-              "text": "計算，單季配息率約 4.32%，年化配息率達 17.29%，連 15 季維持在 10% 以上",
+              "text": "採季配息、受益人數高達155.24萬人的群益台灣精選高息（00919）今（30）日公布最新配息評價，每股配息1.25元，持有一張可分...",
               "similarity": 1.0
             }
           ]
         },
         {
           "cluster_id": "C06",
-          "representative": "00919配息出爐 連4季創新高",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "00919配息出爐 連4季創新高",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C07",
-          "representative": "擁有約155.2萬名受益人的群益台灣精選高息ETF（00919）",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "擁有約155.2萬名受益人的群益台灣精選高息ETF（00919），今（30）日公布第15次配息期前公告，預估每受益權單位配發1.25元，連續第4季刷新配息紀錄。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C08",
-          "representative": "今（30）日公布第15次配息期前公告",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "擁有約155.2萬名受益人的群益台灣精選高息ETF（00919），今（30）日公布第15次配息期前公告，預估每受益權單位配發1.25元，連續第4季刷新配息紀錄。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C09",
-          "representative": "也是連續15季維持年化配息率10%以上",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "計算，單季配息率約4.32%，預估年化配息率達17.29%，也是連續15季維持年化配息率10%以上，吸引存股族關注。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C10",
-          "representative": "吸引存股族關注",
-          "coverage_count": 1,
-          "total_articles": 3,
-          "coverage_ratio": 0.3333,
-          "coverage_category": "Single-outlet",
-          "outlets_present": [
-            "Yahoo奇摩新聞"
-          ],
-          "outlets_absent": [
-            "新頭殼",
-            "自由時報"
-          ],
-          "source_sentences": [
-            {
-              "article_id": "Yahoo奇摩新聞",
-              "source": "Yahoo奇摩新聞",
-              "text": "計算，單季配息率約4.32%，預估年化配息率達17.29%，也是連續15季維持年化配息率10%以上，吸引存股族關注。",
-              "similarity": 1.0
-            }
-          ]
-        },
-        {
-          "cluster_id": "C11",
           "representative": "00919配息出爐！",
           "coverage_count": 1,
           "total_articles": 3,
@@ -4478,7 +1675,7 @@
           ]
         },
         {
-          "cluster_id": "C12",
+          "cluster_id": "C07",
           "representative": "每股配1.25元創新高",
           "coverage_count": 1,
           "total_articles": 3,
@@ -4501,7 +1698,7 @@
           ]
         },
         {
-          "cluster_id": "C13",
+          "cluster_id": "C08",
           "representative": "〕百萬國民ETF「群益台灣精選高息（00919）」今（30日）公布第15次配息期前公告",
           "coverage_count": 1,
           "total_articles": 3,
@@ -4524,7 +1721,7 @@
           ]
         },
         {
-          "cluster_id": "C14",
+          "cluster_id": "C09",
           "representative": "較前1季的1.1元增加0.15元",
           "coverage_count": 1,
           "total_articles": 3,
@@ -4547,7 +1744,7 @@
           ]
         },
         {
-          "cluster_id": "C15",
+          "cluster_id": "C10",
           "representative": "快訊》00919最新每股配1.25元再創高",
           "coverage_count": 1,
           "total_articles": 3,
@@ -4568,6 +1765,121 @@
               "similarity": 1.0
             }
           ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "12/15日最後上車",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "12/15日最後上車",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "近 155.2 萬名受益人的人氣高股息 ETF 群益台灣精選高息（00919）",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "近 155.2 萬名受益人的人氣高股息 ETF 群益台灣精選高息（00919），今（30）日公布第 15 次配息期前公告，預估每受益權單位配 1.25 元，連 4 季刷新配息紀錄。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "今（30）日公布第 15 次配息期前公告",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "近 155.2 萬名受益人的人氣高股息 ETF 群益台灣精選高息（00919），今（30）日公布第 15 次配息期前公告，預估每受益權單位配 1.25 元，連 4 季刷新配息紀錄。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "連 4 季刷新配息紀錄",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "近 155.2 萬名受益人的人氣高股息 ETF 群益台灣精選高息（00919），今（30）日公布第 15 次配息期前公告，預估每受益權單位配 1.25 元，連 4 季刷新配息紀錄。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "以今日收盤價 28.92 元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "以今日收盤價 28.92 元",
+              "similarity": 1.0
+            }
+          ]
         }
       ],
       "framing_clusters": [
@@ -4582,9 +1894,9 @@
           ],
           "centroid_description": {
             "passive_ratio": 0.0,
-            "mean_agent_ratio": 0.2,
-            "mean_patient_ratio": 0.2,
-            "entity_count_norm": 0.5,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.3,
             "sentence_count_norm": 0.2
           }
         },
@@ -4599,10 +1911,930 @@
           ],
           "centroid_description": {
             "passive_ratio": 0.0,
-            "mean_agent_ratio": 0.6,
+            "mean_agent_ratio": 1.0,
             "mean_patient_ratio": 0.0,
-            "entity_count_norm": 0.5,
+            "entity_count_norm": 0.3,
             "sentence_count_norm": 0.3667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.3,
+            "sentence_count_norm": 0.1333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 14,
+        "entity_count": 3,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-11-30-台中市長-何欣純-國地方黨部-2ba5e8",
+      "slug": "2026-11-30-台中市長-何欣純-國地方黨部-2ba5e8",
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T16:45:49+08:00",
+      "headline": "台中立委補選 何欣純：尊重黨內提名機制",
+      "neutral_summary": "民進黨立委何欣純當選台中市長後，其所處的台中市第七選舉區後續將進行立委補選。",
+      "key_entities": [
+        "台中市長",
+        "何欣純",
+        "國地方黨部",
+        "鄭麗文",
+        "媒體人",
+        "黨內提名機制",
+        "Cheap",
+        "台中"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "新頭殼",
+        "中央社"
+      ],
+      "highlights": [
+        "在關鍵行動者「何欣純」的主體性呈現上，中央社 將其置於主動主詞的比例為 100%，新頭殼 則為 0%（差異 100%）。",
+        "針對「何欣純」的修飾用語，中央社使用「當選、表示」；新頭殼使用「輸給」。",
+        "在識別出的 15 項事實陳述中，有 0 項獲多家媒體共同報導，15 項僅見於單一媒體報導。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "江啟臣敗選！網紅揭3大主因 喊話藍營：再勒索會一輩子選不贏綠",
+          "lead": "九合一大選落幕，其中台中市長選舉部分，民進黨何欣純以77萬6310票，擊敗國民黨江啟臣74萬1231票，當選下屆台中市長。對此，知名網紅Cheap認為，江啟臣敗選主要有3點原因，他更呼籲國民黨戒掉「順風就開演宮鬥劇」的習慣，同時也敬告地方黨部，若持續有「你不投我就會讓綠營當選」的勒索心態，就一輩子選不贏民進黨。",
+          "url": "https://tw.news.yahoo.com/%E6%B1%9F%E5%95%9F%E8%87%A3%E6%95%97%E9%81%B8-%E7%B6%B2%E7%B4%85%E6%8F%AD3%E5%A4%A7%E4%B8%BB%E5%9B%A0-%E5%96%8A%E8%A9%B1%E8%97%8D%E7%87%9F-%E5%86%8D%E5%8B%92%E7%B4%A2%E6%9C%83-%E8%BC%A9%E5%AD%90%E9%81%B8%E4%B8%8D%E8%B4%8F%E7%B6%A0-082615854.html",
+          "published_at": "2026-11-30T16:26:15+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 11,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "敗選",
+            "喊話",
+            "勒索",
+            "贏綠",
+            "落幕",
+            "擊敗",
+            "當選",
+            "認為"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "Cheap",
+              "target_type": "PERSON",
+              "modifiers": [
+                "對此"
+              ]
+            },
+            {
+              "target": "認為",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "對此"
+              ]
+            },
+            {
+              "target": "敬告",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "同時"
+              ]
+            },
+            {
+              "target": "網紅",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "知名"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "網紅揭3大主因 喊話藍營：再勒索會一輩子選不贏綠",
+            "其中台中市長選舉部分，民進黨何欣純以77萬6310票",
+            "擊敗國民黨江啟臣74萬1231票",
+            "江啟臣敗選主要有3點原因",
+            "他更呼籲國民黨戒掉「順風就開演宮鬥劇」的習慣"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "媒體人點名鄭麗文親征何欣純選區 上屆藍選將也喊：我會全力支援",
+          "lead": "民進黨立委何欣純當選台中市長後，其所處的台中市第七選舉區後續將進行立委補選。上屆立委選舉落後的藍營選降、國民黨前發言人林家興昨表達「會深重思考與準備後」。媒體人黃揚明今（30日）點名，建議國民黨主席鄭麗文親自參選。林家興也回應：「如果有全國性戰力與知名度的人才願意投入來為屯區鄉親服務，我也會全力支援輔選。」\n黃揚明透過臉書發文稱，鄭麗文不辭職（黨主席）也沒關係，建議主動請纓上陣，親自參選過去鄭麗文曾選過（2012年立委選舉、同樣輸給何欣純，得票率46％）的台中何欣純留下的立委補選選區。",
+          "url": "https://newtalk.tw/news/view/2026-11-30/1074630",
+          "published_at": "2026-11-30T15:40:24+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 20,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "征何",
+            "欣純",
+            "支援",
+            "當選",
+            "進行",
+            "思考",
+            "點名",
+            "建議"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "支援",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "全力"
+              ]
+            },
+            {
+              "target": "進行",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "續將"
+              ]
+            },
+            {
+              "target": "思考",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "深重"
+              ]
+            },
+            {
+              "target": "參選",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "親自"
+              ]
+            },
+            {
+              "target": "參選過",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "親自"
+              ]
+            },
+            {
+              "target": "輸給",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "同樣"
+              ]
+            },
+            {
+              "target": "人才",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "全國性"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "上屆立委選舉落後的藍營選降、國民黨前發言人林家興昨表達「會深重思考與準備後",
+            "如果有全國性戰力與知名度的人才願意投入來為屯區鄉親服務，我也會全力支援輔選",
+            "建議主動請纓上陣",
+            "親自參選過去鄭麗文曾選過（2012年立委選舉、同樣輸給何欣純",
+            "得票率46％）的台中何欣純留下的立委補選選區"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "台中立委補選 何欣純：尊重黨內提名機制",
+          "lead": "（中央社記者趙麗妍台中30日電）民進黨立委何欣純當選台中市長。立委補選部分，何欣純表示，尊重黨內提名機制。藍綠白地方均有人表態有意參選。是否藍白合，國民黨、民眾黨地方黨部均表示由黨中央決定。",
+          "url": "https://www.cna.com.tw/news/aipl/202611300148.aspx",
+          "published_at": "2026-11-30T15:36:30+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 10,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "尊重",
+            "當選",
+            "表示",
+            "有人",
+            "表態",
+            "有意",
+            "參選",
+            "決定"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": [
+            "台中立委補選 何欣純：尊重黨內提名機制",
+            "尊重黨內提名機制",
+            "藍綠白地方均有人表態有意參選",
+            "是否藍白合",
+            "國民黨、民眾黨地方黨部均表示由黨中央決定"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "何欣純",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "當選",
+              "表示"
+            ],
+            "新頭殼": [
+              "輸給"
+            ]
+          }
+        },
+        {
+          "target": "國地方黨部",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "敬告"
+            ],
+            "中央社": [
+              "表示"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "台中市長",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "當選"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "當選"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "當選"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "何欣純",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "當選",
+                "表示"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "輸給"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "國地方黨部",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "敬告"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "Cheap",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "對此"
+              ],
+              "associated_verbs": [
+                "認為"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台中",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "進行"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "媒體人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "征何",
+                "欣純"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "林家興",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "回應"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "江啟臣",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "敗選"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "鄭麗文",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 3,
+              "subject_count": 1,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.3333,
+              "patient_ratio": 0.6667,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "關係",
+                "建議"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "黨內提名機制",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "尊重"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "網紅揭3大主因 喊話藍營：再勒索會一輩子選不贏綠",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "網紅揭3大主因 喊話藍營：再勒索會一輩子選不贏綠",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "其中台中市長選舉部分，民進黨何欣純以77萬6310票",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "大選落幕，其中台中市長選舉部分，民進黨何欣純以77萬6310票，擊敗國民黨江啟臣74萬1231票，當選下屆台中市長。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "擊敗國民黨江啟臣74萬1231票",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "大選落幕，其中台中市長選舉部分，民進黨何欣純以77萬6310票，擊敗國民黨江啟臣74萬1231票，當選下屆台中市長。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "江啟臣敗選主要有3點原因",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "對此，知名網紅Cheap認為，江啟臣敗選主要有3點原因，他更呼籲國民黨戒掉「順風就開演宮鬥劇」的習慣，同時也敬告地方黨部，若持續有「你不投我就會讓綠營當選」的勒索心態，就一輩子選不贏民進黨。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "他更呼籲國民黨戒掉「順風就開演宮鬥劇」的習慣",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "對此，知名網紅Cheap認為，江啟臣敗選主要有3點原因，他更呼籲國民黨戒掉「順風就開演宮鬥劇」的習慣，同時也敬告地方黨部，若持續有「你不投我就會讓綠營當選」的勒索心態，就一輩子選不贏民進黨。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "他更同時也敬告地方黨部",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "對此，知名網紅Cheap認為，江啟臣敗選主要有3點原因，他更呼籲國民黨戒掉「順風就開演宮鬥劇」的習慣，同時也敬告地方黨部，若持續有「你不投我就會讓綠營當選」的勒索心態，就一輩子選不贏民進黨。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "若持續有「你不投我就會讓綠營當選」的勒索心態，就一輩子選不贏民進黨",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "對此，知名網紅Cheap認為，江啟臣敗選主要有3點原因，他更呼籲國民黨戒掉「順風就開演宮鬥劇」的習慣，同時也敬告地方黨部，若持續有「你不投我就會讓綠營當選」的勒索心態，就一輩子選不贏民進黨。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "上屆立委選舉落後的藍營選降、國民黨前發言人林家興昨表達「會深重思考與準備後",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "上屆立委選舉落後的藍營選降、國民黨前發言人林家興昨表達「會深重思考與準備後」。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "如果有全國性戰力與知名度的人才願意投入來為屯區鄉親服務，我也會全力支援輔選",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "林家興也回應：「如果有全國性戰力與知名度的人才願意投入來為屯區鄉親服務，我也會全力支援輔選。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "建議主動請纓上陣",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "黃揚明透過臉書發文稱，鄭麗文不辭職（黨主席）也沒關係，建議主動請纓上陣，親自參選過去鄭麗文曾選過（2012年立委選舉、同樣輸給何欣純，得票率46％）的台中何欣純留下的立委補選選區。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "親自參選過去鄭麗文曾選過（2012年立委選舉、同樣輸給何欣純",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "黃揚明透過臉書發文稱，鄭麗文不辭職（黨主席）也沒關係，建議主動請纓上陣，親自參選過去鄭麗文曾選過（2012年立委選舉、同樣輸給何欣純，得票率46％）的台中何欣純留下的立委補選選區。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "得票率46％）的台中何欣純留下的立委補選選區",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "黃揚明透過臉書發文稱，鄭麗文不辭職（黨主席）也沒關係，建議主動請纓上陣，親自參選過去鄭麗文曾選過（2012年立委選舉、同樣輸給何欣純，得票率46％）的台中何欣純留下的立委補選選區。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "台中立委補選 何欣純：尊重黨內提名機制",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "台中立委補選 何欣純：尊重黨內提名機制",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "尊重黨內提名機制",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "立委補選部分，何欣純表示，尊重黨內提名機制。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "藍綠白地方均有人表態有意參選",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "藍綠白地方均有人表態有意參選。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.2667,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.3333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2,
+            "mean_patient_ratio": 0.2,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2
           }
         },
         {
@@ -4618,8 +2850,8 @@
             "passive_ratio": 0.0,
             "mean_agent_ratio": 0.2,
             "mean_patient_ratio": 0.2,
-            "entity_count_norm": 0.5,
-            "sentence_count_norm": 0.2667
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1667
           }
         }
       ],
@@ -4627,8 +2859,789 @@
         "avg_passive_ratio": 0.0,
         "max_passive_ratio": 0.0,
         "min_passive_ratio": 0.0,
-        "shared_claim_count": 5,
-        "single_outlet_claim_count": 10,
+        "shared_claim_count": 0,
+        "single_outlet_claim_count": 15,
+        "entity_count": 10,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-11-30-外資-指數-台股-49ad5f",
+      "slug": "2026-11-30-外資-指數-台股-49ad5f",
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T16:45:49+08:00",
+      "headline": "台股大漲1811點！外資終結連10賣 網嗨喊：多頭歸隊",
+      "neutral_summary": "台股大漲1811點 創下史上第四大漲點，以41119點作收",
+      "key_entities": [
+        "外資",
+        "指數",
+        "台股",
+        "多頭歸隊",
+        "普漲格局"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "自由時報",
+        "Yahoo奇摩新聞",
+        "新頭殼"
+      ],
+      "highlights": [
+        "被動語態使用比例介於 自由時報（0%）至 新頭殼（6%）之間。",
+        "在識別出的 15 項事實陳述中，有 3 項獲多家媒體共同報導，12 項僅見於單一媒體報導。"
+      ],
+      "articles": [
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "台股狂飆1811點創史上第4大！投信連6買「這檔」16.43萬張 47萬股東笑了",
+          "lead": "〔財經頻道／綜合報導〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5658501",
+          "published_at": "2026-11-30T16:25:05+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 7,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "狂飆",
+            "買",
+            "發威",
+            "帶動",
+            "揚下",
+            "大漲",
+            "收復"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "發威",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "積電"
+              ]
+            },
+            {
+              "target": "大漲",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "終場"
+              ]
+            },
+            {
+              "target": "報導",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "綜合"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "投信連6買「這檔」16.43萬張 47萬股東笑了",
+            "〕台股週一（30日）在台積電發威大漲100元",
+            "帶動近1500家上市櫃齊揚下",
+            "終場指數大漲1811點",
+            "指數收復4萬1"
+          ]
+        },
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "台股大漲1811點！外資終結連10賣 網嗨喊：多頭歸隊",
+          "lead": "好消息！台股今（30）日開高走高，尾盤大漲1811點，創下史上第四大漲點，以41119點作收，成功站穩41K大關，漲幅4.61%，成交量來到9955億元；三大法人合計買超528.82元，其中外資更是終結10連賣，買超342.87億元。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E5%A4%A7%E6%BC%B21811%E9%BB%9E-%E5%A4%96%E8%B3%87%E7%B5%82%E7%B5%90%E9%80%A310%E8%B3%A3-%E7%B6%B2%E5%97%A8%E5%96%8A-%E5%A4%9A%E9%A0%AD%E6%AD%B8%E9%9A%8A-081700728.html",
+          "published_at": "2026-11-30T16:17:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 8,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "結連",
+            "賣",
+            "歸隊",
+            "走高",
+            "大漲",
+            "作收",
+            "買超",
+            "連賣"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "連賣",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "終結"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "其中外資更是終結10連賣",
+            "尾盤大漲1811點",
+            "漲幅4.61%",
+            "成交量來到9955億元",
+            "三大法人合計買超528.82元"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "台股選後強勢反攻！大漲1,811點、創史上第四大漲點 外資終結連10賣",
+          "lead": "九合一地方選舉落幕，隨著市場不確定性消散，加上美股感恩節假期前後科技股回暖，台股今（30）日買盤全面回籠，加權指數開高走高，盤中最高觸及 41,208.27 點，一度大漲逾 1,900 點，終場大漲 1,811.47 點或 4.61%，收在 41,119.55 點，創台股史上第四大單日漲點，成交金額達 9,955.97 億元，逼近兆元大關。\n中小型股表現更為強勁，櫃買指數（OTC）終場大漲 6.06%，收在 303.09 點，重新站回 300 點大關，成交金額達 1,729.68 億元，漲幅更勝集中市場。觀察上市個股表現，今日共有 804 檔上漲、238 檔下跌、68 檔持平，上漲家數約為下跌家數的 3.4 倍，呈現普漲格局。",
+          "url": "https://newtalk.tw/news/view/2026-11-30/1074624",
+          "published_at": "2026-11-30T15:21:50+08:00",
+          "passive_ratio": 0.0556,
+          "passive_count": 1,
+          "svo_count": 18,
+          "voice_markers": [
+            "為"
+          ],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "反攻",
+            "結連",
+            "賣",
+            "落幕",
+            "消散",
+            "回暖",
+            "回籠",
+            "走高"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "反攻",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "強勢"
+              ]
+            },
+            {
+              "target": "消散",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨著市"
+              ]
+            },
+            {
+              "target": "回暖",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "加上"
+              ]
+            },
+            {
+              "target": "回籠",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "全面"
+              ]
+            },
+            {
+              "target": "大漲",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "終場"
+              ]
+            },
+            {
+              "target": "站回",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "重新"
+              ]
+            },
+            {
+              "target": "市場",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "集中"
+              ]
+            },
+            {
+              "target": "個股",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "上市"
+              ]
+            },
+            {
+              "target": "家數",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "上漲"
+              ]
+            },
+            {
+              "target": "格局",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "普漲"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "終場大漲 1",
+            "台股今（30）日買盤全面回籠",
+            "811.47 點或 4.61%",
+            "收在 41",
+            "成交金額達 9"
+          ]
+        }
+      ],
+      "wording_differences": [],
+      "actor_framing": [
+        {
+          "entity_name": "台股",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "狂飆"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "外資",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "結連",
+                "連賣"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "多頭歸隊",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "歸隊"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "指數",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "大漲",
+                "收復"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "普漲格局",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呈現"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "台股大漲1811點",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "台股狂飆1811點創史上第4大！",
+              "similarity": 0.7405
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股大漲1811點！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "創下史上第四大漲點，以41119點作收",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股今（30）日開高走高，尾盤大漲1811點，創下史上第四大漲點，以41119點作收，成功站穩41K大關，漲幅4.61%，成交量來到9955億元；三大法人合計買超528.82元，其中外資更是終結10連賣，買超342.87億元。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "地方選舉落幕，隨著市場不確定性消散，加上美股感恩節假期前後科技股回暖，台股今（30）日買盤全面回籠，加權指數開高走高，盤中最高觸及 41,208.27 點，一度大漲逾 1,900 點，終場大漲 1,811.47 點或 4.61%，收在 41,119.55 點，創台股史上第四大單日漲點，成交金額達 9,955.97 億元，逼近兆元大關",
+              "similarity": 0.7018
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "大漲1,811點、創史上第四大漲點 外資終結連10賣",
+              "similarity": 0.6964
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "加權指數開高走高",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股今（30）日開高走高，尾盤大漲1811點，創下史上第四大漲點，以41119點作收，成功站穩41K大關，漲幅4.61%，成交量來到9955億元；三大法人合計買超528.82元，其中外資更是終結10連賣，買超342.87億元。",
+              "similarity": 0.6175
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "地方選舉落幕，隨著市場不確定性消散，加上美股感恩節假期前後科技股回暖，台股今（30）日買盤全面回籠，加權指數開高走高，盤中最高觸及 41,208.27 點，一度大漲逾 1,900 點，終場大漲 1,811.47 點或 4.61%，收在 41,119.55 點，創台股史上第四大單日漲點，成交金額達 9,955.97 億元，逼近兆元大關",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "終場大漲 1",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "地方選舉落幕，隨著市場不確定性消散，加上美股感恩節假期前後科技股回暖，台股今（30）日買盤全面回籠，加權指數開高走高，盤中最高觸及 41,208.27 點，一度大漲逾 1,900 點，終場大漲 1,811.47 點或 4.61%，收在 41,119.55 點，創台股史上第四大單日漲點，成交金額達 9,955.97 億元，逼近兆元大關",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "大漲1,811點、創史上第四大漲點 外資終結連10賣",
+              "similarity": 0.929
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "其中外資更是終結10連賣",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "外資終結連10賣 網嗨喊：多頭歸隊",
+              "similarity": 0.799
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股今（30）日開高走高，尾盤大漲1811點，創下史上第四大漲點，以41119點作收，成功站穩41K大關，漲幅4.61%，成交量來到9955億元；三大法人合計買超528.82元，其中外資更是終結10連賣，買超342.87億元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "投信連6買「這檔」16.43萬張 47萬股東笑了",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "投信連6買「這檔」16.43萬張 47萬股東笑了",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "〕台股週一（30日）在台積電發威大漲100元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "帶動近1500家上市櫃齊揚下",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "終場指數大漲1811點",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "指數收復4萬1",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "而投信則大買116.02億元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "〕台股週一（30日）在台積電發威大漲100元，帶動近1500家上市櫃齊揚下，終場指數大漲1811點，創史上第4大，指數收復4萬1，而投信則大買116.02億元，銀彈撒向金融，...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "尾盤大漲1811點",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股今（30）日開高走高，尾盤大漲1811點，創下史上第四大漲點，以41119點作收，成功站穩41K大關，漲幅4.61%，成交量來到9955億元；三大法人合計買超528.82元，其中外資更是終結10連賣，買超342.87億元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "漲幅4.61%",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股今（30）日開高走高，尾盤大漲1811點，創下史上第四大漲點，以41119點作收，成功站穩41K大關，漲幅4.61%，成交量來到9955億元；三大法人合計買超528.82元，其中外資更是終結10連賣，買超342.87億元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "成交量來到9955億元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股今（30）日開高走高，尾盤大漲1811點，創下史上第四大漲點，以41119點作收，成功站穩41K大關，漲幅4.61%，成交量來到9955億元；三大法人合計買超528.82元，其中外資更是終結10連賣，買超342.87億元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "三大法人合計買超528.82元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股今（30）日開高走高，尾盤大漲1811點，創下史上第四大漲點，以41119點作收，成功站穩41K大關，漲幅4.61%，成交量來到9955億元；三大法人合計買超528.82元，其中外資更是終結10連賣，買超342.87億元。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.2
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0556,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.2,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.2333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.1667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0185,
+        "max_passive_ratio": 0.0556,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 3,
+        "single_outlet_claim_count": 12,
         "entity_count": 5,
         "framing_cluster_count": 3
       }
