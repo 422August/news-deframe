@@ -35,6 +35,7 @@ const siteName = '台灣新聞去框觀測站 · news-deframe';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="台灣新聞立場對照 · news-deframe RSS" href="/rss.xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
@@ -75,6 +76,7 @@ const siteName = '台灣新聞去框觀測站 · news-deframe';
           <a href="/">今日熱門事件</a>
           <a href="/archive">歷史封存</a>
           <a href="/methodology">分析方法</a>
+          <a href="/rss.xml">RSS 訂閱</a>
           <a
             href="https://github.com/422August/news-deframe"
             target="_blank"
@@ -100,7 +102,7 @@ const siteName = '台灣新聞去框觀測站 · news-deframe';
           </p>
         </div>
         <div style="white-space: nowrap;">
-          <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a>
+          <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a>
         </div>
       </div>
     </footer>
