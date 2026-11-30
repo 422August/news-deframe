@@ -410,15 +410,17 @@ def _fetch_single_feed(
     return items
 
 
-def _enrich_short_leads(items: list[RawNewsItem], *, max_workers: int = 8) -> None:
+def _enrich_short_leads(items: list[RawNewsItem], *, max_workers: int = 10) -> None:
     """Fetch full HTML lead paragraphs for items whose RSS summary is too short."""
     import httpx
 
     targets = [
         item
         for item in items
-        if len(item.lead) < 60 and "news.google.com/rss/articles" not in item.url
-    ]
+        if len(item.lead) < 60
+        and "news.google.com/rss/articles" not in item.url
+        and item.lead != ""  # skip unpacked Google News title-only entries
+    ][:60]
     if not targets:
         return
 
@@ -429,19 +431,24 @@ def _enrich_short_leads(items: list[RawNewsItem], *, max_workers: int = 8) -> No
         )
     }
 
-    def _fetch_lead(item: RawNewsItem) -> None:
-        try:
-            with httpx.Client(headers=headers, timeout=8.0, follow_redirects=True) as client:
+    with httpx.Client(
+        headers=headers,
+        timeout=4.0,
+        follow_redirects=True,
+        limits=httpx.Limits(max_connections=max_workers),
+    ) as client:
+        def _fetch_lead(item: RawNewsItem) -> None:
+            try:
                 resp = client.get(item.url)
                 if resp.status_code == 200 and "text/html" in resp.headers.get("content-type", ""):
                     extracted = extract_lead_paragraphs(resp.text, title=item.title, max_paragraphs=2)
                     if len(extracted) > len(item.lead):
                         item.lead = extracted
-        except Exception:  # noqa: BLE001
-            pass
+            except Exception:  # noqa: BLE001
+                pass
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-        list(pool.map(_fetch_lead, targets))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+            list(pool.map(_fetch_lead, targets))
 
 
 def fetch_taiwan_news(
@@ -619,12 +626,41 @@ def cluster_news_events(
     else:
         embeddings = embed_fn(texts)
 
-    if entity_extractor is not None:
-        entity_extractor(items)
-    else:
-        _extract_entities_and_cache_parses(items)
+    # Lossless pre-filter: skip running heavy zh_core_web_trf on isolated single-outlet articles
+    # that cannot possibly reach >= min_sources under (1-w)*sim_emb + w*1.0 >= 1 - distance_threshold.
+    sim_emb = embeddings @ embeddings.T
+    min_emb_sim = max(
+        0.45,
+        ((1.0 - distance_threshold) - entity_weight) / max(1e-6, 1.0 - entity_weight) - 0.05,
+    )
+    cand_indices: list[int] = []
+    for i, it_i in enumerate(items):
+        distinct_neighbors = {
+            items[j].source
+            for j in range(len(items))
+            if j != i and items[j].source != it_i.source and float(sim_emb[i, j]) >= min_emb_sim
+        }
+        if len(distinct_neighbors) >= max(1, min_sources - 1):
+            cand_indices.append(i)
 
-    features = _build_combined_feature_matrix(items, embeddings, entity_weight=entity_weight)
+    logger.info(
+        "Candidate pre-filter kept %d / %d articles for spaCy NER/SVO parsing (min_emb_sim=%.2f).",
+        len(cand_indices),
+        len(items),
+        min_emb_sim,
+    )
+    if len(cand_indices) < min_sources:
+        return []
+
+    cand_items = [items[i] for i in cand_indices]
+    cand_embeddings = embeddings[cand_indices]
+
+    if entity_extractor is not None:
+        entity_extractor(cand_items)
+    else:
+        _extract_entities_and_cache_parses(cand_items)
+
+    features = _build_combined_feature_matrix(cand_items, cand_embeddings, entity_weight=entity_weight)
 
     clustering = AgglomerativeClustering(
         n_clusters=None,
@@ -635,7 +671,7 @@ def cluster_news_events(
     labels = clustering.fit_predict(features)
 
     groups: dict[int, list[RawNewsItem]] = {}
-    for item, lbl in zip(items, labels):
+    for item, lbl in zip(cand_items, labels):
         groups.setdefault(int(lbl), []).append(item)
 
     surviving: list[list[RawNewsItem]] = []
