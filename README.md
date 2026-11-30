@@ -567,6 +567,47 @@ Results should therefore be treated as **analytical signals to inspect**, with t
 
 ---
 
+# Automated Daily Static Site (Zero-Server SEO Architecture)
+
+`news-deframe` includes an automated pipeline and static site generator for publishing daily Taiwan news framing comparisons with zero server cost:
+
+1. **Data & NLP Layer (`scripts/fetch_and_cluster.py` + `news_deframe.analysis.pipeline`)**
+   - Fetches Taiwan RSS feeds & Google News Taiwan RSS (past 24 hours).
+   - Clusters articles into hot events using `paraphrase-multilingual-MiniLM-L12-v2` embeddings weighted with spaCy proper-noun overlap and `AgglomerativeClustering` (`metric="cosine"`, `distance_threshold=0.30`).
+   - Filters to events covered by at least 3 distinct media outlets and runs `analyze_event_articles()`.
+   - Outputs `data/events.json` and `data/archive/YYYY-MM-DD.json`.
+2. **GitHub Actions Schedule (`.github/workflows/daily_update.yml`)**
+   - Runs automatically at **08:00** and **20:00** (`Asia/Taipei`) plus manual `workflow_dispatch`.
+   - Caches `.venv` (including `zh_core_web_trf`) and HuggingFace/PyTorch model caches, then commits updated `data/*.json` back to the repository.
+3. **Static SEO Frontend (`web/`, Astro + TypeScript)**
+   - Generates a static homepage (`/`), per-event SEO pages (`/event/[slug]`) with Open Graph & JSON-LD structured data, daily archive pages (`/archive/[date]`), `sitemap.xml`, and `robots.txt`.
+
+### Local Commands
+
+```bash
+# 1. Install pipeline dependencies & run news fetcher
+pip install -e ".[pipeline]"
+python scripts/fetch_and_cluster.py --hours 24 --min-sources 3 --distance-threshold 0.30
+
+# Or generate offline sample data
+python scripts/fetch_and_cluster.py --seed-sample
+
+# 2. Build static SEO site
+cd web
+npm install
+npm run check
+npm run build
+```
+
+### Zero-Cost Deployment (Vercel / Cloudflare Pages)
+
+- **Root Directory**: `web`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Environment Variable**: `SITE_URL=https://august0422.com` (default, used for canonical URLs, `sitemap.xml`, and `robots.txt`)
+
+---
+
 ## License
 
 [GPL-v3](LICENSE)

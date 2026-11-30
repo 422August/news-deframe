@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  keywords?: string[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  keywords = [],
+  jsonLd,
+} = Astro.props;
+
+const siteUrl = (Astro.site?.toString() || 'https://august0422.com').replace(/\/$/, '');
+const canonicalUrl = new URL(canonicalPath, `${siteUrl}/`).toString();
+const siteName = '台灣新聞去框觀測站 · news-deframe';
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <span class="brand-mark">去框</span>
+          <span>台灣新聞立場對照</span>
+          <span class="brand-sub">news-deframe</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽">
+          <a href="/">今日熱門事件</a>
+          <a href="/#archive">歷史封存</a>
+          <a href="/#methodology">分析方法</a>
+          <a
+            href="https://github.com/422August/news-deframe"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>台灣新聞去框觀測站（news-deframe）</strong>
+          <p style="margin: 4px 0 0;">
+            本網站透過 GitHub Actions 每日自動分析台灣多家媒體對同一新聞事件的語態、主被動歸因與用詞差異，
+            僅呈現客觀語言結構證據，不對任何媒體進行主觀立場評分或真偽判斷。
+          </p>
+        </div>
+        <div style="white-space: nowrap;">
+          <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

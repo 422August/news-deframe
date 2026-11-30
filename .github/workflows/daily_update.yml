@@ -1,0 +1,107 @@
+name: Daily Taiwan News Framing Update
+
+on:
+  schedule:
+    # 台灣時間 (UTC+8) 每天早上 08:00 與晚上 20:00 自動執行
+    - cron: "0 0 * * *"
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Lookback window in hours"
+        required: false
+        default: "24"
+      min_sources:
+        description: "Minimum distinct media outlets per event"
+        required: false
+        default: "3"
+      distance_threshold:
+        description: "AgglomerativeClustering cosine distance threshold"
+        required: false
+        default: "0.30"
+      max_events:
+        description: "Maximum hot events to output"
+        required: false
+        default: "15"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-news-update
+  cancel-in-progress: false
+
+jobs:
+  update-news:
+    name: Fetch, Cluster & Analyze Taiwan News
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      TZ: Asia/Taipei
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache Python virtualenv and spaCy zh_core_web_trf
+        id: cache-venv
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: venv-py311-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}-zh_core_web_trf
+
+      - name: Cache HuggingFace and PyTorch models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: hf-cache-${{ runner.os }}-minilm-l12-v2
+
+      - name: Install Python dependencies and spaCy model
+        run: |
+          if [ ! -x ".venv/bin/python" ]; then
+            python -m venv .venv
+          fi
+          .venv/bin/python -m pip install --upgrade pip
+          # Install CPU-only PyTorch first to avoid downloading large CUDA wheels
+          .venv/bin/pip install --extra-index-url https://download.pytorch.org/whl/cpu torch
+          .venv/bin/pip install -e ".[pipeline]"
+          .venv/bin/python -c "import spacy; assert spacy.util.is_package('zh_core_web_trf')" || \
+            .venv/bin/python -m spacy download zh_core_web_trf
+
+      - name: Fetch Taiwan news, cluster events, and run news-deframe analysis
+        run: |
+          HOURS="${{ github.event.inputs.hours || '24' }}"
+          MIN_SOURCES="${{ github.event.inputs.min_sources || '3' }}"
+          THRESHOLD="${{ github.event.inputs.distance_threshold || '0.30' }}"
+          MAX_EVENTS="${{ github.event.inputs.max_events || '15' }}"
+
+          .venv/bin/python scripts/fetch_and_cluster.py \
+            --hours "$HOURS" \
+            --min-sources "$MIN_SOURCES" \
+            --distance-threshold "$THRESHOLD" \
+            --max-events "$MAX_EVENTS" \
+            --output data/events.json \
+            --archive-dir data/archive
+
+      - name: Commit and push updated static JSON data
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "chore(data): daily Taiwan news framing update ($(date +'%Y-%m-%d %H:%M %Z'))"
+            git pull --rebase origin main || true
+            git push
+          else
+            echo "No changes in data/; skipping commit."
+          fi

@@ -1,0 +1,1525 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T16:10:28+08:00",
+  "event_count": 3,
+  "available_dates": [
+    "2026-11-30"
+  ],
+  "events": [
+    {
+      "event_id": "2026-11-30-經濟部-立法院-在野黨-4befd4",
+      "slug": "2026-11-30-經濟部-立法院-在野黨-4befd4",
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T16:10:28+08:00",
+      "headline": "立法院三讀通過能源轉型與電價審議條例修正案",
+      "neutral_summary": "未來電價調整須公開完整審議紀錄",
+      "key_entities": [
+        "經濟部",
+        "立法院",
+        "在野黨",
+        "執政黨團",
+        "工商團體",
+        "行政院"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "中央社",
+        "自由時報",
+        "聯合新聞網"
+      ],
+      "highlights": [
+        "被動語態使用比例介於 中央社（0%）至 自由時報（33%）之間。",
+        "在關鍵行動者「經濟部」的主體性呈現上，中央社 將其置於主動主詞的比例為 100%，自由時報 則為 0%（差異 100%）。",
+        "針對「修正案」的修飾用語，中央社使用「能源轉型」；聯合新聞網使用「透明化」。",
+        "在識別出的 7 項事實陳述中，有 1 項獲多家媒體共同報導，6 項僅見於單一媒體報導。"
+      ],
+      "articles": [
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "立法院三讀通過能源轉型修正案 經濟部將定期公開電價公式",
+          "lead": "立法院今日三讀通過能源轉型與電價審議條例修正案，要求經濟部定期公開電價審議計算公式與成本結構。朝野黨團在表決前針對核電延役與再生能源比例進行多輪協商。",
+          "url": "https://www.cna.com.tw/news/aipl/sample-energy-01.aspx",
+          "published_at": "2026-11-30T08:00:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 2,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "通過",
+            "公開"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "經濟部",
+              "target_type": "ORG",
+              "modifiers": [
+                "定期"
+              ]
+            },
+            {
+              "target": "修正案",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "能源轉型"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "要求經濟部定期公開電價審議計算公式與成本結構",
+            "朝野黨團在表決前針對核電延役與再生能源比例進行多輪協商"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "在野黨聯手強推電價條例修法 經濟部遭限縮調整空間",
+          "lead": "在野黨今日在立法院以人數優勢強勢通過電價審議條例修正案，經濟部電價調整權限遭到限縮。執政黨團批評修法草率，恐影響台電財務穩定。",
+          "url": "https://news.ltn.com.tw/news/politics/sample-energy-02",
+          "published_at": "2026-11-30T08:00:00+08:00",
+          "passive_ratio": 0.3333,
+          "passive_count": 1,
+          "svo_count": 3,
+          "voice_markers": [
+            "遭"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "通過",
+            "限縮",
+            "批評"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "在野黨",
+              "target_type": "ORG",
+              "modifiers": [
+                "強勢"
+              ]
+            },
+            {
+              "target": "經濟部",
+              "target_type": "ORG",
+              "modifiers": [
+                "限縮"
+              ]
+            },
+            {
+              "target": "修法",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "草率"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "執政黨團批評修法草率",
+            "恐影響台電財務穩定"
+          ]
+        },
+        {
+          "article_id": "聯合新聞網",
+          "source": "聯合新聞網",
+          "title": "電價審議透明化修法過關 產業界籲政府穩定供電並檢討能源配比",
+          "lead": "立法院今三讀通過電價審議條例修正案，未來電價調整須公開完整審議紀錄。工商團體對此表達肯定，呼籲行政院儘速提出長期穩定供電方案。",
+          "url": "https://udn.com/news/story/sample-energy-03",
+          "published_at": "2026-11-30T08:00:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 3,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "通過",
+            "表達",
+            "提出"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "行政院",
+              "target_type": "ORG",
+              "modifiers": [
+                "長期穩定"
+              ]
+            },
+            {
+              "target": "修正案",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "透明化"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "工商團體對此表達肯定",
+            "呼籲行政院儘速提出長期穩定供電方案"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "修正案",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "中央社": [
+              "能源轉型"
+            ],
+            "聯合新聞網": [
+              "透明化"
+            ]
+          }
+        },
+        {
+          "target": "經濟部",
+          "target_type": "ORG",
+          "by_outlet": {
+            "中央社": [
+              "定期"
+            ],
+            "自由時報": [
+              "限縮"
+            ]
+          }
+        },
+        {
+          "target": "修法",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "自由時報": [
+              "草率"
+            ]
+          }
+        },
+        {
+          "target": "在野黨",
+          "target_type": "ORG",
+          "by_outlet": {
+            "自由時報": [
+              "強勢"
+            ]
+          }
+        },
+        {
+          "target": "行政院",
+          "target_type": "ORG",
+          "by_outlet": {
+            "聯合新聞網": [
+              "長期穩定"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "經濟部",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "定期"
+              ],
+              "associated_verbs": [
+                "公開"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 1.0,
+              "modifiers": [
+                "限縮"
+              ],
+              "associated_verbs": [
+                "限縮"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "立法院",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "通過"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "通過"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "在野黨",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "強勢"
+              ],
+              "associated_verbs": [
+                "通過"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "執政黨團",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "批評"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "工商團體",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表達"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "行政院",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "長期穩定"
+              ],
+              "associated_verbs": [
+                "提出"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "未來電價調整須公開完整審議紀錄",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "中央社",
+            "聯合新聞網",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "立法院今日三讀通過能源轉型與電價審議條例修正案，要求經濟部定期公開電價審議計算公式與成本結構。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "在野黨今日在立法院以人數優勢強勢通過電價審議條例修正案，經濟部電價調整權限遭到限縮。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "立法院今三讀通過電價審議條例修正案，未來電價調整須公開完整審議紀錄。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "要求經濟部定期公開電價審議計算公式與成本結構",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "聯合新聞網",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "立法院今日三讀通過能源轉型與電價審議條例修正案，要求經濟部定期公開電價審議計算公式與成本結構。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "朝野黨團在表決前針對核電延役與再生能源比例進行多輪協商",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "聯合新聞網",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "朝野黨團在表決前針對核電延役與再生能源比例進行多輪協商。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "執政黨團批評修法草率",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "執政黨團批評修法草率，恐影響台電財務穩定。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "恐影響台電財務穩定",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "執政黨團批評修法草率，恐影響台電財務穩定。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "工商團體對此表達肯定",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "工商團體對此表達肯定，呼籲行政院儘速提出長期穩定供電方案。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "呼籲行政院儘速提出長期穩定供電方案",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "工商團體對此表達肯定，呼籲行政院儘速提出長期穩定供電方案。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.3333,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.1667,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.0667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "聯合新聞網"
+          ],
+          "sources": [
+            "聯合新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.0667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.0667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.1111,
+        "max_passive_ratio": 0.3333,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 6,
+        "entity_count": 6,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-11-30-中央銀行-首購族-7d32b0",
+      "slug": "2026-11-30-中央銀行-首購族-7d32b0",
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T16:10:28+08:00",
+      "headline": "央行宣布維持政策利率不變 同步調整第七波房市信用管制措施",
+      "neutral_summary": "中央銀行今日宣布利率維持不變",
+      "key_entities": [
+        "中央銀行",
+        "首購族"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "中央社",
+        "ETtoday",
+        "風傳媒"
+      ],
+      "highlights": [
+        "被動語態使用比例介於 中央社（0%）至 ETtoday（50%）之間。",
+        "針對「信用管制」的修飾用語，中央社使用「選擇性」；ETtoday使用「嚴格」；風傳媒使用「防範」。",
+        "在識別出的 7 項事實陳述中，有 1 項獲多家媒體共同報導，6 項僅見於單一媒體報導。"
+      ],
+      "articles": [
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "央行理監事會決議利率連三凍 維持房市選擇性信用管制",
+          "lead": "中央銀行今日召開理監事聯席會議，決議維持重貼現率不變，並持續追蹤不動產貸款集中度。央行表示將視通膨與國際金融情勢靈活調整貨幣政策。",
+          "url": "https://www.cna.com.tw/news/afe/sample-cbc-01.aspx",
+          "published_at": "2026-11-30T08:00:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 2,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "召開",
+            "維持"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "中央銀行",
+              "target_type": "ORG",
+              "modifiers": [
+                "靈活"
+              ]
+            },
+            {
+              "target": "信用管制",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "選擇性"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "決議維持重貼現率不變",
+            "央行表示將視通膨與國際金融情勢靈活調整貨幣政策"
+          ]
+        },
+        {
+          "article_id": "ETtoday",
+          "source": "ETtoday",
+          "title": "央行利率按兵不動 房仲業嘆購屋族持續遭緊縮銀根衝擊",
+          "lead": "中央銀行今日宣布利率維持不變，但未鬆綁房市信用管制。房仲業者指出，首購族與換屋族核貸條件仍受嚴格限制，市場交易量恐繼續萎縮。",
+          "url": "https://finance.ettoday.net/news/sample-cbc-02",
+          "published_at": "2026-11-30T08:00:00+08:00",
+          "passive_ratio": 0.5,
+          "passive_count": 1,
+          "svo_count": 2,
+          "voice_markers": [
+            "受"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "宣布",
+            "限制"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "信用管制",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "嚴格"
+              ]
+            },
+            {
+              "target": "首購族",
+              "target_type": "NORP",
+              "modifiers": [
+                "緊縮"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "但未鬆綁房市信用管制",
+            "首購族與換屋族核貸條件仍受嚴格限制"
+          ]
+        },
+        {
+          "article_id": "風傳媒",
+          "source": "風傳媒",
+          "title": "抑制房市過熱 央行堅守信用管制並緊盯銀行放款風險",
+          "lead": "為防範金融機構過度集中不動產放款，中央銀行今日決議利率不變且維持信用管制措施。金融學者認為此舉有助降低系統性風險，避免房價泡沫擴大。",
+          "url": "https://www.storm.mg/article/sample-cbc-03",
+          "published_at": "2026-11-30T08:00:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 2,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "維持",
+            "降低"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "中央銀行",
+              "target_type": "ORG",
+              "modifiers": [
+                "堅守"
+              ]
+            },
+            {
+              "target": "信用管制",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "防範"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "為防範金融機構過度集中不動產放款",
+            "金融學者認為此舉有助降低系統性風險"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "信用管制",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "中央社": [
+              "選擇性"
+            ],
+            "ETtoday": [
+              "嚴格"
+            ],
+            "風傳媒": [
+              "防範"
+            ]
+          }
+        },
+        {
+          "target": "中央銀行",
+          "target_type": "ORG",
+          "by_outlet": {
+            "中央社": [
+              "靈活"
+            ],
+            "風傳媒": [
+              "堅守"
+            ]
+          }
+        },
+        {
+          "target": "首購族",
+          "target_type": "NORP",
+          "by_outlet": {
+            "ETtoday": [
+              "緊縮"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "中央銀行",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "宣布"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "靈活"
+              ],
+              "associated_verbs": [
+                "維持"
+              ]
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "堅守"
+              ],
+              "associated_verbs": [
+                "維持",
+                "降低"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "首購族",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 1.0,
+              "modifiers": [
+                "緊縮"
+              ],
+              "associated_verbs": [
+                "限制"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "中央銀行今日宣布利率維持不變",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "ETtoday",
+            "中央社",
+            "風傳媒"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "中央銀行今日召開理監事聯席會議，決議維持重貼現率不變，並持續追蹤不動產貸款集中度。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "中央銀行今日宣布利率維持不變，但未鬆綁房市信用管制。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "為防範金融機構過度集中不動產放款，中央銀行今日決議利率不變且維持信用管制措施。",
+              "similarity": 0.7071
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "決議維持重貼現率不變",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "中央銀行今日召開理監事聯席會議，決議維持重貼現率不變，並持續追蹤不動產貸款集中度。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "央行表示將視通膨與國際金融情勢靈活調整貨幣政策",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "央行表示將視通膨與國際金融情勢靈活調整貨幣政策。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "但未鬆綁房市信用管制",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "中央銀行今日宣布利率維持不變，但未鬆綁房市信用管制。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "首購族與換屋族核貸條件仍受嚴格限制",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "房仲業者指出，首購族與換屋族核貸條件仍受嚴格限制，市場交易量恐繼續萎縮。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "為防範金融機構過度集中不動產放款",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "為防範金融機構過度集中不動產放款，中央銀行今日決議利率不變且維持信用管制措施。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "金融學者認為此舉有助降低系統性風險",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "金融學者認為此舉有助降低系統性風險，避免房價泡沫擴大。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "ETtoday"
+          ],
+          "sources": [
+            "ETtoday"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.5,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.5,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.0667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "風傳媒"
+          ],
+          "sources": [
+            "風傳媒"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.0667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.0667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.1667,
+        "max_passive_ratio": 0.5,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 6,
+        "entity_count": 2,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-11-30-衛福部-政府-c9a53e",
+      "slug": "2026-11-30-衛福部-政府-c9a53e",
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T16:10:28+08:00",
+      "headline": "衛福部啟動健保點值保障試辦計畫 醫界與付費者代表意見分歧",
+      "neutral_summary": "衛福部推動健保點值保障試辦計畫",
+      "key_entities": [
+        "衛福部",
+        "政府"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "公視",
+        "聯合新聞網",
+        "三立新聞網"
+      ],
+      "highlights": [
+        "被動語態使用比例介於 公視（0%）至 聯合新聞網（100%）之間。",
+        "針對「健保點值」的修飾用語，公視使用「保障」；聯合新聞網使用「稀釋」；三立新聞網使用「優先保障」。",
+        "在識別出的 5 項事實陳述中，有 1 項獲多家媒體共同報導，4 項僅見於單一媒體報導。"
+      ],
+      "articles": [
+        {
+          "article_id": "公視",
+          "source": "公視",
+          "title": "衛福部公布健保點值保障方案 預計下半年分區試辦",
+          "lead": "衛生福利部今日公布健保點值保障試辦計畫，規劃針對急重症科別優先補貼，並同步檢討藥價差與重複檢驗項目。",
+          "url": "https://news.pts.org.tw/article/sample-nhi-01",
+          "published_at": "2026-11-30T08:00:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 1,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "公布"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "衛福部",
+              "target_type": "ORG",
+              "modifiers": [
+                "優先"
+              ]
+            },
+            {
+              "target": "健保點值",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "保障"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "聯合新聞網",
+          "source": "聯合新聞網",
+          "title": "醫界憂健保總額遭稀釋 呼籲政府直接編列公務預算補足",
+          "lead": "針對衛福部健保點值試辦方案，基層診所與醫院代表指出，若未額外編列公務預算，點值保障恐使其他科別點值被進一步稀釋。",
+          "url": "https://udn.com/news/story/sample-nhi-02",
+          "published_at": "2026-11-30T08:00:00+08:00",
+          "passive_ratio": 1.0,
+          "passive_count": 1,
+          "svo_count": 1,
+          "voice_markers": [
+            "被"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "稀釋"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "健保點值",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "稀釋"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "若未額外編列公務預算，點值保障恐使其他科別點值被進一步稀釋"
+          ]
+        },
+        {
+          "article_id": "三立新聞網",
+          "source": "三立新聞網",
+          "title": "健保改革啟動！衛福部推急重症優先保障 消基會促公開財務",
+          "lead": "衛福部推動健保點值保障試辦計畫，優先強化急重症醫療給付。消基會提醒政府應確保改革不轉嫁為保費調漲，並公開健保財務精算報告。",
+          "url": "https://www.setn.com/News.aspx?NewsID=sample-nhi-03",
+          "published_at": "2026-11-30T08:00:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 2,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "推動",
+            "提醒"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "衛福部",
+              "target_type": "ORG",
+              "modifiers": [
+                "強化"
+              ]
+            },
+            {
+              "target": "健保點值",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "優先保障"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "優先強化急重症醫療給付",
+            "消基會提醒政府應確保改革不轉嫁為保費調漲",
+            "消基會並公開健保財務精算報告"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "健保點值",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "公視": [
+              "保障"
+            ],
+            "聯合新聞網": [
+              "稀釋"
+            ],
+            "三立新聞網": [
+              "優先保障"
+            ]
+          }
+        },
+        {
+          "target": "衛福部",
+          "target_type": "ORG",
+          "by_outlet": {
+            "公視": [
+              "優先"
+            ],
+            "三立新聞網": [
+              "強化"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "衛福部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "強化"
+              ],
+              "associated_verbs": [
+                "推動"
+              ]
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "優先"
+              ],
+              "associated_verbs": [
+                "公布"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "政府",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "提醒"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "衛福部推動健保點值保障試辦計畫",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "三立新聞網",
+            "公視"
+          ],
+          "outlets_absent": [
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "衛生福利部今日公布健保點值保障試辦計畫，規劃針對急重症科別優先補貼，並同步檢討藥價差與重複檢驗項目。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "衛福部推動健保點值保障試辦計畫，優先強化急重症醫療給付。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "若未額外編列公務預算，點值保障恐使其他科別點值被進一步稀釋",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "針對衛福部健保點值試辦方案，基層診所與醫院代表指出，若未額外編列公務預算，點值保障恐使其他科別點值被進一步稀釋。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "優先強化急重症醫療給付",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "三立新聞網"
+          ],
+          "outlets_absent": [
+            "公視",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "衛福部推動健保點值保障試辦計畫，優先強化急重症醫療給付。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "消基會提醒政府應確保改革不轉嫁為保費調漲",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "三立新聞網"
+          ],
+          "outlets_absent": [
+            "公視",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "消基會提醒政府應確保改革不轉嫁為保費調漲，並公開健保財務精算報告。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "消基會並公開健保財務精算報告",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "三立新聞網"
+          ],
+          "outlets_absent": [
+            "公視",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "消基會提醒政府應確保改革不轉嫁為保費調漲，並公開健保財務精算報告。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "聯合新聞網"
+          ],
+          "sources": [
+            "聯合新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 1.0,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.0333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "三立新聞網"
+          ],
+          "sources": [
+            "三立新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.5,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.0667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "公視"
+          ],
+          "sources": [
+            "公視"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.0333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.3333,
+        "max_passive_ratio": 1.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 4,
+        "entity_count": 2,
+        "framing_cluster_count": 3
+      }
+    }
+  ]
+}

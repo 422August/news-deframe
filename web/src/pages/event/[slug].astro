@@ -1,0 +1,381 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  coverageLabelZh,
+  eventHref,
+  formatTaipeiTime,
+  getAllEvents,
+  percent,
+} from '../../lib/events';
+import type { StructuredEventResult } from '../../lib/types';
+
+export function getStaticPaths() {
+  const events = getAllEvents();
+  return events.map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+
+interface Props {
+  event: StructuredEventResult;
+}
+
+const { event } = Astro.props;
+const allEvents = getAllEvents();
+const relatedEvents = allEvents
+  .filter((ev) => ev.slug !== event.slug)
+  .slice(0, 4);
+
+const siteUrl = (Astro.site?.toString() || 'https://august0422.com').replace(/\/$/, '');
+const canonicalPath = eventHref(event.slug);
+const pageTitle = `${event.headline} — ${event.source_count}家媒體立場與用詞對照 | news-deframe`;
+const pageDescription = `${event.neutral_summary}（對照媒體：${event.sources.join('、')}）`.slice(0, 158);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: event.headline,
+    description: event.neutral_summary,
+    datePublished: event.date,
+    dateModified: event.updated_at || event.date,
+    inLanguage: 'zh-Hant-TW',
+    mainEntityOfPage: new URL(canonicalPath, `${siteUrl}/`).toString(),
+    publisher: {
+      '@type': 'Organization',
+      name: 'news-deframe 台灣新聞立場對照',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: '首頁',
+        item: `${siteUrl}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: event.date,
+        item: `${siteUrl}/archive/${event.date}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: event.headline,
+        item: new URL(canonicalPath, `${siteUrl}/`).toString(),
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  publishedTime={event.date}
+  modifiedTime={event.updated_at}
+  keywords={[...event.key_entities, ...event.sources, '新聞立場對照']}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label="麵包屑導覽">
+    <a href="/">首頁</a>
+    <span>/</span>
+    <a href={`/archive/${event.date}`}>{event.date}</a>
+    <span>/</span>
+    <span>{event.headline}</span>
+  </nav>
+
+  <article>
+    <section class="hero" style="padding-top: 8px;">
+      <div class="hero-card">
+        <div class="event-meta">
+          <span class="pill pill-accent">{event.source_count} 家媒體報導對照</span>
+          <span class="pill">{event.date}</span>
+          {event.sources.map((src) => (
+            <span class="pill">{src}</span>
+          ))}
+        </div>
+
+        <h1>{event.headline}</h1>
+        <p class="hero-desc">{event.neutral_summary}</p>
+
+        {event.highlights.length > 0 && (
+          <div style="margin-top: 16px;">
+            <strong style="font-size: 0.9rem;">核心結構差異摘要：</strong>
+            <ul class="highlights-list" style="margin-top: 6px;">
+              {event.highlights.map((hl) => (
+                <li>{hl}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-val">{event.source_count}</div>
+            <div class="stat-lbl">對照媒體家數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">{percent(event.metrics.avg_passive_ratio)}</div>
+            <div class="stat-lbl">平均被動語態比例</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">{event.metrics.shared_claim_count}</div>
+            <div class="stat-lbl">多家共同陳述</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">{event.metrics.single_outlet_claim_count}</div>
+            <div class="stat-lbl">單一媒體獨有陳述</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 各家媒體標題、語態與框架對照表 -->
+    <section class="panel">
+      <h2>各家媒體標題、語態與框架對照表</h2>
+      <p class="panel-lead">
+        比較各媒體報導標題、導言重點、被動語態比例（含「被／遭／受到」等標記）與核心動詞／修飾語。
+      </p>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>媒體來源</th>
+              <th>報導標題與導言</th>
+              <th>被動語態比例</th>
+              <th>關鍵動詞與修飾語</th>
+              <th>框架群組</th>
+            </tr>
+          </thead>
+          <tbody>
+            {event.articles.map((art) => (
+              <tr>
+                <td style="white-space: nowrap;">
+                  <strong>{art.source}</strong>
+                  <div class="small-muted">{formatTaipeiTime(art.published_at)}</div>
+                  <div style="margin-top: 6px;">
+                    <a
+                      href={art.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="small-muted"
+                    >
+                      原始報導 ↗
+                    </a>
+                  </div>
+                </td>
+                <td style="min-width: 260px;">
+                  <div style="font-weight: 600; margin-bottom: 4px;">{art.title}</div>
+                  {art.lead && (
+                    <div class="small-muted" style="line-height: 1.55;">
+                      {art.lead}
+                    </div>
+                  )}
+                </td>
+                <td style="min-width: 120px;">
+                  <div>
+                    <strong>{percent(art.passive_ratio)}</strong>
+                    <span class="small-muted"> ({art.passive_count}/{art.svo_count})</span>
+                  </div>
+                  <div class="bar-track" aria-hidden="true">
+                    <div
+                      class="bar-passive"
+                      style={`width: ${Math.round(art.passive_ratio * 100)}%`}
+                    />
+                  </div>
+                  {art.voice_markers.length > 0 && (
+                    <div class="small-muted">
+                      標記：{art.voice_markers.join('、')}
+                    </div>
+                  )}
+                </td>
+                <td style="min-width: 180px;">
+                  {art.key_verbs.length > 0 && (
+                    <div class="small-muted" style="margin-bottom: 4px;">
+                      <strong>動詞：</strong>{art.key_verbs.join('、')}
+                    </div>
+                  )}
+                  {art.evaluative_modifiers.length > 0 && (
+                    <div class="small-muted">
+                      <strong>修飾：</strong>
+                      {art.evaluative_modifiers
+                        .slice(0, 4)
+                        .map((m) => `${m.target}（${m.modifiers.join('、')}）`)
+                        .join('；')}
+                    </div>
+                  )}
+                </td>
+                <td style="white-space: nowrap;">
+                  {art.framing_cluster_label ? (
+                    <span class="pill">{art.framing_cluster_label}</span>
+                  ) : (
+                    <span class="small-muted">—</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 用詞與修飾語差異對比 -->
+    {event.wording_differences.length > 0 && (
+      <section class="panel">
+        <h2>用詞與修飾語差異對比</h2>
+        <p class="panel-lead">
+          針對同一對象或關鍵詞，各家媒體選用的形容詞與副詞修飾語對照。
+        </p>
+        <div class="wording-grid">
+          {event.wording_differences.map((wd) => (
+            <div class="wording-card">
+              <h3>
+                <span>{wd.target}</span>
+                <span class="pill" style="font-size: 0.7rem;">{wd.target_type}</span>
+              </h3>
+              {Object.entries(wd.by_outlet).map(([outlet, mods]) => (
+                <div class="wording-row">
+                  <span class="wording-outlet">{outlet}</span>
+                  <span>{mods.join('、')}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 3. 主體性與角色歸因矩陣 -->
+    {event.actor_framing.length > 0 && (
+      <section class="panel">
+        <h2>行動者主體性對比（Agent vs Patient）</h2>
+        <p class="panel-lead">
+          衡量關鍵行動者在不同媒體中擔任「主動主詞（Agent）」與「受詞承受者（Patient）」的比例差異。
+        </p>
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>關鍵行動者</th>
+                <th>跨媒體主體性差異</th>
+                <th>各媒體角色分布（藍：主動主詞 ／ 橘：受詞承受）</th>
+              </tr>
+            </thead>
+            <tbody>
+              {event.actor_framing.map((actor) => (
+                <tr>
+                  <td style="white-space: nowrap;">
+                    <strong>{actor.entity_name}</strong>
+                  </td>
+                  <td style="white-space: nowrap;">
+                    <span class={actor.agency_gap >= 0.3 ? 'pill pill-amber' : 'pill'}>
+                      差距 {percent(actor.agency_gap)}
+                    </span>
+                  </td>
+                  <td>
+                    <div style="display: grid; gap: 8px;">
+                      {actor.outlets.map((o) => (
+                        <div>
+                          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; gap: 12px;">
+                            <strong>{o.source}</strong>
+                            <span class="small-muted">
+                              主動 {percent(o.agent_ratio)} · 被影響 {percent(o.patient_ratio)}
+                              {o.associated_verbs.length > 0 && ` · 動詞：${o.associated_verbs.slice(0, 4).join('、')}`}
+                            </span>
+                          </div>
+                          <div class="bar-track" aria-hidden="true">
+                            <div class="bar-agent" style={`width: ${Math.round(o.agent_ratio * 100)}%`} />
+                            <div class="bar-patient" style={`width: ${Math.round(o.patient_ratio * 100)}%`} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <!-- 4. 事實陳述覆蓋對照 -->
+    {event.claims.length > 0 && (
+      <section class="panel">
+        <h2>事實陳述覆蓋對照</h2>
+        <p class="panel-lead">
+          顯示哪些核心事實為多數媒體共同報導，哪些僅出現在特定媒體的報導脈絡中。
+        </p>
+        {event.claims.map((cl) => (
+          <div class="claim-item">
+            <div class="claim-top">
+              <div>
+                <span
+                  class={
+                    cl.coverage_count >= cl.total_articles
+                      ? 'pill pill-emerald'
+                      : cl.coverage_count === 1
+                        ? 'pill pill-rose'
+                        : 'pill pill-accent'
+                  }
+                >
+                  {coverageLabelZh(cl.coverage_category)}（{cl.coverage_count}/{cl.total_articles}）
+                </span>
+                <span class="small-muted" style="margin-left: 8px;">
+                  提及媒體：{cl.outlets_present.join('、')}
+                </span>
+              </div>
+              {cl.outlets_absent.length > 0 && (
+                <span class="small-muted">未見於：{cl.outlets_absent.join('、')}</span>
+              )}
+            </div>
+            <p class="claim-rep">{cl.representative}</p>
+            {cl.source_sentences.length > 0 && (
+              <details class="claim-sources">
+                <summary>展開各媒體原始對應句（{cl.source_sentences.length} 筆）</summary>
+                <ul>
+                  {cl.source_sentences.map((ss) => (
+                    <li>
+                      <strong>{ss.source}：</strong>{ss.text}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        ))}
+      </section>
+    )}
+  </article>
+
+  {relatedEvents.length > 0 && (
+    <section class="section">
+      <div class="section-header">
+        <h2>其他熱門新聞對照</h2>
+        <a href="/" class="btn-link">返回首頁 →</a>
+      </div>
+      <div class="wording-grid">
+        {relatedEvents.map((rel) => (
+          <div class="event-card" style="padding: 16px 18px;">
+            <div class="event-meta">
+              <span class="pill pill-accent">{rel.source_count} 家媒體</span>
+              <span class="pill">{rel.date}</span>
+            </div>
+            <h3 class="event-title" style="font-size: 1.02rem;">
+              <a href={eventHref(rel.slug)}>{rel.headline}</a>
+            </h3>
+            <p class="small-muted" style="margin: 0;">{rel.neutral_summary}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

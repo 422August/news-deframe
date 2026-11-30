@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  eventHref,
+  getAllArchiveDates,
+  getSnapshotByDate,
+} from '../../lib/events';
+
+export function getStaticPaths() {
+  return getAllArchiveDates().map((date) => ({
+    params: { date },
+  }));
+}
+
+const { date } = Astro.params;
+const snapshot = getSnapshotByDate(date ?? '');
+const events = snapshot?.events ?? [];
+
+const pageTitle = `${date} 台灣新聞立場對照封存 | news-deframe`;
+const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體新聞事件立場與用詞框架對照報告。`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath={`/archive/${date}`}
+  ogType="website"
+>
+  <nav class="breadcrumb" aria-label="麵包屑導覽">
+    <a href="/">首頁</a>
+    <span>/</span>
+    <span>歷史封存</span>
+    <span>/</span>
+    <span>{date}</span>
+  </nav>
+
+  <section class="section" style="padding-top: 4px;">
+    <div class="section-header">
+      <h2>{date} 新聞事件立場對照</h2>
+      <span class="section-note">共 {events.length} 則跨媒體熱門事件</span>
+    </div>
+
+    {events.length === 0 ? (
+      <div class="panel">
+        <p style="margin: 0;">此日期無事件紀錄。</p>
+      </div>
+    ) : (
+      <div class="event-grid">
+        {events.map((ev) => (
+          <article class="event-card">
+            <div class="event-meta">
+              <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
+              {ev.sources.map((src) => (
+                <span class="pill">{src}</span>
+              ))}
+            </div>
+            <h3 class="event-title">
+              <a href={eventHref(ev.slug)}>{ev.headline}</a>
+            </h3>
+            <p class="event-summary">{ev.neutral_summary}</p>
+            <div class="card-footer">
+              <div class="entity-tags">
+                {ev.key_entities.slice(0, 6).map((ent) => (
+                  <span class="entity-tag">#{ent}</span>
+                ))}
+              </div>
+              <a href={eventHref(ev.slug)} class="btn-link">
+                查看完整對照 →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>

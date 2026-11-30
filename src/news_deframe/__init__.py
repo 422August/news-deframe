@@ -17,6 +17,14 @@ from news_deframe.schemas import (
     EventAnalysis,
 )
 
+from news_deframe.analysis.pipeline import (
+    EventArticleInput,
+    StructuredEventResult,
+    analyze_event_articles,
+    analyze_event_articles_json,
+    parse_article_text,
+)
+
 __all__ = [
     "SVORecord",
     "EntityModifier",
@@ -33,4 +41,9 @@ __all__ = [
     "ClaimConsensus",
     "ConsensusView",
     "EventAnalysis",
+    "EventArticleInput",
+    "StructuredEventResult",
+    "analyze_event_articles",
+    "analyze_event_articles_json",
+    "parse_article_text",
 ]

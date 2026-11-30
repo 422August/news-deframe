@@ -33,6 +33,12 @@ dev = [
     "pytest>=7.4",
     "pytest-cov>=4.1",
 ]
+pipeline = [
+    "scikit-learn>=1.4",
+    "feedparser>=6.0",
+    "beautifulsoup4>=4.12",
+    "httpx>=0.27",
+]
 
 [project.scripts]
 news-deframe = "news_deframe.cli:main"

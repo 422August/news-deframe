@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  eventHref,
+  formatTaipeiTime,
+  getAllArchiveDates,
+  getLatestSnapshot,
+} from '../lib/events';
+
+const snapshot = getLatestSnapshot();
+const events = snapshot.events ?? [];
+const archiveDates = getAllArchiveDates();
+const uniqueSources = Array.from(
+  new Set(events.flatMap((ev) => ev.sources ?? []))
+);
+
+const pageTitle = '台灣新聞立場對照與去框觀測站 · news-deframe';
+const pageDescription =
+  '每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，透過 NLP 結構化拆解各家媒體的用詞差異、主被動語態與行動者歸因，提供零偏見的客觀對照。';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/"
+  ogType="website"
+  modifiedTime={snapshot.generated_at || undefined}
+  keywords={['台灣新聞', '新聞立場對照', '媒體框架', 'news-deframe', '語態分析']}
+>
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-eyebrow">每日自動更新 · 客觀語言結構對照</div>
+      <h1>台灣熱門新聞事件 — 多家媒體立場與用詞框架對照</h1>
+      <p class="hero-desc">
+        由 <strong>news-deframe</strong> 每日自動彙整台灣主要媒體報導，將同一新聞事件分群後，
+        解析各家標題與導言中的「主動／被動語態」、「修飾用詞差異」與「事實陳述覆蓋率」。
+        本平台僅呈現可驗證的語言結構證據，不對媒體打分數或評斷真偽。
+      </p>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">{snapshot.date || '—'}</div>
+          <div class="stat-lbl">最新資料日期</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">{events.length}</div>
+          <div class="stat-lbl">本日追蹤熱門事件</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">{uniqueSources.length}</div>
+          <div class="stat-lbl">涵蓋台灣媒體來源</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="font-size: 1rem; padding-top: 4px;">
+            {formatTaipeiTime(snapshot.generated_at)}
+          </div>
+          <div class="stat-lbl">最近更新時間（台灣時間）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>最新事件立場對照（{snapshot.date}）</h2>
+      <span class="section-note">僅收錄 3 家以上不同媒體共同報導之熱門事件</span>
+    </div>
+
+    {events.length === 0 ? (
+      <div class="panel">
+        <p style="margin: 0;">目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。</p>
+      </div>
+    ) : (
+      <div class="event-grid">
+        {events.map((ev) => (
+          <article class="event-card">
+            <div class="event-meta">
+              <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
+              <span class="pill">{ev.date}</span>
+              {ev.sources.map((src) => (
+                <span class="pill">{src}</span>
+              ))}
+            </div>
+
+            <h3 class="event-title">
+              <a href={eventHref(ev.slug)}>{ev.headline}</a>
+            </h3>
+
+            <p class="event-summary">{ev.neutral_summary}</p>
+
+            {ev.highlights.length > 0 && (
+              <ul class="highlights-list">
+                {ev.highlights.map((hl) => (
+                  <li>{hl}</li>
+                ))}
+              </ul>
+            )}
+
+            <div class="headline-preview">
+              {ev.articles.slice(0, 3).map((art) => (
+                <div class="headline-chip">
+                  <strong>{art.source}</strong>
+                  <span>{art.title}</span>
+                </div>
+              ))}
+            </div>
+
+            <div class="card-footer">
+              <div class="entity-tags">
+                {ev.key_entities.slice(0, 6).map((ent) => (
+                  <span class="entity-tag">#{ent}</span>
+                ))}
+              </div>
+              <a href={eventHref(ev.slug)} class="btn-link">
+                查看完整框架與用詞對照表 →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <section id="archive" class="section">
+    <div class="panel">
+      <h2>歷史每日封存</h2>
+      <p class="panel-lead">依日期瀏覽過往新聞事件的靜態分析報告。</p>
+      {archiveDates.length === 0 ? (
+        <p class="small-muted" style="margin: 0;">尚無歷史封存紀錄。</p>
+      ) : (
+        <div class="archive-pills">
+          {archiveDates.map((d) => (
+            <a href={`/archive/${d}`} class="archive-link">
+              {d}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section id="methodology" class="section">
+    <div class="panel">
+      <h2>分析方法說明</h2>
+      <p class="panel-lead">
+        本網站所有分析皆透過開源套件 <code>news-deframe</code> 自動產生，包含以下四個語言學維度：
+      </p>
+      <div class="wording-grid">
+        <div class="wording-card">
+          <h3>1. 跨媒體事件分群</h3>
+          <p class="small-muted" style="margin: 0;">
+            使用多語語意向量（<code>paraphrase-multilingual-MiniLM-L12-v2</code>）結合人名、地名、機構等專有名詞重疊度，
+            自動聚集 24 小時內至少 3 家台灣媒體報導的共同事件。
+          </p>
+        </div>
+        <div class="wording-card">
+          <h3>2. 主被動語態與動詞框架</h3>
+          <p class="small-muted" style="margin: 0;">
+            透過 spaCy 依存句法分析擷取「主詞－動詞－受詞（SVO）」與被動標記（如「被」、「遭」、「受到」），
+            量化各家媒體在敘事中讓誰成為行動主體或承受者。
+          </p>
+        </div>
+        <div class="wording-card">
+          <h3>3. 修飾語與用詞對比</h3>
+          <p class="small-muted" style="margin: 0;">
+            比對不同媒體針對同一人物、機構或事件名詞所搭配的形容詞與副詞修飾語，呈現敘事語氣與用詞選字差異。
+          </p>
+        </div>
+        <div class="wording-card">
+          <h3>4. 事實陳述覆蓋率</h3>
+          <p class="small-muted" style="margin: 0;">
+            將報導拆解為原子命題並進行語意分群，區分「多數媒體共同報導」與「單一媒體獨有」的事實細節。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

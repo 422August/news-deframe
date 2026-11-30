@@ -1,0 +1,1014 @@
+#!/usr/bin/env python3
+"""Fetch Taiwan news RSS feeds, cluster into events, and run news-deframe analysis.
+
+Usage
+-----
+    python scripts/fetch_and_cluster.py \
+        --hours 24 --min-sources 3 --distance-threshold 0.30 \
+        --max-events 15 --output data/events.json --archive-dir data/archive
+"""
+from __future__ import annotations
+
+import argparse
+import calendar
+import concurrent.futures
+import json
+import logging
+import math
+import re
+import sys
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable, Sequence
+from urllib.parse import urlparse, urlunparse
+
+import numpy as np
+
+# Ensure src/ is importable when running directly as a script
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+_SRC_DIR = _REPO_ROOT / "src"
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+
+from news_deframe.analysis.pipeline import (  # noqa: E402
+    EventArticleInput,
+    analyze_event_articles,
+    parse_article_text,
+)
+from news_deframe.parser.article_loader import clean_article_text  # noqa: E402
+from news_deframe.schemas import ParsedArticle  # noqa: E402
+
+logger = logging.getLogger("fetch_and_cluster")
+
+_TAIPEI_TZ = timezone(timedelta(hours=8))
+
+# ── Taiwan RSS Feed Registry ──────────────────────────────────────────────────
+
+TAIWAN_RSS_FEEDS: list[dict[str, str]] = [
+    # Google News Taiwan (General, Nation, Business, World)
+    {
+        "name": "Google News 台灣焦點",
+        "url": "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "default_source": "Google News",
+    },
+    {
+        "name": "Google News 台灣",
+        "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "default_source": "Google News",
+    },
+    {
+        "name": "Google News 財經",
+        "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "default_source": "Google News",
+    },
+    {
+        "name": "Google News 國際",
+        "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "default_source": "Google News",
+    },
+    # 中央社 CNA
+    {"name": "中央社 政治", "url": "https://feeds.feedburner.com/rsscna/politics", "default_source": "中央社"},
+    {"name": "中央社 財經", "url": "https://feeds.feedburner.com/rsscna/finance", "default_source": "中央社"},
+    {"name": "中央社 社會", "url": "https://feeds.feedburner.com/rsscna/social", "default_source": "中央社"},
+    {"name": "中央社 生活", "url": "https://feeds.feedburner.com/rsscna/lifehealth", "default_source": "中央社"},
+    {"name": "中央社 國際", "url": "https://feeds.feedburner.com/rsscna/intworld", "default_source": "中央社"},
+    # 自由時報 LTN
+    {"name": "自由時報 政治", "url": "https://news.ltn.com.tw/rss/politics.xml", "default_source": "自由時報"},
+    {"name": "自由時報 社會", "url": "https://news.ltn.com.tw/rss/society.xml", "default_source": "自由時報"},
+    {"name": "自由時報 財經", "url": "https://news.ltn.com.tw/rss/business.xml", "default_source": "自由時報"},
+    {"name": "自由時報 生活", "url": "https://news.ltn.com.tw/rss/life.xml", "default_source": "自由時報"},
+    # 聯合新聞網 UDN
+    {"name": "聯合新聞網 要聞", "url": "https://udn.com/rssfeed/news/2/6638?ch=news", "default_source": "聯合新聞網"},
+    {"name": "聯合新聞網 社會", "url": "https://udn.com/rssfeed/news/2/6639?ch=news", "default_source": "聯合新聞網"},
+    {"name": "聯合新聞網 產經", "url": "https://udn.com/rssfeed/news/2/6644?ch=news", "default_source": "聯合新聞網"},
+    {"name": "聯合新聞網 國際", "url": "https://udn.com/rssfeed/news/2/7225?ch=news", "default_source": "聯合新聞網"},
+    # ETtoday 新聞雲
+    {"name": "ETtoday 即時", "url": "https://feeds.feedburner.com/ettoday/realtime", "default_source": "ETtoday"},
+    # 公視新聞網 PTS
+    {"name": "公視新聞網", "url": "https://news.pts.org.tw/xml/newsfeed.xml", "default_source": "公視"},
+    # 風傳媒 Storm Media
+    {"name": "風傳媒", "url": "https://www.storm.mg/feeds/all", "default_source": "風傳媒"},
+    # 民視新聞網 FTV
+    {"name": "民視新聞網", "url": "https://www.ftvnews.com.tw/rss/news.xml", "default_source": "民視"},
+    # 三立新聞網 SETN
+    {"name": "三立新聞網", "url": "https://www.setn.com/rss.aspx?Type=0", "default_source": "三立新聞網"},
+]
+
+_SOURCE_ALIASES: dict[str, str] = {
+    "中央通訊社": "中央社",
+    "cna": "中央社",
+    "中央社即時新聞": "中央社",
+    "自由時報電子報": "自由時報",
+    "ltn": "自由時報",
+    "自由財經": "自由時報",
+    "udn 聯合新聞網": "聯合新聞網",
+    "聯合報": "聯合新聞網",
+    "udn": "聯合新聞網",
+    "ettoday新聞雲": "ETtoday",
+    "ettoday星光雲": "ETtoday",
+    "中時新聞網": "中時新聞網",
+    "chinatimes": "中時新聞網",
+    "tvbs新聞網": "TVBS",
+    "tvbs": "TVBS",
+    "三立新聞網 setn.com": "三立新聞網",
+    "setn": "三立新聞網",
+    "民視新聞網": "民視",
+    "ftv": "民視",
+    "公視新聞網": "公視",
+    "pts": "公視",
+    "公視新聞網 pnn": "公視",
+    "風傳媒": "風傳媒",
+    "storm": "風傳媒",
+    "鏡週刊 mirror media": "鏡週刊",
+    "鏡週刊": "鏡週刊",
+    "上報 up media": "上報",
+    "上報": "上報",
+    "經濟日報": "經濟日報",
+    "工商時報": "工商時報",
+    "東森新聞": "東森新聞",
+    "華視新聞網": "華視",
+    "台視新聞網": "台視",
+    "newtalk新聞": "新頭殼",
+    "新頭殼newtalk": "新頭殼",
+    "菱傳媒": "菱傳媒",
+    "太報": "太報",
+    "nownews今日新聞": "NOWnews",
+    "nownews": "NOWnews",
+    "yahoo奇摩新聞": "Yahoo奇摩新聞",
+    "yahoo奇摩（即時新聞）": "Yahoo奇摩新聞",
+}
+
+_PROPER_NOUN_LABELS: frozenset[str] = frozenset(
+    {"PERSON", "PER", "GPE", "LOC", "ORG", "NORP", "EVENT"}
+)
+
+_BOILERPLATE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"^(?:延伸閱讀|相關新聞|更多新聞|訂閱|追蹤|廣告|記者.+報導)"),
+    re.compile(r"^(?:Copyright|All rights reserved|©)", re.IGNORECASE),
+    re.compile(r"^（圖／.*）$"),
+)
+
+
+@dataclass
+class RawNewsItem:
+    """A normalized news article fetched from RSS / webpage."""
+
+    title: str
+    lead: str
+    source: str
+    url: str
+    published_at: datetime
+    entities: list[str] = field(default_factory=list)
+    parsed_article: ParsedArticle | None = None
+
+
+# ── Normalization & Extraction Helpers ────────────────────────────────────────
+
+
+def normalize_source_name(raw_source: str) -> str:
+    """Normalize Taiwanese news outlet names to canonical display labels."""
+    cleaned = re.sub(r"\s+", " ", (raw_source or "").strip())
+    if not cleaned:
+        return "未知媒體"
+    key = cleaned.lower()
+    if key in _SOURCE_ALIASES:
+        return _SOURCE_ALIASES[key]
+    for alias, canonical in _SOURCE_ALIASES.items():
+        if alias in key:
+            return canonical
+    return cleaned
+
+
+def clean_rss_title(raw_title: str, default_source: str = "") -> tuple[str, str]:
+    """Strip Google News trailing ' - OutletName' suffix and extract outlet name."""
+    title = re.sub(r"\s+", " ", (raw_title or "").strip())
+    source = default_source
+
+    # Google News format: "Headline text - 中央社"
+    match = re.match(r"^(?P<head>.+?)\s+[-–—|]\s+(?P<src>[^-–—|]{2,25})$", title)
+    if match:
+        head_candidate = match.group("head").strip()
+        src_candidate = match.group("src").strip()
+        if len(head_candidate) >= 6:
+            title = head_candidate
+            if not source or source.lower() in {"google news", "yahoo奇摩新聞"}:
+                source = src_candidate
+
+    return title, normalize_source_name(source)
+
+
+def normalize_url(url: str) -> str:
+    """Normalize URL for deduplication (strip tracking query params & fragments)."""
+    parsed = urlparse((url or "").strip())
+    return urlunparse((parsed.scheme, parsed.netloc.lower(), parsed.path.rstrip("/"), "", "", ""))
+
+
+def extract_lead_paragraphs(
+    html_or_text: str,
+    *,
+    title: str = "",
+    max_paragraphs: int = 2,
+) -> str:
+    """Extract the first *max_paragraphs* meaningful lead paragraphs from HTML/text."""
+    raw = (html_or_text or "").strip()
+    if not raw:
+        return ""
+
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(raw, "html.parser")
+    for tag in soup(["script", "style", "noscript", "aside", "nav", "footer", "header"]):
+        tag.decompose()
+
+    # Prefer <article> or <main> if present
+    container = soup.find("article") or soup.find("main") or soup
+    paragraphs: list[str] = []
+
+    p_tags = container.find_all("p")
+    candidates = [p.get_text(" ", strip=True) for p in p_tags] if p_tags else raw.splitlines()
+
+    norm_title = re.sub(r"\s+", "", title)
+    for cand in candidates:
+        cleaned = clean_article_text(cand)
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        if len(cleaned) < 15:
+            continue
+        if norm_title and re.sub(r"\s+", "", cleaned) == norm_title:
+            continue
+        if any(pat.match(cleaned) for pat in _BOILERPLATE_PATTERNS):
+            continue
+        if cleaned not in paragraphs:
+            paragraphs.append(cleaned)
+        if len(paragraphs) >= max_paragraphs:
+            break
+
+    if not paragraphs:
+        fallback = clean_article_text(soup.get_text(" ", strip=True))
+        fallback = re.sub(r"\s+", " ", fallback).strip()
+        if fallback and (not norm_title or re.sub(r"\s+", "", fallback) != norm_title):
+            return fallback[:400]
+        return ""
+
+    return "\n".join(paragraphs)
+
+
+def is_within_window(
+    published_at: datetime,
+    *,
+    now: datetime | None = None,
+    hours: int = 24,
+) -> bool:
+    """Return True if *published_at* is within the past *hours* relative to *now*."""
+    ref = now or datetime.now(timezone.utc)
+    pub_utc = published_at.astimezone(timezone.utc)
+    ref_utc = ref.astimezone(timezone.utc)
+    return (ref_utc - timedelta(hours=hours)) <= pub_utc <= (ref_utc + timedelta(hours=2))
+
+
+# ── RSS & Webpage Fetching ────────────────────────────────────────────────────
+
+
+def _parse_entry_datetime(entry: Any) -> datetime | None:
+    parsed_tm = entry.get("published_parsed") or entry.get("updated_parsed")
+    if parsed_tm is None:
+        return None
+    ts = calendar.timegm(parsed_tm)
+    return datetime.fromtimestamp(ts, tz=timezone.utc)
+
+
+def _fetch_single_feed(
+    feed_cfg: dict[str, str],
+    *,
+    now: datetime,
+    hours: int,
+    timeout: float = 12.0,
+) -> list[RawNewsItem]:
+    import feedparser
+    import httpx
+
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        )
+    }
+    try:
+        resp = httpx.get(feed_cfg["url"], headers=headers, timeout=timeout, follow_redirects=True)
+        resp.raise_for_status()
+        parsed = feedparser.parse(resp.content)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Failed to fetch RSS '%s': %s", feed_cfg["name"], exc)
+        return []
+
+    items: list[RawNewsItem] = []
+    for entry in parsed.entries:
+        pub_dt = _parse_entry_datetime(entry)
+        if pub_dt is None or not is_within_window(pub_dt, now=now, hours=hours):
+            continue
+
+        raw_title = entry.get("title", "")
+        entry_source = ""
+        if hasattr(entry, "source") and isinstance(entry.source, dict):
+            entry_source = entry.source.get("title", "")
+        elif hasattr(entry, "source") and hasattr(entry.source, "title"):
+            entry_source = str(entry.source.title)
+
+        default_src = entry_source or feed_cfg.get("default_source", "")
+        title, source = clean_rss_title(raw_title, default_source=default_src)
+        if not title or source in {"Google News", "未知媒體"}:
+            continue
+
+        link = (entry.get("link") or "").strip()
+        if not link:
+            continue
+
+        summary_html = entry.get("summary") or entry.get("description") or ""
+        lead = extract_lead_paragraphs(summary_html, title=title, max_paragraphs=2)
+
+        items.append(
+            RawNewsItem(
+                title=title,
+                lead=lead,
+                source=source,
+                url=link,
+                published_at=pub_dt,
+            )
+        )
+
+    return items
+
+
+def _enrich_short_leads(items: list[RawNewsItem], *, max_workers: int = 8) -> None:
+    """Fetch full HTML lead paragraphs for items whose RSS summary is too short."""
+    import httpx
+
+    targets = [
+        item
+        for item in items
+        if len(item.lead) < 60 and "news.google.com/rss/articles" not in item.url
+    ]
+    if not targets:
+        return
+
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        )
+    }
+
+    def _fetch_lead(item: RawNewsItem) -> None:
+        try:
+            with httpx.Client(headers=headers, timeout=8.0, follow_redirects=True) as client:
+                resp = client.get(item.url)
+                if resp.status_code == 200 and "text/html" in resp.headers.get("content-type", ""):
+                    extracted = extract_lead_paragraphs(resp.text, title=item.title, max_paragraphs=2)
+                    if len(extracted) > len(item.lead):
+                        item.lead = extracted
+        except Exception:  # noqa: BLE001
+            pass
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        list(pool.map(_fetch_lead, targets))
+
+
+def fetch_taiwan_news(
+    feeds: Sequence[dict[str, str]] | None = None,
+    *,
+    hours: int = 24,
+    max_articles: int = 240,
+    fetch_pages: bool = True,
+    now: datetime | None = None,
+) -> list[RawNewsItem]:
+    """Fetch, filter (past *hours*), deduplicate, and enrich Taiwan news items."""
+    ref_now = now or datetime.now(timezone.utc)
+    feed_list = list(feeds or TAIWAN_RSS_FEEDS)
+    raw_items: list[RawNewsItem] = []
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        futures = [
+            pool.submit(_fetch_single_feed, cfg, now=ref_now, hours=hours)
+            for cfg in feed_list
+        ]
+        for fut in concurrent.futures.as_completed(futures):
+            raw_items.extend(fut.result())
+
+    # Deduplicate by normalized URL and (source, normalized title)
+    seen_urls: set[str] = set()
+    seen_titles: set[tuple[str, str]] = set()
+    deduped: list[RawNewsItem] = []
+
+    raw_items.sort(key=lambda x: x.published_at, reverse=True)
+    for item in raw_items:
+        norm_u = normalize_url(item.url)
+        norm_t = re.sub(r"\s+", "", item.title)
+        if norm_u in seen_urls or (item.source, norm_t) in seen_titles:
+            continue
+        seen_urls.add(norm_u)
+        seen_titles.add((item.source, norm_t))
+        deduped.append(item)
+
+    capped = deduped[:max_articles]
+    if fetch_pages and capped:
+        _enrich_short_leads(capped)
+
+    logger.info("Fetched %d unique articles within past %dh.", len(capped), hours)
+    return capped
+
+
+# ── Event Clustering (MiniLM-L12-v2 + Proper Noun Overlap) ────────────────────
+
+
+def _extract_entities_and_cache_parses(items: list[RawNewsItem]) -> None:
+    """Use spaCy zh pipeline once to extract proper nouns and cache ParsedArticles."""
+    from news_deframe.parser.entities import extract_entity_modifiers
+    from news_deframe.parser.spacy_loader import get_nlp_for_lang
+    from news_deframe.parser.svo import extract_svo
+
+    nlp = get_nlp_for_lang("zh")
+    texts = [
+        clean_article_text(f"{item.title}\n{item.lead}".strip())
+        for item in items
+    ]
+    for item, doc in zip(items, nlp.pipe(texts, batch_size=16)):
+        raw_sentences = [sent.text.strip() for sent in doc.sents if sent.text.strip()]
+        sentences: list[str] = []
+        for s in raw_sentences:
+            if sentences and re.search(r"\d+\.$", sentences[-1]) and re.match(r"^\d+", s):
+                sentences[-1] = sentences[-1] + s
+            else:
+                sentences.append(s)
+
+        svo_records = extract_svo(doc)
+        entity_modifiers = extract_entity_modifiers(doc)
+
+        # Collect proper nouns for clustering overlap
+        ents: list[str] = []
+        for ent in doc.ents:
+            if ent.label_ in _PROPER_NOUN_LABELS:
+                surface = ent.text.strip()
+                if len(surface) >= 2 and surface not in ents:
+                    ents.append(surface)
+        for em in entity_modifiers:
+            if em.entity_type in _PROPER_NOUN_LABELS and len(em.entity_name) >= 2:
+                if em.entity_name not in ents:
+                    ents.append(em.entity_name)
+
+        item.entities = ents
+        item.parsed_article = ParsedArticle(
+            article_id=item.source,
+            svo_records=svo_records,
+            entity_modifiers=entity_modifiers,
+            sentences=sentences,
+        )
+
+
+def _build_combined_feature_matrix(
+    items: Sequence[RawNewsItem],
+    embeddings: np.ndarray,
+    entity_weight: float = 0.25,
+) -> np.ndarray:
+    """Combine L2-normalized dense embeddings with IDF-weighted proper-noun vectors."""
+    n = len(items)
+    if entity_weight <= 0.0 or n == 0:
+        return embeddings
+
+    df_counts: Counter[str] = Counter()
+    for item in items:
+        for ent in set(item.entities):
+            df_counts[ent] += 1
+
+    vocab = sorted(ent for ent, cnt in df_counts.items() if cnt >= 2)
+    if not vocab:
+        return embeddings
+
+    vocab_idx = {ent: idx for idx, ent in enumerate(vocab)}
+    ent_mat = np.zeros((n, len(vocab)), dtype=np.float32)
+
+    for i, item in enumerate(items):
+        for ent in set(item.entities):
+            j = vocab_idx.get(ent)
+            if j is not None:
+                idf = math.log((1.0 + n) / (1.0 + df_counts[ent])) + 1.0
+                ent_mat[i, j] = float(idf)
+
+    # L2-normalize each row
+    norms = np.linalg.norm(ent_mat, axis=1, keepdims=True)
+    has_ent = (norms[:, 0] > 0)
+    ent_mat[has_ent] = ent_mat[has_ent] / norms[has_ent]
+
+    # Blend so cosine_sim(v_i, v_j) = (1 - w)*cos(emb) + w*cos(ent) when both have entities
+    w_emb = math.sqrt(max(0.0, 1.0 - entity_weight))
+    w_ent = math.sqrt(min(1.0, entity_weight))
+
+    scaled_emb = embeddings.copy()
+    scaled_emb[has_ent] *= w_emb
+    scaled_ent = ent_mat * w_ent
+
+    return np.hstack([scaled_emb, scaled_ent]).astype(np.float32)
+
+
+def cluster_news_events(
+    items: list[RawNewsItem],
+    *,
+    distance_threshold: float = 0.30,
+    min_sources: int = 3,
+    entity_weight: float = 0.25,
+    max_events: int = 15,
+    embed_fn: Callable[[list[str]], np.ndarray] | None = None,
+    entity_extractor: Callable[[list[RawNewsItem]], None] | None = None,
+) -> list[list[RawNewsItem]]:
+    """Cluster articles into hot events with >= *min_sources* distinct outlets."""
+    if len(items) < min_sources:
+        return []
+
+    from sklearn.cluster import AgglomerativeClustering
+
+    texts = [f"{item.title}\n{item.lead}".strip() for item in items]
+
+    if embed_fn is None:
+        from news_deframe.diff.aligner import embed_sentences
+
+        embeddings = embed_sentences(texts)
+    else:
+        embeddings = embed_fn(texts)
+
+    if entity_extractor is not None:
+        entity_extractor(items)
+    else:
+        _extract_entities_and_cache_parses(items)
+
+    features = _build_combined_feature_matrix(items, embeddings, entity_weight=entity_weight)
+
+    clustering = AgglomerativeClustering(
+        n_clusters=None,
+        metric="cosine",
+        linkage="average",
+        distance_threshold=distance_threshold,
+    )
+    labels = clustering.fit_predict(features)
+
+    groups: dict[int, list[RawNewsItem]] = {}
+    for item, lbl in zip(items, labels):
+        groups.setdefault(int(lbl), []).append(item)
+
+    surviving: list[list[RawNewsItem]] = []
+    for cluster_items in groups.values():
+        distinct_sources = {it.source for it in cluster_items}
+        if len(distinct_sources) < min_sources:
+            continue
+
+        # Deduplicate per outlet: keep longest lead, tie-break latest published_at
+        best_by_source: dict[str, RawNewsItem] = {}
+        for it in cluster_items:
+            prev = best_by_source.get(it.source)
+            if prev is None or (len(it.lead), it.published_at) > (len(prev.lead), prev.published_at):
+                best_by_source[it.source] = it
+
+        deduped_cluster = sorted(
+            best_by_source.values(),
+            key=lambda x: x.published_at,
+            reverse=True,
+        )
+        surviving.append(deduped_cluster)
+
+    surviving.sort(
+        key=lambda cl: (len(cl), max(x.published_at for x in cl)),
+        reverse=True,
+    )
+    return surviving[:max_events]
+
+
+# ── Output & Archival Writer ──────────────────────────────────────────────────
+
+
+def _scan_available_dates(archive_dir: Path, current_date: str) -> list[str]:
+    dates: set[str] = {current_date}
+    if archive_dir.exists():
+        for p in archive_dir.glob("*.json"):
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", p.stem):
+                dates.add(p.stem)
+    return sorted(dates, reverse=True)
+
+
+def write_events_output(
+    events: list[dict[str, Any]],
+    *,
+    output_path: Path,
+    archive_dir: Path,
+    date_str: str | None = None,
+    allow_empty: bool = False,
+) -> Path | None:
+    """Write ``events.json`` and ``archive/YYYY-MM-DD.json``."""
+    taipei_now = datetime.now(_TAIPEI_TZ)
+    resolved_date = date_str or taipei_now.strftime("%Y-%m-%d")
+
+    if not events and not allow_empty and output_path.exists():
+        try:
+            existing = json.loads(output_path.read_text(encoding="utf-8"))
+            if existing.get("events"):
+                logger.warning(
+                    "No events clustered in this run; preserving existing non-empty %s.",
+                    output_path,
+                )
+                return None
+        except Exception:  # noqa: BLE001
+            pass
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    archive_dir.mkdir(parents=True, exist_ok=True)
+
+    available_dates = _scan_available_dates(archive_dir, resolved_date)
+    payload = {
+        "date": resolved_date,
+        "generated_at": taipei_now.isoformat(timespec="seconds"),
+        "event_count": len(events),
+        "available_dates": available_dates,
+        "events": events,
+    }
+
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2)
+    output_path.write_text(serialized, encoding="utf-8")
+    archive_path = archive_dir / f"{resolved_date}.json"
+    archive_path.write_text(serialized, encoding="utf-8")
+    logger.info("Wrote %d event(s) to %s and %s.", len(events), output_path, archive_path)
+    return archive_path
+
+
+def build_sample_events(date_str: str | None = None) -> list[dict[str, Any]]:
+    """Build deterministic Traditional Chinese sample events for offline verification."""
+    from news_deframe.schemas import EntityModifier, SVORecord
+
+    resolved_date = date_str or datetime.now(_TAIPEI_TZ).strftime("%Y-%m-%d")
+    now_iso = f"{resolved_date}T08:00:00+08:00"
+
+    sample_batches = [
+        {
+            "headline": "立法院三讀通過能源轉型與電價審議條例修正案",
+            "items": [
+                EventArticleInput(
+                    title="立法院三讀通過能源轉型修正案 經濟部將定期公開電價公式",
+                    lead="立法院今日三讀通過能源轉型與電價審議條例修正案，要求經濟部定期公開電價審議計算公式與成本結構。朝野黨團在表決前針對核電延役與再生能源比例進行多輪協商。",
+                    source="中央社",
+                    url="https://www.cna.com.tw/news/aipl/sample-energy-01.aspx",
+                    published_at=now_iso,
+                ),
+                EventArticleInput(
+                    title="在野黨聯手強推電價條例修法 經濟部遭限縮調整空間",
+                    lead="在野黨今日在立法院以人數優勢強勢通過電價審議條例修正案，經濟部電價調整權限遭到限縮。執政黨團批評修法草率，恐影響台電財務穩定。",
+                    source="自由時報",
+                    url="https://news.ltn.com.tw/news/politics/sample-energy-02",
+                    published_at=now_iso,
+                ),
+                EventArticleInput(
+                    title="電價審議透明化修法過關 產業界籲政府穩定供電並檢討能源配比",
+                    lead="立法院今三讀通過電價審議條例修正案，未來電價調整須公開完整審議紀錄。工商團體對此表達肯定，呼籲行政院儘速提出長期穩定供電方案。",
+                    source="聯合新聞網",
+                    url="https://udn.com/news/story/sample-energy-03",
+                    published_at=now_iso,
+                ),
+            ],
+            "parsed": [
+                ParsedArticle(
+                    article_id="中央社",
+                    sentences=[
+                        "立法院今日三讀通過能源轉型與電價審議條例修正案，要求經濟部定期公開電價審議計算公式與成本結構。",
+                        "朝野黨團在表決前針對核電延役與再生能源比例進行多輪協商。",
+                    ],
+                    svo_records=[
+                        SVORecord(sentence="立法院今日三讀通過能源轉型與電價審議條例修正案", verb="通過", subjects=["立法院"], objects=["修正案"], is_passive=False),
+                        SVORecord(sentence="要求經濟部定期公開電價審議計算公式", verb="公開", subjects=["經濟部"], objects=["公式"], is_passive=False),
+                    ],
+                    entity_modifiers=[
+                        EntityModifier(entity_name="立法院", entity_type="ORG", modifiers=[]),
+                        EntityModifier(entity_name="經濟部", entity_type="ORG", modifiers=["定期"]),
+                        EntityModifier(entity_name="修正案", entity_type="EVENT_NOUN", modifiers=["能源轉型"]),
+                    ],
+                ),
+                ParsedArticle(
+                    article_id="自由時報",
+                    sentences=[
+                        "在野黨今日在立法院以人數優勢強勢通過電價審議條例修正案，經濟部電價調整權限遭到限縮。",
+                        "執政黨團批評修法草率，恐影響台電財務穩定。",
+                    ],
+                    svo_records=[
+                        SVORecord(sentence="在野黨今日在立法院以人數優勢強勢通過電價審議條例修正案", verb="通過", subjects=["在野黨"], objects=["修正案"], is_passive=False),
+                        SVORecord(sentence="經濟部電價調整權限遭到限縮", verb="限縮", subjects=["經濟部"], objects=[], is_passive=True, voice_markers=["遭"]),
+                        SVORecord(sentence="執政黨團批評修法草率", verb="批評", subjects=["執政黨團"], objects=["修法"], is_passive=False),
+                    ],
+                    entity_modifiers=[
+                        EntityModifier(entity_name="在野黨", entity_type="ORG", modifiers=["強勢"]),
+                        EntityModifier(entity_name="經濟部", entity_type="ORG", modifiers=["限縮"]),
+                        EntityModifier(entity_name="修法", entity_type="EVENT_NOUN", modifiers=["草率"]),
+                    ],
+                ),
+                ParsedArticle(
+                    article_id="聯合新聞網",
+                    sentences=[
+                        "立法院今三讀通過電價審議條例修正案，未來電價調整須公開完整審議紀錄。",
+                        "工商團體對此表達肯定，呼籲行政院儘速提出長期穩定供電方案。",
+                    ],
+                    svo_records=[
+                        SVORecord(sentence="立法院今三讀通過電價審議條例修正案", verb="通過", subjects=["立法院"], objects=["修正案"], is_passive=False),
+                        SVORecord(sentence="工商團體對此表達肯定", verb="表達", subjects=["工商團體"], objects=["肯定"], is_passive=False),
+                        SVORecord(sentence="呼籲行政院儘速提出長期穩定供電方案", verb="提出", subjects=["行政院"], objects=["方案"], is_passive=False),
+                    ],
+                    entity_modifiers=[
+                        EntityModifier(entity_name="立法院", entity_type="ORG", modifiers=[]),
+                        EntityModifier(entity_name="行政院", entity_type="ORG", modifiers=["長期穩定"]),
+                        EntityModifier(entity_name="修正案", entity_type="EVENT_NOUN", modifiers=["透明化"]),
+                    ],
+                ),
+            ],
+        },
+        {
+            "headline": "央行宣布維持政策利率不變 同步調整第七波房市信用管制措施",
+            "items": [
+                EventArticleInput(
+                    title="央行理監事會決議利率連三凍 維持房市選擇性信用管制",
+                    lead="中央銀行今日召開理監事聯席會議，決議維持重貼現率不變，並持續追蹤不動產貸款集中度。央行表示將視通膨與國際金融情勢靈活調整貨幣政策。",
+                    source="中央社",
+                    url="https://www.cna.com.tw/news/afe/sample-cbc-01.aspx",
+                    published_at=now_iso,
+                ),
+                EventArticleInput(
+                    title="央行利率按兵不動 房仲業嘆購屋族持續遭緊縮銀根衝擊",
+                    lead="中央銀行今日宣布利率維持不變，但未鬆綁房市信用管制。房仲業者指出，首購族與換屋族核貸條件仍受嚴格限制，市場交易量恐繼續萎縮。",
+                    source="ETtoday",
+                    url="https://finance.ettoday.net/news/sample-cbc-02",
+                    published_at=now_iso,
+                ),
+                EventArticleInput(
+                    title="抑制房市過熱 央行堅守信用管制並緊盯銀行放款風險",
+                    lead="為防範金融機構過度集中不動產放款，中央銀行今日決議利率不變且維持信用管制措施。金融學者認為此舉有助降低系統性風險，避免房價泡沫擴大。",
+                    source="風傳媒",
+                    url="https://www.storm.mg/article/sample-cbc-03",
+                    published_at=now_iso,
+                ),
+            ],
+            "parsed": [
+                ParsedArticle(
+                    article_id="中央社",
+                    sentences=[
+                        "中央銀行今日召開理監事聯席會議，決議維持重貼現率不變，並持續追蹤不動產貸款集中度。",
+                        "央行表示將視通膨與國際金融情勢靈活調整貨幣政策。",
+                    ],
+                    svo_records=[
+                        SVORecord(sentence="中央銀行今日召開理監事聯席會議", verb="召開", subjects=["中央銀行"], objects=["會議"], is_passive=False),
+                        SVORecord(sentence="決議維持重貼現率不變", verb="維持", subjects=["中央銀行"], objects=["重貼現率"], is_passive=False),
+                    ],
+                    entity_modifiers=[
+                        EntityModifier(entity_name="中央銀行", entity_type="ORG", modifiers=["靈活"]),
+                        EntityModifier(entity_name="信用管制", entity_type="EVENT_NOUN", modifiers=["選擇性"]),
+                    ],
+                ),
+                ParsedArticle(
+                    article_id="ETtoday",
+                    sentences=[
+                        "中央銀行今日宣布利率維持不變，但未鬆綁房市信用管制。",
+                        "房仲業者指出，首購族與換屋族核貸條件仍受嚴格限制，市場交易量恐繼續萎縮。",
+                    ],
+                    svo_records=[
+                        SVORecord(sentence="中央銀行今日宣布利率維持不變", verb="宣布", subjects=["中央銀行"], objects=["利率"], is_passive=False),
+                        SVORecord(sentence="首購族與換屋族核貸條件仍受嚴格限制", verb="限制", subjects=["首購族"], objects=[], is_passive=True, voice_markers=["受"]),
+                    ],
+                    entity_modifiers=[
+                        EntityModifier(entity_name="中央銀行", entity_type="ORG", modifiers=[]),
+                        EntityModifier(entity_name="信用管制", entity_type="EVENT_NOUN", modifiers=["嚴格"]),
+                        EntityModifier(entity_name="首購族", entity_type="NORP", modifiers=["緊縮"]),
+                    ],
+                ),
+                ParsedArticle(
+                    article_id="風傳媒",
+                    sentences=[
+                        "為防範金融機構過度集中不動產放款，中央銀行今日決議利率不變且維持信用管制措施。",
+                        "金融學者認為此舉有助降低系統性風險，避免房價泡沫擴大。",
+                    ],
+                    svo_records=[
+                        SVORecord(sentence="中央銀行今日決議利率不變且維持信用管制措施", verb="維持", subjects=["中央銀行"], objects=["信用管制措施"], is_passive=False),
+                        SVORecord(sentence="此舉有助降低系統性風險", verb="降低", subjects=["中央銀行"], objects=["風險"], is_passive=False),
+                    ],
+                    entity_modifiers=[
+                        EntityModifier(entity_name="中央銀行", entity_type="ORG", modifiers=["堅守"]),
+                        EntityModifier(entity_name="信用管制", entity_type="EVENT_NOUN", modifiers=["防範"]),
+                    ],
+                ),
+            ],
+        },
+        {
+            "headline": "衛福部啟動健保點值保障試辦計畫 醫界與付費者代表意見分歧",
+            "items": [
+                EventArticleInput(
+                    title="衛福部公布健保點值保障方案 預計下半年分區試辦",
+                    lead="衛生福利部今日公布健保點值保障試辦計畫，規劃針對急重症科別優先補貼，並同步檢討藥價差與重複檢驗項目。",
+                    source="公視",
+                    url="https://news.pts.org.tw/article/sample-nhi-01",
+                    published_at=now_iso,
+                ),
+                EventArticleInput(
+                    title="醫界憂健保總額遭稀釋 呼籲政府直接編列公務預算補足",
+                    lead="針對衛福部健保點值試辦方案，基層診所與醫院代表指出，若未額外編列公務預算，點值保障恐使其他科別點值被進一步稀釋。",
+                    source="聯合新聞網",
+                    url="https://udn.com/news/story/sample-nhi-02",
+                    published_at=now_iso,
+                ),
+                EventArticleInput(
+                    title="健保改革啟動！衛福部推急重症優先保障 消基會促公開財務",
+                    lead="衛福部推動健保點值保障試辦計畫，優先強化急重症醫療給付。消基會提醒政府應確保改革不轉嫁為保費調漲，並公開健保財務精算報告。",
+                    source="三立新聞網",
+                    url="https://www.setn.com/News.aspx?NewsID=sample-nhi-03",
+                    published_at=now_iso,
+                ),
+            ],
+            "parsed": [
+                ParsedArticle(
+                    article_id="公視",
+                    sentences=[
+                        "衛生福利部今日公布健保點值保障試辦計畫，規劃針對急重症科別優先補貼，並同步檢討藥價差與重複檢驗項目。",
+                    ],
+                    svo_records=[
+                        SVORecord(sentence="衛生福利部今日公布健保點值保障試辦計畫", verb="公布", subjects=["衛福部"], objects=["試辦計畫"], is_passive=False),
+                    ],
+                    entity_modifiers=[
+                        EntityModifier(entity_name="衛福部", entity_type="ORG", modifiers=["優先"]),
+                        EntityModifier(entity_name="健保點值", entity_type="EVENT_NOUN", modifiers=["保障"]),
+                    ],
+                ),
+                ParsedArticle(
+                    article_id="聯合新聞網",
+                    sentences=[
+                        "針對衛福部健保點值試辦方案，基層診所與醫院代表指出，若未額外編列公務預算，點值保障恐使其他科別點值被進一步稀釋。",
+                    ],
+                    svo_records=[
+                        SVORecord(sentence="點值保障恐使其他科別點值被進一步稀釋", verb="稀釋", subjects=["健保點值"], objects=[], is_passive=True, voice_markers=["被"]),
+                    ],
+                    entity_modifiers=[
+                        EntityModifier(entity_name="衛福部", entity_type="ORG", modifiers=[]),
+                        EntityModifier(entity_name="健保點值", entity_type="EVENT_NOUN", modifiers=["稀釋"]),
+                    ],
+                ),
+                ParsedArticle(
+                    article_id="三立新聞網",
+                    sentences=[
+                        "衛福部推動健保點值保障試辦計畫，優先強化急重症醫療給付。",
+                        "消基會提醒政府應確保改革不轉嫁為保費調漲，並公開健保財務精算報告。",
+                    ],
+                    svo_records=[
+                        SVORecord(sentence="衛福部推動健保點值保障試辦計畫", verb="推動", subjects=["衛福部"], objects=["試辦計畫"], is_passive=False),
+                        SVORecord(sentence="消基會提醒政府應確保改革不轉嫁為保費調漲", verb="提醒", subjects=["消基會"], objects=["政府"], is_passive=False),
+                    ],
+                    entity_modifiers=[
+                        EntityModifier(entity_name="衛福部", entity_type="ORG", modifiers=["強化"]),
+                        EntityModifier(entity_name="健保點值", entity_type="EVENT_NOUN", modifiers=["優先保障"]),
+                    ],
+                ),
+            ],
+        },
+    ]
+
+    # Deterministic keyword embedder so --seed-sample works even without PyTorch locally
+    def _sample_embed(sentences: list[str]) -> np.ndarray:
+        keywords = [
+            ["修正案", "電價", "能源", "通過"],
+            ["協商", "供電", "修法", "草率"],
+            ["利率", "中央銀行", "央行", "不變"],
+            ["信用管制", "房市", "核貸", "風險"],
+            ["健保", "點值", "試辦", "急重症"],
+            ["預算", "稀釋", "財務", "保費"],
+        ]
+        dim = len(keywords) + 2
+        mat = np.zeros((len(sentences), dim), dtype=np.float32)
+        for i, s in enumerate(sentences):
+            matched = False
+            for j, kws in enumerate(keywords):
+                if any(k in s for k in kws):
+                    mat[i, j] = 1.0
+                    matched = True
+            if not matched:
+                mat[i, -1] = 1.0
+            norm = np.linalg.norm(mat[i])
+            if norm > 0:
+                mat[i] /= norm
+        return mat
+
+    results: list[dict[str, Any]] = []
+    for batch in sample_batches:
+        results.append(
+            analyze_event_articles(
+                batch["items"],
+                date=resolved_date,
+                headline=batch["headline"],
+                parsed_articles=batch["parsed"],
+                embed_fn=_sample_embed,
+            )
+        )
+    return results
+
+
+# ── CLI Entry Point ───────────────────────────────────────────────────────────
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+    )
+
+    parser = argparse.ArgumentParser(
+        description="Fetch Taiwan RSS news, cluster hot events, and run news-deframe analysis."
+    )
+    parser.add_argument("--hours", type=int, default=24, help="Lookback window in hours.")
+    parser.add_argument("--min-sources", type=int, default=3, help="Minimum distinct outlets per event.")
+    parser.add_argument(
+        "--distance-threshold",
+        type=float,
+        default=0.30,
+        help="Cosine distance threshold for AgglomerativeClustering.",
+    )
+    parser.add_argument("--entity-weight", type=float, default=0.25, help="Proper noun overlap weight [0, 1].")
+    parser.add_argument("--max-articles", type=int, default=240, help="Max articles to embed/cluster.")
+    parser.add_argument("--max-events", type=int, default=15, help="Max events to output.")
+    parser.add_argument("--no-fetch-pages", action="store_true", help="Skip fetching article HTML pages.")
+    parser.add_argument("--output", type=Path, default=_REPO_ROOT / "data" / "events.json")
+    parser.add_argument("--archive-dir", type=Path, default=_REPO_ROOT / "data" / "archive")
+    parser.add_argument("--date", type=str, default=None, help="Override YYYY-MM-DD output date.")
+    parser.add_argument("--allow-empty", action="store_true", help="Allow overwriting with empty events list.")
+    parser.add_argument("--seed-sample", action="store_true", help="Generate deterministic sample events offline.")
+    args = parser.parse_args(argv)
+
+    taipei_date = args.date or datetime.now(_TAIPEI_TZ).strftime("%Y-%m-%d")
+
+    if args.seed_sample:
+        events = build_sample_events(date_str=taipei_date)
+        write_events_output(
+            events,
+            output_path=args.output,
+            archive_dir=args.archive_dir,
+            date_str=taipei_date,
+            allow_empty=True,
+        )
+        return 0
+
+    items = fetch_taiwan_news(
+        hours=args.hours,
+        max_articles=args.max_articles,
+        fetch_pages=not args.no_fetch_pages,
+    )
+    if not items:
+        logger.warning("No news items fetched in the past %d hours.", args.hours)
+        write_events_output(
+            [],
+            output_path=args.output,
+            archive_dir=args.archive_dir,
+            date_str=taipei_date,
+            allow_empty=args.allow_empty,
+        )
+        return 0
+
+    clusters = cluster_news_events(
+        items,
+        distance_threshold=args.distance_threshold,
+        min_sources=args.min_sources,
+        entity_weight=args.entity_weight,
+        max_events=args.max_events,
+    )
+    logger.info("Found %d hot event cluster(s) with >= %d outlets.", len(clusters), args.min_sources)
+
+    analyzed_events: list[dict[str, Any]] = []
+    for idx, cluster_items in enumerate(clusters, start=1):
+        inputs = [
+            EventArticleInput(
+                title=it.title,
+                lead=it.lead,
+                source=it.source,
+                url=it.url,
+                published_at=it.published_at.astimezone(_TAIPEI_TZ).isoformat(timespec="seconds"),
+                article_id=it.source,
+            )
+            for it in cluster_items
+        ]
+        cached_parsed = [it.parsed_article for it in cluster_items if it.parsed_article is not None]
+        try:
+            event_dict = analyze_event_articles(
+                inputs,
+                date=taipei_date,
+                parsed_articles=cached_parsed if len(cached_parsed) == len(inputs) else None,
+            )
+            analyzed_events.append(event_dict)
+        except Exception as exc:  # noqa: BLE001
+            logger.exception("Failed analyzing cluster #%d: %s", idx, exc)
+
+    write_events_output(
+        analyzed_events,
+        output_path=args.output,
+        archive_dir=args.archive_dir,
+        date_str=taipei_date,
+        allow_empty=args.allow_empty,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

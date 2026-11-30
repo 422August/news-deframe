@@ -10,3 +10,7 @@ articles_en/**/*.txt
 result.txt
 **/__pycache__/
 *.pyc
+.venv/
+web/node_modules/
+web/dist/
+web/.astro/
