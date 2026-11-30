@@ -6,6 +6,7 @@ import {
   formatTaipeiTime,
   getAllEvents,
   percent,
+  targetTypeLabelZh,
 } from '../../lib/events';
 import type { StructuredEventResult } from '../../lib/types';
 
@@ -96,7 +97,11 @@ const jsonLd = [
     <section class="hero" style="padding-top: 8px;">
       <div class="hero-card">
         <div class="event-meta">
-          <span class="pill pill-accent">{event.source_count} 家媒體報導對照</span>
+          {event.source_count >= 5 ? (
+            <span class="pill pill-emerald">🔥 焦點熱議 · {event.source_count} 家媒體對照</span>
+          ) : (
+            <span class="pill pill-accent">{event.source_count} 家媒體報導對照</span>
+          )}
           <span class="pill">{event.date}</span>
           {event.sources.map((src) => (
             <span class="pill">{src}</span>
@@ -239,7 +244,7 @@ const jsonLd = [
             <div class="wording-card">
               <h3>
                 <span>{wd.target}</span>
-                <span class="pill" style="font-size: 0.7rem;">{wd.target_type}</span>
+                <span class="pill" style="font-size: 0.7rem;">{targetTypeLabelZh(wd.target_type)}</span>
               </h3>
               {Object.entries(wd.by_outlet).map(([outlet, mods]) => (
                 <div class="wording-row">

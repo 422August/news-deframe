@@ -285,14 +285,51 @@ def _build_neutral_summary(
     return f"本事件共有 {len({i.source for i in items})} 家媒體（{sources_str}等）報導相關進展。"
 
 
+_TEMPORAL_NOISE: frozenset[str] = frozenset(
+    {
+        "今日", "今天", "昨日", "昨天", "明日", "明天", "今", "昨", "明",
+        "今年", "去年", "明年", "本月", "上月", "下月", "本週", "上週", "下週",
+        "日前", "目前", "稍早", "上午", "下午", "晚間", "深夜", "凌晨", "中午",
+    }
+)
+
+_FRAGMENT_TARGETS: frozenset[str] = frozenset(
+    {"分院", "地院", "高院", "公所", "分局", "免法", "單位", "人員", "人士", "民眾", "網友"}
+)
+
+_TEMPORAL_RE = re.compile(
+    r"^(?:第?[0-9一二三四五六七八九十百千萬兩\.]+)?[年月日號點分秒季屆次週]|^[0-9]+[%％]?$"
+)
+
+_PLACE_MODIFIERS: frozenset[str] = frozenset(
+    {
+        "台灣", "台北", "新北", "桃園", "台中", "台南", "高雄", "基隆", "新竹",
+        "苗栗", "彰化", "南投", "雲林", "嘉義", "屏東", "宜蘭", "花蓮", "台東",
+        "澎湖", "金門", "馬祖", "中國", "美國", "日本", "韓國",
+    }
+)
+
+
 def _is_valid_target(target: str) -> bool:
-    """Filter out single-letter ASCII noise and URL/HTML fragments."""
+    """Filter out single-char noise, temporal expressions, sub-word fragments, and URLs."""
     t = target.strip()
-    if not t:
-        return False
-    if len(t) == 1 and t.isascii():
+    if len(t) < 2:
         return False
     if any(tok in t.lower() for tok in ("http", "href", "target=", "<", ">", "oc=")):
+        return False
+    if t in _TEMPORAL_NOISE or t in _FRAGMENT_TARGETS or _TEMPORAL_RE.match(t):
+        return False
+    return True
+
+
+def _is_valid_modifier(mod: str) -> bool:
+    """Filter out single-char tokenization fragments, temporal words, and bare place prefixes."""
+    m = mod.strip()
+    if len(m) < 2:
+        return False
+    if any(tok in m.lower() for tok in ("http", "href", "target=", "<", ">", "oc=")):
+        return False
+    if m in _TEMPORAL_NOISE or m in _PLACE_MODIFIERS or _TEMPORAL_RE.match(m):
         return False
     return True
 
@@ -301,9 +338,13 @@ def _build_wording_differences(
     items: Sequence[EventArticleInput],
     parsed_by_id: dict[str, ParsedArticle],
     source_by_id: dict[str, str],
+    matrix: EntityOutletMatrix,
 ) -> list[WordingDifference]:
-    """Compare evaluative modifiers & action verbs across outlets for shared targets."""
-    # target -> {"type": str, "by_outlet": {source: set[str]}}
+    """Compare evaluative modifiers & action verbs across outlets for shared targets.
+
+    Only retains targets that appear in >=2 distinct outlets with genuinely
+    different modifiers or framing verbs (no identical-wording padding).
+    """
     target_map: dict[str, dict[str, Any]] = {}
 
     for item in items:
@@ -313,56 +354,67 @@ def _build_wording_differences(
         if not pa:
             continue
         for em in pa.entity_modifiers:
-            if not em.modifiers:
-                continue
             target = em.entity_name.strip()
             if not _is_valid_target(target):
+                continue
+            valid_mods = [m.strip() for m in em.modifiers if _is_valid_modifier(m)]
+            if not valid_mods:
                 continue
             entry = target_map.setdefault(
                 target,
                 {"target_type": em.entity_type, "by_outlet": {}},
             )
             bucket = entry["by_outlet"].setdefault(source, [])
-            for mod in em.modifiers:
+            for mod in valid_mods:
                 if mod not in bucket:
                     bucket.append(mod)
 
-    # Prefer targets appearing in >=2 outlets with differing modifiers, then top targets
-    differing: list[tuple[int, int, WordingDifference]] = []
-    fallback: list[tuple[int, WordingDifference]] = []
+    # Also incorporate differing framing verbs associated with canonical actors
+    actor_verbs_by_entity: dict[str, dict[str, list[str]]] = {}
+    for prof in matrix.profiles:
+        if prof.total_mentions <= 0 or not _is_valid_target(prof.entity_name):
+            continue
+        src = source_by_id.get(prof.article_id, prof.article_id)
+        verbs = [v.strip() for v in prof.associated_verbs if len(v.strip()) >= 2]
+        if not verbs:
+            continue
+        bucket = actor_verbs_by_entity.setdefault(prof.entity_name, {}).setdefault(src, [])
+        for v in verbs:
+            if v not in bucket:
+                bucket.append(v)
 
+    for entity_name, src_verbs in actor_verbs_by_entity.items():
+        if len(src_verbs) < 2:
+            continue
+        distinct_v = {tuple(sorted(v[:4])) for v in src_verbs.values()}
+        if len(distinct_v) >= 2 and entity_name not in target_map:
+            target_map[entity_name] = {
+                "target_type": "ACTOR_VERB",
+                "by_outlet": {src: v[:4] for src, v in src_verbs.items()},
+            }
+
+    differing: list[tuple[int, int, WordingDifference]] = []
     for target, data in target_map.items():
         by_outlet: dict[str, list[str]] = {
             src: _dedupe_preserve_order(mods)
             for src, mods in data["by_outlet"].items()
             if mods
         }
-        if not by_outlet:
+        if len(by_outlet) < 2:
             continue
+        distinct_sets = {tuple(sorted(v)) for v in by_outlet.values()}
+        if len(distinct_sets) < 2:
+            continue
+
         wd = WordingDifference(
             target=target,
             target_type=data["target_type"],
             by_outlet=by_outlet,
         )
-        n_outlets = len(by_outlet)
-        distinct_sets = {tuple(sorted(v)) for v in by_outlet.values()}
-        if n_outlets >= 2 and len(distinct_sets) >= 2:
-            differing.append((n_outlets, sum(len(v) for v in by_outlet.values()), wd))
-        elif n_outlets >= 2 or len(next(iter(by_outlet.values()))) >= 1:
-            fallback.append((n_outlets, wd))
+        differing.append((len(by_outlet), sum(len(v) for v in by_outlet.values()), wd))
 
     differing.sort(key=lambda x: (-x[0], -x[1], x[2].target))
-    result = [x[2] for x in differing[:12]]
-    if len(result) < 6:
-        fallback.sort(key=lambda x: (-x[0], x[1].target))
-        existing = {r.target for r in result}
-        for _, wd in fallback:
-            if wd.target not in existing:
-                result.append(wd)
-                existing.add(wd.target)
-            if len(result) >= 8:
-                break
-    return result
+    return [x[2] for x in differing[:12]]
 
 
 def _build_actor_framing(
@@ -672,11 +724,14 @@ def analyze_event_articles(
 
         seen_mods: dict[tuple[str, str], list[str]] = {}
         for em in pa.entity_modifiers:
-            if not em.modifiers:
+            if not _is_valid_target(em.entity_name):
                 continue
-            key = (em.entity_name, em.entity_type)
+            valid_mods = [m.strip() for m in em.modifiers if _is_valid_modifier(m)]
+            if not valid_mods:
+                continue
+            key = (em.entity_name.strip(), em.entity_type)
             bucket = seen_mods.setdefault(key, [])
-            for m in em.modifiers:
+            for m in valid_mods:
                 if m not in bucket:
                     bucket.append(m)
 
@@ -706,7 +761,9 @@ def analyze_event_articles(
             )
         )
 
-    wording_diffs = _build_wording_differences(norm_inputs, parsed_by_id, source_by_id)
+    wording_diffs = _build_wording_differences(
+        norm_inputs, parsed_by_id, source_by_id, analysis.entity_outlet_matrix
+    )
     actor_framing = _build_actor_framing(analysis.entity_outlet_matrix, source_by_id)
     claims_out = _build_claims_comparison(analysis, source_by_id)
     neutral_summary = _build_neutral_summary(norm_inputs, analysis)

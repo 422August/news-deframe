@@ -114,3 +114,28 @@ export function coverageLabelZh(category: string): string {
       return category;
   }
 }
+
+export function targetTypeLabelZh(targetType: string): string {
+  switch (targetType) {
+    case 'EVENT_NOUN':
+      return '事件名詞';
+    case 'VERB_ACTION':
+      return '動作修飾';
+    case 'ACTOR_VERB':
+      return '行動動詞';
+    case 'PERSON':
+    case 'PER':
+      return '人物';
+    case 'ORG':
+      return '機構';
+    case 'GPE':
+    case 'LOC':
+      return '地點';
+    case 'NORP':
+      return '群體';
+    case 'EVENT':
+      return '事件';
+    default:
+      return targetType;
+  }
+}

@@ -85,7 +85,11 @@ const jsonLd = {
         {events.map((ev) => (
           <article class="event-card">
             <div class="event-meta">
-              <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
+              {ev.source_count >= 5 ? (
+                <span class="pill pill-emerald">🔥 焦點熱議 · {ev.source_count} 家媒體對照</span>
+              ) : (
+                <span class="pill pill-accent">{ev.source_count} 家媒體對照</span>
+              )}
               <span class="pill">{ev.date}</span>
               {ev.sources.map((src) => (
                 <span class="pill">{src}</span>
