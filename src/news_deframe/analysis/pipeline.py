@@ -493,47 +493,32 @@ def _build_highlights(
     """Generate 2–4 strictly objective structural framing observations."""
     highlights: list[str] = []
 
-    # 1. Passive voice range across outlets
-    if articles:
-        sorted_by_passive = sorted(articles, key=lambda a: a.passive_ratio)
-        lowest = sorted_by_passive[0]
-        highest = sorted_by_passive[-1]
-        if highest.passive_ratio - lowest.passive_ratio >= 0.05:
-            highlights.append(
-                f"被動語態使用比例介於 {lowest.source}（{lowest.passive_ratio:.0%}）"
-                f"至 {highest.source}（{highest.passive_ratio:.0%}）之間。"
-            )
-
-    # 2. Largest actor agency gap
-    multi_outlet_actors = [a for a in actor_framing if len(a.outlets) >= 2 and a.agency_gap >= 0.1]
-    if multi_outlet_actors:
-        top_actor = max(multi_outlet_actors, key=lambda a: a.agency_gap)
-        by_agent = sorted(top_actor.outlets, key=lambda o: o["agent_ratio"])
-        low_o, high_o = by_agent[0], by_agent[-1]
-        highlights.append(
-            f"在關鍵行動者「{top_actor.entity_name}」的主體性呈現上，"
-            f"{high_o['source']} 將其置於主動主詞的比例為 {high_o['agent_ratio']:.0%}，"
-            f"{low_o['source']} 則為 {low_o['agent_ratio']:.0%}（差異 {top_actor.agency_gap:.0%}）。"
-        )
-
-    # 3. Wording contrast
-    if wording_diffs:
-        first_wd = wording_diffs[0]
+    # 1. Wording / framing verb contrasts across outlets
+    for wd in wording_diffs[:2]:
         parts = [
             f"{src}使用「{'、'.join(mods[:2])}」"
-            for src, mods in list(first_wd.by_outlet.items())[:3]
+            for src, mods in list(wd.by_outlet.items())[:3]
             if mods
         ]
         if len(parts) >= 2:
-            highlights.append(f"針對「{first_wd.target}」的修飾用語，{'；'.join(parts)}。")
+            highlights.append(f"針對「{wd.target}」的用語，{'；'.join(parts)}。")
 
-    # 4. Shared vs single-outlet claim distribution
+    # 2. Shared vs single-outlet claim distribution
     shared_n = sum(1 for c in claims if c.coverage_count >= 2)
     single_n = sum(1 for c in claims if c.coverage_count == 1)
     if claims:
         highlights.append(
             f"在識別出的 {len(claims)} 項事實陳述中，有 {shared_n} 項獲多家媒體共同報導，"
             f"{single_n} 項僅見於單一媒體報導。"
+        )
+
+    # 3. Framing cluster count across outlets
+    cluster_labels = {
+        a.framing_cluster_label for a in articles if a.framing_cluster_label
+    }
+    if len(cluster_labels) >= 2:
+        highlights.append(
+            f"依各家報導動詞與事實覆蓋結構，可分為 {len(cluster_labels)} 種不同的敘事群組。"
         )
 
     return highlights[:4]

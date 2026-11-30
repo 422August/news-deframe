@@ -54,12 +54,11 @@ const jsonLd = {
       </div>
 
       <div class="panel">
-        <h2>2. 主被動語態與行動者歸因（SVO）</h2>
-        <p class="panel-lead">誰被塑造成主動發起行動的主詞？誰成為承受結果的受詞？</p>
+        <h2>2. 關鍵動詞與敘事結構（SVO）</h2>
+        <p class="panel-lead">不同媒體如何描述同一事件對象的關鍵動作？</p>
         <p class="small-muted">
           透過 spaCy 中文 Transformer 模型（<code>zh_core_web_trf</code>）進行依存句法分析，擷取每個句子的「主詞－動詞－受詞（SVO）」結構，
-          並偵測中文被動標記（如「被」、「遭」、「受到」等）。我們計算各家媒體的被動語態比例，以及關鍵行動者在各媒體中擔任
-          <strong>Agent（主動主詞）</strong> 與 <strong>Patient（受詞承受者）</strong> 的比例差異。
+          比較各家媒體對同一人物或機構所採用的關鍵動詞與敘事角度。
         </p>
       </div>
 

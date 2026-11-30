@@ -16,7 +16,7 @@ const uniqueSources = Array.from(
 
 const pageTitle = '台灣新聞立場對照與去框觀測站 · news-deframe';
 const pageDescription =
-  '每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，透過 NLP 結構化拆解各家媒體的用詞差異、主被動語態與行動者歸因，提供零偏見的客觀對照。';
+  '每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，透過 NLP 結構化拆解各家媒體的用詞差異、關鍵行動動詞與事實陳述覆蓋率，提供零偏見的客觀對照。';
 const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -43,7 +43,7 @@ const jsonLd = {
       <h1>台灣熱門新聞事件 — 多家媒體立場與用詞框架對照</h1>
       <p class="hero-desc">
         由 <strong>news-deframe</strong> 每日自動彙整台灣主要媒體報導，將同一新聞事件分群後，
-        解析各家標題與導言中的「主動／被動語態」、「修飾用詞差異」與「事實陳述覆蓋率」。
+        解析各家標題與導言中的「用詞與修飾語差異」、「關鍵行動動詞」與「事實陳述覆蓋率」。
         本平台僅呈現可驗證的語言結構證據，不對媒體打分數或評斷真偽。
       </p>
 
@@ -102,13 +102,18 @@ const jsonLd = {
 
             <p class="event-summary">{ev.neutral_summary}</p>
 
-            {ev.highlights.length > 0 && (
-              <ul class="highlights-list">
-                {ev.highlights.map((hl) => (
-                  <li>{hl}</li>
-                ))}
-              </ul>
-            )}
+            {(() => {
+              const filteredHighlights = (ev.highlights ?? []).filter(
+                (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
+              );
+              return filteredHighlights.length > 0 && (
+                <ul class="highlights-list">
+                  {filteredHighlights.map((hl) => (
+                    <li>{hl}</li>
+                  ))}
+                </ul>
+              );
+            })()}
 
             <div class="headline-preview">
               {ev.articles.slice(0, 3).map((art) => (

@@ -33,9 +33,12 @@ export const GET: APIRoute = ({ site }) => {
     .map((ev) => {
       const link = `${baseUrl}${eventHref(ev.slug)}`;
       const pubDate = toRfc822(ev.updated_at || `${ev.date}T08:00:00+08:00`);
+      const filteredHighlights = (ev.highlights ?? []).filter(
+        (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
+      );
       const highlightsText =
-        ev.highlights.length > 0
-          ? `｜立場差異重點：${ev.highlights.join(' ')}`
+        filteredHighlights.length > 0
+          ? `｜結構差異重點：${filteredHighlights.join(' ')}`
           : '';
       const description = `${ev.neutral_summary}（對照媒體：${ev.sources.join('、')}）${highlightsText}`;
       const categories = ev.key_entities
@@ -59,7 +62,7 @@ ${categories}
   <channel>
     <title>台灣新聞立場對照與去框觀測站 · news-deframe</title>
     <link>${escapeXml(`${baseUrl}/`)}</link>
-    <description>每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，拆解用詞差異、主被動語態與行動者歸因。</description>
+    <description>每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，拆解用詞差異、關鍵動詞與事實陳述覆蓋對照。</description>
     <language>zh-Hant-TW</language>
     <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>
     <atom:link href="${escapeXml(`${baseUrl}/rss.xml`)}" rel="self" type="application/rss+xml" />

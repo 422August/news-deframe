@@ -23,6 +23,9 @@ interface Props {
 }
 
 const { event } = Astro.props;
+const visibleHighlights = (event.highlights ?? []).filter(
+  (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
+);
 const allEvents = getAllEvents();
 const relatedEvents = allEvents
   .filter((ev) => ev.slug !== event.slug)
@@ -111,11 +114,11 @@ const jsonLd = [
         <h1>{event.headline}</h1>
         <p class="hero-desc">{event.neutral_summary}</p>
 
-        {event.highlights.length > 0 && (
+        {visibleHighlights.length > 0 && (
           <div style="margin-top: 16px;">
             <strong style="font-size: 0.9rem;">核心結構差異摘要：</strong>
             <ul class="highlights-list" style="margin-top: 6px;">
-              {event.highlights.map((hl) => (
+              {visibleHighlights.map((hl) => (
                 <li>{hl}</li>
               ))}
             </ul>
@@ -128,8 +131,8 @@ const jsonLd = [
             <div class="stat-lbl">對照媒體家數</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val">{percent(event.metrics.avg_passive_ratio)}</div>
-            <div class="stat-lbl">平均被動語態比例</div>
+            <div class="stat-val">{event.key_entities.length}</div>
+            <div class="stat-lbl">關鍵實體數</div>
           </div>
           <div class="stat-box">
             <div class="stat-val">{event.metrics.shared_claim_count}</div>
@@ -143,11 +146,11 @@ const jsonLd = [
       </div>
     </section>
 
-    <!-- 1. 各家媒體標題、語態與框架對照表 -->
+    <!-- 1. 各家媒體標題、用詞與框架對照表 -->
     <section class="panel">
-      <h2>各家媒體標題、語態與框架對照表</h2>
+      <h2>各家媒體標題、用詞與框架對照表</h2>
       <p class="panel-lead">
-        比較各媒體報導標題、導言重點、被動語態比例（含「被／遭／受到」等標記）與核心動詞／修飾語。
+        比較各媒體報導標題、導言重點與核心動詞／修飾語。
       </p>
       <div class="table-wrap">
         <table class="cmp-table">
@@ -155,7 +158,6 @@ const jsonLd = [
             <tr>
               <th>媒體來源</th>
               <th>報導標題與導言</th>
-              <th>被動語態比例</th>
               <th>關鍵動詞與修飾語</th>
               <th>框架群組</th>
             </tr>
@@ -182,23 +184,6 @@ const jsonLd = [
                   {art.lead && (
                     <div class="small-muted" style="line-height: 1.55;">
                       {art.lead}
-                    </div>
-                  )}
-                </td>
-                <td style="min-width: 120px;">
-                  <div>
-                    <strong>{percent(art.passive_ratio)}</strong>
-                    <span class="small-muted"> ({art.passive_count}/{art.svo_count})</span>
-                  </div>
-                  <div class="bar-track" aria-hidden="true">
-                    <div
-                      class="bar-passive"
-                      style={`width: ${Math.round(art.passive_ratio * 100)}%`}
-                    />
-                  </div>
-                  {art.voice_markers.length > 0 && (
-                    <div class="small-muted">
-                      標記：{art.voice_markers.join('、')}
                     </div>
                   )}
                 </td>
@@ -237,7 +222,7 @@ const jsonLd = [
       <section class="panel">
         <h2>用詞與修飾語差異對比</h2>
         <p class="panel-lead">
-          針對同一對象或關鍵詞，各家媒體選用的形容詞與副詞修飾語對照。
+          針對同一對象或關鍵詞，各家媒體選用的動詞與修飾語對照。
         </p>
         <div class="wording-grid">
           {event.wording_differences.map((wd) => (
@@ -258,61 +243,7 @@ const jsonLd = [
       </section>
     )}
 
-    <!-- 3. 主體性與角色歸因矩陣 -->
-    {event.actor_framing.length > 0 && (
-      <section class="panel">
-        <h2>行動者主體性對比（Agent vs Patient）</h2>
-        <p class="panel-lead">
-          衡量關鍵行動者在不同媒體中擔任「主動主詞（Agent）」與「受詞承受者（Patient）」的比例差異。
-        </p>
-        <div class="table-wrap">
-          <table class="cmp-table">
-            <thead>
-              <tr>
-                <th>關鍵行動者</th>
-                <th>跨媒體主體性差異</th>
-                <th>各媒體角色分布（藍：主動主詞 ／ 橘：受詞承受）</th>
-              </tr>
-            </thead>
-            <tbody>
-              {event.actor_framing.map((actor) => (
-                <tr>
-                  <td style="white-space: nowrap;">
-                    <strong>{actor.entity_name}</strong>
-                  </td>
-                  <td style="white-space: nowrap;">
-                    <span class={actor.agency_gap >= 0.3 ? 'pill pill-amber' : 'pill'}>
-                      差距 {percent(actor.agency_gap)}
-                    </span>
-                  </td>
-                  <td>
-                    <div style="display: grid; gap: 8px;">
-                      {actor.outlets.map((o) => (
-                        <div>
-                          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; gap: 12px;">
-                            <strong>{o.source}</strong>
-                            <span class="small-muted">
-                              主動 {percent(o.agent_ratio)} · 被影響 {percent(o.patient_ratio)}
-                              {o.associated_verbs.length > 0 && ` · 動詞：${o.associated_verbs.slice(0, 4).join('、')}`}
-                            </span>
-                          </div>
-                          <div class="bar-track" aria-hidden="true">
-                            <div class="bar-agent" style={`width: ${Math.round(o.agent_ratio * 100)}%`} />
-                            <div class="bar-patient" style={`width: ${Math.round(o.patient_ratio * 100)}%`} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    )}
-
-    <!-- 4. 事實陳述覆蓋對照 -->
+    <!-- 3. 事實陳述覆蓋對照 -->
     {event.claims.length > 0 && (
       <section class="panel">
         <h2>事實陳述覆蓋對照</h2>
