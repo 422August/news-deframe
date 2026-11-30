@@ -4,6 +4,7 @@ import {
   eventHref,
   formatTaipeiTime,
   getAllArchiveDates,
+  getClusterSegments,
   getSnapshotByDate,
 } from '../../lib/events';
 
@@ -28,9 +29,9 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
   ogType="website"
 >
   <nav class="breadcrumb" aria-label="麵包屑導覽">
-    <a href="/">首頁</a>
+    <a href="/">頭版今日</a>
     <span>/</span>
-    <a href="/archive">歷史封存</a>
+    <a href="/archive">歷史報庫</a>
     <span>/</span>
     <span>{date}</span>
   </nav>
@@ -43,7 +44,7 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
   <section class="section">
     {events.length > 0 && (
       <div class="toolbar">
-        <button type="button" class="btn-flat" id="toggle-all-archive">
+        <button type="button" class="btn-flat" id="toggle-all-events">
           全部展開
         </button>
       </div>
@@ -52,12 +53,18 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
     {events.length === 0 ? (
       <p class="small-muted">此日期無事件紀錄。</p>
     ) : (
-      <div class="event-list" id="archive-events-list">
+      <div
+        class="event-list"
+        id="archive-events-list"
+        data-wire-list="true"
+        data-preview-url={`/previews/${date}.json`}
+      >
         {events.map((ev) => {
           const shownSources = ev.sources.slice(0, 3);
           const extraCount = Math.max(0, ev.sources.length - shownSources.length);
+          const segs = getClusterSegments(ev);
           return (
-            <div class="event-row">
+            <div class="event-row" data-slug={ev.slug} data-source-count={ev.source_count}>
               <div class="event-row-main">
                 <a href={eventHref(ev.slug)} class="event-row-link">
                   <div class="row-meta">
@@ -69,6 +76,16 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
                     <span>
                       {shownSources.join('、')}{extraCount > 0 ? ` +${extraCount}` : ''}
                     </span>
+                    {segs.length > 0 && (
+                      <>
+                        <span>·</span>
+                        <span class="spectrum-bar" title={`共 ${segs.length} 個敘事群組`} aria-hidden="true">
+                          {segs.map((s) => (
+                            <span class={s.segClass} style={`width: ${s.pct}%`} />
+                          ))}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <h2 class="event-title">{ev.headline}</h2>
                 </a>
@@ -80,20 +97,6 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
                   展開
                 </button>
               </div>
-
-              <div class="event-row-drawer" hidden>
-                <p class="event-summary">{ev.neutral_summary}</p>
-                <div class="row-footer">
-                  <div class="entity-tags">
-                    {ev.key_entities.slice(0, 5).map((ent) => (
-                      <span>#{ent}</span>
-                    ))}
-                  </div>
-                  <a href={eventHref(ev.slug)} class="btn-link">
-                    查看完整對照表 →
-                  </a>
-                </div>
-              </div>
             </div>
           );
         })}
@@ -101,43 +104,5 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
     )}
   </section>
 
-  <script is:inline>
-    (() => {
-      const btn = document.getElementById('toggle-all-archive');
-      const list = document.getElementById('archive-events-list');
-      if (!list) return;
-      const rows = Array.from(list.querySelectorAll('.event-row'));
-
-      function setRowExpanded(row, expanded) {
-        const rowBtn = row.querySelector('.expand-row-btn');
-        const drawer = row.querySelector('.event-row-drawer');
-        if (!rowBtn || !drawer) return;
-        drawer.hidden = !expanded;
-        rowBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        rowBtn.textContent = expanded ? '收合' : '展開';
-      }
-
-      rows.forEach((row) => {
-        const rowBtn = row.querySelector('.expand-row-btn');
-        if (!rowBtn) return;
-        rowBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const isOpen = rowBtn.getAttribute('aria-expanded') === 'true';
-          setRowExpanded(row, !isOpen);
-        });
-      });
-
-      if (btn) {
-        btn.addEventListener('click', () => {
-          const anyClosed = rows.some((row) => {
-            const rowBtn = row.querySelector('.expand-row-btn');
-            return rowBtn && rowBtn.getAttribute('aria-expanded') !== 'true';
-          });
-          rows.forEach((row) => setRowExpanded(row, anyClosed));
-          btn.textContent = anyClosed ? '全部收合' : '全部展開';
-        });
-      }
-    })();
-  </script>
+  <script src="/drawer.js" defer></script>
 </BaseLayout>

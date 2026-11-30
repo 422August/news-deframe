@@ -15,6 +15,12 @@ const EMPTY_SNAPSHOT: EventsSnapshot = {
   events: [],
 };
 
+// Build-time memoization prevents re-parsing large JSON snapshots across all static routes.
+let cachedLatest: EventsSnapshot | null = null;
+let cachedDates: string[] | null = null;
+let cachedAllEvents: StructuredEventResult[] | null = null;
+const cachedSnapshotsByDate = new Map<string, EventsSnapshot | null>();
+
 function readJsonSafe(filePath: string): EventsSnapshot | null {
   try {
     if (!fs.existsSync(filePath)) return null;
@@ -28,10 +34,14 @@ function readJsonSafe(filePath: string): EventsSnapshot | null {
 }
 
 export function getLatestSnapshot(): EventsSnapshot {
-  return readJsonSafe(LATEST_FILE) ?? EMPTY_SNAPSHOT;
+  if (!cachedLatest) {
+    cachedLatest = readJsonSafe(LATEST_FILE) ?? EMPTY_SNAPSHOT;
+  }
+  return cachedLatest;
 }
 
 export function getAllArchiveDates(): string[] {
+  if (cachedDates) return cachedDates;
   const dates = new Set<string>();
   const latest = getLatestSnapshot();
   for (const d of latest.available_dates ?? []) {
@@ -43,19 +53,24 @@ export function getAllArchiveDates(): string[] {
       if (m) dates.add(m[1]);
     }
   }
-  return Array.from(dates).sort((a, b) => b.localeCompare(a));
+  cachedDates = Array.from(dates).sort((a, b) => b.localeCompare(a));
+  return cachedDates;
 }
 
 export function getSnapshotByDate(date: string): EventsSnapshot | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-  return readJsonSafe(path.join(ARCHIVE_DIR, `${date}.json`));
+  if (!cachedSnapshotsByDate.has(date)) {
+    cachedSnapshotsByDate.set(date, readJsonSafe(path.join(ARCHIVE_DIR, `${date}.json`)));
+  }
+  return cachedSnapshotsByDate.get(date) ?? null;
 }
 
 export function getAllEvents(): StructuredEventResult[] {
+  if (cachedAllEvents) return cachedAllEvents;
   const bySlug = new Map<string, StructuredEventResult>();
 
   // Load archive files oldest-first so latest snapshot overwrites duplicates
-  const datesAsc = getAllArchiveDates().reverse();
+  const datesAsc = getAllArchiveDates().slice().reverse();
   for (const date of datesAsc) {
     const snap = getSnapshotByDate(date);
     if (!snap) continue;
@@ -69,11 +84,65 @@ export function getAllEvents(): StructuredEventResult[] {
     if (ev?.slug) bySlug.set(ev.slug, ev);
   }
 
-  return Array.from(bySlug.values()).sort((a, b) => {
+  cachedAllEvents = Array.from(bySlug.values()).sort((a, b) => {
     const dateDiff = b.date.localeCompare(a.date);
     if (dateDiff !== 0) return dateDiff;
     return b.source_count - a.source_count;
   });
+  return cachedAllEvents;
+}
+
+export function filterVisibleHighlights(highlights: string[] | undefined): string[] {
+  return (highlights ?? []).filter(
+    (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
+  );
+}
+
+export interface EventPreview {
+  s: string; // neutral_summary
+  h: string[]; // visible highlights
+  c: Array<{ id: number; src: string[] }>; // framing clusters
+  a: Array<{ src: string; t: string }>; // top 3 article headlines
+  e: string[]; // key entities
+}
+
+export function buildPreviewMap(events: StructuredEventResult[]): Record<string, EventPreview> {
+  const out: Record<string, EventPreview> = {};
+  for (const ev of events) {
+    out[ev.slug] = {
+      s: ev.neutral_summary,
+      h: filterVisibleHighlights(ev.highlights),
+      c: (ev.framing_clusters ?? []).map((fc) => ({
+        id: fc.cluster_id,
+        src: fc.sources,
+      })),
+      a: (ev.articles ?? []).slice(0, 3).map((art) => ({
+        src: art.source,
+        t: art.title,
+      })),
+      e: (ev.key_entities ?? []).slice(0, 5),
+    };
+  }
+  return out;
+}
+
+export interface ClusterSegment {
+  id: number;
+  sources: string[];
+  pct: number;
+  segClass: string;
+}
+
+export function getClusterSegments(ev: StructuredEventResult): ClusterSegment[] {
+  const clusters = ev.framing_clusters ?? [];
+  if (clusters.length === 0) return [];
+  const total = clusters.reduce((acc, c) => acc + Math.max(1, c.sources.length), 0) || 1;
+  return clusters.map((fc, idx) => ({
+    id: fc.cluster_id,
+    sources: fc.sources,
+    pct: Math.max(6, Math.round((Math.max(1, fc.sources.length) / total) * 100)),
+    segClass: `seg-${Math.min(idx, 4)}`,
+  }));
 }
 
 export function eventHref(slug: string): string {

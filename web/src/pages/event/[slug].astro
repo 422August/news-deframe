@@ -3,8 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   coverageLabelZh,
   eventHref,
+  filterVisibleHighlights,
   formatTaipeiTime,
   getAllEvents,
+  getClusterSegments,
   targetTypeLabelZh,
 } from '../../lib/events';
 import type { StructuredEventResult } from '../../lib/types';
@@ -22,9 +24,15 @@ interface Props {
 }
 
 const { event } = Astro.props;
-const visibleHighlights = (event.highlights ?? []).filter(
-  (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
+const visibleHighlights = filterVisibleHighlights(event.highlights);
+const clusterSegs = getClusterSegments(event);
+const totalClaims = Math.max(
+  1,
+  (event.metrics.shared_claim_count ?? 0) + (event.metrics.single_outlet_claim_count ?? 0)
 );
+const sharedPct = Math.round(((event.metrics.shared_claim_count ?? 0) / totalClaims) * 100);
+const singlePct = 100 - sharedPct;
+
 const allEvents = getAllEvents();
 const relatedEvents = allEvents
   .filter((ev) => ev.slug !== event.slug)
@@ -88,7 +96,7 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <nav class="breadcrumb" aria-label="麵包屑導覽">
-    <a href="/">首頁</a>
+    <a href="/">頭版今日</a>
     <span>/</span>
     <a href={`/archive/${event.date}`}>{event.date}</a>
     <span>/</span>
@@ -110,24 +118,64 @@ const jsonLd = [
       <p class="lead-quote">{event.neutral_summary}</p>
 
       {visibleHighlights.length > 0 && (
-        <ul class="highlights-list" style="margin-top: 10px; margin-bottom: 0;">
+        <ul class="highlights-list" style="margin-top: 12px; margin-bottom: 0;">
           {visibleHighlights.map((hl) => (
             <li>{hl}</li>
           ))}
         </ul>
       )}
 
-      <div class="meta-bar">
-        <span>媒體家數 <strong>{event.source_count}</strong></span>
-        <span>框架群組 <strong>{event.framing_clusters.length}</strong></span>
-        <span>共同陳述 <strong>{event.metrics.shared_claim_count}</strong></span>
-        <span>單一媒體陳述 <strong>{event.metrics.single_outlet_claim_count}</strong></span>
-      </div>
+      {(clusterSegs.length > 0 || event.claims.length > 0) && (
+        <div class="coverage-meters">
+          {clusterSegs.length > 0 && (
+            <div class="meter-block">
+              <div class="meter-label">
+                <span>敘事框架群組分佈</span>
+                <strong>{clusterSegs.length} 群組 · {event.source_count} 家</strong>
+              </div>
+              <div class="spectrum-bar spectrum-bar--wide" aria-hidden="true">
+                {clusterSegs.map((seg) => (
+                  <span class={seg.segClass} style={`width: ${seg.pct}%`} />
+                ))}
+              </div>
+              <div class="meter-legend">
+                {clusterSegs.map((seg) => (
+                  <span>
+                    <i class={`legend-dot ${seg.segClass}`} />
+                    群組 {seg.id}（{seg.sources.length} 家）
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {event.claims.length > 0 && (
+            <div class="meter-block">
+              <div class="meter-label">
+                <span>事實陳述覆蓋比例</span>
+                <strong>共同 {event.metrics.shared_claim_count} · 獨有 {event.metrics.single_outlet_claim_count}</strong>
+              </div>
+              <div class="spectrum-bar spectrum-bar--wide" aria-hidden="true">
+                {event.metrics.shared_claim_count > 0 && (
+                  <span class="seg-1" style={`width: ${sharedPct}%`} />
+                )}
+                {event.metrics.single_outlet_claim_count > 0 && (
+                  <span class="seg-3" style={`width: ${singlePct}%`} />
+                )}
+              </div>
+              <div class="meter-legend">
+                <span><i class="legend-dot seg-1" />多家共同報導（{sharedPct}%）</span>
+                <span><i class="legend-dot seg-3" />單一媒體獨有（{singlePct}%）</span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </section>
 
     <div class="tabs-bar" role="tablist" aria-label="分析視圖切換">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">
-        框架群組與媒體對照（{event.articles.length}）
+        各家報導對照（{event.articles.length}）
       </button>
       {event.wording_differences.length > 0 && (
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="wording">
@@ -141,23 +189,27 @@ const jsonLd = [
       )}
     </div>
 
-    <!-- Tab 1: Framing Clusters + 媒體對照表 -->
+    <!-- Tab 1: Framing Clusters + 媒體對照條列（無寬表格） -->
     <div class="tab-panel" data-panel="overview">
       {event.framing_clusters.length > 0 && (
         <section class="section" style="padding-top: 6px;">
           <div class="section-header">
-            <h2>敘事框架群組（Framing Clusters）</h2>
+            <h2>敘事框架群組</h2>
             <span class="section-note">同一群組代表敘事角度與關注焦點大抵相近</span>
           </div>
           <div class="flat-grid">
-            {event.framing_clusters.map((fc) => {
+            {event.framing_clusters.map((fc, idx) => {
               const clusterArticles = event.articles.filter((a) =>
                 fc.article_ids.includes(a.article_id) || fc.sources.includes(a.source)
               );
+              const dotClass = `seg-${Math.min(idx, 4)}`;
               return (
                 <div class="flat-item">
                   <h3>
-                    <span>群組 {fc.cluster_id}</span>
+                    <span>
+                      <i class={`legend-dot ${dotClass}`} />
+                      群組 {fc.cluster_id}
+                    </span>
                     <span class="tag tag-accent">{fc.sources.length} 家</span>
                   </h3>
                   <div class="small-muted" style="margin-bottom: 6px;">
@@ -181,83 +233,70 @@ const jsonLd = [
 
       <section class="section">
         <div class="section-header">
-          <h2>各家媒體標題與用詞對照表</h2>
-          <span class="section-note">標題、導言重點與關鍵動詞／修飾語</span>
+          <h2>各家媒體標題與用詞對照</h2>
+          <span class="section-note">依媒體逐篇列出標題、導言重點與關鍵動詞</span>
         </div>
-        <div class="table-wrap">
-          <table class="cmp-table">
-            <thead>
-              <tr>
-                <th>媒體來源</th>
-                <th>報導標題與導言</th>
-                <th>關鍵動詞與修飾語</th>
-                <th>群組</th>
-              </tr>
-            </thead>
-            <tbody>
-              {event.articles.map((art) => {
-                const isLongLead = (art.lead ?? '').length > 90;
-                return (
-                  <tr>
-                    <td style="white-space: nowrap;">
-                      <strong>{art.source}</strong>
-                      <div class="small-muted">{formatTaipeiTime(art.published_at)}</div>
-                      <div style="margin-top: 3px;">
-                        <a
-                          href={art.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="small-muted"
-                        >
-                          原文 ↗
-                        </a>
-                      </div>
-                    </td>
-                    <td style="min-width: 240px;">
-                      <div style="font-weight: 600; margin-bottom: 3px;">{art.title}</div>
-                      {art.lead && (
-                        isLongLead ? (
-                          <details class="inline-details">
-                            <summary>{art.lead.slice(0, 88)}…（展開導言）</summary>
-                            <div class="small-muted" style="margin-top: 4px; line-height: 1.55;">
-                              {art.lead}
-                            </div>
-                          </details>
-                        ) : (
-                          <div class="small-muted" style="line-height: 1.5;">
-                            {art.lead}
-                          </div>
-                        )
-                      )}
-                    </td>
-                    <td style="min-width: 170px;">
-                      {art.key_verbs.length > 0 && (
-                        <div class="small-muted" style="margin-bottom: 3px;">
-                          <strong>動詞：</strong>{art.key_verbs.slice(0, 6).join('、')}
+        <div class="dispatch-list">
+          {event.articles.map((art) => {
+            const isLongLead = (art.lead ?? '').length > 100;
+            return (
+              <div class="dispatch-row">
+                <div class="dispatch-source">
+                  <span class="dispatch-source-name">{art.source}</span>
+                  <div class="dispatch-meta">
+                    <span>{formatTaipeiTime(art.published_at)}</span>
+                    {art.framing_cluster_id && (
+                      <span class="tag">群組 {art.framing_cluster_id}</span>
+                    )}
+                    <a
+                      href={art.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      原文 ↗
+                    </a>
+                  </div>
+                </div>
+
+                <div class="dispatch-body">
+                  <h3 class="dispatch-title">{art.title}</h3>
+                  {art.lead && (
+                    isLongLead ? (
+                      <details class="inline-details" style="margin-bottom: 6px;">
+                        <summary>{art.lead.slice(0, 96)}…（展開導言）</summary>
+                        <div class="dispatch-lead" style="margin-top: 4px;">
+                          {art.lead}
                         </div>
+                      </details>
+                    ) : (
+                      <div class="dispatch-lead">{art.lead}</div>
+                    )
+                  )}
+                  {(art.key_verbs.length > 0 || art.evaluative_modifiers.length > 0) && (
+                    <div class="dispatch-chips">
+                      {art.key_verbs.length > 0 && (
+                        <span>
+                          <strong>動詞：</strong>
+                          {art.key_verbs.slice(0, 6).map((v) => (
+                            <span class="verb-chip" style="margin-right: 4px;">{v}</span>
+                          ))}
+                        </span>
                       )}
                       {art.evaluative_modifiers.length > 0 && (
-                        <div class="small-muted">
+                        <span>
                           <strong>修飾：</strong>
                           {art.evaluative_modifiers
                             .slice(0, 3)
                             .map((m) => `${m.target}（${m.modifiers.join('、')}）`)
                             .join('；')}
-                        </div>
+                        </span>
                       )}
-                    </td>
-                    <td style="white-space: nowrap;">
-                      {art.framing_cluster_id ? (
-                        <span class="tag">群組 {art.framing_cluster_id}</span>
-                      ) : (
-                        <span class="small-muted">—</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
