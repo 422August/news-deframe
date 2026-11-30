@@ -17,6 +17,15 @@ const uniqueSources = Array.from(
 const pageTitle = '台灣新聞立場對照與去框觀測站 · news-deframe';
 const pageDescription =
   '每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，透過 NLP 結構化拆解各家媒體的用詞差異、主被動語態與行動者歸因，提供零偏見的客觀對照。';
+const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '台灣新聞去框觀測站 · news-deframe',
+  url: `${siteUrl}/`,
+  description: pageDescription,
+  inLanguage: 'zh-Hant-TW',
+};
 ---
 
 <BaseLayout
@@ -26,6 +35,7 @@ const pageDescription =
   ogType="website"
   modifiedTime={snapshot.generated_at || undefined}
   keywords={['台灣新聞', '新聞立場對照', '媒體框架', 'news-deframe', '語態分析']}
+  jsonLd={jsonLd}
 >
   <section class="hero">
     <div class="hero-card">
@@ -121,57 +131,17 @@ const pageDescription =
     )}
   </section>
 
-  <section id="archive" class="section">
-    <div class="panel">
-      <h2>歷史每日封存</h2>
-      <p class="panel-lead">依日期瀏覽過往新聞事件的靜態分析報告。</p>
-      {archiveDates.length === 0 ? (
-        <p class="small-muted" style="margin: 0;">尚無歷史封存紀錄。</p>
-      ) : (
-        <div class="archive-pills">
-          {archiveDates.map((d) => (
-            <a href={`/archive/${d}`} class="archive-link">
-              {d}
-            </a>
-          ))}
-        </div>
-      )}
-    </div>
-  </section>
-
-  <section id="methodology" class="section">
-    <div class="panel">
-      <h2>分析方法說明</h2>
-      <p class="panel-lead">
-        本網站所有分析皆透過開源套件 <code>news-deframe</code> 自動產生，包含以下四個語言學維度：
-      </p>
-      <div class="wording-grid">
-        <div class="wording-card">
-          <h3>1. 跨媒體事件分群</h3>
-          <p class="small-muted" style="margin: 0;">
-            使用多語語意向量（<code>paraphrase-multilingual-MiniLM-L12-v2</code>）結合人名、地名、機構等專有名詞重疊度，
-            自動聚集 24 小時內至少 3 家台灣媒體報導的共同事件。
-          </p>
-        </div>
-        <div class="wording-card">
-          <h3>2. 主被動語態與動詞框架</h3>
-          <p class="small-muted" style="margin: 0;">
-            透過 spaCy 依存句法分析擷取「主詞－動詞－受詞（SVO）」與被動標記（如「被」、「遭」、「受到」），
-            量化各家媒體在敘事中讓誰成為行動主體或承受者。
-          </p>
-        </div>
-        <div class="wording-card">
-          <h3>3. 修飾語與用詞對比</h3>
-          <p class="small-muted" style="margin: 0;">
-            比對不同媒體針對同一人物、機構或事件名詞所搭配的形容詞與副詞修飾語，呈現敘事語氣與用詞選字差異。
-          </p>
-        </div>
-        <div class="wording-card">
-          <h3>4. 事實陳述覆蓋率</h3>
-          <p class="small-muted" style="margin: 0;">
-            將報導拆解為原子命題並進行語意分群，區分「多數媒體共同報導」與「單一媒體獨有」的事實細節。
-          </p>
-        </div>
+  <section class="section">
+    <div class="wording-grid">
+      <div class="panel" style="margin-bottom: 0;">
+        <h2>歷史每日封存</h2>
+        <p class="panel-lead">依日期瀏覽過往新聞事件的靜態分析報告（共 {archiveDates.length} 日）。</p>
+        <a href="/archive" class="btn-link">前往歷史封存專頁 →</a>
+      </div>
+      <div class="panel" style="margin-bottom: 0;">
+        <h2>分析方法與原則</h2>
+        <p class="panel-lead">了解語意分群、spaCy 中文 SVO 語態與修飾語對比的運作方式。</p>
+        <a href="/methodology" class="btn-link">閱讀完整分析方法 →</a>
       </div>
     </div>
   </section>

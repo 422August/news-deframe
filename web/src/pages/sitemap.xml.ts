@@ -28,6 +28,17 @@ export const GET: APIRoute = ({ site }) => {
       changefreq: 'daily',
       priority: '1.0',
     },
+    {
+      loc: `${baseUrl}/archive`,
+      lastmod: latest.date || undefined,
+      changefreq: 'daily',
+      priority: '0.8',
+    },
+    {
+      loc: `${baseUrl}/methodology`,
+      changefreq: 'monthly',
+      priority: '0.6',
+    },
   ];
 
   for (const d of archiveDates) {

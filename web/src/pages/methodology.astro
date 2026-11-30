@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+const pageTitle = '分析方法與原則 | 台灣新聞去框觀測站 · news-deframe';
+const pageDescription =
+  '了解 news-deframe 如何透過多語語意向量分群、spaCy 中文依存句法（SVO）、主被動語態與修飾語對比，客觀呈現台灣各家媒體的新聞框架差異。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${siteUrl}/methodology`,
+  inLanguage: 'zh-Hant-TW',
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/methodology"
+  ogType="website"
+  keywords={['news-deframe', '新聞框架分析', 'NLP', 'spaCy', '語態分析', '台灣新聞']}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label="麵包屑導覽">
+    <a href="/">首頁</a>
+    <span>/</span>
+    <span>分析方法</span>
+  </nav>
+
+  <section class="hero" style="padding-top: 8px;">
+    <div class="hero-card">
+      <div class="hero-eyebrow">Methodology · 客觀語言結構分析</div>
+      <h1>分析方法與設計原則</h1>
+      <p class="hero-desc">
+        <strong>news-deframe</strong> 是一套開源的雙語新聞結構比較工具。我們不為任何媒體打「立場分數」或「客觀度分數」，
+        也不自動判定哪一家媒體正確或偏頗，而是將敘事拆解為可驗證的語言學證據，交由讀者自行解讀。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wording-grid">
+      <div class="panel">
+        <h2>1. 跨媒體事件分群</h2>
+        <p class="panel-lead">如何自動找出同一天多家媒體共同報導的事件？</p>
+        <p class="small-muted">
+          系統每日定時抓取台灣主要媒體 RSS 與 Google News 台灣版 RSS（限定過去 24 小時內），擷取每篇報導的標題與前兩段導言（Lead）。
+          接著使用多語語意模型 <code>paraphrase-multilingual-MiniLM-L12-v2</code> 將文本轉為向量，並結合 spaCy 擷取的人名、地名、機構等專有名詞重疊度，
+          以 <code>AgglomerativeClustering</code>（餘弦距離閾值 0.30）自動分群，過濾掉單一媒體獨家小新聞，只保留至少 3 家不同媒體報導的熱門事件。
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>2. 主被動語態與行動者歸因（SVO）</h2>
+        <p class="panel-lead">誰被塑造成主動發起行動的主詞？誰成為承受結果的受詞？</p>
+        <p class="small-muted">
+          透過 spaCy 中文 Transformer 模型（<code>zh_core_web_trf</code>）進行依存句法分析，擷取每個句子的「主詞－動詞－受詞（SVO）」結構，
+          並偵測中文被動標記（如「被」、「遭」、「受到」等）。我們計算各家媒體的被動語態比例，以及關鍵行動者在各媒體中擔任
+          <strong>Agent（主動主詞）</strong> 與 <strong>Patient（受詞承受者）</strong> 的比例差異。
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>3. 修飾語與用詞選字對比</h2>
+        <p class="panel-lead">同一對象在不同媒體筆下搭配了哪些形容詞或副詞？</p>
+        <p class="small-muted">
+          系統會針對人物、機構、事件名詞與關鍵動作動詞，抽取出依存樹上的評價性修飾語（<code>amod</code>、<code>advmod</code> 等）。
+          在獨立事件頁面中，你可以直接對照不同媒體針對同一對象所選用的修飾詞差異。
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>4. 事實陳述覆蓋率（Claim Consensus）</h2>
+        <p class="panel-lead">哪些事實是多數媒體共識？哪些僅見於單一媒體？</p>
+        <p class="small-muted">
+          我們將各篇報導拆解為原子命題（Atomic Propositions），再以語意相似度與命題等價驗證器進行分群，
+          統計每項事實陳述被多少家媒體報導，區分為「多數共同報導」、「過半媒體報導」、「少數媒體報導」與「單一媒體獨有」。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

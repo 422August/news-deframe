@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getAllArchiveDates,
+  getSnapshotByDate,
+} from '../../lib/events';
+
+const archiveDates = getAllArchiveDates();
+const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+
+const dateSummaries = archiveDates.map((date) => {
+  const snap = getSnapshotByDate(date);
+  return {
+    date,
+    eventCount: snap?.events?.length ?? 0,
+    topHeadlines: (snap?.events ?? []).slice(0, 2).map((e) => e.headline),
+  };
+});
+
+const pageTitle = '歷史每日封存 | 台灣新聞去框觀測站 · news-deframe';
+const pageDescription = `瀏覽台灣新聞去框觀測站過往 ${archiveDates.length} 天的跨媒體新聞立場與用詞框架對照歷史封存。`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${siteUrl}/archive`,
+  inLanguage: 'zh-Hant-TW',
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/archive"
+  ogType="website"
+  keywords={['台灣新聞封存', '新聞立場歷史', 'news-deframe']}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label="麵包屑導覽">
+    <a href="/">首頁</a>
+    <span>/</span>
+    <span>歷史封存</span>
+  </nav>
+
+  <section class="section" style="padding-top: 8px;">
+    <div class="section-header">
+      <h1>歷史每日封存</h1>
+      <span class="section-note">共收錄 {archiveDates.length} 日分析紀錄</span>
+    </div>
+
+    {dateSummaries.length === 0 ? (
+      <div class="panel">
+        <p style="margin: 0;">目前尚無歷史封存紀錄。</p>
+      </div>
+    ) : (
+      <div class="event-grid">
+        {dateSummaries.map((item) => (
+          <article class="event-card">
+            <div class="event-meta">
+              <span class="pill pill-accent">{item.date}</span>
+              <span class="pill">{item.eventCount} 則熱門事件</span>
+            </div>
+            {item.topHeadlines.length > 0 && (
+              <ul class="highlights-list" style="margin-bottom: 10px;">
+                {item.topHeadlines.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            )}
+            <a href={`/archive/${item.date}`} class="btn-link">
+              查看 {item.date} 完整事件列表 →
+            </a>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>
