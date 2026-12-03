@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  formatTaipeiTime,
+  getAllArchiveDates,
+  getLatestSnapshot,
+  getSnapshotByDate,
+} from '../lib/events';
+
+const latest = getLatestSnapshot();
+const latestEvents = latest.events ?? [];
+const latestSources = new Set(latestEvents.flatMap((ev) => ev.sources ?? []));
+const archiveDates = getAllArchiveDates();
+const feedStats = latest.feed_stats;
+
+const feedSuccessPct =
+  feedStats && feedStats.feeds_total > 0
+    ? Math.round((feedStats.feeds_succeeded / feedStats.feeds_total) * 100)
+    : null;
+
+const dailyRows = archiveDates.slice(0, 30).map((d) => {
+  const snap = getSnapshotByDate(d);
+  const evs = snap?.events ?? [];
+  const srcs = new Set(evs.flatMap((e) => e.sources ?? []));
+  const fs = snap?.feed_stats;
+  const pct =
+    fs && fs.feeds_total > 0 ? `${Math.round((fs.feeds_succeeded / fs.feeds_total) * 100)}%` : null;
+  return {
+    date: d,
+    generatedAt: snap?.generated_at || '',
+    eventCount: evs.length,
+    sourceCount: srcs.size,
+    feedSummary: fs ? `${fs.feeds_succeeded}/${fs.feeds_total}（${pct}）` : '—',
+  };
+});
+
+const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+const pageTitle = '資料健康狀態 | 新聞解構工具 · news-deframe';
+const pageDescription =
+  '即時檢視新聞解構工具的最近更新時間、RSS 來源抓取成功率、歷史封存日數與資料可用狀態。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${siteUrl}/status`,
+  inLanguage: 'zh-Hant-TW',
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/status"
+  ogType="website"
+  keywords={['news-deframe', '資料狀態', 'RSS 健康度', '更新紀錄']}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label="麵包屑導覽">
+    <a href="/">頭版今日</a>
+    <span>/</span>
+    <span>資料健康狀態</span>
+  </nav>
+
+  <section class="masthead" style="padding-top: 10px;">
+    <h1>資料健康與更新狀態</h1>
+    <p class="masthead-desc">
+      每日排程於台灣時間早六（05:47）與晚六（17:47）各執行一次抓取、分群與語意分析，此頁揭露目前資料新鮮度與來源健康指標。
+    </p>
+    <div class="meta-bar">
+      <span>最新資料日期 <strong>{latest.date || '—'}</strong></span>
+      <span>最近更新 <strong>{formatTaipeiTime(latest.generated_at)}</strong></span>
+      <span>今日事件 <strong>{latestEvents.length}</strong> 則</span>
+      <span>涵蓋媒體 <strong>{latestSources.size}</strong> 家</span>
+      <span>封存天數 <strong>{archiveDates.length}</strong> 日</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>最新一次來源抓取（Feed Health）</h2>
+      <span class="section-note">若過多來源異常將自動中止提交，避免覆寫損壞資料</span>
+    </div>
+
+    {feedStats ? (
+      <div class="flat-grid">
+        <div class="flat-item">
+          <h3>
+            <span>來源連線成功率</span>
+            <span class={feedSuccessPct !== null && feedSuccessPct >= 80 ? 'tag tag-emerald' : 'tag tag-rose'}>
+              {feedSuccessPct !== null ? `${feedSuccessPct}%` : '—'}
+            </span>
+          </h3>
+          <p class="body-muted">
+            成功 <strong>{feedStats.feeds_succeeded}</strong> / 總計 <strong>{feedStats.feeds_total}</strong> 個來源（失敗 {feedStats.feeds_failed} 個）。
+          </p>
+        </div>
+
+        <div class="flat-item">
+          <h3>文章去重漏斗</h3>
+          <p class="body-muted">
+            原始抓取 <strong>{feedStats.raw_items_count}</strong> 篇，去重並排除娛樂／運動子頻道後納入分群 <strong>{feedStats.deduped_items_count}</strong> 篇。
+          </p>
+        </div>
+
+        {feedStats.failed_feeds.length > 0 && (
+          <div class="flat-item">
+            <h3>本次失敗來源（{feedStats.failed_feeds.length}）</h3>
+            <p class="small-muted" style="margin: 0;">
+              {feedStats.failed_feeds.join('、')}
+            </p>
+          </div>
+        )}
+      </div>
+    ) : (
+      <p class="body-muted">
+        目前的 snapshot（{latest.date || '—'}）建立於導入 <code>feed_stats</code> 指標之前，下次自動排程完成後將在此顯示各來源成功率與失敗明細。
+      </p>
+    )}
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>近期每日更新紀錄</h2>
+      <span class="section-note">顯示最近 {dailyRows.length} 日（最長保留 365 天）</span>
+    </div>
+
+    {dailyRows.length === 0 ? (
+      <p class="small-muted">尚無歷史更新紀錄。</p>
+    ) : (
+      <div class="dispatch-list">
+        {dailyRows.map((row) => (
+          <div class="dispatch-row" style="padding: 10px 0;">
+            <div class="dispatch-source">
+              <a href={`/archive/${row.date}`} class="dispatch-source-name">
+                {row.date}
+              </a>
+              <span class="small-muted">
+                {row.generatedAt ? formatTaipeiTime(row.generatedAt) : '—'}
+              </span>
+            </div>
+            <div class="dispatch-body">
+              <div class="row-meta" style="margin-bottom: 0;">
+                <span class="tag tag-accent">{row.eventCount} 則事件</span>
+                <span>涵蓋 <strong>{row.sourceCount}</strong> 家媒體</span>
+                <span>·</span>
+                <span>來源成功：{row.feedSummary}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>

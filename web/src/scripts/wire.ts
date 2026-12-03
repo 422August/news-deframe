@@ -98,6 +98,10 @@ function initWireList(): void {
   const frontPageSection = document.getElementById('frontpage-section');
   const searchInput = document.getElementById('event-search') as HTMLInputElement | null;
   const outletSelect = document.getElementById('outlet-filter') as HTMLSelectElement | null;
+  const outletVsSelect = document.getElementById('outlet-filter-vs') as HTMLSelectElement | null;
+  const entitySelect = document.getElementById('entity-filter') as HTMLSelectElement | null;
+  const dateJump = document.getElementById('date-jump') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('reset-filters-btn') as HTMLButtonElement | null;
   const hotBtn = document.getElementById('filter-hot-btn') as HTMLButtonElement | null;
   const toggleBtn = document.getElementById('toggle-all-events') as HTMLButtonElement | null;
   const showAllBtn = document.getElementById('show-all-events') as HTMLButtonElement | null;
@@ -162,8 +166,10 @@ function initWireList(): void {
 
   function applyFilters(): void {
     const q = (searchInput?.value || '').trim().toLowerCase();
-    const outlet = (outletSelect?.value || '').trim();
-    const filtering = Boolean(q) || Boolean(outlet) || hotOnly;
+    const outletA = (outletSelect?.value || '').trim();
+    const outletB = (outletVsSelect?.value || '').trim();
+    const entity = (entitySelect?.value || '').trim();
+    const filtering = Boolean(q) || Boolean(outletA) || Boolean(outletB) || Boolean(entity) || hotOnly;
 
     if (frontPageSection) {
       frontPageSection.hidden = filtering;
@@ -175,12 +181,16 @@ function initWireList(): void {
       const count = Number(row.dataset.sourceCount || '0');
       const text = row.dataset.search || '';
       const sourcesList = (row.dataset.sources || '').split('\n');
+      const entitiesList = (row.dataset.entities || '').split('\n');
       const matchHot = !hotOnly || count >= 5;
-      const matchOutlet = !outlet || sourcesList.includes(outlet);
+      const matchOutletA = !outletA || sourcesList.includes(outletA);
+      const matchOutletB = !outletB || sourcesList.includes(outletB);
+      const matchEntity = !entity || entitiesList.includes(entity);
       const matchQuery = !q || text.includes(q);
       const matchLeadPlacement = filtering || !isFrontLeadOnly;
       const matchLimit = filtering || showingAll || row.dataset.initialHidden !== 'true';
-      const visible = matchHot && matchOutlet && matchQuery && matchLeadPlacement && matchLimit;
+      const visible =
+        matchHot && matchOutletA && matchOutletB && matchEntity && matchQuery && matchLeadPlacement && matchLimit;
       row.hidden = !visible;
       if (visible) visibleCount += 1;
     }
@@ -188,8 +198,17 @@ function initWireList(): void {
     if (showAllBtn) {
       showAllBtn.hidden = filtering || showingAll;
     }
+    if (resetBtn) {
+      resetBtn.hidden = !filtering;
+    }
     if (countStatus) {
-      countStatus.textContent = filtering ? `符合條件：${visibleCount} 則新聞` : '';
+      if (!filtering) {
+        countStatus.textContent = '';
+      } else if (outletA && outletB) {
+        countStatus.textContent = `${outletA} × ${outletB} 同時報導：${visibleCount} 則事件`;
+      } else {
+        countStatus.textContent = `符合條件：${visibleCount} 則新聞`;
+      }
     }
   }
 
@@ -203,8 +222,30 @@ function initWireList(): void {
     });
   }
 
-  if (outletSelect) {
-    outletSelect.addEventListener('change', applyFilters);
+  if (outletSelect) outletSelect.addEventListener('change', applyFilters);
+  if (outletVsSelect) outletVsSelect.addEventListener('change', applyFilters);
+  if (entitySelect) entitySelect.addEventListener('change', applyFilters);
+  if (dateJump) {
+    dateJump.addEventListener('change', () => {
+      if (dateJump.value) {
+        window.location.href = dateJump.value;
+      }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      if (outletSelect) outletSelect.value = '';
+      if (outletVsSelect) outletVsSelect.value = '';
+      if (entitySelect) entitySelect.value = '';
+      hotOnly = false;
+      if (hotBtn) {
+        hotBtn.classList.remove('active');
+        hotBtn.setAttribute('aria-pressed', 'false');
+      }
+      applyFilters();
+    });
   }
 
   if (hotBtn) {

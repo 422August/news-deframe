@@ -33,6 +33,34 @@ const totalClaims = Math.max(
 const sharedPct = Math.round(((event.metrics.shared_claim_count ?? 0) / totalClaims) * 100);
 const singlePct = 100 - sharedPct;
 
+// Resolve per-outlet article URLs so every claim citation links directly to the original report.
+const sourceUrlMap = new Map<string, string>();
+for (const art of event.articles ?? []) {
+  if (art.url) {
+    if (art.source && !sourceUrlMap.has(art.source)) sourceUrlMap.set(art.source, art.url);
+    if (art.article_id && !sourceUrlMap.has(art.article_id)) sourceUrlMap.set(art.article_id, art.url);
+  }
+}
+
+// Identify the target with the broadest cross-outlet wording variance for the 30-second quick read.
+const topDivergentWording = (event.wording_differences ?? [])
+  .slice()
+  .sort((a, b) => Object.keys(b.by_outlet).length - Object.keys(a.by_outlet).length)[0];
+
+const lensClaimsPayload = (event.claims ?? []).map((cl) => ({
+  representative: cl.representative,
+  coverage_count: cl.coverage_count,
+  total_articles: cl.total_articles,
+  coverage_category: coverageLabelZh(cl.coverage_category),
+  outlets_present: cl.outlets_present,
+  outlets_absent: cl.outlets_absent,
+  source_sentences: (cl.source_sentences ?? []).map((ss) => ({
+    source: ss.source,
+    text: ss.text,
+    url: sourceUrlMap.get(ss.source) || sourceUrlMap.get(ss.article_id) || undefined,
+  })),
+}));
+
 const allEvents = getAllEvents();
 const relatedEvents = allEvents
   .filter((ev) => ev.slug !== event.slug)
@@ -40,6 +68,20 @@ const relatedEvents = allEvents
 
 const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
 const canonicalPath = eventHref(event.slug);
+const fullCanonicalUrl = new URL(canonicalPath, `${siteUrl}/`).toString();
+const issueTitle = encodeURIComponent(`[回報分析問題] ${event.headline.slice(0, 60)}`);
+const issueBody = encodeURIComponent(
+  [
+    `- 事件 Slug：\`${event.slug}\``,
+    `- 日期：${event.date}`,
+    `- 頁面網址：${fullCanonicalUrl}`,
+    '',
+    '### 請簡述發現的問題（例如：不該合併的不同事件、錯字或實體辨識錯誤、來源漏抓等）：',
+    '',
+  ].join('\n')
+);
+const reportIssueHref = `https://github.com/422August/news-deframe/issues/new?title=${issueTitle}&body=${issueBody}`;
+
 const pageTitle = `${event.headline} — ${event.source_count}家媒體對照 | 新聞解構工具`;
 const pageDescription = `${event.neutral_summary}（對照媒體：${event.sources.join('、')}）`.slice(0, 158);
 
@@ -52,7 +94,7 @@ const jsonLd = [
     datePublished: event.date,
     dateModified: event.updated_at || event.date,
     inLanguage: 'zh-Hant-TW',
-    mainEntityOfPage: new URL(canonicalPath, `${siteUrl}/`).toString(),
+    mainEntityOfPage: fullCanonicalUrl,
     publisher: {
       '@type': 'Organization',
       name: '新聞解構工具 · news-deframe',
@@ -78,7 +120,7 @@ const jsonLd = [
         '@type': 'ListItem',
         position: 3,
         name: event.headline,
-        item: new URL(canonicalPath, `${siteUrl}/`).toString(),
+        item: fullCanonicalUrl,
       },
     ],
   },
@@ -117,13 +159,43 @@ const jsonLd = [
       <h1>{event.headline}</h1>
       <p class="lead-quote">{event.neutral_summary}</p>
 
-      {visibleHighlights.length > 0 && (
-        <ul class="highlights-list" style="margin-top: 12px; margin-bottom: 0;">
-          {visibleHighlights.map((hl) => (
-            <li>{hl}</li>
-          ))}
+      <div class="quick-read-box" aria-label="30 秒速讀摘要">
+        <div class="quick-read-label">30 秒速讀</div>
+        <ul class="quick-read-list">
+          <li>
+            共有 <strong>{event.source_count} 家媒體</strong>納入對照，依報導敘事結構分為 <strong>{event.framing_clusters.length || 1} 個群組</strong>。
+          </li>
+          <li>
+            事實覆蓋中，<strong>{event.metrics.shared_claim_count} 項</strong>獲多家媒體共同報導，<strong>{event.metrics.single_outlet_claim_count} 項</strong>僅見於單一媒體。
+          </li>
+          {topDivergentWording && (
+            <li>
+              用詞分歧焦點在「<strong>{topDivergentWording.target}</strong>」，共有 {Object.keys(topDivergentWording.by_outlet).length} 家媒體採用不同動詞／修飾語。
+            </li>
+          )}
+          {visibleHighlights[0] && <li>{visibleHighlights[0]}</li>}
         </ul>
-      )}
+      </div>
+
+      <div class="action-strip">
+        <button
+          type="button"
+          class="btn-flat"
+          id="share-event-btn"
+          data-title={event.headline}
+          data-summary={event.neutral_summary}
+        >
+          分享此對照
+        </button>
+        <a
+          href={reportIssueHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-flat"
+        >
+          回報叢集或解析問題 ↗
+        </a>
+      </div>
 
       {(clusterSegs.length > 0 || event.claims.length > 0) && (
         <div class="coverage-meters">
@@ -173,6 +245,26 @@ const jsonLd = [
       )}
     </section>
 
+    {event.claims.length > 0 && event.sources.length > 0 && (
+      <section aria-label="這則新聞少了什麼視角">
+        <div class="lens-bar">
+          <label for="lens-outlet-select">「這則新聞少了什麼」視角｜我剛讀的是：</label>
+          <select id="lens-outlet-select" class="filter-select">
+            <option value="">選擇一家媒體檢視差異…</option>
+            {event.sources.map((src) => (
+              <option value={src}>{src}</option>
+            ))}
+          </select>
+          <button type="button" id="lens-clear-btn" class="btn-flat" hidden>
+            清除
+          </button>
+          <span class="small-muted">比較該媒體未見之其他家主張，以及僅該家提及的細節（僅呈現收錄範圍差異）</span>
+        </div>
+        <div id="lens-output" class="lens-results" aria-live="polite" hidden></div>
+        <script type="application/json" id="event-claims-json" set:html={JSON.stringify(lensClaimsPayload)} />
+      </section>
+    )}
+
     <div class="tabs-bar" role="tablist" aria-label="分析視圖切換">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">
         各家報導對照（{event.articles.length}）
@@ -216,7 +308,7 @@ const jsonLd = [
                     {fc.sources.join('、')}
                   </div>
                   {clusterArticles.length > 0 && (
-                    <ul class="highlights-list" style="margin-bottom: 0; font-size: 0.8rem;">
+                    <ul class="highlights-list" style="margin-bottom: 0; font-size: 0.84rem;">
                       {clusterArticles.map((art) => (
                         <li>
                           <strong>{art.source}：</strong>{art.title}
@@ -336,12 +428,12 @@ const jsonLd = [
           <div class="section-header">
             <div>
               <h2>事實陳述覆蓋對照</h2>
-              <span class="section-note">區分多家共同報導與單一媒體獨有細節</span>
+              <span class="section-note">區分多家共同報導與單一媒體獨有細節；可由對應句直連原文</span>
             </div>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button type="button" class="btn-flat active" data-claim-filter="all">全部</button>
-              <button type="button" class="btn-flat" data-claim-filter="shared">多家共同</button>
-              <button type="button" class="btn-flat" data-claim-filter="single">單一媒體</button>
+              <button type="button" class="btn-flat active" data-claim-filter="all" aria-pressed="true">全部</button>
+              <button type="button" class="btn-flat" data-claim-filter="shared" aria-pressed="false">多家共同</button>
+              <button type="button" class="btn-flat" data-claim-filter="single" aria-pressed="false">單一媒體</button>
             </div>
           </div>
 
@@ -375,13 +467,24 @@ const jsonLd = [
                 <p class="claim-rep">{cl.representative}</p>
                 {cl.source_sentences.length > 0 && (
                   <details class="inline-details">
-                    <summary>展開原始對應句（{cl.source_sentences.length} 筆）</summary>
+                    <summary>展開原始對應句與原文出處（{cl.source_sentences.length} 筆）</summary>
                     <ul>
-                      {cl.source_sentences.map((ss) => (
-                        <li>
-                          <strong>{ss.source}：</strong>{ss.text}
-                        </li>
-                      ))}
+                      {cl.source_sentences.map((ss) => {
+                        const artUrl = sourceUrlMap.get(ss.source) || sourceUrlMap.get(ss.article_id);
+                        return (
+                          <li>
+                            <strong>{ss.source}：</strong>{ss.text}
+                            {artUrl && (
+                              <>
+                                {' '}
+                                <a href={artUrl} target="_blank" rel="noopener noreferrer">
+                                  原文 ↗
+                                </a>
+                              </>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </details>
                 )}
@@ -417,35 +520,7 @@ const jsonLd = [
     </section>
   )}
 
-  <script is:inline>
-    (() => {
-      const tabBtns = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
-      const panels = Array.from(document.querySelectorAll('.tab-panel[data-panel]'));
-      tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          tabBtns.forEach((b) => {
-            const active = b.dataset.tab === target;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', active ? 'true' : 'false');
-          });
-          panels.forEach((p) => {
-            p.hidden = p.dataset.panel !== target;
-          });
-        });
-      });
-
-      const claimBtns = Array.from(document.querySelectorAll('[data-claim-filter]'));
-      const claimItems = Array.from(document.querySelectorAll('#claims-list .claim-row'));
-      claimBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const mode = btn.dataset.claimFilter;
-          claimBtns.forEach((b) => b.classList.toggle('active', b === btn));
-          claimItems.forEach((el) => {
-            el.hidden = mode !== 'all' && el.dataset.claimType !== mode;
-          });
-        });
-      });
-    })();
+  <script>
+    import '../../scripts/event-detail';
   </script>
 </BaseLayout>

@@ -13,7 +13,18 @@ const events = snapshot.events ?? [];
 const archiveDates = getAllArchiveDates();
 const uniqueSources = Array.from(
   new Set(events.flatMap((ev) => ev.sources ?? []))
-);
+).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+
+const entityCounts = new Map<string, number>();
+for (const ev of events) {
+  for (const ent of ev.key_entities ?? []) {
+    if (ent) entityCounts.set(ent, (entityCounts.get(ent) ?? 0) + 1);
+  }
+}
+const topEntities = Array.from(entityCounts.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant'))
+  .slice(0, 25)
+  .map(([ent]) => ent);
 
 const leadPrimary = events[0];
 const leadSecondary = events.slice(1, 3);
@@ -140,27 +151,60 @@ const jsonLd = {
     </div>
 
     {events.length > 0 && (
-      <div class="toolbar">
-        <input
-          type="search"
-          id="event-search"
-          class="search-input"
-          placeholder="依關鍵字、人物、機構或媒體名稱檢索…"
-          aria-label="搜尋事件"
-        />
-        <select id="outlet-filter" class="filter-select" aria-label="依媒體來源篩選">
-          <option value="">所有媒體（{uniqueSources.length}）</option>
-          {uniqueSources.slice().sort((a, b) => a.localeCompare(b, 'zh-Hant')).map((src) => (
-            <option value={src}>{src}</option>
-          ))}
-        </select>
-        <button type="button" class="btn-flat" id="filter-hot-btn" aria-pressed="false">
-          5+ 媒體聚焦
-        </button>
-        <button type="button" class="btn-flat" id="toggle-all-events">
-          全部展開
-        </button>
-      </div>
+      <>
+        <div class="toolbar">
+          <input
+            type="search"
+            id="event-search"
+            class="search-input"
+            placeholder="依關鍵字、人物、機構或媒體名稱檢索…"
+            aria-label="搜尋事件"
+          />
+          <select id="outlet-filter" class="filter-select" aria-label="依媒體來源篩選">
+            <option value="">所有媒體（{uniqueSources.length}）</option>
+            {uniqueSources.map((src) => (
+              <option value={src}>{src}</option>
+            ))}
+          </select>
+          <button type="button" class="btn-flat" id="filter-hot-btn" aria-pressed="false">
+            5+ 媒體聚焦
+          </button>
+          <button type="button" class="btn-flat" id="toggle-all-events">
+            全部展開
+          </button>
+        </div>
+
+        <details class="filter-more">
+          <summary>進階篩選：媒體交集對照（A vs B）／人物機關／日期切換 ▾</summary>
+          <div class="filter-more-grid">
+            <select id="outlet-filter-vs" class="filter-select" aria-label="對比第二家媒體">
+              <option value="">再選第二家媒體（交集對照）…</option>
+              {uniqueSources.map((src) => (
+                <option value={src}>{src}</option>
+              ))}
+            </select>
+            {topEntities.length > 0 && (
+              <select id="entity-filter" class="filter-select" aria-label="依焦點人物或機關篩選">
+                <option value="">依焦點人物／機關…</option>
+                {topEntities.map((ent) => (
+                  <option value={ent}>{ent}</option>
+                ))}
+              </select>
+            )}
+            {archiveDates.length > 0 && (
+              <select id="date-jump" class="filter-select" aria-label="切換歷史日期">
+                <option value="">日期切換（今日：{snapshot.date}）</option>
+                {archiveDates.slice(0, 30).map((d) => (
+                  <option value={`/archive/${d}`}>{d}</option>
+                ))}
+              </select>
+            )}
+            <button type="button" class="btn-flat" id="reset-filters-btn" hidden>
+              重設篩選
+            </button>
+          </div>
+        </details>
+      </>
     )}
 
     <p id="wire-count-status" class="small-muted" aria-live="polite" style="margin: 0 0 8px;"></p>
@@ -187,6 +231,7 @@ const jsonLd = {
               data-slug={ev.slug}
               data-source-count={ev.source_count}
               data-sources={ev.sources.join('\n')}
+              data-entities={(ev.key_entities ?? []).join('\n')}
               data-search={searchHaystack}
               data-frontpage={isFrontLead ? 'true' : 'false'}
               data-initial-hidden={idx >= frontCount + wireDefaultLimit ? 'true' : 'false'}

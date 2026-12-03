@@ -882,6 +882,119 @@ pre {
   font-size: 0.78rem;
 }
 
+/* 30-Second Quick Read, Action Strip & Missing Perspective Lens */
+.quick-read-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.quick-read-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.quick-read-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.quick-read-list li + li {
+  margin-top: 3px;
+}
+
+.action-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+}
+
+.lens-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  margin: 12px 0 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.lens-bar label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lens-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px 24px;
+  padding: 14px 12px;
+  margin-bottom: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.lens-group-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+
+.lens-list {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.lens-claim-rep {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.filter-more {
+  margin: -4px 0 10px;
+}
+
+.filter-more summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: inline-block;
+  padding: 2px 0 6px;
+}
+
+.filter-more summary:hover {
+  color: var(--ink);
+}
+
+.filter-more-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
 .body-muted {
   margin: 0;
   font-size: 0.92rem;
