@@ -1,0 +1,5408 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T05:07:53+08:00",
+  "event_count": 7,
+  "available_dates": [
+    "2026-12-04",
+    "2026-12-03",
+    "2026-12-02",
+    "2026-12-01",
+    "2026-11-30"
+  ],
+  "events": [
+    {
+      "event_id": "2026-12-04-警方-身分-民眾-c3b2f0",
+      "slug": "2026-12-04-警方-身分-民眾-c3b2f0",
+      "date": "2026-12-04",
+      "updated_at": "2026-12-04T05:07:46+08:00",
+      "headline": "南鯤鯓代天府爆驚悚命案！金爐驚見男焦屍 嚴重燒毀身分難辨",
+      "neutral_summary": "警方調查 3日晚上8時左右驚見有人「頭在爐內、腳在爐外",
+      "key_entities": [
+        "警方",
+        "身分",
+        "民眾",
+        "男子",
+        "南鯤天府",
+        "男焦屍",
+        "頭部與上半身",
+        "台南市消防局"
+      ],
+      "source_count": 4,
+      "article_count": 4,
+      "sources": [
+        "聯合新聞網",
+        "鏡週刊",
+        "知新聞",
+        "自由時報"
+      ],
+      "highlights": [
+        "針對「警方」的用語，知新聞使用「釐清」；聯合新聞網使用「調查」；鏡週刊使用「調閱、追查」。",
+        "針對「民眾」的用語，知新聞使用「發現」；自由時報使用「提供」；鏡週刊使用「發現」。",
+        "在識別出的 15 項事實陳述中，有 4 項獲多家媒體共同報導，11 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "聯合新聞網",
+          "source": "聯合新聞網",
+          "title": "南鯤鯓代天府離奇命案 男子上半身塞大金爐燒成焦炭 身分難辨",
+          "lead": "名剎台南北門 南鯤鯓代天府 晚間8時左右一名男子突然雙腳露在正焚燒金紙的大 金爐 外，頭部與上半身倒栽金爐內，正要去燒金紙的民眾撞見嚇壞報案，警消到場時男子上半身已焦黑明顯死亡，難以辨識身分，事發原因警方調查中。\n警方調查，監視器畫面顯示死者中午就在廟區四處走動，晚間8時前現身廟內萬善堂旁金爐，初步排除他殺，將釐清男子身分了解死因。",
+          "url": "https://udn.com/news/story/7320/9919103",
+          "published_at": "2026-12-03T23:22:01+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 16,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "燒成",
+            "難辨",
+            "突然雙腳露",
+            "栽金",
+            "撞見",
+            "嚇壞",
+            "焦黑",
+            "死亡"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "死亡",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "明顯"
+              ]
+            },
+            {
+              "target": "辨識",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "難以"
+              ]
+            },
+            {
+              "target": "排除",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "初步"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "警消到場時男子上半身已焦黑明顯死亡",
+            "監視器畫面顯示死者中午就在廟區四處走動",
+            "將釐清男子身分了解死因"
+          ]
+        },
+        {
+          "article_id": "鏡週刊",
+          "source": "鏡週刊",
+          "title": "快訊／「頭塞進金爐內、雙腳露出」男子上半身嚴重燒毀亡 南鯤鯓代天府驚傳命案",
+          "lead": "雙腳露在爐外、頭部與上半身遭嚴重燒毀！台南市北門區南鯤鯓代天府萬善堂大金爐今（3日）晚間發生命案，消防人員到場灑水降溫並將男子救出後，確認已明顯死亡未送醫，警方正調閱監視器追查死者身分與確切死因。\n根據《ETtoday》報導，台南市消防局今日晚間8點02分接獲報案，有民眾準備燒金紙時發現一名男子頭部朝爐內、雙腳留在爐外，消防人員晚間8點11分趕抵現場，因金爐溫度高而先拉水線灑水降溫，男子被救出時已明顯死亡，後續未送醫並交由警方接手。",
+          "url": "https://www.mirrormedia.mg/story/20261203edi101",
+          "published_at": "2026-12-03T23:22:01+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 17,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "露出",
+            "驚傳",
+            "發生",
+            "降溫",
+            "救出",
+            "確認",
+            "死亡",
+            "送醫"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "死亡",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "明顯"
+              ]
+            },
+            {
+              "target": "送醫",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "後續"
+              ]
+            },
+            {
+              "target": "燒毀",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "嚴重"
+              ]
+            },
+            {
+              "target": "死因",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "確切"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "因金爐溫度高而先拉水線灑水降溫，男子被救出時已明顯死亡",
+            "雙腳露在爐外、頭部與上半身遭嚴重燒毀",
+            "台南市北門區南鯤鯓代天府萬善堂大金爐今（3日）晚間發生命案",
+            "警方正調閱監視器追查死者身分與確切死因",
+            "後續未送醫並交由警方接手"
+          ]
+        },
+        {
+          "article_id": "知新聞",
+          "source": "知新聞",
+          "title": "南鯤鯓代天府爆驚悚命案！金爐驚見男焦屍 嚴重燒毀身分難辨",
+          "lead": "【記者王志弘／台南報導】王爺總廟、台南市知名「南鯤鯓代天府」驚傳離奇命案！民眾今晚8時許發現萬善堂大金爐有人「頭在爐內、腳露在外」，嚇得趕緊報案。警消趕抵灌救，但人已焦屍，性別、身分暫時難以辨識。警方正深入釐清案情。\n台南市消防局今晚8時02分接獲民眾報案指稱，北門區南鯤鯓代天府萬善堂的大金爐內有人受困。立即派遣北門等分隊共5車10人馳援。車組於8時11分抵達，發現該名人士呈現頭部與上半身在金爐內、雙腳露在爐外，姿勢相當離奇詭異。",
+          "url": "https://www.knews.com.tw/news/F154A56A9EFEC8A8D20E274D2E46FC18",
+          "published_at": "2026-12-03T23:22:01+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 21,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "爆驚",
+            "驚見",
+            "燒毀",
+            "難辨",
+            "報導",
+            "驚傳",
+            "發現",
+            "有人"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "燒毀",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "嚴重"
+              ]
+            },
+            {
+              "target": "報案",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "趕緊"
+              ]
+            },
+            {
+              "target": "辨識",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "暫時",
+                "難以"
+              ]
+            },
+            {
+              "target": "釐清",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "深入"
+              ]
+            },
+            {
+              "target": "派遣",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "立即"
+              ]
+            },
+            {
+              "target": "離奇詭異",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "相當"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "警消趕抵灌救",
+            "北門區南鯤鯓代天府萬善堂的大金爐內有人受困",
+            "立即派遣北門等分隊共5車10人馳援",
+            "車組於8時11分抵達"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "悚！南鯤鯓代天府萬善堂驚見男焦屍 上半身塞進大金爐",
+          "lead": "為達最佳瀏覽效果，建議使用 Chrome、Firefox 或 Microsoft Edge 的瀏覽器。\n南鯤鯓代天府萬善堂的大金爐，3日晚上8時左右驚見有人「頭在爐內、腳在爐外」。（民眾提供）",
+          "url": "https://news.ltn.com.tw/news/society/breakingnews/5662401",
+          "published_at": "2026-12-03T23:22:01+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 7,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "驚見",
+            "塞進",
+            "建議",
+            "使用",
+            "有人",
+            "提供"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "效果",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最佳"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "為達最佳瀏覽效果",
+            "（民眾提供）"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "警方",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "知新聞": [
+              "釐清"
+            ],
+            "聯合新聞網": [
+              "調查"
+            ],
+            "鏡週刊": [
+              "調閱",
+              "追查"
+            ]
+          }
+        },
+        {
+          "target": "民眾",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "知新聞": [
+              "發現"
+            ],
+            "自由時報": [
+              "提供"
+            ],
+            "鏡週刊": [
+              "發現"
+            ]
+          }
+        },
+        {
+          "target": "身分",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "知新聞": [
+              "難辨",
+              "辨識"
+            ],
+            "聯合新聞網": [
+              "難辨",
+              "辨識",
+              "釐清"
+            ]
+          }
+        },
+        {
+          "target": "男子",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "聯合新聞網": [
+              "燒成",
+              "突然雙腳露"
+            ],
+            "鏡週刊": [
+              "死亡"
+            ]
+          }
+        },
+        {
+          "target": "辨識",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "聯合新聞網": [
+              "難以"
+            ],
+            "知新聞": [
+              "暫時",
+              "難以"
+            ]
+          }
+        },
+        {
+          "target": "南鯤天府",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "知新聞": [
+              "爆驚"
+            ],
+            "鏡週刊": [
+              "驚傳"
+            ]
+          }
+        },
+        {
+          "target": "男焦屍",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "知新聞": [
+              "燒毀"
+            ],
+            "自由時報": [
+              "塞進"
+            ]
+          }
+        },
+        {
+          "target": "頭部與上半身",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "知新聞": [
+              "呈現"
+            ],
+            "聯合新聞網": [
+              "栽金"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "民眾",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發現"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "提供"
+              ]
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發現"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "警方",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "釐清"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "調查"
+              ]
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "調閱",
+                "追查"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "頭部與上半身",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呈現"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "栽金"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "身分",
+          "agency_gap": 0.6667,
+          "outlets": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "難辨",
+                "辨識"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 3,
+              "subject_count": 1,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.3333,
+              "patient_ratio": 0.6667,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "難辨",
+                "辨識",
+                "釐清"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "南鯤天府",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "爆驚"
+              ]
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "驚傳"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台南市消防局",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "接獲"
+              ]
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "接獲"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "男子",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "燒成",
+                "突然雙腳露"
+              ]
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "死亡"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "男焦屍",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "燒毀"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "塞進"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "北門等分隊",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "派遣"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "正要金紙的民眾",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "撞見",
+                "嚇壞"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "警方調查",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "知新聞",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "自由時報",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "警方調查，監視器畫面顯示死者中午就在廟區四處走動，晚間8時前現身廟內萬善堂旁金爐，初步排除他殺，將釐清男子身分了解死因。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "台南北門 南鯤鯓代天府 晚間8時左右一名男子突然雙腳露在正焚燒金紙的大 金爐 外，頭部與上半身倒栽金爐內，正要去燒金紙的民眾撞見嚇壞報案，警消到場時男子上半身已焦黑明顯死亡，難以辨識身分，事發原因警方調查中。",
+              "similarity": 0.8959
+            },
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "text": "警方正深入釐清案情。",
+              "similarity": 0.8945
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "3日晚上8時左右驚見有人「頭在爐內、腳在爐外",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "知新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "聯合新聞網",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "text": "民眾今晚8時許發現萬善堂大金爐有人「頭在爐內、腳露在外」，嚇得趕緊報案。",
+              "similarity": 0.8781
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "南鯤鯓代天府萬善堂的大金爐，3日晚上8時左右驚見有人「頭在爐內、腳在爐外」。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "有民眾準備燒金紙時發現一名男子頭部朝爐內、雙腳留在爐外，消防人員晚間8點11分趕抵現場",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "聯合新聞網",
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "知新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "台南北門 南鯤鯓代天府 晚間8時左右一名男子突然雙腳露在正焚燒金紙的大 金爐 外，頭部與上半身倒栽金爐內，正要去燒金紙的民眾撞見嚇壞報案，警消到場時男子上半身已焦黑明顯死亡，難以辨識身分，事發原因警方調查中。",
+              "similarity": 0.8268
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "根據《ETtoday》報導，台南市消防局今日晚間8點02分接獲報案，有民眾準備燒金紙時發現一名男子頭部朝爐內、雙腳留在爐外，消防人員晚間8點11分趕抵現場，因金爐溫度高而先拉水線灑水降溫，男子被救出時已明顯死亡，後續未送醫並交由警方接手。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "金爐驚見男焦屍 嚴重燒毀身分難辨",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "知新聞",
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "聯合新聞網",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "男子上半身嚴重燒毀亡 南鯤鯓代天府驚傳命案\n雙腳露在爐外、頭部與上半身遭嚴重燒毀！",
+              "similarity": 0.8103
+            },
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "text": "金爐驚見男焦屍 嚴重燒毀身分難辨",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "因金爐溫度高而先拉水線灑水降溫，男子被救出時已明顯死亡",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "知新聞",
+            "聯合新聞網",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "台南市北門區南鯤鯓代天府萬善堂大金爐今（3日）晚間發生命案，消防人員到場灑水降溫並將男子救出後，確認已明顯死亡未送醫，警方正調閱監視器追查死者身分與確切死因。",
+              "similarity": 0.7092
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "根據《ETtoday》報導，台南市消防局今日晚間8點02分接獲報案，有民眾準備燒金紙時發現一名男子頭部朝爐內、雙腳留在爐外，消防人員晚間8點11分趕抵現場，因金爐溫度高而先拉水線灑水降溫，男子被救出時已明顯死亡，後續未送醫並交由警方接手。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "警消到場時男子上半身已焦黑明顯死亡",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "知新聞",
+            "自由時報",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "台南北門 南鯤鯓代天府 晚間8時左右一名男子突然雙腳露在正焚燒金紙的大 金爐 外，頭部與上半身倒栽金爐內，正要去燒金紙的民眾撞見嚇壞報案，警消到場時男子上半身已焦黑明顯死亡，難以辨識身分，事發原因警方調查中。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "監視器畫面顯示死者中午就在廟區四處走動",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "知新聞",
+            "自由時報",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "警方調查，監視器畫面顯示死者中午就在廟區四處走動，晚間8時前現身廟內萬善堂旁金爐，初步排除他殺，將釐清男子身分了解死因。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "將釐清男子身分了解死因",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "知新聞",
+            "自由時報",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "警方調查，監視器畫面顯示死者中午就在廟區四處走動，晚間8時前現身廟內萬善堂旁金爐，初步排除他殺，將釐清男子身分了解死因。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "雙腳露在爐外、頭部與上半身遭嚴重燒毀",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "知新聞",
+            "聯合新聞網",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "男子上半身嚴重燒毀亡 南鯤鯓代天府驚傳命案\n雙腳露在爐外、頭部與上半身遭嚴重燒毀！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "台南市北門區南鯤鯓代天府萬善堂大金爐今（3日）晚間發生命案",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "知新聞",
+            "聯合新聞網",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "台南市北門區南鯤鯓代天府萬善堂大金爐今（3日）晚間發生命案，消防人員到場灑水降溫並將男子救出後，確認已明顯死亡未送醫，警方正調閱監視器追查死者身分與確切死因。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "警方正調閱監視器追查死者身分與確切死因",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "知新聞",
+            "聯合新聞網",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "台南市北門區南鯤鯓代天府萬善堂大金爐今（3日）晚間發生命案，消防人員到場灑水降溫並將男子救出後，確認已明顯死亡未送醫，警方正調閱監視器追查死者身分與確切死因。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "後續未送醫並交由警方接手",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "知新聞",
+            "聯合新聞網",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "根據《ETtoday》報導，台南市消防局今日晚間8點02分接獲報案，有民眾準備燒金紙時發現一名男子頭部朝爐內、雙腳留在爐外，消防人員晚間8點11分趕抵現場，因金爐溫度高而先拉水線灑水降溫，男子被救出時已明顯死亡，後續未送醫並交由警方接手。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "警消趕抵灌救",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "知新聞"
+          ],
+          "outlets_absent": [
+            "聯合新聞網",
+            "自由時報",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "text": "警消趕抵灌救，但人已焦屍，性別、身分暫時難以辨識。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "北門區南鯤鯓代天府萬善堂的大金爐內有人受困",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "知新聞"
+          ],
+          "outlets_absent": [
+            "聯合新聞網",
+            "自由時報",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "text": "台南市消防局今晚8時02分接獲民眾報案指稱，北門區南鯤鯓代天府萬善堂的大金爐內有人受困。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "立即派遣北門等分隊共5車10人馳援",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "知新聞"
+          ],
+          "outlets_absent": [
+            "聯合新聞網",
+            "自由時報",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "知新聞",
+              "source": "知新聞",
+              "text": "立即派遣北門等分隊共5車10人馳援。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "鏡週刊"
+          ],
+          "sources": [
+            "鏡週刊"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.375,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "知新聞",
+            "自由時報"
+          ],
+          "sources": [
+            "知新聞",
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3125,
+            "mean_patient_ratio": 0.0938,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "聯合新聞網"
+          ],
+          "sources": [
+            "聯合新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3958,
+            "mean_patient_ratio": 0.0417,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 4,
+        "single_outlet_claim_count": 11,
+        "entity_count": 16,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-04-黃仁勳-國安疑慮-自己和女子黃樂性關係-be323e",
+      "slug": "2026-12-04-黃仁勳-國安疑慮-自己和女子黃樂性關係-be323e",
+      "date": "2026-12-04",
+      "updated_at": "2026-12-04T05:07:46+08:00",
+      "headline": "黃仁勳國會作證 坦言曾和黃樂及輝達高階主管發生關係",
+      "neutral_summary": "曾和一名輝達高階主管發生關係 輝達執行長黃仁勳因婚外情風波引發國安疑慮",
+      "key_entities": [
+        "黃仁勳",
+        "國安疑慮",
+        "自己和女子黃樂性關係",
+        "中國",
+        "輝達執行長"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "自由時報",
+        "中央社"
+      ],
+      "highlights": [
+        "針對「黃仁勳」的用語，Yahoo奇摩新聞使用「出席、否認」；中央社使用「引發、作證」；自由時報使用「引發、作證」。",
+        "在識別出的 12 項事實陳述中，有 5 項獲多家媒體共同報導，7 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "影／黃仁勳作證認了！不只和黃樂多次性行為 曾與輝達高階主管發生關係",
+          "lead": "輝達執行長黃仁勳日前出席美國國會聽證會，坦承曾與新加坡資料中心公司執行長黃樂發生長達一年多的婚外情，並將電子設備留於對方身邊，同時也承認曾與輝達醫療保健事業部副總裁鮑爾等高階主管發生關係，坦言此舉違反公司行為準則。面對議員質疑，黃仁勳嚴正否認對方能藉此取得輝達晶片，強調兩人關係與公司業務完全獨立分開。",
+          "url": "https://tw.news.yahoo.com/%E5%BD%B1-%E9%BB%83%E4%BB%81%E5%8B%B3%E4%BD%9C%E8%AD%89%E8%AA%8D%E4%BA%86-%E4%B8%8D%E5%8F%AA%E5%92%8C%E9%BB%83%E6%A8%82%E5%A4%9A%E6%AC%A1%E6%80%A7%E8%A1%8C%E7%82%BA-%E6%9B%BE%E8%88%87%E8%BC%9D%E9%81%94%E9%AB%98%E9%9A%8E%E4%B8%BB%E7%AE%A1%E7%99%BC%E7%94%9F%E9%97%9C%E4%BF%82-204000138.html",
+          "published_at": "2026-12-04T04:40:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 12,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "發生",
+            "出席",
+            "坦承",
+            "承認",
+            "坦言",
+            "違反",
+            "否認",
+            "取得"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "發生",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不只"
+              ]
+            },
+            {
+              "target": "承認",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "同時"
+              ]
+            },
+            {
+              "target": "否認",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "嚴正"
+              ]
+            },
+            {
+              "target": "取得",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "藉此"
+              ]
+            },
+            {
+              "target": "分開",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "完全"
+              ]
+            },
+            {
+              "target": "行為",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "多次性"
+              ]
+            },
+            {
+              "target": "主管",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "高階"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "輝達執行長黃仁勳日前出席美國國會聽證會",
+            "坦承曾與新加坡資料中心公司執行長黃樂發生長達一年多的婚外情",
+            "輝達並將電子設備留於對方身邊",
+            "輝達同時也承認曾與輝達醫療保健事業部副總裁鮑爾等高階主管發生關係",
+            "坦言此舉違反公司行為準則"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "黃仁勳國會作證 坦言曾和黃樂及輝達高階主管發生關係",
+          "lead": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。面對議員連番提問，他坦言自己和疑似中國間諜的女子黃樂之間的性關係維持一年多左右，他也承認，曾和一名輝達高階主管發生關...…",
+          "url": "https://news.ltn.com.tw/news/world/breakingnews/5662453",
+          "published_at": "2026-12-04T01:45:06+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 11,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "作證",
+            "坦言",
+            "發生",
+            "引發",
+            "出席",
+            "間諜",
+            "維持",
+            "承認"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "主管",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "高階"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "黃仁勳國會作證 坦言曾和黃樂及輝達高階主管發生關係",
+          "lead": "（中央社記者侯姿瑩華盛頓3日專電）輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。面對議員連番提問，他坦言自己和疑似中國間諜的女子黃樂之間的性關係維持一年多左右，他也承認，曾和一名輝達高階主管發生關係。",
+          "url": "https://www.cna.com.tw/news/aopl/202612040006.aspx",
+          "published_at": "2026-12-04T01:39:54+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 10,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "作證",
+            "坦言",
+            "發生",
+            "引發",
+            "出席",
+            "維持",
+            "承認"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "提問",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "連番"
+              ]
+            },
+            {
+              "target": "主管",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "高階"
+              ]
+            }
+          ],
+          "unique_claims": []
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "黃仁勳",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "出席",
+              "否認"
+            ],
+            "中央社": [
+              "引發",
+              "作證",
+              "坦言"
+            ],
+            "自由時報": [
+              "引發",
+              "作證",
+              "坦言",
+              "發生"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "黃仁勳",
+          "agency_gap": 0.2,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "出席",
+                "否認"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 4,
+              "subject_count": 4,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發",
+                "作證",
+                "坦言"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 5,
+              "subject_count": 4,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.8,
+              "patient_ratio": 0.2,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發",
+                "作證",
+                "坦言",
+                "發生"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "國安疑慮",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "自己和女子黃樂性關係",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "維持"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "維持"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "中國",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "間諜"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "輝達執行長",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "出席"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "曾和一名輝達高階主管發生關係",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "面對議員連番提問，他坦言自己和疑似中國間諜的女子黃樂之間的性關係維持一年多左右，他也承認，曾和一名輝達高階主管發生關係。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "面對議員連番提問，他坦言自己和疑似中國間諜的女子黃樂之間的性關係維持一年多左右，他也承認，曾和一名輝達高階主管發生關...…",
+              "similarity": 0.9196
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "不只和黃樂多次性行為 曾與輝達高階主管發生關係",
+              "similarity": 0.7682
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "黃仁勳國會作證 坦言曾和黃樂及輝達高階主管發生關係",
+              "similarity": 0.6286
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "黃仁勳國會作證 坦言曾和黃樂及輝達高階主管發生關係",
+              "similarity": 0.6286
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "輝達執行長黃仁勳因婚外情風波引發國安疑慮",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "今天出席美國國會公開聽證會作證",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "面對議員連番提問",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "面對議員連番提問，他坦言自己和疑似中國間諜的女子黃樂之間的性關係維持一年多左右，他也承認，曾和一名輝達高階主管發生關...…",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "面對議員連番提問，他坦言自己和疑似中國間諜的女子黃樂之間的性關係維持一年多左右，他也承認，曾和一名輝達高階主管發生關係。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "他也承認",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "面對議員連番提問，他坦言自己和疑似中國間諜的女子黃樂之間的性關係維持一年多左右，他也承認，曾和一名輝達高階主管發生關...…",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "面對議員連番提問，他坦言自己和疑似中國間諜的女子黃樂之間的性關係維持一年多左右，他也承認，曾和一名輝達高階主管發生關係。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "輝達執行長黃仁勳日前出席美國國會聽證會",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達執行長黃仁勳日前出席美國國會聽證會，坦承曾與新加坡資料中心公司執行長黃樂發生長達一年多的婚外情，並將電子設備留於對方身邊，同時也承認曾與輝達醫療保健事業部副總裁鮑爾等高階主管發生關係，坦言此舉違反公司行為準則。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "坦承曾與新加坡資料中心公司執行長黃樂發生長達一年多的婚外情",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達執行長黃仁勳日前出席美國國會聽證會，坦承曾與新加坡資料中心公司執行長黃樂發生長達一年多的婚外情，並將電子設備留於對方身邊，同時也承認曾與輝達醫療保健事業部副總裁鮑爾等高階主管發生關係，坦言此舉違反公司行為準則。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "輝達並將電子設備留於對方身邊",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達執行長黃仁勳日前出席美國國會聽證會，坦承曾與新加坡資料中心公司執行長黃樂發生長達一年多的婚外情，並將電子設備留於對方身邊，同時也承認曾與輝達醫療保健事業部副總裁鮑爾等高階主管發生關係，坦言此舉違反公司行為準則。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "輝達同時也承認曾與輝達醫療保健事業部副總裁鮑爾等高階主管發生關係",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達執行長黃仁勳日前出席美國國會聽證會，坦承曾與新加坡資料中心公司執行長黃樂發生長達一年多的婚外情，並將電子設備留於對方身邊，同時也承認曾與輝達醫療保健事業部副總裁鮑爾等高階主管發生關係，坦言此舉違反公司行為準則。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "坦言此舉違反公司行為準則",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達執行長黃仁勳日前出席美國國會聽證會，坦承曾與新加坡資料中心公司執行長黃樂發生長達一年多的婚外情，並將電子設備留於對方身邊，同時也承認曾與輝達醫療保健事業部副總裁鮑爾等高階主管發生關係，坦言此舉違反公司行為準則。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "黃仁勳嚴正否認對方能藉此取得輝達晶片",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "面對議員質疑，黃仁勳嚴正否認對方能藉此取得輝達晶片，強調兩人關係與公司業務完全獨立分開。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "強調兩人關係與公司業務完全獨立分開",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "面對議員質疑，黃仁勳嚴正否認對方能藉此取得輝達晶片，強調兩人關係與公司業務完全獨立分開。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.56,
+            "mean_patient_ratio": 0.24,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.2,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.1333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 5,
+        "single_outlet_claim_count": 7,
+        "entity_count": 5,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-04-黃仁勳-總統川普-國安疑慮-4938b1",
+      "slug": "2026-12-04-黃仁勳-總統川普-國安疑慮-4938b1",
+      "date": "2026-12-04",
+      "updated_at": "2026-12-04T05:07:47+08:00",
+      "headline": "黃仁勳國會作證稱不知川普是輝達投資人",
+      "neutral_summary": "今天出席美國國會公開聽證會作證 黃仁勳國會作證 稱不知川普是輝達投資人",
+      "key_entities": [
+        "黃仁勳",
+        "總統川普",
+        "國安疑慮",
+        "國會公開聽證會",
+        "中國"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "自由時報",
+        "Yahoo奇摩新聞",
+        "中央社"
+      ],
+      "highlights": [
+        "在識別出的 9 項事實陳述中，有 4 項獲多家媒體共同報導，5 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "黃仁勳國會作證 稱不知川普是輝達投資人",
+          "lead": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。黃仁勳表示，他先前離職期間，美國總統川普曾兩度致電，關心他的家人，還說若黃仁勳能重返輝達，他會很高興。黃仁勳也稱，不...…",
+          "url": "https://news.ltn.com.tw/news/world/breakingnews/5662471",
+          "published_at": "2026-12-04T03:30:03+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 12,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "作證",
+            "稱",
+            "不知",
+            "引發",
+            "出席",
+            "表示",
+            "致電",
+            "關心"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "離職",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "先前"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "黃仁勳國會作證 稱不知川普是輝達投資人",
+          "lead": "（中央社記者侯姿瑩華盛頓3日專電）輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。黃仁勳表示，他先前離職期間，美國總統川普曾兩度致電，關心他的家人，還說若黃仁勳能重返輝達，他會很高興。黃仁勳也稱，不知道川普是輝達投資人之一。",
+          "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%9C%8B%E6%9C%83%E4%BD%9C%E8%AD%89-%E7%A8%B1%E4%B8%8D%E7%9F%A5%E5%B7%9D%E6%99%AE%E6%98%AF%E8%BC%9D%E9%81%94%E6%8A%95%E8%B3%87%E4%BA%BA-191904047.html",
+          "published_at": "2026-12-04T03:19:04+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 13,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "作證",
+            "稱",
+            "不知",
+            "引發",
+            "出席",
+            "表示",
+            "致電",
+            "關心"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "離職",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "先前"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "黃仁勳國會作證稱不知川普是輝達投資人",
+          "lead": "（中央社記者 侯姿瑩 華盛頓3日專電）輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。黃仁勳表示，他先前離職期間，美國總統川普曾兩度致電，關心他的家人，還說若黃仁勳能重返輝達，他會很高興。黃仁勳也稱，不知道川普是輝達投資人之一。\n外媒先前披露，黃仁勳其中一名婚外情對象為新加坡資料中心公司Megaspeed前高階主管黃樂（Alice Huang），她涉嫌為中國從事間諜活動。Megaspeed為輝達客戶，疑似規避美國晶片出口管制，協助將輝達高階晶片輸入中國。",
+          "url": "https://www.cna.com.tw/news/aopl/202612040010.aspx",
+          "published_at": "2026-12-04T02:38:32+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 20,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "作證",
+            "稱",
+            "不知",
+            "引發",
+            "出席",
+            "表示",
+            "致電",
+            "關心"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "黃樂",
+              "target_type": "PERSON",
+              "modifiers": [
+                "先前"
+              ]
+            },
+            {
+              "target": "離職",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "先前"
+              ]
+            },
+            {
+              "target": "披露",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "先前"
+              ]
+            },
+            {
+              "target": "主管",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "高階"
+              ]
+            },
+            {
+              "target": "晶片",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "高階"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "黃仁勳其中一名婚外情對象為新加坡資料中心公司Megaspeed前高階主管黃樂（Alice Huang）",
+            "她涉嫌為中國從事間諜活動",
+            "Megaspeed為輝達客戶",
+            "疑似規避美國晶片出口管制",
+            "協助將輝達高階晶片輸入中國"
+          ]
+        }
+      ],
+      "wording_differences": [],
+      "actor_framing": [
+        {
+          "entity_name": "國安疑慮",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "國會公開聽證會",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "出席"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "出席"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "出席"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "總統川普",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "致電"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "致電"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "致電"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "黃仁勳",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 6,
+              "subject_count": 6,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發",
+                "作證",
+                "稱",
+                "表示"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 6,
+              "subject_count": 6,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發",
+                "作證",
+                "稱",
+                "表示"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 6,
+              "subject_count": 6,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發",
+                "作證",
+                "稱",
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "中國",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "輸入"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "今天出席美國國會公開聽證會作證",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "黃仁勳國會作證 稱不知川普是輝達投資人",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "黃仁勳國會作證 稱不知川普是輝達投資人",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "黃仁勳國會作證 稱不知川普是輝達投資人",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "黃仁勳國會作證稱不知川普是輝達投資人",
+              "similarity": 0.9888
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "黃仁勳也稱，不知道川普是輝達投資人之一。",
+              "similarity": 0.8355
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "黃仁勳也稱，不知道川普是輝達投資人之一。",
+              "similarity": 0.8355
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "輝達執行長黃仁勳因婚外情風波引發國安疑慮",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "輝達執行長黃仁勳因婚外情風波引發國安疑慮，今天出席美國國會公開聽證會作證。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "還說若黃仁勳能重返輝達",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "黃仁勳表示，他先前離職期間，美國總統川普曾兩度致電，關心他的家人，還說若黃仁勳能重返輝達，他會很高興。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "黃仁勳表示，他先前離職期間，美國總統川普曾兩度致電，關心他的家人，還說若黃仁勳能重返輝達，他會很高興。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "黃仁勳表示，他先前離職期間，美國總統川普曾兩度致電，關心他的家人，還說若黃仁勳能重返輝達，他會很高興。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "黃仁勳其中一名婚外情對象為新加坡資料中心公司Megaspeed前高階主管黃樂（Alice Huang）",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "外媒先前披露，黃仁勳其中一名婚外情對象為新加坡資料中心公司Megaspeed前高階主管黃樂（Alice Huang），她涉嫌為中國從事間諜活動。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "她涉嫌為中國從事間諜活動",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "外媒先前披露，黃仁勳其中一名婚外情對象為新加坡資料中心公司Megaspeed前高階主管黃樂（Alice Huang），她涉嫌為中國從事間諜活動。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "Megaspeed為輝達客戶",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "Megaspeed為輝達客戶，疑似規避美國晶片出口管制，協助將輝達高階晶片輸入中國。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "疑似規避美國晶片出口管制",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "Megaspeed為輝達客戶，疑似規避美國晶片出口管制，協助將輝達高階晶片輸入中國。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "協助將輝達高階晶片輸入中國",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "Megaspeed為輝達客戶，疑似規避美國晶片出口管制，協助將輝達高階晶片輸入中國。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.4,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.6,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.2333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.4,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.1333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 4,
+        "single_outlet_claim_count": 5,
+        "entity_count": 5,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-04-九天玄女娘娘周上人-林岳谷-磁山育禾觀音協會-f9d3da",
+      "slug": "2026-12-04-九天玄女娘娘周上人-林岳谷-磁山育禾觀音協會-f9d3da",
+      "date": "2026-12-04",
+      "updated_at": "2026-12-04T05:07:47+08:00",
+      "headline": "虐死女信徒！「九天玄女」周雪收押禁見理由曝 楊繡惠嫂嫂交保",
+      "neutral_summary": "首次上稿 19:57更新時間 22:30 新增周雪帳房、楊繡惠嫂嫂等人照片。",
+      "key_entities": [
+        "九天玄女娘娘周上人",
+        "林岳谷",
+        "磁山育禾觀音協會"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "自由時報",
+        "Facebook",
+        "JUKSY 街星"
+      ],
+      "highlights": [
+        "在識別出的 6 項事實陳述中，有 0 項獲多家媒體共同報導，6 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "虐死女信徒！「九天玄女」周雪收押禁見理由曝 楊繡惠嫂嫂交保",
+          "lead": "首次上稿 19:57更新時間 22:30 新增周雪帳房、楊繡惠嫂嫂等人照片\n台北市「磁山育禾觀音協會」77歲負責人周雪，對信徒自稱「九天玄女娘娘、周上人」，涉嫌於...…",
+          "url": "https://news.ltn.com.tw/news/society/breakingnews/5662282",
+          "published_at": "2026-12-03T22:30:23+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 3,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "虐死",
+            "自稱",
+            "涉嫌"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": [
+            "虐死女信徒",
+            "九天玄女」周雪收押禁見理由曝 楊繡惠嫂嫂交保",
+            "上稿 19:57更新時間 22:30 新增周雪帳房、楊繡惠嫂嫂等人照片",
+            "台北市「磁山育禾觀音協會」77歲負責人周雪",
+            "對信徒自稱「九天玄女娘娘、周上人"
+          ]
+        },
+        {
+          "article_id": "Facebook",
+          "source": "Facebook",
+          "title": "【富邦悍將林岳谷遭爆劈腿、欠錢！本人IG發文：不實指控】 （#起啵）",
+          "lead": "",
+          "url": "https://www.facebook.com/ETtoday/posts/%E5%AF%8C%E9%82%A6%E6%82%8D%E5%B0%87%E6%9E%97%E5%B2%B3%E8%B0%B7%E9%81%AD%E7%88%86%E5%8A%88%E8%85%BF%E6%AC%A0%E9%8C%A2%E6%9C%AC%E4%BA%BAig%E7%99%BC%E6%96%87%E4%B8%8D%E5%AF%A6%E6%8C%87%E6%8E%A7%E8%B5%B7%E5%95%B5/1656364719855940/",
+          "published_at": "2026-12-03T21:52:45+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 0,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [],
+          "evaluative_modifiers": [],
+          "unique_claims": []
+        },
+        {
+          "article_id": "JUKSY 街星",
+          "source": "JUKSY 街星",
+          "title": "中職／悍將林岳谷遭網友爆劈腿、借貸約3萬！富邦球團回應了",
+          "lead": "",
+          "url": "https://www.juksy.com/article/156662",
+          "published_at": "2026-12-03T21:52:45+08:00",
+          "passive_ratio": 0.6667,
+          "passive_count": 2,
+          "svo_count": 3,
+          "voice_markers": [
+            "遭網"
+          ],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "劈腿",
+            "借貸",
+            "回應"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": [
+            "中職／悍將林岳谷遭網友爆劈腿、借貸約3萬"
+          ]
+        }
+      ],
+      "wording_differences": [],
+      "actor_framing": [
+        {
+          "entity_name": "九天玄女娘娘周上人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "自稱"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "林岳谷",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "JUKSY 街星",
+              "source": "JUKSY 街星",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "借貸"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "磁山育禾觀音協會",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "自稱"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "虐死女信徒",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Facebook",
+            "JUKSY 街星"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "虐死女信徒！「九天玄女」周雪收押禁見理由曝 楊繡惠嫂嫂交保",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "九天玄女」周雪收押禁見理由曝 楊繡惠嫂嫂交保",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Facebook",
+            "JUKSY 街星"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "虐死女信徒！「九天玄女」周雪收押禁見理由曝 楊繡惠嫂嫂交保",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "上稿 19:57更新時間 22:30 新增周雪帳房、楊繡惠嫂嫂等人照片",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Facebook",
+            "JUKSY 街星"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "上稿 19:57更新時間 22:30 新增周雪帳房、楊繡惠嫂嫂等人照片",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "台北市「磁山育禾觀音協會」77歲負責人周雪",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Facebook",
+            "JUKSY 街星"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "台北市「磁山育禾觀音協會」77歲負責人周雪，對信徒自稱「九天玄女娘娘、周上人」，涉嫌於...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "對信徒自稱「九天玄女娘娘、周上人",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Facebook",
+            "JUKSY 街星"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "台北市「磁山育禾觀音協會」77歲負責人周雪，對信徒自稱「九天玄女娘娘、周上人」，涉嫌於...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "中職／悍將林岳谷遭網友爆劈腿、借貸約3萬",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "JUKSY 街星"
+          ],
+          "outlets_absent": [
+            "Facebook",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "JUKSY 街星",
+              "source": "JUKSY 街星",
+              "text": "中職／悍將林岳谷遭網友爆劈腿、借貸約3萬！",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "Facebook"
+          ],
+          "sources": [
+            "Facebook"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.3,
+            "sentence_count_norm": 0.0
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.3333,
+            "entity_count_norm": 0.3,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "JUKSY 街星"
+          ],
+          "sources": [
+            "JUKSY 街星"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.6667,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.3333,
+            "entity_count_norm": 0.3,
+            "sentence_count_norm": 0.0667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.2222,
+        "max_passive_ratio": 0.6667,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 0,
+        "single_outlet_claim_count": 6,
+        "entity_count": 3,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-04-歐盟-用戶-instagram-756e3a",
+      "slug": "2026-12-04-歐盟-用戶-instagram-756e3a",
+      "date": "2026-12-04",
+      "updated_at": "2026-12-04T05:07:48+08:00",
+      "headline": "歐盟初步認定Meta違反數位服務法 未有效防堵詐騙廣告",
+      "neutral_summary": "歐盟要求Meta針對風險評估與防制措施提出改善 歐盟初步認定Meta違反數位服務法 未有效防堵詐騙廣告",
+      "key_entities": [
+        "歐盟",
+        "用戶",
+        "Instagram",
+        "後續裁定",
+        "改善",
+        "歐盟執委會"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "自由時報",
+        "新頭殼",
+        "中央社"
+      ],
+      "highlights": [
+        "在識別出的 4 項事實陳述中，有 4 項獲多家媒體共同報導，0 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "歐盟初步認定Meta違反數位服務法 未有效防堵詐騙廣告",
+          "lead": "歐盟執委會今天發布調查結果，初步認定Meta違反「數位服務法」相關規定，未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害。歐盟要求Meta針對風險評估與防制措施提出改...…",
+          "url": "https://news.ltn.com.tw/news/world/breakingnews/5662363",
+          "published_at": "2026-12-03T22:07:15+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 9,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "認定",
+            "堵詐",
+            "發布",
+            "違反",
+            "保護",
+            "免受",
+            "要求",
+            "提出"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "認定",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "初步"
+              ]
+            },
+            {
+              "target": "保護",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "未能",
+                "有效"
+              ]
+            },
+            {
+              "target": "規定",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "廣告",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "詐騙"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "歐盟初步認定Meta違反數位服務法 未有效防堵詐騙廣告",
+          "lead": "歐盟執委會今天發布調查結果，初步認定Meta違反「數位服務法」相關規定，未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害。歐盟要求Meta針對風險評估與防制措施提出改善，同時也會諮詢其他機構的意見以做出後續裁定。\n歐盟執委會今天發布的初步調查結果，是自2024年4月開始針對Meta是否遵守「數位服務法」正式調查程序的一部分。",
+          "url": "https://newtalk.tw/news/view/2026-12-03/1075321",
+          "published_at": "2026-12-03T21:56:58+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 12,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "認定",
+            "堵詐",
+            "發布",
+            "違反",
+            "保護",
+            "免受",
+            "要求",
+            "提出"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "認定",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "初步"
+              ]
+            },
+            {
+              "target": "保護",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "未能",
+                "有效"
+              ]
+            },
+            {
+              "target": "諮詢",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "同時"
+              ]
+            },
+            {
+              "target": "規定",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "裁定",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "後續"
+              ]
+            },
+            {
+              "target": "結果",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "初步"
+              ]
+            },
+            {
+              "target": "程序",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "正式"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "歐盟初步認定Meta違反數位服務法 未有效防堵詐騙廣告",
+          "lead": "（中央社記者吳柏緯布魯塞爾3日專電）歐盟執委會今天發布調查結果，初步認定Meta違反「數位服務法」相關規定，未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害。歐盟要求Meta針對風險評估與防制措施提出改善，同時也會諮詢其他機構的意見以做出後續裁定。",
+          "url": "https://www.cna.com.tw/news/aopl/202612030316.aspx",
+          "published_at": "2026-12-03T21:14:41+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 11,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "認定",
+            "堵詐",
+            "發布",
+            "違反",
+            "保護",
+            "免受",
+            "要求",
+            "提出"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "認定",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "初步"
+              ]
+            },
+            {
+              "target": "保護",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "未能",
+                "有效"
+              ]
+            },
+            {
+              "target": "諮詢",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "同時"
+              ]
+            },
+            {
+              "target": "規定",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "裁定",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "後續"
+              ]
+            }
+          ],
+          "unique_claims": []
+        }
+      ],
+      "wording_differences": [],
+      "actor_framing": [
+        {
+          "entity_name": "歐盟",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "認定",
+                "要求"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "認定",
+                "要求"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "認定",
+                "要求"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "用戶",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "保護"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "保護"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "保護"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "Instagram",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "免受"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "免受"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "後續裁定",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "做出"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "做出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "改善",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "提出"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "提出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "歐盟執委會",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "歐盟要求Meta針對風險評估與防制措施提出改善",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "中央社",
+            "新頭殼",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "歐盟要求Meta針對風險評估與防制措施提出改善，同時也會諮詢其他機構的意見以做出後續裁定。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "歐盟要求Meta針對風險評估與防制措施提出改善，同時也會諮詢其他機構的意見以做出後續裁定。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "歐盟要求Meta針對風險評估與防制措施提出改...…",
+              "similarity": 0.9136
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "歐盟初步認定Meta違反數位服務法 未有效防堵詐騙廣告",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "中央社",
+            "新頭殼",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "歐盟初步認定Meta違反數位服務法 未有效防堵詐騙廣告",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "歐盟初步認定Meta違反數位服務法 未有效防堵詐騙廣告",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "歐盟初步認定Meta違反數位服務法 未有效防堵詐騙廣告",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "歐盟執委會今天發布調查結果，初步認定Meta違反「數位服務法」相關規定",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "中央社",
+            "新頭殼",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "歐盟執委會今天發布調查結果，初步認定Meta違反「數位服務法」相關規定，未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "歐盟執委會今天發布調查結果，初步認定Meta違反「數位服務法」相關規定，未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "今天發布調查結果，初步認定Meta違反「數位服務法」相關規定，未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害。",
+              "similarity": 0.8783
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "歐盟執委會今天發布的初步調查結果，是自2024年4月開始針對Meta是否遵守「數位服務法」正式調查程序的一部分。",
+              "similarity": 0.8171
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "中央社",
+            "新頭殼",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "今天發布調查結果，初步認定Meta違反「數位服務法」相關規定，未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "歐盟執委會今天發布調查結果，初步認定Meta違反「數位服務法」相關規定，未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "歐盟執委會今天發布調查結果，初步認定Meta違反「數位服務法」相關規定，未能有效保護用戶免受Facebook與Instagram上詐騙廣告的侵害。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.5,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.6667,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.1667,
+            "mean_patient_ratio": 0.3333,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.1333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 4,
+        "single_outlet_claim_count": 0,
+        "entity_count": 6,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-04-公視新聞網-會員-2本選舉人名冊-ea72d6",
+      "slug": "2026-12-04-公視新聞網-會員-2本選舉人名冊-ea72d6",
+      "date": "2026-12-04",
+      "updated_at": "2026-12-04T05:07:52+08:00",
+      "headline": "雲林驗票2本名冊、1袋用餘票仍下落不明",
+      "neutral_summary": "僅在「袋中袋」裡找回2袋用餘票 敗給民進黨候選人 劉建國",
+      "key_entities": [
+        "公視新聞網",
+        "會員",
+        "2本選舉人名冊",
+        "3袋消失",
+        "3袋餘票",
+        "新聞網",
+        "雲林",
+        "劉建國"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "聯合新聞網",
+        "公視",
+        "LINE TODAY"
+      ],
+      "highlights": [
+        "針對「發現」的用語，聯合新聞網使用「不料、陸續」；LINE TODAY使用「原本、清點」。",
+        "針對「尋找」的用語，聯合新聞網使用「持續」；LINE TODAY使用「初步」。",
+        "在識別出的 15 項事實陳述中，有 2 項獲多家媒體共同報導，13 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "聯合新聞網",
+          "source": "聯合新聞網",
+          "title": "雲林地院開箱找遺失空白選票和名冊 1袋用餘票、2本名冊仍下落不明",
+          "lead": "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊，依據可能放錯的5個投開票所的總票袋，先行開封尋找，終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票，顯為放錯票袋，小組持續開封議員及公投總票袋尋找，經約兩小時查尋但仍未找另一袋用餘票及兩本名冊，決定將在本月7日正式驗票時再持續尋找。\n雲林縣長選舉國民黨候選人 張嘉郡 以173票之差，敗給民進黨候選人 劉建國 ，張嘉郡在十一月二十八日開票完當天即向雲林地方法聲請驗票，不料，在清點選票袋的當天，陸續發現兩本選舉名冊及兩袋約有兩千票已完成縣長投票的選票竟然遺失，幸好當天在議員的總票袋內尋獲選票，但兩本名冊一直未尋獲。",
+          "url": "https://udn.com/news/story/124652/9918577",
+          "published_at": "2026-12-03T18:43:31+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 16,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "下落不明",
+            "尋找",
+            "開封",
+            "顯為",
+            "放錯",
+            "決定",
+            "敗給",
+            "請"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "開封",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "先行"
+              ]
+            },
+            {
+              "target": "找到",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "終於"
+              ]
+            },
+            {
+              "target": "驗票",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "正式"
+              ]
+            },
+            {
+              "target": "尋找",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "持續"
+              ]
+            },
+            {
+              "target": "發現",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不料",
+                "陸續"
+              ]
+            },
+            {
+              "target": "遺失",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "竟然"
+              ]
+            },
+            {
+              "target": "尋獲",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "幸好"
+              ]
+            },
+            {
+              "target": "選票",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "空白"
+              ]
+            },
+            {
+              "target": "總票袋",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "公投"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "雲林地院開箱找遺失空白選票和名冊 1袋用餘票、2本名冊仍下落不明",
+            "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊",
+            "依據可能放錯的5個投開票所的總票袋，先行開封尋找",
+            "終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票",
+            "顯為放錯票袋"
+          ]
+        },
+        {
+          "article_id": "公視",
+          "source": "公視",
+          "title": "20261203 公視晚間新聞完整版（無網路版權內容除外）｜雲林3袋消失用餘票尋獲2袋選舉人名冊仍遺失｜ 公視新聞PNN",
+          "lead": "20261203 公視晚間新聞 完整版（無網路版權內容除外）｜雲林3袋消失用餘票尋獲2袋 選舉人名冊仍遺失 讚 加入公視會員， 按讚收藏你關注的報導 登入會員 下次再說 公視新聞網 詳細新聞內容請見【公視新聞網】 - 由台灣公共電視新聞部製播，提供每日正確、即時的新聞內容及多元觀點。 因網路播映權限制，完整版影片內容可能與電視版略有不同。 ■ 按讚【公視新聞網FB】 ■ 訂閱【公視新聞網IG】 ■ 追蹤【公視新聞網TG】 ■ 點擊【公視新聞網】 #公視新聞 #即時新聞 最新影音 完整清單 20261203 8點新世界 完整版（無網路版權內容除外）｜俄國大規模空襲烏克蘭、全境至少24死；德國駐基輔大使館受損 公視新聞網 印尼發現稀土礦藏 宣稱價值逾2千億美元｜20261203 8點新世界 公視新聞網 20261203 公視晚間新聞 完整版（無網路版權內容除外）｜雲林3袋消失用餘票尋獲2袋 選",
+          "url": "https://news.pts.org.tw/video/23715",
+          "published_at": "2026-12-03T18:43:31+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 19,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "尋獲",
+            "遺失",
+            "加入",
+            "登入",
+            "請",
+            "製播",
+            "提供",
+            "限制"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "再說",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "下次"
+              ]
+            },
+            {
+              "target": "正確",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "每日"
+              ]
+            },
+            {
+              "target": "清單",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "完整"
+              ]
+            },
+            {
+              "target": "會員",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "公視"
+              ]
+            },
+            {
+              "target": "內容",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "詳細"
+              ]
+            },
+            {
+              "target": "觀點",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "多元"
+              ]
+            },
+            {
+              "target": "新聞",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "即時"
+              ]
+            },
+            {
+              "target": "影音",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最新"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "20261203 公視晚間新聞 完整版（無網路版權內容除外）",
+            "｜雲林3袋消失用餘票尋獲2袋選舉人名冊仍遺失",
+            "｜雲林3袋消失用餘票尋獲2袋 選舉人名冊仍遺失 讚 加入公視會員",
+            "提供每日正確、即時的新聞內容及多元觀點",
+            "因網路播映權限制，完整版影片內容可能與電視版略有不同"
+          ]
+        },
+        {
+          "article_id": "LINE TODAY",
+          "source": "LINE TODAY",
+          "title": "雲林驗票2本名冊、1袋用餘票仍下落不明",
+          "lead": "[NOWNEWS今日新聞] 2026九合一大選剛落幕，國民黨雲林縣長候選人張嘉郡以微小差距敗給民進黨劉建國，事後向雲林地方法院聲請驗票，卻接連爆出選舉人名冊及用餘票下落不明等選務爭議！原本清點發現有2本選舉人名冊、3袋用餘票未尋獲，雲林地院今（3）日進行初步啟封尋找，僅在「袋中袋」裡找回2袋用餘票。由於目前仍找不到的資料集中在斗六市，且縣長有效票袋尚未啟封，若屆時在選委會仍找不到，不排除資料誤封在同樣要驗票的斗六市長選票封存區。\n回顧整起驗票攻防，張嘉郡以173票些微差距飲恨後，上月29日依據《公職人員選舉罷免法》第69條規定向法院提出聲請驗票。雲林地院選舉法庭隨即會同藍綠陣營代表展開全縣638個投開票所的縣長選票封存作業，卻在清點過程中赫然確認有2本選舉人名冊、3袋用餘票不翼而飛。",
+          "url": "https://today.line.me/tw/v3/article/3NXDaQr",
+          "published_at": "2026-12-03T18:43:31+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 17,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "下落不明",
+            "落幕",
+            "敗給",
+            "聲請",
+            "驗票",
+            "爆出",
+            "發現",
+            "尋獲"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "雲林地方法院",
+              "target_type": "ORG",
+              "modifiers": [
+                "事後"
+              ]
+            },
+            {
+              "target": "聲請",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "事後"
+              ]
+            },
+            {
+              "target": "發現",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "原本",
+                "清點"
+              ]
+            },
+            {
+              "target": "啟封",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "尚未"
+              ]
+            },
+            {
+              "target": "驗票",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "同樣"
+              ]
+            },
+            {
+              "target": "展開",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨即"
+              ]
+            },
+            {
+              "target": "確認",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "赫然"
+              ]
+            },
+            {
+              "target": "差距",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "微小"
+              ]
+            },
+            {
+              "target": "尋找",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "初步"
+              ]
+            },
+            {
+              "target": "票袋",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "有效"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "雲林驗票2本名冊、1袋用餘票仍下落不明",
+            "[NOWNEWS今日新聞] 2026九合一大選剛落幕",
+            "事後向雲林地方法院聲請驗票",
+            "原本清點發現有2本選舉人名冊、3袋用餘票未尋獲",
+            "雲林地院今（3）日進行初步啟封尋找"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "發現",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "聯合新聞網": [
+              "不料",
+              "陸續"
+            ],
+            "LINE TODAY": [
+              "原本",
+              "清點"
+            ]
+          }
+        },
+        {
+          "target": "尋找",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "聯合新聞網": [
+              "持續"
+            ],
+            "LINE TODAY": [
+              "初步"
+            ]
+          }
+        },
+        {
+          "target": "驗票",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "聯合新聞網": [
+              "正式"
+            ],
+            "LINE TODAY": [
+              "同樣"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "2本選舉人名冊",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "尋獲",
+                "不翼而飛"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "3袋消失",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "尋獲",
+                "遺失"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "3袋餘票",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "尋獲",
+                "不翼而飛"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "公視新聞網",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 4,
+              "subject_count": 0,
+              "object_count": 4,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "訂閱",
+                "追蹤",
+                "點擊",
+                "空襲"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "劉建國",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "敗給"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "印尼",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "宣稱"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "張嘉郡",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "驗票"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "新聞網",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "點擊",
+                "空襲"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "會員",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 3,
+              "subject_count": 0,
+              "object_count": 3,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "加入",
+                "登入"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "烏克蘭",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "空襲"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "僅在「袋中袋」裡找回2袋用餘票",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "LINE TODAY",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊，依據可能放錯的5個投開票所的總票袋，先行開封尋找，終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票，顯為放錯票袋，小組持續開封議員及公投總票袋尋找，經約兩小時查尋但仍未找另一袋用餘票及兩本名冊，決定將在本月7日正式驗票時再持續尋找。",
+              "similarity": 0.7532
+            },
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "原本清點發現有2本選舉人名冊、3袋用餘票未尋獲，雲林地院今（3）日進行初步啟封尋找，僅在「袋中袋」裡找回2袋用餘票。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "敗給民進黨候選人 劉建國",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "LINE TODAY",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林縣長選舉國民黨候選人 張嘉郡 以173票之差，敗給民進黨候選人 劉建國 ，張嘉郡在十一月二十八日開票完當天即向雲林地方法聲請驗票，不料，在清點選票袋的當天，陸續發現兩本選舉名冊及兩袋約有兩千票已完成縣長投票的選票竟然遺失，幸好當天在議員的總票袋內尋獲選票，但兩本名冊一直未尋獲。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "[NOWNEWS今日新聞] 2026九合一大選剛落幕，國民黨雲林縣長候選人張嘉郡以微小差距敗給民進黨劉建國，事後向雲林地方法院聲請驗票，卻接連爆出選舉人名冊及用餘票下落不明等選務爭議！",
+              "similarity": 0.7463
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "20261203 公視晚間新聞 完整版（無網路版權內容除外）",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "20261203 公視晚間新聞 完整版（無網路版權內容除外）",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "20261203 公視晚間新聞完整版（無網路版權內容除外）",
+              "similarity": 0.9973
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "#公視新聞 #即時新聞 最新影音 完整清單 20261203 8點新世界 完整版（無網路版權內容除外）",
+              "similarity": 0.6381
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "雲林地院開箱找遺失空白選票和名冊 1袋用餘票、2本名冊仍下落不明",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林地院開箱找遺失空白選票和名冊 1袋用餘票、2本名冊仍下落不明",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊，依據可能放錯的5個投開票所的總票袋，先行開封尋找，終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票，顯為放錯票袋，小組持續開封議員及公投總票袋尋找，經約兩小時查尋但仍未找另一袋用餘票及兩本名冊，決定將在本月7日正式驗票時再持續尋找。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "依據可能放錯的5個投開票所的總票袋，先行開封尋找",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊，依據可能放錯的5個投開票所的總票袋，先行開封尋找，終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票，顯為放錯票袋，小組持續開封議員及公投總票袋尋找，經約兩小時查尋但仍未找另一袋用餘票及兩本名冊，決定將在本月7日正式驗票時再持續尋找。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊，依據可能放錯的5個投開票所的總票袋，先行開封尋找，終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票，顯為放錯票袋，小組持續開封議員及公投總票袋尋找，經約兩小時查尋但仍未找另一袋用餘票及兩本名冊，決定將在本月7日正式驗票時再持續尋找。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "顯為放錯票袋",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊，依據可能放錯的5個投開票所的總票袋，先行開封尋找，終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票，顯為放錯票袋，小組持續開封議員及公投總票袋尋找，經約兩小時查尋但仍未找另一袋用餘票及兩本名冊，決定將在本月7日正式驗票時再持續尋找。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "小組持續開封議員及公投總票袋尋找",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊，依據可能放錯的5個投開票所的總票袋，先行開封尋找，終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票，顯為放錯票袋，小組持續開封議員及公投總票袋尋找，經約兩小時查尋但仍未找另一袋用餘票及兩本名冊，決定將在本月7日正式驗票時再持續尋找。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "決定將在本月7日正式驗票時再持續尋找",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林地方法院選舉法庭驗票小組今天再抵雲林縣選委會尋找遺失的3袋用餘票（空白選票）及2本選舉名冊，依據可能放錯的5個投開票所的總票袋，先行開封尋找，終於在506、543投票所的縣議員總票袋內找到兩袋縣長用餘票，顯為放錯票袋，小組持續開封議員及公投總票袋尋找，經約兩小時查尋但仍未找另一袋用餘票及兩本名冊，決定將在本月7日正式驗票時再持續尋找。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "雲林縣長選舉國民黨候選人 張嘉郡 以173票之差",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林縣長選舉國民黨候選人 張嘉郡 以173票之差，敗給民進黨候選人 劉建國 ，張嘉郡在十一月二十八日開票完當天即向雲林地方法聲請驗票，不料，在清點選票袋的當天，陸續發現兩本選舉名冊及兩袋約有兩千票已完成縣長投票的選票竟然遺失，幸好當天在議員的總票袋內尋獲選票，但兩本名冊一直未尋獲。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "張嘉郡在十一月二十八日開票完當天即向雲林地方法聲請驗票",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林縣長選舉國民黨候選人 張嘉郡 以173票之差，敗給民進黨候選人 劉建國 ，張嘉郡在十一月二十八日開票完當天即向雲林地方法聲請驗票，不料，在清點選票袋的當天，陸續發現兩本選舉名冊及兩袋約有兩千票已完成縣長投票的選票竟然遺失，幸好當天在議員的總票袋內尋獲選票，但兩本名冊一直未尋獲。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "在清點選票袋的當天，陸續發現兩本選舉名冊及兩袋約有兩千票已完成縣長投票的選票竟然遺失",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "雲林縣長選舉國民黨候選人 張嘉郡 以173票之差，敗給民進黨候選人 劉建國 ，張嘉郡在十一月二十八日開票完當天即向雲林地方法聲請驗票，不料，在清點選票袋的當天，陸續發現兩本選舉名冊及兩袋約有兩千票已完成縣長投票的選票竟然遺失，幸好當天在議員的總票袋內尋獲選票，但兩本名冊一直未尋獲。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "｜雲林3袋消失用餘票尋獲2袋選舉人名冊仍遺失",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "｜雲林3袋消失用餘票尋獲2袋選舉人名冊仍遺失",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "｜雲林3袋消失用餘票尋獲2袋 選舉人名冊仍遺失 讚 加入公視會員",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "｜雲林3袋消失用餘票尋獲2袋 選舉人名冊仍遺失 讚 加入公視會員， 按讚收藏你關注的報導 登入會員 下次再說 公視新聞網 詳細新聞內容請見【公視新聞網】 - 由台灣公共電視新聞部製播，提供每日正確、即時的新聞內容及多元觀點。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "公視"
+          ],
+          "sources": [
+            "公視"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.25,
+            "mean_patient_ratio": 0.3333,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.4
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "LINE TODAY"
+          ],
+          "sources": [
+            "LINE TODAY"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.25,
+            "mean_patient_ratio": 0.0833,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "聯合新聞網"
+          ],
+          "sources": [
+            "聯合新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0833,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 2,
+        "single_outlet_claim_count": 13,
+        "entity_count": 12,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-04-財政部-財政部賦稅署-c2f64f",
+      "slug": "2026-12-04-財政部-財政部賦稅署-c2f64f",
+      "date": "2026-12-04",
+      "updated_at": "2026-12-04T05:07:53+08:00",
+      "headline": "僅花4元外送服務費抱走千萬！9-10月特別獎開出20張",
+      "neutral_summary": "財政部昨（3）日公布9-10月期統一發票中獎清冊，1,000萬元特別獎共開出20張，其中有三張消費金額在10元以下，分別支付4元服務費、6元手續費、10元飲料費，就幸運中千萬；另200萬元特獎則開出21張。",
+      "key_entities": [
+        "財政部",
+        "財政部賦稅署"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "東森新聞",
+        "ETtoday財經雲",
+        "經濟日報"
+      ],
+      "highlights": [
+        "在識別出的 15 項事實陳述中，有 0 項獲多家媒體共同報導，15 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "東森新聞",
+          "source": "東森新聞",
+          "title": "僅花4元外送服務費抱走千萬！9-10月特別獎開出20張",
+          "lead": "9、10月期統一 發票 中獎清冊今（3）日正式揭曉！本期可兌領的1000萬元特別獎（號碼「97606522」）共有20張、200萬元特獎（號碼「76160702」）則有21張。\n在20張 千萬 元特別獎當中，多達8張消費金額不到100元，其中最幸運的得主僅支付4元外送平台服務費，便一舉抱回千萬元大獎！",
+          "url": "https://news.ebc.net.tw/news/living/583731",
+          "published_at": "2026-12-03T18:04:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 5,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "開出",
+            "揭曉",
+            "共有",
+            "支付",
+            "抱回"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "抱回",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "一舉"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "僅花4元外送服務費抱走千萬",
+            "9-10月特別獎開出20張",
+            "9、10月期統一 發票 中獎清冊今（3）日正式揭曉",
+            "本期可兌領的1000萬元特別獎（號碼「97606522」）共有20張、200萬元特獎（號碼「76160702」）則有21張",
+            "在20張 千萬 元特別獎當中，多達8張消費金額不到100元"
+          ]
+        },
+        {
+          "article_id": "ETtoday財經雲",
+          "source": "ETtoday財經雲",
+          "title": "4張千萬發票還沒人領！領獎倒數1個月 最低花10元就中獎",
+          "lead": "▲統一發票示意畫面。（圖／資料照）\n快翻找手邊發票，別讓千萬元獎金飛了！財政部賦稅署今（3）日公布，2026年7、8月期統一發票仍有4張1000萬元特別獎尚未兌領，獎金合計4000萬元，領獎期限至2027年1月5日，距離到期只剩約1個月。其中2名幸運兒僅花10元就中了千萬元，4張中獎發票分別落在台北市、桃園市及台南市。",
+          "url": "https://finance.ettoday.net/news/3283034",
+          "published_at": "2026-12-03T18:04:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 6,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "倒數",
+            "發票",
+            "翻找",
+            "公布",
+            "兌領",
+            "合計"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "台南市",
+              "target_type": "GPE",
+              "modifiers": [
+                "分別"
+              ]
+            },
+            {
+              "target": "發票",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "統一"
+              ]
+            },
+            {
+              "target": "兌領",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "尚未"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "4張千萬發票還沒人領",
+            "領獎倒數1個月 最低花10元就中獎",
+            "別讓千萬元獎金飛了",
+            "2026年7、8月期統一發票仍有4張1000萬元特別獎尚未兌領",
+            "獎金合計4000萬元"
+          ]
+        },
+        {
+          "article_id": "經濟日報",
+          "source": "經濟日報",
+          "title": "發票千萬獎開出20張 三張消費額不到10元 200萬特獎有21張",
+          "lead": "財政部昨（3）日公布9-10月期統一發票中獎清冊，1,000萬元特別獎共開出20張，其中有三張消費金額在10元以下，分別支付4元服務費、6元手續費、10元飲料費，就幸運中千萬；另200萬元特獎則開出21張。\n財政部統計，9-10月期統一發票1,000萬獎開出20張，連同7-8月期仍在領獎期限內尚未兌領的四張中獎發票，合計有24個特別獎，等待中獎幸運兒領取。",
+          "url": "https://money.udn.com/money/story/6710/9918803",
+          "published_at": "2026-12-03T18:04:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 11,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "發票",
+            "開出",
+            "公布",
+            "支付",
+            "統計",
+            "等待",
+            "領取"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "支付",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "分別"
+              ]
+            },
+            {
+              "target": "發票",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "統一"
+              ]
+            },
+            {
+              "target": "兌領",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "尚未"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "000萬獎開出20張",
+            "發票千萬獎開出20張 三張消費額不到10元 200萬特獎有21張",
+            "財政部昨（3）日公布9-10月期統一發票中獎清冊",
+            "其中有三張消費金額在10元以下，分別支付4元服務費、6元手續費、10元飲料費",
+            "另200萬元特獎則開出21張"
+          ]
+        }
+      ],
+      "wording_differences": [],
+      "actor_framing": [
+        {
+          "entity_name": "財政部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "公布",
+                "統計"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "財政部賦稅署",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday財經雲",
+              "source": "ETtoday財經雲",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "公布"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "000萬獎開出20張",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "經濟日報"
+          ],
+          "outlets_absent": [
+            "ETtoday財經雲",
+            "東森新聞"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "text": "財政部昨（3）日公布9-10月期統一發票中獎清冊，1,000萬元特別獎共開出20張，其中有三張消費金額在10元以下，分別支付4元服務費、6元手續費、10元飲料費，就幸運中千萬；另200萬元特獎則開出21張。",
+              "similarity": 0.9138
+            },
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "text": "財政部統計，9-10月期統一發票1,000萬獎開出20張，連同7-8月期仍在領獎期限內尚未兌領的四張中獎發票，合計有24個特別獎，等待中獎幸運兒領取。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "僅花4元外送服務費抱走千萬",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday財經雲",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "僅花4元外送服務費抱走千萬！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "9-10月特別獎開出20張",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday財經雲",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "9-10月特別獎開出20張",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "9、10月期統一 發票 中獎清冊今（3）日正式揭曉",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday財經雲",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "9、10月期統一 發票 中獎清冊今（3）日正式揭曉！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "本期可兌領的1000萬元特別獎（號碼「97606522」）共有20張、200萬元特獎（號碼「76160702」）則有21張",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday財經雲",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "本期可兌領的1000萬元特別獎（號碼「97606522」）共有20張、200萬元特獎（號碼「76160702」）則有21張。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "在20張 千萬 元特別獎當中，多達8張消費金額不到100元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday財經雲",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "在20張 千萬 元特別獎當中，多達8張消費金額不到100元，其中最幸運的得主僅支付4元外送平台服務費，便一舉抱回千萬元大獎！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "其中最幸運的得主僅支付4元外送平台服務費",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday財經雲",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "在20張 千萬 元特別獎當中，多達8張消費金額不到100元，其中最幸運的得主僅支付4元外送平台服務費，便一舉抱回千萬元大獎！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "便一舉抱回千萬元大獎",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday財經雲",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "在20張 千萬 元特別獎當中，多達8張消費金額不到100元，其中最幸運的得主僅支付4元外送平台服務費，便一舉抱回千萬元大獎！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "4張千萬發票還沒人領",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday財經雲"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday財經雲",
+              "source": "ETtoday財經雲",
+              "text": "4張千萬發票還沒人領！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "領獎倒數1個月 最低花10元就中獎",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday財經雲"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday財經雲",
+              "source": "ETtoday財經雲",
+              "text": "領獎倒數1個月 最低花10元就中獎",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "別讓千萬元獎金飛了",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday財經雲"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday財經雲",
+              "source": "ETtoday財經雲",
+              "text": "快翻找手邊發票，別讓千萬元獎金飛了！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "2026年7、8月期統一發票仍有4張1000萬元特別獎尚未兌領",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday財經雲"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday財經雲",
+              "source": "ETtoday財經雲",
+              "text": "財政部賦稅署今（3）日公布，2026年7、8月期統一發票仍有4張1000萬元特別獎尚未兌領，獎金合計4000萬元，領獎期限至2027年1月5日，距離到期只剩約1個月。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "獎金合計4000萬元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday財經雲"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday財經雲",
+              "source": "ETtoday財經雲",
+              "text": "財政部賦稅署今（3）日公布，2026年7、8月期統一發票仍有4張1000萬元特別獎尚未兌領，獎金合計4000萬元，領獎期限至2027年1月5日，距離到期只剩約1個月。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "其中2名幸運兒僅花10元就中了千萬元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday財經雲"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday財經雲",
+              "source": "ETtoday財經雲",
+              "text": "其中2名幸運兒僅花10元就中了千萬元，4張中獎發票分別落在台北市、桃園市及台南市。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "4張中獎發票分別落在台北市、桃園市及台南市",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday財經雲"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday財經雲",
+              "source": "ETtoday財經雲",
+              "text": "其中2名幸運兒僅花10元就中了千萬元，4張中獎發票分別落在台北市、桃園市及台南市。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "ETtoday財經雲"
+          ],
+          "sources": [
+            "ETtoday財經雲"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.2333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "經濟日報"
+          ],
+          "sources": [
+            "經濟日報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "東森新聞"
+          ],
+          "sources": [
+            "東森新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.1667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 0,
+        "single_outlet_claim_count": 15,
+        "entity_count": 2,
+        "framing_cluster_count": 3
+      }
+    }
+  ],
+  "feed_stats": {
+    "feeds_total": 37,
+    "feeds_succeeded": 35,
+    "feeds_failed": 2,
+    "failed_feeds": [
+      "VOA美國之音",
+      "中央廣播電台"
+    ],
+    "raw_items_count": 744,
+    "deduped_items_count": 391
+  }
+}
