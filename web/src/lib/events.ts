@@ -145,6 +145,151 @@ export function getClusterSegments(ev: StructuredEventResult): ClusterSegment[] 
   }));
 }
 
+export interface EntityOutletUsage {
+  source: string;
+  appearances: number;
+  topVerbs: Array<{ word: string; count: number }>;
+  topModifiers: Array<{ word: string; count: number }>;
+}
+
+export interface EntityProfile {
+  name: string;
+  eventCount: number;
+  totalOutletMentions: number;
+  latestDate: string;
+  events: StructuredEventResult[];
+  outletUsage: EntityOutletUsage[];
+}
+
+let cachedAllEntities: EntityProfile[] | null = null;
+
+function buildAllEntityProfiles(): EntityProfile[] {
+  if (cachedAllEntities) return cachedAllEntities;
+  const allEvents = getAllEvents();
+
+  interface Acc {
+    events: StructuredEventResult[];
+    totalOutletMentions: number;
+    byOutlet: Map<
+      string,
+      {
+        appearances: number;
+        verbs: Map<string, number>;
+        modifiers: Map<string, number>;
+      }
+    >;
+  }
+
+  const map = new Map<string, Acc>();
+  const ensure = (rawName: string): Acc | null => {
+    const name = rawName.trim();
+    if (name.length < 2) return null;
+    let entry = map.get(name);
+    if (!entry) {
+      entry = { events: [], totalOutletMentions: 0, byOutlet: new Map() };
+      map.set(name, entry);
+    }
+    return entry;
+  };
+
+  for (const ev of allEvents) {
+    const seenInEvent = new Set<string>();
+    for (const ent of ev.key_entities ?? []) {
+      const name = ent.trim();
+      if (name.length < 2 || seenInEvent.has(name)) continue;
+      const acc = ensure(name);
+      if (!acc) continue;
+      seenInEvent.add(name);
+      acc.events.push(ev);
+      acc.totalOutletMentions += ev.source_count ?? ev.sources.length;
+    }
+
+    for (const af of ev.actor_framing ?? []) {
+      const acc = ensure(af.entity_name);
+      if (!acc) continue;
+      if (!seenInEvent.has(af.entity_name.trim())) {
+        seenInEvent.add(af.entity_name.trim());
+        acc.events.push(ev);
+        acc.totalOutletMentions += ev.source_count ?? ev.sources.length;
+      }
+      for (const out of af.outlets ?? []) {
+        let outStat = acc.byOutlet.get(out.source);
+        if (!outStat) {
+          outStat = { appearances: 0, verbs: new Map(), modifiers: new Map() };
+          acc.byOutlet.set(out.source, outStat);
+        }
+        outStat.appearances += 1;
+        for (const v of out.associated_verbs ?? []) {
+          if (v) outStat.verbs.set(v, (outStat.verbs.get(v) ?? 0) + 1);
+        }
+        for (const m of out.modifiers ?? []) {
+          if (m) outStat.modifiers.set(m, (outStat.modifiers.get(m) ?? 0) + 1);
+        }
+      }
+    }
+
+    for (const wd of ev.wording_differences ?? []) {
+      const acc = map.get(wd.target.trim());
+      if (!acc) continue;
+      for (const [source, words] of Object.entries(wd.by_outlet ?? {})) {
+        let outStat = acc.byOutlet.get(source);
+        if (!outStat) {
+          outStat = { appearances: 0, verbs: new Map(), modifiers: new Map() };
+          acc.byOutlet.set(source, outStat);
+        }
+        for (const w of words ?? []) {
+          if (w) outStat.modifiers.set(w, (outStat.modifiers.get(w) ?? 0) + 1);
+        }
+      }
+    }
+  }
+
+  const sortWordCounts = (m: Map<string, number>) =>
+    Array.from(m.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant'))
+      .slice(0, 8)
+      .map(([word, count]) => ({ word, count }));
+
+  cachedAllEntities = Array.from(map.entries())
+    .map(([name, acc]) => ({
+      name,
+      eventCount: acc.events.length,
+      totalOutletMentions: acc.totalOutletMentions,
+      latestDate: acc.events[0]?.date ?? '',
+      events: acc.events,
+      outletUsage: Array.from(acc.byOutlet.entries())
+        .map(([source, st]) => ({
+          source,
+          appearances: st.appearances,
+          topVerbs: sortWordCounts(st.verbs),
+          topModifiers: sortWordCounts(st.modifiers),
+        }))
+        .sort((a, b) => b.appearances - a.appearances || a.source.localeCompare(b.source, 'zh-Hant')),
+    }))
+    .sort(
+      (a, b) =>
+        b.eventCount - a.eventCount ||
+        b.totalOutletMentions - a.totalOutletMentions ||
+        a.name.localeCompare(b.name, 'zh-Hant')
+    );
+
+  return cachedAllEntities;
+}
+
+export function getEntityProfiles(minEvents = 2, maxEntities = 150): EntityProfile[] {
+  return buildAllEntityProfiles()
+    .filter((ep) => ep.eventCount >= minEvents)
+    .slice(0, maxEntities);
+}
+
+export function getIndexedEntityNames(minEvents = 2, maxEntities = 150): Set<string> {
+  return new Set(getEntityProfiles(minEvents, maxEntities).map((ep) => ep.name));
+}
+
+export function entityHref(name: string): string {
+  return `/entity/${encodeURIComponent(name)}`;
+}
+
 export function eventHref(slug: string): string {
   return `/event/${encodeURIComponent(slug)}`;
 }

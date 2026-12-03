@@ -2,11 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   coverageLabelZh,
+  entityHref,
   eventHref,
   filterVisibleHighlights,
   formatTaipeiTime,
   getAllEvents,
   getClusterSegments,
+  getIndexedEntityNames,
   targetTypeLabelZh,
 } from '../../lib/events';
 import type { StructuredEventResult } from '../../lib/types';
@@ -25,6 +27,7 @@ interface Props {
 
 const { event } = Astro.props;
 const visibleHighlights = filterVisibleHighlights(event.highlights);
+const indexedEntityNames = getIndexedEntityNames(2, 150);
 const clusterSegs = getClusterSegments(event);
 const totalClaims = Math.max(
   1,
@@ -175,6 +178,17 @@ const jsonLd = [
           )}
           {visibleHighlights[0] && <li>{visibleHighlights[0]}</li>}
         </ul>
+        {(event.key_entities ?? []).length > 0 && (
+          <div class="entity-tags" style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            {event.key_entities.slice(0, 8).map((ent) =>
+              indexedEntityNames.has(ent) ? (
+                <a href={entityHref(ent)} class="tag">#{ent}</a>
+              ) : (
+                <span>#{ent}</span>
+              )
+            )}
+          </div>
+        )}
       </div>
 
       <div class="action-strip">

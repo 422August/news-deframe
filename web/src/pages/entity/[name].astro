@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  entityHref,
+  eventHref,
+  formatTaipeiTime,
+  getEntityProfiles,
+  type EntityProfile,
+} from '../../lib/events';
+
+export function getStaticPaths() {
+  const profiles = getEntityProfiles(2, 150);
+  return profiles.map((profile) => ({
+    params: { name: profile.name },
+    props: { profile },
+  }));
+}
+
+interface Props {
+  profile: EntityProfile;
+}
+
+const { profile } = Astro.props;
+const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+const canonicalPath = entityHref(profile.name);
+const pageTitle = `${profile.name} — 人物與機關跨媒體用詞索引 | 新聞解構工具`;
+const pageDescription = `彙整「${profile.name}」近期出現在 ${profile.eventCount} 則新聞事件的跨媒體報導記錄，並統計各家媒體選用的動詞與修飾詞彙。`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: new URL(canonicalPath, `${siteUrl}/`).toString(),
+  inLanguage: 'zh-Hant-TW',
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath={canonicalPath}
+  ogType="website"
+  keywords={[profile.name, '新聞人物索引', '跨媒體對照', 'news-deframe']}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label="麵包屑導覽">
+    <a href="/">頭版今日</a>
+    <span>/</span>
+    <a href="/entities">人物機關索引</a>
+    <span>/</span>
+    <span>{profile.name}</span>
+  </nav>
+
+  <section class="masthead" style="padding-top: 10px;">
+    <h1>{profile.name}</h1>
+    <p class="masthead-desc">
+      於最近追蹤資料中共出現於 <strong>{profile.eventCount}</strong> 則新聞事件。以下彙整各家媒體在標題與導言中對「{profile.name}」的搭配動詞與修飾語統計（僅反映詞彙統計，不代表媒體立場評分）。
+    </p>
+    <div class="meta-bar">
+      <span>登場事件 <strong>{profile.eventCount}</strong> 則</span>
+      <span>跨媒體報導家次 <strong>{profile.totalOutletMentions}</strong></span>
+      <span>統計媒體數 <strong>{profile.outletUsage.length}</strong> 家</span>
+      <span>最近登場 <strong>{profile.latestDate || '—'}</strong></span>
+    </div>
+  </section>
+
+  {profile.outletUsage.length > 0 && (
+    <section class="section">
+      <div class="section-header">
+        <h2>各媒體常用動詞與修飾語統計</h2>
+        <span class="section-note">純描述性詞頻整理，括弧內為跨事件出現次數</span>
+      </div>
+
+      <div class="dispatch-list">
+        {profile.outletUsage.slice(0, 20).map((usage) => (
+          <div class="dispatch-row" style="padding: 12px 0;">
+            <div class="dispatch-source">
+              <span class="dispatch-source-name">{usage.source}</span>
+              <span class="small-muted">收錄 {usage.appearances} 篇</span>
+            </div>
+            <div class="dispatch-body">
+              {usage.topVerbs.length > 0 && (
+                <div class="dispatch-chips" style="margin-bottom: 5px;">
+                  <span>
+                    <strong>動詞：</strong>
+                    {usage.topVerbs.map((v) => (
+                      <span class="verb-chip" style="margin-right: 4px;">
+                        {v.word}{v.count > 1 ? ` (${v.count})` : ''}
+                      </span>
+                    ))}
+                  </span>
+                </div>
+              )}
+              {usage.topModifiers.length > 0 && (
+                <div class="small-muted">
+                  <strong>修飾／用詞：</strong>
+                  {usage.topModifiers.map((m) => `${m.word}${m.count > 1 ? ` (${m.count})` : ''}`).join('、')}
+                </div>
+              )}
+              {usage.topVerbs.length === 0 && usage.topModifiers.length === 0 && (
+                <span class="small-muted">主要於事實陳述提及，無顯著修飾詞差異。</span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="section-header">
+      <h2>登場新聞事件列表（{profile.events.length}）</h2>
+      <a href="/entities" class="btn-link">返回索引 →</a>
+    </div>
+
+    <div class="event-list">
+      {profile.events.map((ev) => {
+        const shownSources = ev.sources.slice(0, 3);
+        const extraCount = Math.max(0, ev.sources.length - shownSources.length);
+        return (
+          <div class="event-row">
+            <div class="event-row-main">
+              <a href={eventHref(ev.slug)} class="event-row-link">
+                <div class="row-meta">
+                  <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
+                    {ev.source_count} 家媒體
+                  </span>
+                  <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
+                  <span>·</span>
+                  <span>
+                    {shownSources.join('、')}{extraCount > 0 ? ` +${extraCount}` : ''}
+                  </span>
+                </div>
+                <h3 class="event-title">{ev.headline}</h3>
+              </a>
+              <a href={eventHref(ev.slug)} class="btn-link">
+                閱讀對照 →
+              </a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

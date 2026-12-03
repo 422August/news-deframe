@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
 import {
+  entityHref,
   eventHref,
   getAllArchiveDates,
   getAllEvents,
+  getEntityProfiles,
   getLatestSnapshot,
 } from '../lib/events';
 
@@ -20,6 +22,7 @@ export const GET: APIRoute = ({ site }) => {
   const latest = getLatestSnapshot();
   const archiveDates = getAllArchiveDates();
   const events = getAllEvents();
+  const entityProfiles = getEntityProfiles(2, 150);
 
   const urls: Array<{ loc: string; lastmod?: string; changefreq: string; priority: string }> = [
     {
@@ -50,6 +53,18 @@ export const GET: APIRoute = ({ site }) => {
       priority: '0.6',
     },
     {
+      loc: `${baseUrl}/entities`,
+      lastmod: latest.date || undefined,
+      changefreq: 'daily',
+      priority: '0.8',
+    },
+    {
+      loc: `${baseUrl}/datasets`,
+      lastmod: latest.date || undefined,
+      changefreq: 'daily',
+      priority: '0.7',
+    },
+    {
       loc: `${baseUrl}/tool`,
       changefreq: 'monthly',
       priority: '0.6',
@@ -71,6 +86,15 @@ export const GET: APIRoute = ({ site }) => {
       lastmod: ev.date,
       changefreq: 'weekly',
       priority: '0.8',
+    });
+  }
+
+  for (const ep of entityProfiles) {
+    urls.push({
+      loc: `${baseUrl}${entityHref(ep.name)}`,
+      lastmod: ep.latestDate || undefined,
+      changefreq: 'daily',
+      priority: '0.7',
     });
   }
 
