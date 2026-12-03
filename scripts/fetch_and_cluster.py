@@ -127,6 +127,7 @@ _SOURCE_ALIASES: dict[str, str] = {
     "udn": "聯合新聞網",
     "ettoday新聞雲": "ETtoday",
     "中時新聞網": "中時新聞網",
+    "中時電子報": "中時新聞網",
     "chinatimes": "中時新聞網",
     "tvbs新聞網": "TVBS",
     "tvbs": "TVBS",
@@ -346,13 +347,13 @@ def _parse_entry_datetime(entry: Any) -> datetime | None:
     return datetime.fromtimestamp(ts, tz=timezone.utc)
 
 
-def _fetch_single_feed(
+def _fetch_single_feed_status(
     feed_cfg: dict[str, str],
     *,
     now: datetime,
     hours: int,
     timeout: float = 12.0,
-) -> list[RawNewsItem]:
+) -> tuple[list[RawNewsItem], bool, str | None]:
     import feedparser
     import httpx
 
@@ -368,7 +369,7 @@ def _fetch_single_feed(
         parsed = feedparser.parse(resp.content)
     except Exception as exc:  # noqa: BLE001
         logger.warning("Failed to fetch RSS '%s': %s", feed_cfg["name"], exc)
-        return []
+        return [], False, str(exc)
 
     items: list[RawNewsItem] = []
     for entry in parsed.entries:
@@ -441,6 +442,17 @@ def _fetch_single_feed(
             )
         )
 
+    return items, True, None
+
+
+def _fetch_single_feed(
+    feed_cfg: dict[str, str],
+    *,
+    now: datetime,
+    hours: int,
+    timeout: float = 12.0,
+) -> list[RawNewsItem]:
+    items, _, _ = _fetch_single_feed_status(feed_cfg, now=now, hours=hours, timeout=timeout)
     return items
 
 
@@ -546,6 +558,7 @@ def fetch_taiwan_news(
     max_per_source: int = 60,
     fetch_pages: bool = True,
     now: datetime | None = None,
+    stats_out: dict[str, Any] | None = None,
 ) -> list[RawNewsItem]:
     """Fetch, filter (past *hours*), deduplicate, and enrich Taiwan news items."""
     ref_now = now or datetime.now(timezone.utc)
@@ -553,21 +566,38 @@ def fetch_taiwan_news(
     google_feeds = [f for f in feed_list if "news.google.com" in f["url"]]
     other_feeds = [f for f in feed_list if "news.google.com" not in f["url"]]
     raw_items: list[RawNewsItem] = []
+    succeeded = 0
+    failed_feeds: list[str] = []
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        futures = [
-            pool.submit(_fetch_single_feed, cfg, now=ref_now, hours=hours)
+        future_map = {
+            pool.submit(_fetch_single_feed_status, cfg, now=ref_now, hours=hours): cfg
             for cfg in other_feeds
-        ]
-        for fut in concurrent.futures.as_completed(futures):
-            raw_items.extend(fut.result())
+        }
+        for fut in concurrent.futures.as_completed(future_map):
+            cfg = future_map[fut]
+            try:
+                items, ok, _ = fut.result()
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Unexpected error fetching RSS '%s': %s", cfg["name"], exc)
+                items, ok = [], False
+            if ok:
+                succeeded += 1
+                raw_items.extend(items)
+            else:
+                failed_feeds.append(cfg["name"])
 
     # Fetch Google News feeds sequentially with brief spacing to avoid 429 rate limits
     import time
     for idx, cfg in enumerate(google_feeds):
         if idx > 0:
             time.sleep(0.5)
-        raw_items.extend(_fetch_single_feed(cfg, now=ref_now, hours=hours))
+        items, ok, _ = _fetch_single_feed_status(cfg, now=ref_now, hours=hours)
+        if ok:
+            succeeded += 1
+            raw_items.extend(items)
+        else:
+            failed_feeds.append(cfg["name"])
 
     # Deduplicate by normalized URL and (source, normalized title), then balance across sources
     seen_urls: set[str] = set()
@@ -592,7 +622,26 @@ def fetch_taiwan_news(
     if fetch_pages and capped:
         _enrich_short_leads(capped)
 
-    logger.info("Fetched %d unique articles within past %dh.", len(capped), hours)
+    if stats_out is not None:
+        stats_out.update(
+            {
+                "feeds_total": len(feed_list),
+                "feeds_succeeded": succeeded,
+                "feeds_failed": len(failed_feeds),
+                "failed_feeds": sorted(failed_feeds),
+                "raw_items_count": len(raw_items),
+                "deduped_items_count": len(capped),
+            }
+        )
+
+    logger.info(
+        "Feed health: %d/%d succeeded (%d failed); fetched %d unique articles within past %dh.",
+        succeeded,
+        len(feed_list),
+        len(failed_feeds),
+        len(capped),
+        hours,
+    )
     return capped
 
 
@@ -839,7 +888,9 @@ def _event_bigrams(text: str) -> set[str]:
 
 def _is_same_day_duplicate(ev_a: dict[str, Any], ev_b: dict[str, Any]) -> bool:
     """Return True if two same-day events describe the same news story across runs."""
-    if ev_a.get("slug") == ev_b.get("slug"):
+    slug_a = ev_a.get("slug")
+    slug_b = ev_b.get("slug")
+    if slug_a and slug_a == slug_b:
         return True
 
     h_a = re.sub(r"[\s\W_]+", "", str(ev_a.get("headline", "")).lower())
@@ -890,6 +941,35 @@ def _merge_day_events(
     return merged
 
 
+def validate_snapshot_payload(payload: dict[str, Any]) -> list[str]:
+    """Validate snapshot JSON shape to prevent corrupt data from reaching the static frontend."""
+    errors: list[str] = []
+    if not isinstance(payload, dict):
+        return ["Snapshot root must be a JSON object."]
+
+    for req_key in ("date", "generated_at", "event_count", "available_dates", "events"):
+        if req_key not in payload:
+            errors.append(f"Missing snapshot key '{req_key}'.")
+
+    events = payload.get("events")
+    if not isinstance(events, list):
+        errors.append("'events' must be a list.")
+        return errors
+
+    for i, ev in enumerate(events):
+        if not isinstance(ev, dict):
+            errors.append(f"events[{i}] must be a dict.")
+            continue
+        for k in ("slug", "date", "headline", "neutral_summary", "sources", "articles", "metrics"):
+            if k not in ev:
+                errors.append(f"events[{i}] missing '{k}'.")
+        if not isinstance(ev.get("articles"), list) or len(ev.get("articles", [])) == 0:
+            errors.append(f"events[{i}] must have non-empty 'articles'.")
+        if not isinstance(ev.get("metrics"), dict):
+            errors.append(f"events[{i}].metrics must be a dict.")
+    return errors
+
+
 def write_events_output(
     events: list[dict[str, Any]],
     *,
@@ -899,6 +979,7 @@ def write_events_output(
     allow_empty: bool = False,
     merge_existing: bool = True,
     retention_days: int = 365,
+    feed_stats: dict[str, Any] | None = None,
 ) -> Path | None:
     """Write ``events.json`` and ``archive/YYYY-MM-DD.json`` (merging same-day runs)."""
     taipei_now = datetime.now(_TAIPEI_TZ)
@@ -932,13 +1013,19 @@ def write_events_output(
             logger.warning("Could not merge existing %s: %s", archive_path, exc)
 
     available_dates = _scan_available_dates(archive_dir, resolved_date)
-    payload = {
+    payload: dict[str, Any] = {
         "date": resolved_date,
         "generated_at": taipei_now.isoformat(timespec="seconds"),
         "event_count": len(final_events),
         "available_dates": available_dates,
         "events": final_events,
     }
+    if feed_stats is not None:
+        payload["feed_stats"] = feed_stats
+
+    schema_errors = validate_snapshot_payload(payload)
+    if schema_errors:
+        raise ValueError(f"Snapshot schema validation failed: {schema_errors[:3]}")
 
     serialized = json.dumps(payload, ensure_ascii=False, indent=2)
     output_path.write_text(serialized, encoding="utf-8")
@@ -1271,11 +1358,27 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 0
 
+    feed_stats: dict[str, Any] = {}
     items = fetch_taiwan_news(
         hours=args.hours,
         max_articles=args.max_articles,
         fetch_pages=not args.no_fetch_pages,
+        stats_out=feed_stats,
     )
+    feeds_total = feed_stats.get("feeds_total", 0)
+    feeds_succeeded = feed_stats.get("feeds_succeeded", 0)
+    feeds_failed = feed_stats.get("feeds_failed", 0)
+    if feeds_total > 0 and (
+        feeds_succeeded == 0 or (feeds_failed / feeds_total > 0.7 and len(items) < 20)
+    ):
+        logger.error(
+            "Pipeline aborted: severe RSS failure (%d/%d feeds failed, only %d items fetched).",
+            feeds_failed,
+            feeds_total,
+            len(items),
+        )
+        return 1
+
     if not items:
         logger.warning("No news items fetched in the past %d hours.", args.hours)
         write_events_output(
@@ -1286,6 +1389,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             allow_empty=args.allow_empty,
             merge_existing=not args.replace_day,
             retention_days=args.retention_days,
+            feed_stats=feed_stats,
         )
         return 0
 
@@ -1333,6 +1437,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         allow_empty=args.allow_empty,
         merge_existing=not args.replace_day,
         retention_days=args.retention_days,
+        feed_stats=feed_stats,
     )
     return 0
 

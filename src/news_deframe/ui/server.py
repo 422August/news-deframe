@@ -543,6 +543,10 @@ class _Handler(BaseHTTPRequestHandler):
         # but a BrokenPipeError there is silenced by _send_json_or_html.
         try:
             fields = _parse_multipart(self)
+        except _PayloadTooLargeError as exc:
+            err = json.dumps({"error": str(exc)}).encode("utf-8")
+            self._send_json_or_html(err, "application/json; charset=utf-8", 413)
+            return
         except Exception as exc:
             err = json.dumps({"error": str(exc)}).encode("utf-8")
             self._send_json_or_html(err, "application/json; charset=utf-8", 400)
@@ -563,6 +567,29 @@ class _Handler(BaseHTTPRequestHandler):
 
 # ── Multipart parser (stdlib only) ───────────────────────────────────────────
 
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MiB hard cap against memory DoS
+MAX_UPLOAD_FILES = 20
+ALLOWED_UPLOAD_EXTENSIONS = {".txt", ".md", ".text"}
+
+
+class _PayloadTooLargeError(ValueError):
+    """Raised when Content-Length or read bytes exceed MAX_UPLOAD_BYTES."""
+
+
+def _validate_uploaded_file(filename: str | None, data: bytes) -> None:
+    if filename is None:
+        return
+    clean_name = filename.strip()
+    if clean_name:
+        ext = ("." + clean_name.rsplit(".", 1)[-1].lower()) if "." in clean_name else ""
+        if ext and ext not in ALLOWED_UPLOAD_EXTENSIONS:
+            raise ValueError(
+                f"Unsupported file type '{ext}' for '{clean_name}'. Allowed: {', '.join(sorted(ALLOWED_UPLOAD_EXTENSIONS))}"
+            )
+    if b"\x00" in data:
+        raise ValueError(f"Binary content is not allowed ('{clean_name or 'upload'}').")
+
+
 def _parse_multipart(handler: BaseHTTPRequestHandler) -> dict:
     from email.parser import BytesParser
 
@@ -570,8 +597,25 @@ def _parse_multipart(handler: BaseHTTPRequestHandler) -> dict:
     if "boundary=" not in ctype:
         raise ValueError("Expected multipart/form-data Content-Type")
 
-    length = int(handler.headers.get("Content-Length", 0))
+    raw_len = handler.headers.get("Content-Length")
+    if raw_len is None:
+        raise ValueError("Missing Content-Length header")
+    try:
+        length = int(raw_len)
+    except ValueError as exc:
+        raise ValueError("Invalid Content-Length header") from exc
+    if length < 0:
+        raise ValueError("Invalid negative Content-Length header")
+    if length > MAX_UPLOAD_BYTES:
+        raise _PayloadTooLargeError(
+            f"Upload size {length} bytes exceeds maximum limit ({MAX_UPLOAD_BYTES // (1024 * 1024)} MB)."
+        )
+
     raw = handler.rfile.read(length)
+    if len(raw) > MAX_UPLOAD_BYTES:
+        raise _PayloadTooLargeError(
+            f"Upload payload exceeds maximum limit ({MAX_UPLOAD_BYTES // (1024 * 1024)} MB)."
+        )
 
     msg = BytesParser().parsebytes(
         b"Content-Type: " + ctype.encode() + b"\r\n\r\n" + raw
@@ -581,6 +625,7 @@ def _parse_multipart(handler: BaseHTTPRequestHandler) -> dict:
         raise ValueError("Failed to parse multipart body")
 
     fields: dict[str, list] = {}
+    file_count = 0
     for part in payload:
         disp = part.get("Content-Disposition", "")
         params: dict[str, str] = {}
@@ -592,6 +637,11 @@ def _parse_multipart(handler: BaseHTTPRequestHandler) -> dict:
         name = params.get("name", "")
         filename = params.get("filename")
         data = part.get_payload(decode=True) or b""
+        if filename is not None:
+            file_count += 1
+            if file_count > MAX_UPLOAD_FILES:
+                raise ValueError(f"Too many uploaded files (max {MAX_UPLOAD_FILES}).")
+            _validate_uploaded_file(filename, data)
         fields.setdefault(name, []).append({"filename": filename, "data": data})
 
     return fields
@@ -667,6 +717,12 @@ def _handle_api(fields: dict) -> dict:
 
 def launch(host: str = "127.0.0.1", port: int = 8080, open_browser: bool = True) -> None:
     """Start the threaded web server (blocking)."""
+    if host in ("0.0.0.0", "::", ""):
+        print(
+            "\n  ⚠️  WARNING: Binding to all network interfaces makes this unauthenticated "
+            "upload UI reachable on your local network / internet.",
+            flush=True,
+        )
     server = _ThreadingHTTPServer((host, port), _Handler)
     url = f"http://{host}:{port}/"
     print(f"\n  🌐  news-deframe UI  →  {url}")

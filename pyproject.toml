@@ -45,6 +45,11 @@ pipeline = [
 [project.scripts]
 news-deframe = "news_deframe.cli:main"
 
+[project.urls]
+Homepage = "https://news-deframe.august0422.com"
+Repository = "https://github.com/422August/news-deframe"
+Issues = "https://github.com/422August/news-deframe/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

@@ -105,10 +105,20 @@ export interface StructuredEventResult {
   metrics: EventMetrics;
 }
 
+export interface FeedStats {
+  feeds_total: number;
+  feeds_succeeded: number;
+  feeds_failed: number;
+  failed_feeds: string[];
+  raw_items_count: number;
+  deduped_items_count: number;
+}
+
 export interface EventsSnapshot {
   date: string;
   generated_at: string;
   event_count: number;
   available_dates: string[];
   events: StructuredEventResult[];
+  feed_stats?: FeedStats;
 }

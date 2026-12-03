@@ -1,0 +1,53 @@
+name: CI Checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  python-checks:
+    name: Python Unit Tests & Schema Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight runtime and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-deps -e .
+          pip install pytest pydantic numpy scikit-learn click rich zhconv httpx feedparser beautifulsoup4
+
+      - name: Run unit tests and snapshot schema validation
+        run: pytest tests/test_core.py
+
+      - name: Smoke test --seed-sample pipeline output
+        run: |
+          python scripts/fetch_and_cluster.py --seed-sample --output /tmp/smoke_events.json --archive-dir /tmp/smoke_archive
+          python -c "import json, pathlib; from scripts.fetch_and_cluster import validate_snapshot_payload; errs = validate_snapshot_payload(json.loads(pathlib.Path('/tmp/smoke_events.json').read_text(encoding='utf-8'))); assert not errs, errs"
+
+  web-checks:
+    name: Web Type Check & Astro Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Check TypeScript and build static site
+        run: |
+          cd web
+          npm ci
+          npm run check
+          npm run build

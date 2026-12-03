@@ -504,7 +504,7 @@ pre {
 }
 
 .search-input {
-  flex: 1 1 220px;
+  flex: 1 1 200px;
   min-width: 0;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -515,6 +515,17 @@ pre {
   outline: none;
 }
 
+.filter-select {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  font-size: 0.84rem;
+  color: var(--ink);
+  max-width: 170px;
+}
+
+.filter-select:focus,
 .search-input:focus {
   border-color: var(--ink);
 }

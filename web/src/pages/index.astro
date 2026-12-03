@@ -148,7 +148,13 @@ const jsonLd = {
           placeholder="依關鍵字、人物、機構或媒體名稱檢索…"
           aria-label="搜尋事件"
         />
-        <button type="button" class="btn-flat" id="filter-hot-btn">
+        <select id="outlet-filter" class="filter-select" aria-label="依媒體來源篩選">
+          <option value="">所有媒體（{uniqueSources.length}）</option>
+          {uniqueSources.slice().sort((a, b) => a.localeCompare(b, 'zh-Hant')).map((src) => (
+            <option value={src}>{src}</option>
+          ))}
+        </select>
+        <button type="button" class="btn-flat" id="filter-hot-btn" aria-pressed="false">
           5+ 媒體聚焦
         </button>
         <button type="button" class="btn-flat" id="toggle-all-events">
@@ -156,6 +162,8 @@ const jsonLd = {
         </button>
       </div>
     )}
+
+    <p id="wire-count-status" class="small-muted" aria-live="polite" style="margin: 0 0 8px;"></p>
 
     {events.length === 0 ? (
       <p class="small-muted">目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。</p>
@@ -178,6 +186,7 @@ const jsonLd = {
               class="event-row"
               data-slug={ev.slug}
               data-source-count={ev.source_count}
+              data-sources={ev.sources.join('\n')}
               data-search={searchHaystack}
               data-frontpage={isFrontLead ? 'true' : 'false'}
               data-initial-hidden={idx >= frontCount + wireDefaultLimit ? 'true' : 'false'}
@@ -253,5 +262,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <script src="/drawer.js" defer></script>
+  <script>
+    import '../scripts/wire';
+  </script>
 </BaseLayout>

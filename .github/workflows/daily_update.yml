@@ -75,11 +75,16 @@ jobs:
             .venv/bin/python -m spacy download zh_core_web_trf
 
       - name: Fetch Taiwan news, cluster events, and run news-deframe analysis
+        env:
+          INPUT_HOURS: ${{ github.event.inputs.hours }}
+          INPUT_MIN_SOURCES: ${{ github.event.inputs.min_sources }}
+          INPUT_THRESHOLD: ${{ github.event.inputs.distance_threshold }}
+          INPUT_MAX_EVENTS: ${{ github.event.inputs.max_events }}
         run: |
-          HOURS="${{ github.event.inputs.hours || '12' }}"
-          MIN_SOURCES="${{ github.event.inputs.min_sources || '3' }}"
-          THRESHOLD="${{ github.event.inputs.distance_threshold || '0.34' }}"
-          MAX_EVENTS="${{ github.event.inputs.max_events || '30' }}"
+          HOURS="${INPUT_HOURS:-12}"
+          MIN_SOURCES="${INPUT_MIN_SOURCES:-3}"
+          THRESHOLD="${INPUT_THRESHOLD:-0.34}"
+          MAX_EVENTS="${INPUT_MAX_EVENTS:-30}"
 
           .venv/bin/python scripts/fetch_and_cluster.py \
             --hours "$HOURS" \
@@ -88,6 +93,8 @@ jobs:
             --max-events "$MAX_EVENTS" \
             --output data/events.json \
             --archive-dir data/archive
+
+          .venv/bin/python -c "import json, pathlib; from scripts.fetch_and_cluster import validate_snapshot_payload; errs = validate_snapshot_payload(json.loads(pathlib.Path('data/events.json').read_text(encoding='utf-8'))); assert not errs, errs"
 
       - name: Commit and push updated static JSON data
         run: |
