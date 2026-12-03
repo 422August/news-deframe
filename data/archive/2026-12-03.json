@@ -1,0 +1,5415 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T10:50:27+08:00",
+  "event_count": 6,
+  "available_dates": [
+    "2026-12-03",
+    "2026-12-02",
+    "2026-12-01",
+    "2026-11-30"
+  ],
+  "events": [
+    {
+      "event_id": "2026-12-03-泰特-黃仁勳-馬斯特-23e052",
+      "slug": "2026-12-03-泰特-黃仁勳-馬斯特-23e052",
+      "date": "2026-12-03",
+      "updated_at": "2026-12-03T10:50:19+08:00",
+      "headline": "美議員：輝達法務長答詢坦率 多處說法與黃仁勳矛盾",
+      "neutral_summary": "輝達（NVIDIA）執行長黃仁勳於美東時間1日赴國會接受進近12小時的閉門質詢 泰特稍早長達九小時的聽證",
+      "key_entities": [
+        "泰特",
+        "黃仁勳",
+        "馬斯特",
+        "中央社",
+        "米克斯週三",
+        "美國會議員",
+        "黃樂"
+      ],
+      "source_count": 4,
+      "article_count": 4,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "自由時報",
+        "新頭殼",
+        "中央社"
+      ],
+      "highlights": [
+        "針對「泰特」的用語，中央社使用「回答」；新頭殼使用「接受、指出」。",
+        "針對「黃仁勳」的用語，Yahoo奇摩新聞使用「頻回、接受」；自由時報使用「接受」。",
+        "在識別出的 14 項事實陳述中，有 2 項獲多家媒體共同報導，12 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "黃仁勳國會受詢頻回「不知道、不記得」！美兩黨議員不滿答覆 股民憂二度下台拖垮AI股",
+          "lead": "[FTNN新聞網]實習記者王保伶／綜合報導輝達（NVIDIA）執行長黃仁勳於美東時間1日赴國會接受進近12小時的閉門質詢，不過會後共和、民主兩黨議員不滿他的答覆，...",
+          "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%9C%8B%E6%9C%83%E5%8F%97%E8%A9%A2%E9%A0%BB%E5%9B%9E-%E4%B8%8D%E7%9F%A5%E9%81%93-%E4%B8%8D%E8%A8%98%E5%BE%97-%E7%BE%8E%E5%85%A9%E9%BB%A8%E8%AD%B0%E5%93%A1%E4%B8%8D%E6%BB%BF%E7%AD%94%E8%A6%86-%E8%82%A1%E6%B0%91%E6%86%82%E4%BA%8C%E5%BA%A6%E4%B8%8B%E5%8F%B0%E6%8B%96%E5%9E%AEai%E8%82%A1-022500248.html",
+          "published_at": "2026-12-03T10:25:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 6,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "頻回",
+            "知道",
+            "記得",
+            "答覆",
+            "拖垮",
+            "接受"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "不滿",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不過"
+              ]
+            },
+            {
+              "target": "記者",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "實習"
+              ]
+            },
+            {
+              "target": "報導",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "綜合"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "美兩黨議員不滿答覆 股民憂二度下台拖垮AI股",
+            "不過會後共和、民主兩黨議員不滿他的答覆"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "黃仁勳「我不知道」遭打臉！輝達法務長證詞曝光 CNN揭驚人內幕",
+          "lead": "〔財經頻道／綜合報導〕輝達（NVIDIA）執行長黃仁勳1日赴美國聯邦眾議院接受近12小時閉門約談，但外媒報導，輝達法務長泰特（Tim Teter）隔日接受國會長達9個多小時的詢問時，卻被共和黨議...…",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5661433",
+          "published_at": "2026-12-03T09:58:09+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 4,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "知道",
+            "曝光",
+            "接受",
+            "報導"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "內幕",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "驚人"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "黃仁勳「我不知道」遭打臉",
+            "輝達法務長證詞曝光 CNN揭驚人內幕",
+            "輝達法務長泰特（Tim Teter）隔日接受國會長達9個多小時的詢問時，卻被共和黨議...…"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "輝達法務長與黃仁勳證詞完全矛盾！美議員爆黃樂曾向他探詢重要職位",
+          "lead": "輝達（Nvidia）執行長黃仁勳與輝達首席法務長泰特（Tim Teter）在週二和週三相繼接受美國國會閉門聽證，泰特稍早長達九小時的聽證，參與其中的共和黨籍聯邦眾議員、眾議院外交委員會主席馬斯特（Brian Mast）表示，泰特與黃仁勳的說詞完全矛盾。\n根據CNBC報導，米克斯週三表示，泰特在作證時指出，Megaspeed 高層黃樂（Alice Huang）曾向輝達執行長黃仁勳（Jensen Huang）求職。",
+          "url": "https://newtalk.tw/news/view/2026-12-03/1075132",
+          "published_at": "2026-12-03T09:46:07+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 8,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "矛盾",
+            "探詢",
+            "接受",
+            "表示",
+            "指出",
+            "求職"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "矛盾",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "完全"
+              ]
+            },
+            {
+              "target": "接受",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "相繼"
+              ]
+            },
+            {
+              "target": "職位",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "重要"
+              ]
+            },
+            {
+              "target": "法務長",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "首席"
+              ]
+            },
+            {
+              "target": "聽證",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "閉門"
+              ]
+            },
+            {
+              "target": "眾議員",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "共和黨籍"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "輝達法務長與黃仁勳證詞完全矛盾",
+            "輝達",
+            "執行長黃仁勳與輝達首席法務長泰特（Tim Teter）在週二和週三相繼接受美國國會閉門聽證",
+            "參與其中的共和黨籍聯邦眾議員、眾議院外交委員會主席馬斯特（Brian Mast）表示，泰特與黃仁勳的說詞完全矛盾",
+            "Megaspeed 高層黃樂（Alice Huang）曾向輝達執行長黃仁勳（Jensen Huang）求職"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "美議員：輝達法務長答詢坦率 多處說法與黃仁勳矛盾",
+          "lead": "（中央社華盛頓2日綜合外電報導）美國會議員今天表示，輝達法務長泰特在近9小時的閉門約談中，坦率回答輝達AI晶片如何流入中國的提問；眾院外委會主席馬斯特指出，泰特多處說法與執行長黃仁勳矛盾。",
+          "url": "https://www.cna.com.tw/news/aopl/202612030026.aspx",
+          "published_at": "2026-12-03T08:38:06+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 6,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "矛盾",
+            "綜合",
+            "表示",
+            "回答",
+            "指出"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "中國",
+              "target_type": "GPE",
+              "modifiers": [
+                "如何"
+              ]
+            },
+            {
+              "target": "回答",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "坦率"
+              ]
+            },
+            {
+              "target": "流入",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "如何"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "泰特多處說法與執行長黃仁勳矛盾",
+            "坦率回答輝達AI晶片如何流入中國的提問"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "泰特",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "回答"
+            ],
+            "新頭殼": [
+              "接受",
+              "指出"
+            ]
+          }
+        },
+        {
+          "target": "黃仁勳",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "頻回",
+              "接受"
+            ],
+            "自由時報": [
+              "接受"
+            ]
+          }
+        },
+        {
+          "target": "馬斯特",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "指出"
+            ],
+            "新頭殼": [
+              "表示"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "泰特",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "回答"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "接受",
+                "指出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "馬斯特",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "指出"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "黃仁勳",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "頻回",
+                "接受"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "接受"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "中央社",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "綜合"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "米克斯週三",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "美國會議員",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "黃樂",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "求職"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "輝達（NVIDIA）執行長黃仁勳於美東時間1日赴國會接受進近12小時的閉門質詢",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達（NVIDIA）執行長黃仁勳於美東時間1日赴國會接受進近12小時的閉門質詢，不過會後共和、民主兩黨議員不滿他的答覆，...",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "〔財經頻道／綜合報導〕輝達（NVIDIA）執行長黃仁勳1日赴美國聯邦眾議院接受近12小時閉門約談，但外媒報導，輝達法務長泰特（Tim Teter）隔日接受國會長達9個多小時的詢問時，卻被共和黨議...…",
+              "similarity": 0.895
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "泰特稍早長達九小時的聽證",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "執行長黃仁勳與輝達首席法務長泰特（Tim Teter）在週二和週三相繼接受美國國會閉門聽證，泰特稍早長達九小時的聽證，參與其中的共和黨籍聯邦眾議員、眾議院外交委員會主席馬斯特（Brian Mast）表示，泰特與黃仁勳的說詞完全矛盾",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美國會議員今天表示，輝達法務長泰特在近9小時的閉門約談中，坦率回答輝達AI晶片如何流入中國的提問；眾院外委會主席馬斯特指出，泰特多處說法與執行長黃仁勳矛盾。",
+              "similarity": 0.7523
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "泰特多處說法與執行長黃仁勳矛盾",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美議員：輝達法務長答詢坦率 多處說法與黃仁勳矛盾",
+              "similarity": 0.7433
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美國會議員今天表示，輝達法務長泰特在近9小時的閉門約談中，坦率回答輝達AI晶片如何流入中國的提問；眾院外委會主席馬斯特指出，泰特多處說法與執行長黃仁勳矛盾。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "美兩黨議員不滿答覆 股民憂二度下台拖垮AI股",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "美兩黨議員不滿答覆 股民憂二度下台拖垮AI股",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "不過會後共和、民主兩黨議員不滿他的答覆",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達（NVIDIA）執行長黃仁勳於美東時間1日赴國會接受進近12小時的閉門質詢，不過會後共和、民主兩黨議員不滿他的答覆，...",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "黃仁勳「我不知道」遭打臉",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "黃仁勳「我不知道」遭打臉！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "輝達法務長證詞曝光 CNN揭驚人內幕",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "輝達法務長證詞曝光 CNN揭驚人內幕",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "輝達法務長泰特（Tim Teter）隔日接受國會長達9個多小時的詢問時，卻被共和黨議...…",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "〔財經頻道／綜合報導〕輝達（NVIDIA）執行長黃仁勳1日赴美國聯邦眾議院接受近12小時閉門約談，但外媒報導，輝達法務長泰特（Tim Teter）隔日接受國會長達9個多小時的詢問時，卻被共和黨議...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "輝達法務長與黃仁勳證詞完全矛盾",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "輝達法務長與黃仁勳證詞完全矛盾！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "輝達",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "輝達",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "執行長黃仁勳與輝達首席法務長泰特（Tim Teter）在週二和週三相繼接受美國國會閉門聽證",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "執行長黃仁勳與輝達首席法務長泰特（Tim Teter）在週二和週三相繼接受美國國會閉門聽證，泰特稍早長達九小時的聽證，參與其中的共和黨籍聯邦眾議員、眾議院外交委員會主席馬斯特（Brian Mast）表示，泰特與黃仁勳的說詞完全矛盾",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "參與其中的共和黨籍聯邦眾議員、眾議院外交委員會主席馬斯特（Brian Mast）表示，泰特與黃仁勳的說詞完全矛盾",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "執行長黃仁勳與輝達首席法務長泰特（Tim Teter）在週二和週三相繼接受美國國會閉門聽證，泰特稍早長達九小時的聽證，參與其中的共和黨籍聯邦眾議員、眾議院外交委員會主席馬斯特（Brian Mast）表示，泰特與黃仁勳的說詞完全矛盾",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "Megaspeed 高層黃樂（Alice Huang）曾向輝達執行長黃仁勳（Jensen Huang）求職",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "根據CNBC報導，米克斯週三表示，泰特在作證時指出，Megaspeed 高層黃樂（Alice Huang）曾向輝達執行長黃仁勳（Jensen Huang）求職。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "坦率回答輝達AI晶片如何流入中國的提問",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美國會議員今天表示，輝達法務長泰特在近9小時的閉門約談中，坦率回答輝達AI晶片如何流入中國的提問；眾院外委會主席馬斯特指出，泰特多處說法與執行長黃仁勳矛盾。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.1429,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5714,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.3
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3571,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 2,
+        "single_outlet_claim_count": 12,
+        "entity_count": 7,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-03-整車生產-福特-ford-56a10f",
+      "slug": "2026-12-03-整車生產-福特-ford-56a10f",
+      "date": "2026-12-03",
+      "updated_at": "2026-12-03T10:50:21+08:00",
+      "headline": "成本高.電動車踢鐵板 福特德國百年車廠喊停造車 - 頭條新聞",
+      "neutral_summary": "預計影響約 2 Ford宣布2028年停止德國科隆新車產線",
+      "key_entities": [
+        "整車生產",
+        "福特",
+        "Ford",
+        "德國",
+        "李彥瑾",
+        "美國福特汽車"
+      ],
+      "source_count": 4,
+      "article_count": 4,
+      "sources": [
+        "自由電子報汽車頻道",
+        "U-CAR新聞",
+        "鉅亨網",
+        "MoneyDJ"
+      ],
+      "highlights": [
+        "針對「整車生產」的用語，U-CAR新聞使用「檢視」；自由電子報汽車頻道使用「結束」；鉅亨網使用「退出」。",
+        "針對「福特」的用語，MoneyDJ使用「宣布」；自由電子報汽車頻道使用「證實」；鉅亨網使用「退出」。",
+        "在識別出的 15 項事實陳述中，有 2 項獲多家媒體共同報導，13 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "自由電子報汽車頻道",
+          "source": "自由電子報汽車頻道",
+          "title": "電動車策略失敗 福特證實：百年德國科隆工廠 2028 年結束生產",
+          "lead": "福特證實，計畫最晚於 2028 年結束德國科隆（Cologne）工廠的整車生產，預計影響約 2,300 個工作機會。\n美國福特汽車（Ford）在歐洲營運陷入重大危機，福特證實，計畫最晚於 2028 年結束德國科隆（Cologne）工廠的整車生產，預計影響約 2,300 個工作機會。這座擁有近百年歷史的生產基地，曾是福特在歐洲的重要製造據點，如今卻因電動車轉型不如預期、銷售下滑及成本壓力，面臨整車生產走入歷史的命運。",
+          "url": "https://auto.ltn.com.tw/news/33621",
+          "published_at": "2026-12-03T07:35:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 16,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "失敗",
+            "證實",
+            "結束",
+            "計畫",
+            "預計",
+            "影響",
+            "陷入",
+            "下滑"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "危機",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "重大"
+              ]
+            },
+            {
+              "target": "據點",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "重要"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "證實，計畫最晚於 2028 年結束德國科隆（Cologne）工廠的整車生產",
+            "曾是福特在歐洲的重要製造據點",
+            "福特證實：百年德國科隆工廠 2028 年結束生產",
+            "這座擁有近百年歷史的生產基地",
+            "面臨整車生產走入歷史的命運"
+          ]
+        },
+        {
+          "article_id": "U-CAR新聞",
+          "source": "U-CAR新聞",
+          "title": "純電轉型未達預期、生產成本過高，Ford宣布2028年停止德國科隆新車產線",
+          "lead": "Ford 於近期透過官方網站宣佈，將於 2028 年 6 月正式停止位於德國科隆的尼爾（Niehl）工廠整車生產，根據福特公布資訊約有 2,300 個工作職位將受到影響，主要涵蓋整車組裝及相關行政職能。不過，這項決策並不代表 Ford 將全面撤出德國市場，工廠內的新車相關零件生產仍會在 2028 年 6 月之後持續進行，而 Ford 也將投入資金，推動位於科隆梅爾克尼希（Merkenich）的園區現代化改造，持續維持歐洲當地的車輛設計、零件分銷及銷售業務。\nFord 透過新聞稿表示，經過全面評估後，認為科隆工廠已經難以在現有成本結構下實現整車生產獲利，加上歐洲乘用車業務長期虧損，以及來自中國汽車品牌日益激烈的市場競爭，促使公司重新檢視歐洲的生產布局，藉此建立更具競爭力且能夠持續獲利的營運架構。",
+          "url": "https://news.u-car.com.tw/news/article/90426",
+          "published_at": "2026-12-03T07:35:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 18,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "宣布",
+            "停止",
+            "宣佈",
+            "涵蓋",
+            "代表",
+            "撤出",
+            "進行",
+            "投入"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "停止",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "正式"
+              ]
+            },
+            {
+              "target": "涵蓋",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "主要"
+              ]
+            },
+            {
+              "target": "代表",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不過",
+                "並不"
+              ]
+            },
+            {
+              "target": "撤出",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "全面"
+              ]
+            },
+            {
+              "target": "進行",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "持續"
+              ]
+            },
+            {
+              "target": "實現",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "已經",
+                "難以"
+              ]
+            },
+            {
+              "target": "虧損",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "長期"
+              ]
+            },
+            {
+              "target": "激烈",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "日益"
+              ]
+            },
+            {
+              "target": "檢視",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "重新"
+              ]
+            },
+            {
+              "target": "建立",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "藉此"
+              ]
+            },
+            {
+              "target": "獲利",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "持續"
+              ]
+            },
+            {
+              "target": "職能",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "純電轉型未達預期、生產成本過高",
+            "於近期透過官方網站宣佈",
+            "將於 2028 年 6 月正式停止位於德國科隆的尼爾（Niehl）工廠整車生產",
+            "根據福特公布資訊約有 2，300 個工作職位將受到影響，主要涵蓋整車組裝及相關行政職能",
+            "這項決策並不代表 Ford 將全面撤出德國市場"
+          ]
+        },
+        {
+          "article_id": "鉅亨網",
+          "source": "鉅亨網",
+          "title": "不敵中國車低價壓境！福特退出德國整車生產 近百年老廠2028年關閉 裁2300人",
+          "lead": "",
+          "url": "https://news.cnyes.com/news/id/6677734",
+          "published_at": "2026-12-03T07:35:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 3,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "退出",
+            "關閉",
+            "裁"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": []
+        },
+        {
+          "article_id": "MoneyDJ",
+          "source": "MoneyDJ",
+          "title": "成本高.電動車踢鐵板 福特德國百年車廠喊停造車 - 頭條新聞",
+          "lead": "MoneyDJ新聞 2026-12-02 10:41:37 李彥瑾 發佈\n路透社報導，福特1日宣布上述決策，預計將造成2,300個工作機會消失，並認列最高22億美元的一次性費用。福特科隆廠自1931年投產，迄今已有近百年歷史，未來僅保留部分零組件生產業務。",
+          "url": "https://m.moneydj.com/f1a.aspx?a=ab4accce-049d-4cc8-9bb6-3735e80a0bc2&c=MB010000",
+          "published_at": "2026-12-03T07:35:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 8,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "發佈",
+            "報導",
+            "宣布",
+            "預計",
+            "造成",
+            "消失",
+            "認列",
+            "保留"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "決策",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "上述"
+              ]
+            },
+            {
+              "target": "費用",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "一次性"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "MoneyDJ新聞 2026-12-02 10:41:37",
+            "福特1日宣布上述決策",
+            "300個工作機會消失",
+            "福特1日並認列最高22億美元的一次性費用",
+            "迄今已有近百年歷史"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "整車生產",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "U-CAR新聞": [
+              "檢視"
+            ],
+            "自由電子報汽車頻道": [
+              "結束"
+            ],
+            "鉅亨網": [
+              "退出"
+            ]
+          }
+        },
+        {
+          "target": "福特",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "MoneyDJ": [
+              "宣布"
+            ],
+            "自由電子報汽車頻道": [
+              "證實"
+            ],
+            "鉅亨網": [
+              "退出"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "整車生產",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "檢視"
+              ]
+            },
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "total_mentions": 5,
+              "subject_count": 0,
+              "object_count": 5,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "結束"
+              ]
+            },
+            {
+              "article_id": "鉅亨網",
+              "source": "鉅亨網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "退出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "福特",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "MoneyDJ",
+              "source": "MoneyDJ",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "宣布"
+              ]
+            },
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "證實"
+              ]
+            },
+            {
+              "article_id": "鉅亨網",
+              "source": "鉅亨網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "退出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "Ford",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "宣布",
+                "撤出",
+                "投入"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "德國",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "撤出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "李彥瑾",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "MoneyDJ",
+              "source": "MoneyDJ",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發佈"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "美國福特汽車",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "陷入"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "預計影響約 2",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "MoneyDJ",
+            "自由電子報汽車頻道"
+          ],
+          "outlets_absent": [
+            "U-CAR新聞",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "text": "證實，計畫最晚於 2028 年結束德國科隆（Cologne）工廠的整車生產，預計影響約 2,300 個工作機會",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "text": "美國福特汽車（Ford）在歐洲營運陷入重大危機，福特證實，計畫最晚於 2028 年結束德國科隆（Cologne）工廠的整車生產，預計影響約 2,300 個工作機會。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "MoneyDJ",
+              "source": "MoneyDJ",
+              "text": "報導，福特1日宣布上述決策，預計將造成2,300個工作機會消失，並認列最高22億美元的一次性費用",
+              "similarity": 0.9173
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "Ford宣布2028年停止德國科隆新車產線",
+          "coverage_count": 2,
+          "total_articles": 4,
+          "coverage_ratio": 0.5,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "U-CAR新聞",
+            "鉅亨網"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "自由電子報汽車頻道"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "text": "純電轉型未達預期、生產成本過高，Ford宣布2028年停止德國科隆新車產線",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "鉅亨網",
+              "source": "鉅亨網",
+              "text": "福特退出德國整車生產 近百年老廠2028年關閉 裁2300人",
+              "similarity": 0.8709
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "證實，計畫最晚於 2028 年結束德國科隆（Cologne）工廠的整車生產",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由電子報汽車頻道"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "U-CAR新聞",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "text": "證實，計畫最晚於 2028 年結束德國科隆（Cologne）工廠的整車生產，預計影響約 2,300 個工作機會",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "text": "美國福特汽車（Ford）在歐洲營運陷入重大危機，福特證實，計畫最晚於 2028 年結束德國科隆（Cologne）工廠的整車生產，預計影響約 2,300 個工作機會。",
+              "similarity": 0.892
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "曾是福特在歐洲的重要製造據點",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由電子報汽車頻道"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "U-CAR新聞",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "text": "美國福特汽車（Ford）在歐洲營運陷入重大危機，福特證實，計畫最晚於 2028 年結束德國科隆（Cologne）工廠的整車生產，預計影響約 2,300 個工作機會。",
+              "similarity": 0.7446
+            },
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "text": "這座擁有近百年歷史的生產基地，曾是福特在歐洲的重要製造據點，如今卻因電動車轉型不如預期、銷售下滑及成本壓力，面臨整車生產走入歷史的命運。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "福特證實：百年德國科隆工廠 2028 年結束生產",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由電子報汽車頻道"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "U-CAR新聞",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "text": "福特證實：百年德國科隆工廠 2028 年結束生產",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "這座擁有近百年歷史的生產基地",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由電子報汽車頻道"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "U-CAR新聞",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "text": "這座擁有近百年歷史的生產基地，曾是福特在歐洲的重要製造據點，如今卻因電動車轉型不如預期、銷售下滑及成本壓力，面臨整車生產走入歷史的命運。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "面臨整車生產走入歷史的命運",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由電子報汽車頻道"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "U-CAR新聞",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由電子報汽車頻道",
+              "source": "自由電子報汽車頻道",
+              "text": "這座擁有近百年歷史的生產基地，曾是福特在歐洲的重要製造據點，如今卻因電動車轉型不如預期、銷售下滑及成本壓力，面臨整車生產走入歷史的命運。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "純電轉型未達預期、生產成本過高",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "U-CAR新聞"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "自由電子報汽車頻道",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "text": "純電轉型未達預期、生產成本過高，Ford宣布2028年停止德國科隆新車產線",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "於近期透過官方網站宣佈",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "U-CAR新聞"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "自由電子報汽車頻道",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "text": "於近期透過官方網站宣佈，將於 2028 年 6 月正式停止位於德國科隆的尼爾（Niehl）工廠整車生產，根據福特公布資訊約有 2,300 個工作職位將受到影響，主要涵蓋整車組裝及相關行政職能。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "將於 2028 年 6 月正式停止位於德國科隆的尼爾（Niehl）工廠整車生產",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "U-CAR新聞"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "自由電子報汽車頻道",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "text": "於近期透過官方網站宣佈，將於 2028 年 6 月正式停止位於德國科隆的尼爾（Niehl）工廠整車生產，根據福特公布資訊約有 2,300 個工作職位將受到影響，主要涵蓋整車組裝及相關行政職能。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "根據福特公布資訊約有 2，300 個工作職位將受到影響，主要涵蓋整車組裝及相關行政職能",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "U-CAR新聞"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "自由電子報汽車頻道",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "text": "於近期透過官方網站宣佈，將於 2028 年 6 月正式停止位於德國科隆的尼爾（Niehl）工廠整車生產，根據福特公布資訊約有 2,300 個工作職位將受到影響，主要涵蓋整車組裝及相關行政職能。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "這項決策並不代表 Ford 將全面撤出德國市場",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "U-CAR新聞"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "自由電子報汽車頻道",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "text": "不過，這項決策並不代表 Ford 將全面撤出德國市場，工廠內的新車相關零件生產仍會在 2028 年 6 月之後持續進行，而 Ford 也將投入資金，推動位於科隆梅爾克尼希（Merkenich）的園區現代化改造，持續維持歐洲當地的車輛設計、零件分銷及銷售業務。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "工廠內的新車相關零件生產仍會在 2028 年 6 月之後持續進行",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "U-CAR新聞"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "自由電子報汽車頻道",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "text": "不過，這項決策並不代表 Ford 將全面撤出德國市場，工廠內的新車相關零件生產仍會在 2028 年 6 月之後持續進行，而 Ford 也將投入資金，推動位於科隆梅爾克尼希（Merkenich）的園區現代化改造，持續維持歐洲當地的車輛設計、零件分銷及銷售業務。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "推動位於科隆梅爾克尼希（Merkenich）的園區現代化改造",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "U-CAR新聞"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "自由電子報汽車頻道",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "text": "不過，這項決策並不代表 Ford 將全面撤出德國市場，工廠內的新車相關零件生產仍會在 2028 年 6 月之後持續進行，而 Ford 也將投入資金，推動位於科隆梅爾克尼希（Merkenich）的園區現代化改造，持續維持歐洲當地的車輛設計、零件分銷及銷售業務。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "推動持續維持歐洲當地的車輛設計、零件分銷及銷售業務",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "U-CAR新聞"
+          ],
+          "outlets_absent": [
+            "MoneyDJ",
+            "自由電子報汽車頻道",
+            "鉅亨網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "U-CAR新聞",
+              "source": "U-CAR新聞",
+              "text": "不過，這項決策並不代表 Ford 將全面撤出德國市場，工廠內的新車相關零件生產仍會在 2028 年 6 月之後持續進行，而 Ford 也將投入資金，推動位於科隆梅爾克尼希（Merkenich）的園區現代化改造，持續維持歐洲當地的車輛設計、零件分銷及銷售業務。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "U-CAR新聞"
+          ],
+          "sources": [
+            "U-CAR新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.1667,
+            "mean_patient_ratio": 0.3333,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.2
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "MoneyDJ",
+            "鉅亨網"
+          ],
+          "sources": [
+            "MoneyDJ",
+            "鉅亨網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.25,
+            "mean_patient_ratio": 0.0834,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "自由電子報汽車頻道"
+          ],
+          "sources": [
+            "自由電子報汽車頻道"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.1667,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.2333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 2,
+        "single_outlet_claim_count": 13,
+        "entity_count": 6,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-03-新股-現金增資-競價拍賣-競拍-ae8f90",
+      "slug": "2026-12-03-新股-現金增資-競價拍賣-競拍-ae8f90",
+      "date": "2026-12-03",
+      "updated_at": "2026-12-03T10:50:21+08:00",
+      "headline": "英柏得今日起展開競價拍賣 競拍底價為每股36元",
+      "neutral_summary": "為配合初次上市前辦理現金增資發行新股 競拍底價為每股36元",
+      "key_entities": [
+        "新股",
+        "現金增資",
+        "競價拍賣 競拍",
+        "英柏"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "自由時報",
+        "Yahoo奇摩新聞",
+        "科技新報"
+      ],
+      "highlights": [
+        "在識別出的 15 項事實陳述中，有 6 項獲多家媒體共同報導，9 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "英柏得今日起展開競價拍賣 競拍底價為每股36元",
+          "lead": "IC設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元...…",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5661514",
+          "published_at": "2026-12-03T10:27:53+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 3,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "展開",
+            "辦理",
+            "發行"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "上市",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "初次"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "英柏得今日起展開競價拍賣 競拍底價為每股36元",
+          "lead": "IC設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元，將從今日（3日）起至12月7日止，每日上午9時至下午2時，每一投資者投標上限為281張，並將於12月9日上午10點開標，12月8",
+          "url": "https://tw.news.yahoo.com/%E8%8B%B1%E6%9F%8F%E5%BE%97%E4%BB%8A%E6%97%A5%E8%B5%B7%E5%B1%95%E9%96%8B%E7%AB%B6%E5%83%B9%E6%8B%8D%E8%B3%A3-%E7%AB%B6%E6%8B%8D%E5%BA%95%E5%83%B9%E7%82%BA%E6%AF%8F%E8%82%A136%E5%85%83-022753090.html",
+          "published_at": "2026-12-03T10:27:53+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 4,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "展開",
+            "辦理",
+            "發行",
+            "開標"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "上市",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "初次"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "每日上午9時至下午2時，每一投資者投標上限為281張"
+          ]
+        },
+        {
+          "article_id": "科技新報",
+          "source": "科技新報",
+          "title": "受惠 AI 晶片測試需求放量！英柏得 12/18 掛牌上市、競拍底價 36 元",
+          "lead": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。\n英柏得科技為專業工業級資料存儲解決方案供應商，專精於自主控制器與韌體核心技術，致力於提供高可靠度、長生命週期工業級儲存產品，產品涵蓋工業級快閃記憶體模組、控制器方案及工業級 DRAM 模組，應用於工業自動化、邊緣運算（Edge AI）、智慧醫療、車載電子及衛星通訊領域。",
+          "url": "https://finance.technews.tw/2026/12/03/design-win/",
+          "published_at": "2026-12-03T09:32:35+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 14,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "受惠",
+            "放量",
+            "掛牌",
+            "預計",
+            "辦理",
+            "發行",
+            "起起",
+            "開標"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "上市",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "初次"
+              ]
+            },
+            {
+              "target": "申購",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "公開"
+              ]
+            },
+            {
+              "target": "承銷",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "對外"
+              ]
+            },
+            {
+              "target": "控制器",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "自主"
+              ]
+            },
+            {
+              "target": "產品",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "工業級"
+              ]
+            },
+            {
+              "target": "模組",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "工業級"
+              ]
+            },
+            {
+              "target": "運算",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "邊緣"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "受惠 AI 晶片測試需求放量",
+            "英柏得 12/18 掛牌上市、競拍底價 36 元",
+            "英柏得預計 12 月 18 日掛牌上市",
+            "對外公開承銷總數 2",
+            "254 千股採競價拍賣"
+          ]
+        }
+      ],
+      "wording_differences": [],
+      "actor_framing": [
+        {
+          "entity_name": "新股",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發行"
+              ]
+            },
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發行"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發行"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "現金增資",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "辦理"
+              ]
+            },
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "辦理"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "辦理"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "競價拍賣 競拍",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "展開"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "展開"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "英柏",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "預計"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "為配合初次上市前辦理現金增資發行新股",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "科技新報",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元...…",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元，將從今日（3日）起至12月7日止，每日上午9時至下午2時，每一投資者投標上限為281張，並將於12月9日上午10點開標，12月8",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "競拍底價為每股36元",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "科技新報",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元，將從今日（3日）起至12月7日止，每日上午9時至下午2時，每一投資者投標上限為281張，並將於12月9日上午10點開標，12月8",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。",
+              "similarity": 0.989
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元...…",
+              "similarity": 0.9272
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "英柏得今日起展開競價拍賣 競拍底價為每股36元",
+              "similarity": 0.7701
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "英柏得今日起展開競價拍賣 競拍底價為每股36元",
+              "similarity": 0.7701
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "其中2254張採競價拍賣",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元...…",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元，將從今日（3日）起至12月7日止，每日上午9時至下午2時，每一投資者投標上限為281張，並將於12月9日上午10點開標，12月8",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "設計廠英柏得科技（7843）將於12月18日掛牌上市",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元...…",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元，將從今日（3日）起至12月7日止，每日上午9時至下午2時，每一投資者投標上限為281張，並將於12月9日上午10點開標，12月8",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "對外公開承銷總數2817張",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元...…",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元，將從今日（3日）起至12月7日止，每日上午9時至下午2時，每一投資者投標上限為281張，並將於12月9日上午10點開標，12月8",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "競拍底價並將於12月9日上午10點開標",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元，將從今日（3日）起至12月7日止，每日上午9時至下午2時，每一投資者投標上限為281張，並將於12月9日上午10點開標，12月8",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。",
+              "similarity": 0.9853
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "每日上午9時至下午2時，每一投資者投標上限為281張",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "科技新報",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "設計廠英柏得科技（7843）將於12月18日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數2817張，其中2254張採競價拍賣，競拍底價為每股36元，將從今日（3日）起至12月7日止，每日上午9時至下午2時，每一投資者投標上限為281張，並將於12月9日上午10點開標，12月8",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "受惠 AI 晶片測試需求放量",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "受惠 AI 晶片測試需求放量！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "英柏得 12/18 掛牌上市、競拍底價 36 元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得 12/18 掛牌上市、競拍底價 36 元",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "英柏得預計 12 月 18 日掛牌上市",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "對外公開承銷總數 2",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "254 千股採競價拍賣",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "預計從即日起起至 12 月 7 日止",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "緊接著 12 月 8 日開始公開申購",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "暫訂承銷價為 45 元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "英柏得預計 12 月 18 日掛牌上市，為配合初次上市前辦理現金增資發行新股，對外公開承銷總數 2,817 千股，其中 2,254 千股採競價拍賣，競拍底價為每股 36 元，預計從即日起起至 12 月 7 日止，並將在 12 月 9 日上午 10 點開標，緊接著 12 月 8 日開始公開申購，暫訂承銷價為 45 元。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.75,
+            "entity_count_norm": 0.4,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "科技新報"
+          ],
+          "sources": [
+            "科技新報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.25,
+            "mean_patient_ratio": 0.5,
+            "entity_count_norm": 0.4,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.75,
+            "entity_count_norm": 0.4,
+            "sentence_count_norm": 0.1
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 6,
+        "single_outlet_claim_count": 9,
+        "entity_count": 4,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-03-沈伯洋-台北市民-台灣青年世代共好協會-7387b5",
+      "slug": "2026-12-03-沈伯洋-台北市民-台灣青年世代共好協會-7387b5",
+      "date": "2026-12-03",
+      "updated_at": "2026-12-03T10:50:22+08:00",
+      "headline": "曝近期最大宗選民服務！ 陳柏惟點名沈伯洋：台北市民需要知道真相",
+      "neutral_summary": "政治中心／駱瑩倫報導民進黨台北市長候選人沈伯洋選前遭匿名帳號散布性傾向及婚姻等不實傳聞，競選團隊直到敗選後才揭露，早在投票前最後7天就已掌握相關訊息，但沈伯洋考量出面反駁恐讓同志族群受到二度傷害，始終選擇沉默。",
+      "key_entities": [
+        "沈伯洋",
+        "台北市民",
+        "台灣青年世代共好協會",
+        "張育萌",
+        "競選團隊",
+        "陳柏惟",
+        "駱瑩倫"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "民視",
+        "自由時報"
+      ],
+      "highlights": [
+        "針對「沈伯洋」的用語，Yahoo奇摩新聞使用「澄清、選擇」；民視使用「標記」；自由時報使用「進行、點名」。",
+        "在識別出的 7 項事實陳述中，有 0 項獲多家媒體共同報導，7 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "沈伯洋「早知被抹黑」卻不澄清！原因曝光超催淚",
+          "lead": "政治中心／駱瑩倫報導民進黨台北市長候選人沈伯洋選前遭匿名帳號散布性傾向及婚姻等不實傳聞，競選團隊直到敗選後才揭露，早在投票前最後7天就已掌握相關訊息，但沈伯洋考量出面反駁恐讓同志族群受到二度傷害，始終選擇沉默。台灣青年世代共好協會理事長張育萌對此發文感嘆，從同婚合法化、性平教育爭議到這次市長選戰，性別議題屢屢淪為政治攻擊武器，沈伯洋即使面臨選票壓力，仍選擇把惡意擋在自己面前。",
+          "url": "https://tw.news.yahoo.com/%E6%B2%88%E4%BC%AF%E6%B4%8B-%E6%97%A9%E7%9F%A5%E8%A2%AB%E6%8A%B9%E9%BB%91-%E5%8D%BB%E4%B8%8D%E6%BE%84%E6%B8%85-%E5%8E%9F%E5%9B%A0%E6%9B%9D%E5%85%89%E8%B6%85%E5%82%AC%E6%B7%9A-022749773.html",
+          "published_at": "2026-12-03T10:27:49+08:00",
+          "passive_ratio": 0.3846,
+          "passive_count": 5,
+          "svo_count": 13,
+          "voice_markers": [
+            "被",
+            "遭"
+          ],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "抹黑",
+            "澄清",
+            "曝光超",
+            "報導",
+            "揭露",
+            "掌握",
+            "考量",
+            "反駁"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "抹黑",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "早知"
+              ]
+            },
+            {
+              "target": "選擇",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "始終"
+              ]
+            },
+            {
+              "target": "發文",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "對此"
+              ]
+            },
+            {
+              "target": "淪為",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "屢屢"
+              ]
+            },
+            {
+              "target": "帳號",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "匿名"
+              ]
+            },
+            {
+              "target": "傳聞",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不實"
+              ]
+            },
+            {
+              "target": "7天",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最後"
+              ]
+            },
+            {
+              "target": "訊息",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "沈伯洋「早知被抹黑」卻不澄清",
+            "原因曝光超催淚",
+            "中心／駱瑩倫報導民進黨台北市長候選人沈伯洋選前遭匿名帳號散布性傾向及婚姻等不實傳聞",
+            "早在投票前最後7天就已掌握相關訊息",
+            "但沈伯洋考量出面反駁恐讓同志族群受到二度傷害"
+          ]
+        },
+        {
+          "article_id": "民視",
+          "source": "民視",
+          "title": "沈伯洋突被標記「台北市民要真相」！他揭「最大宗選民服務」猛喊：好多人想要",
+          "lead": "",
+          "url": "https://www.ftvnews.com.tw/news/detail/2026C01W0385",
+          "published_at": "2026-12-03T09:57:35+08:00",
+          "passive_ratio": 0.5,
+          "passive_count": 1,
+          "svo_count": 2,
+          "voice_markers": [
+            "被"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "標記",
+            "猛喊"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "服務",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "大宗"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "曝近期最大宗選民服務！ 陳柏惟點名沈伯洋：台北市民需要知道真相",
+          "lead": "為達最佳瀏覽效果，建議使用 Chrome、Firefox 或 Microsoft Edge 的瀏覽器。\n沈伯洋進行「洋流感謝祭，內湖南港車掃活動」，沿途受到熱情小水滴支持者的熱烈歡迎。",
+          "url": "https://news.ltn.com.tw/news/politics/breakingnews/5659534",
+          "published_at": "2026-12-03T09:57:35+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 6,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "點名",
+            "需要",
+            "知道",
+            "建議",
+            "使用",
+            "進行"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "受到",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "沿途"
+              ]
+            },
+            {
+              "target": "選民",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "大宗"
+              ]
+            },
+            {
+              "target": "效果",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最佳"
+              ]
+            },
+            {
+              "target": "歡迎",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "熱烈"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "為達最佳瀏覽效果"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "沈伯洋",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "澄清",
+              "選擇",
+              "抹黑",
+              "考量"
+            ],
+            "民視": [
+              "標記"
+            ],
+            "自由時報": [
+              "進行",
+              "點名"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "沈伯洋",
+          "agency_gap": 0.5,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 4,
+              "subject_count": 2,
+              "object_count": 2,
+              "passive_count": 2,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "澄清",
+                "選擇",
+                "抹黑",
+                "考量"
+              ]
+            },
+            {
+              "article_id": "民視",
+              "source": "民視",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "標記"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "進行",
+                "點名"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台北市民",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "知道"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台灣青年世代共好協會",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發文"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "張育萌",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發文"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "競選團隊",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "揭露"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "陳柏惟",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "點名"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "駱瑩倫",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "報導"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "沈伯洋「早知被抹黑」卻不澄清",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "民視",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "沈伯洋「早知被抹黑」卻不澄清！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "原因曝光超催淚",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "民視",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "原因曝光超催淚",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "中心／駱瑩倫報導民進黨台北市長候選人沈伯洋選前遭匿名帳號散布性傾向及婚姻等不實傳聞",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "民視",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "中心／駱瑩倫報導民進黨台北市長候選人沈伯洋選前遭匿名帳號散布性傾向及婚姻等不實傳聞，競選團隊直到敗選後才揭露，早在投票前最後7天就已掌握相關訊息，但沈伯洋考量出面反駁恐讓同志族群受到二度傷害，始終選擇沉默。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "早在投票前最後7天就已掌握相關訊息",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "民視",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "中心／駱瑩倫報導民進黨台北市長候選人沈伯洋選前遭匿名帳號散布性傾向及婚姻等不實傳聞，競選團隊直到敗選後才揭露，早在投票前最後7天就已掌握相關訊息，但沈伯洋考量出面反駁恐讓同志族群受到二度傷害，始終選擇沉默。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "但沈伯洋考量出面反駁恐讓同志族群受到二度傷害",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "民視",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "中心／駱瑩倫報導民進黨台北市長候選人沈伯洋選前遭匿名帳號散布性傾向及婚姻等不實傳聞，競選團隊直到敗選後才揭露，早在投票前最後7天就已掌握相關訊息，但沈伯洋考量出面反駁恐讓同志族群受到二度傷害，始終選擇沉默。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "從同婚合法化、性平教育爭議到這次市長選戰，性別議題屢屢淪為政治攻擊武器",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "民視",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台灣青年世代共好協會理事長張育萌對此發文感嘆，從同婚合法化、性平教育爭議到這次市長選戰，性別議題屢屢淪為政治攻擊武器，沈伯洋即使面臨選票壓力，仍選擇把惡意擋在自己面前。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "為達最佳瀏覽效果",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "民視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "為達最佳瀏覽效果，建議使用 Chrome、Firefox 或 Microsoft Edge 的瀏覽器",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "民視"
+          ],
+          "sources": [
+            "民視"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.5,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.0667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.3846,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.2143,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3571,
+            "mean_patient_ratio": 0.0714,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.2949,
+        "max_passive_ratio": 0.5,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 0,
+        "single_outlet_claim_count": 7,
+        "entity_count": 7,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-03-沈伯洋-賈永婕-洋流-bab655",
+      "slug": "2026-12-03-沈伯洋-賈永婕-洋流-bab655",
+      "date": "2026-12-03",
+      "updated_at": "2026-12-03T10:50:24+08:00",
+      "headline": "賈永婕「邊哭邊跑」追沈伯洋車隊姚惠珍傻眼劉寶傑：根底像北韓| 大選結果各界評",
+      "neutral_summary": "資深媒體人劉寶傑、姚惠珍近日在網路節目談及「洋流」現象 將台北101董事長賈永婕跟著民進黨立委沈伯洋車隊邊哭邊跑的畫面比擬為北韓景象",
+      "key_entities": [
+        "沈伯洋",
+        "賈永婕",
+        "洋流",
+        "討論",
+        "劉寶傑",
+        "姚惠珍",
+        "選舉",
+        "人民"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "新頭殼",
+        "聯合新聞網"
+      ],
+      "highlights": [
+        "針對「沈伯洋」的用語，新頭殼使用「建議、表示」；聯合新聞網使用「投入」。",
+        "針對「賈永婕」的用語，新頭殼使用「哭邊、比擬」；聯合新聞網使用「哭邊」。",
+        "在識別出的 15 項事實陳述中，有 3 項獲多家媒體共同報導，12 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "民眾哭喊追沈伯洋！劉寶傑看完直呼「像北韓」",
+          "lead": "沈伯洋近日在台北市展開「洋流感謝祭」謝票車掃行程，沿途有支持者邊哭邊追著他的車跑。這段畫面引起討論，劉寶傑在30日直播的節目中討論這個話題，節目來賓、資深媒體人姚惠珍質疑，市民才是政治人物的頭家與靠山，為何要仰望政治人物？特別是她看到有人邊哭邊追車的畫面。劉寶傑則回應：「北韓，他們其實根底是一樣的。」",
+          "url": "https://tw.news.yahoo.com/%E6%B0%91%E7%9C%BE%E5%93%AD%E5%96%8A%E8%BF%BD%E6%B2%88%E4%BC%AF%E6%B4%8B-%E5%8A%89%E5%AF%B6%E5%82%91%E7%9C%8B%E5%AE%8C%E7%9B%B4%E5%91%BC-%E5%83%8F%E5%8C%97%E9%9F%93-041609144.html",
+          "published_at": "2026-12-03T10:25:59+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 13,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "哭喊",
+            "追",
+            "看",
+            "展開",
+            "追著",
+            "引起",
+            "討論",
+            "質疑"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "仰望",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "為何"
+              ]
+            },
+            {
+              "target": "看到",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "特別是"
+              ]
+            },
+            {
+              "target": "一樣",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "其實",
+                "根底"
+              ]
+            },
+            {
+              "target": "媒體人",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "資深"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "民眾哭喊追沈伯洋",
+            "近日在台北市展開「洋流感謝祭」謝票車掃行程",
+            "沿途有支持者邊哭邊追著他的車跑",
+            "這段畫面引起討論",
+            "節目來賓、資深媒體人姚惠珍質疑，市民才是政治人物的頭家與靠山"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "選輸了還要被追殺？沈伯洋批「洋流」遭污名化：這不正常",
+          "lead": "台北市長選舉落幕，資深媒體人劉寶傑、姚惠珍近日在網路節目談及「洋流」現象，將台北101董事長賈永婕跟著民進黨立委沈伯洋車隊邊哭邊跑的畫面比擬為北韓景象。對此，沈伯洋今（3）日受訪時建議多念一點歷史，更反問：「我昨天看哥吉拉也很感動，在那邊哭，難道我也變北韓了嗎？」他也直言，選舉已經結束，卻仍不斷出現污名化攻擊，這一點都不正常。\n沈伯洋表示，尊重兩人的看法，在民主自由的世界，每個人對不同現象都有自己的評論，不過，他認為還是應該多念一點歷史，了解北韓的獨裁統治如何導致人民必須做出特定表現，這與台灣的情況實在相差太遠。",
+          "url": "https://newtalk.tw/news/view/2026-12-03/1075149",
+          "published_at": "2026-12-03T10:02:06+08:00",
+          "passive_ratio": 0.1111,
+          "passive_count": 2,
+          "svo_count": 18,
+          "voice_markers": [
+            "被",
+            "為"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "追殺",
+            "批",
+            "落幕",
+            "哭邊",
+            "比擬",
+            "建議",
+            "反問",
+            "感動"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "建議",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "對此"
+              ]
+            },
+            {
+              "target": "結束",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "已經"
+              ]
+            },
+            {
+              "target": "出現",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不斷"
+              ]
+            },
+            {
+              "target": "認為",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不過"
+              ]
+            },
+            {
+              "target": "導致",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "如何"
+              ]
+            },
+            {
+              "target": "媒體人",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "資深"
+              ]
+            },
+            {
+              "target": "現象",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不同"
+              ]
+            },
+            {
+              "target": "統治",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "獨裁"
+              ]
+            },
+            {
+              "target": "表現",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "特定"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "選輸了還要被追殺",
+            "沈伯洋批「洋流」遭污名化：這不正常",
+            "沈伯洋今（3）日受訪時建議多念一點歷史",
+            "更反問：「我昨天看哥吉拉也很感動",
+            "卻仍不斷出現污名化攻擊"
+          ]
+        },
+        {
+          "article_id": "聯合新聞網",
+          "source": "聯合新聞網",
+          "title": "賈永婕「邊哭邊跑」追沈伯洋車隊姚惠珍傻眼劉寶傑：根底像北韓| 大選結果各界評",
+          "lead": "民進黨 立委 沈伯洋 投入台北市長選戰，支持者「小水滴」的熱情行徑常引發討論。資深媒體人 劉寶傑 、姚惠珍近日在網路節目《 寶傑怎麼說 》中談及「洋流」現象，姚惠珍提到，看到台北101董事長 賈永婕 跟著沈伯洋車隊邊哭邊跑 的畫面，讓她相當震驚，直言這樣的景象「大概只有北韓看得到吧！」劉寶傑也認同，甚至直言相關現象與北韓的根底相似。\n姚惠珍在節目中表示，真正讓她覺得「洋流」危險的地方，在於其內部似乎存在「忠誠不絕對、絕對不忠誠」的氛圍，不容許任何不同意見。她質疑，為何「洋流」要把所有不認同的人都當成敵人，認為這樣的做法非常反民主，與原本主張的民主價值背道而馳。",
+          "url": "https://udn.com/news/story/125082/9914680",
+          "published_at": "2026-12-03T00:08:28+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 20,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "哭邊",
+            "追",
+            "傻眼",
+            "投入",
+            "引發",
+            "讓",
+            "直言",
+            "看"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "北韓",
+              "target_type": "GPE",
+              "modifiers": [
+                "根底"
+              ]
+            },
+            {
+              "target": "震驚",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "相當"
+              ]
+            },
+            {
+              "target": "直言",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "甚至"
+              ]
+            },
+            {
+              "target": "存在",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "似乎"
+              ]
+            },
+            {
+              "target": "忠誠",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "絕對"
+              ]
+            },
+            {
+              "target": "當成",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "為何"
+              ]
+            },
+            {
+              "target": "主張",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "原本"
+              ]
+            },
+            {
+              "target": "行徑",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "熱情"
+              ]
+            },
+            {
+              "target": "媒體人",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "資深"
+              ]
+            },
+            {
+              "target": "現象",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "意見",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不同"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "支持者「小水滴」的熱情行徑常引發討論",
+            "姚惠珍提到",
+            "讓她相當震驚",
+            "真正讓她覺得「洋流」危險的地方",
+            "在於其內部似乎存在「忠誠不絕對、絕對不忠誠」的氛圍，不容許任何不同意見"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "沈伯洋",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "新頭殼": [
+              "建議",
+              "表示"
+            ],
+            "聯合新聞網": [
+              "投入"
+            ]
+          }
+        },
+        {
+          "target": "賈永婕",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "新頭殼": [
+              "哭邊",
+              "比擬"
+            ],
+            "聯合新聞網": [
+              "哭邊"
+            ]
+          }
+        },
+        {
+          "target": "現象",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "新頭殼": [
+              "不同"
+            ],
+            "聯合新聞網": [
+              "相關"
+            ]
+          }
+        },
+        {
+          "target": "討論",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "引起"
+            ],
+            "聯合新聞網": [
+              "引發"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "沈伯洋",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "追"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "批",
+                "建議",
+                "表示"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "投入",
+                "追"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "沈伯洋",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "追"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "批",
+                "建議",
+                "表示"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "投入",
+                "追"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "洋流",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "批"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "危險"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "賈永婕",
+          "agency_gap": 0.5,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 4,
+              "subject_count": 2,
+              "object_count": 2,
+              "passive_count": 2,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "哭邊",
+                "比擬"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "哭邊",
+                "追"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "討論",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引起"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引發"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "人民",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "導致"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "劉寶傑",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "看",
+                "討論",
+                "回應"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "北韓",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "根底"
+              ],
+              "associated_verbs": [
+                "看"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "姚惠珍",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "傻眼",
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "敵人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "當成"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "資深媒體人劉寶傑、姚惠珍近日在網路節目談及「洋流」現象",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "選舉落幕，資深媒體人劉寶傑、姚惠珍近日在網路節目談及「洋流」現象，將台北101董事長賈永婕跟著民進黨立委沈伯洋車隊邊哭邊跑的畫面比擬為北韓景象。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "資深媒體人 劉寶傑 、姚惠珍近日在網路節目《 寶傑怎麼說 》中談及「洋流」現象，姚惠珍提到，看到台北101董事長 賈永婕 跟著沈伯洋車隊邊哭邊跑 的畫面，讓她相當震驚，直言這樣的景象「大概只有北韓看得到吧！",
+              "similarity": 0.9468
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "將台北101董事長賈永婕跟著民進黨立委沈伯洋車隊邊哭邊跑的畫面比擬為北韓景象",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "選舉落幕，資深媒體人劉寶傑、姚惠珍近日在網路節目談及「洋流」現象，將台北101董事長賈永婕跟著民進黨立委沈伯洋車隊邊哭邊跑的畫面比擬為北韓景象。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "資深媒體人 劉寶傑 、姚惠珍近日在網路節目《 寶傑怎麼說 》中談及「洋流」現象，姚惠珍提到，看到台北101董事長 賈永婕 跟著沈伯洋車隊邊哭邊跑 的畫面，讓她相當震驚，直言這樣的景象「大概只有北韓看得到吧！",
+              "similarity": 0.8906
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "賈永婕「邊哭邊跑」追沈伯洋車隊姚惠珍傻眼劉寶傑：根底像北韓| 大選結果各界評",
+              "similarity": 0.8527
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "直言這樣的景象「大概只有北韓看得到吧",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "資深媒體人 劉寶傑 、姚惠珍近日在網路節目《 寶傑怎麼說 》中談及「洋流」現象，姚惠珍提到，看到台北101董事長 賈永婕 跟著沈伯洋車隊邊哭邊跑 的畫面，讓她相當震驚，直言這樣的景象「大概只有北韓看得到吧！",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "劉寶傑看完直呼「像北韓」",
+              "similarity": 0.8648
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "劉寶傑也認同，甚至直言相關現象與北韓的根底相似。",
+              "similarity": 0.83
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "民眾哭喊追沈伯洋",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "民眾哭喊追沈伯洋！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "近日在台北市展開「洋流感謝祭」謝票車掃行程",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "近日在台北市展開「洋流感謝祭」謝票車掃行程，沿途有支持者邊哭邊追著他的車跑。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "沿途有支持者邊哭邊追著他的車跑",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "近日在台北市展開「洋流感謝祭」謝票車掃行程，沿途有支持者邊哭邊追著他的車跑。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "這段畫面引起討論",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "這段畫面引起討論，劉寶傑在30日直播的節目中討論這個話題，節目來賓、資深媒體人姚惠珍質疑，市民才是政治人物的頭家與靠山，為何要仰望政治人物？",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "節目來賓、資深媒體人姚惠珍質疑，市民才是政治人物的頭家與靠山",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "這段畫面引起討論，劉寶傑在30日直播的節目中討論這個話題，節目來賓、資深媒體人姚惠珍質疑，市民才是政治人物的頭家與靠山，為何要仰望政治人物？",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "特別是她看到有人邊哭邊追車的畫面",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "特別是她看到有人邊哭邊追車的畫面。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "他們其實根底是一樣的",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "劉寶傑則回應：「北韓，他們其實根底是一樣的。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "選輸了還要被追殺",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "選輸了還要被追殺？",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "沈伯洋批「洋流」遭污名化：這不正常",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "沈伯洋批「洋流」遭污名化：這不正常",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "沈伯洋今（3）日受訪時建議多念一點歷史",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "對此，沈伯洋今（3）日受訪時建議多念一點歷史，更反問：「我昨天看哥吉拉也很感動，在那邊哭，難道我也變北韓了嗎？",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "更反問：「我昨天看哥吉拉也很感動",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "對此，沈伯洋今（3）日受訪時建議多念一點歷史，更反問：「我昨天看哥吉拉也很感動，在那邊哭，難道我也變北韓了嗎？",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "卻仍不斷出現污名化攻擊",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "他也直言，選舉已經結束，卻仍不斷出現污名化攻擊，這一點都不正常。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.1111,
+            "mean_agent_ratio": 0.2083,
+            "mean_patient_ratio": 0.2083,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.3
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "聯合新聞網"
+          ],
+          "sources": [
+            "聯合新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4583,
+            "mean_patient_ratio": 0.2083,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.1667,
+            "mean_patient_ratio": 0.1667,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.037,
+        "max_passive_ratio": 0.1111,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 3,
+        "single_outlet_claim_count": 12,
+        "entity_count": 12,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-03-楊洋-陳都靈-劇組-c46028",
+      "slug": "2026-12-03-楊洋-陳都靈-劇組-c46028",
+      "date": "2026-12-03",
+      "updated_at": "2026-12-03T10:50:27+08:00",
+      "headline": "《凡人修仙傳》楊洋新劇與陳都靈上演初戀情人久別重逢 他用3招狂撩她畫面曝光甜翻",
+      "neutral_summary": "楊洋近來開拍偶像新劇《等風熱吻你》",
+      "key_entities": [
+        "楊洋",
+        "陳都靈",
+        "劇組",
+        "意外",
+        "戲份",
+        "部分網民",
+        "導演攝影師場記工作人員",
+        "情人"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "ETtoday",
+        "上報",
+        "澳門日報"
+      ],
+      "highlights": [
+        "針對「楊洋」的用語，ETtoday使用「拍吻、合作」；澳門日報使用「開拍、進行」。",
+        "針對「劇組」的用語，ETtoday使用「發表」；澳門日報使用「闢謠」。",
+        "在識別出的 15 項事實陳述中，有 1 項獲多家媒體共同報導，14 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "ETtoday",
+          "source": "ETtoday",
+          "title": "楊洋拍吻戲一喊卡就擦嘴！遭酸嫌棄陳都靈 劇組出手喊告",
+          "lead": "大陸男星楊洋近期與女星陳都靈合作新劇《等風熱吻你》，沒想到一段吻戲拍攝花絮意外掀起爭議！網路流傳的片段中，兩人完成親密戲、導演喊卡後，楊洋隨即伸手擦嘴並轉身離開，簡單動作卻引發兩派網友不同解讀，有人認為他是在與女搭檔保持距離，也有人質疑是在嫌棄陳都靈，甚至出現涉及「性騷擾」的指控。對此，劇組12月2日正式發表聲明，駁斥網路不實傳言，並宣布已委託律師蒐證，將依法追究責任。\n▲楊洋和陳都靈合作新戲。（圖／翻攝自微博／电视剧等风热吻你官微）",
+          "url": "https://star.ettoday.net/news/3282529",
+          "published_at": "2026-12-03T08:19:00+08:00",
+          "passive_ratio": 0.04,
+          "passive_count": 1,
+          "svo_count": 25,
+          "voice_markers": [
+            "遭酸"
+          ],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "拍吻",
+            "擦嘴",
+            "遭酸",
+            "喊告",
+            "合作",
+            "拍攝",
+            "掀起",
+            "伸手"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "伸手",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨即"
+              ]
+            },
+            {
+              "target": "出現",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "甚至"
+              ]
+            },
+            {
+              "target": "發表",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "對此",
+                "正式"
+              ]
+            },
+            {
+              "target": "追究",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "依法"
+              ]
+            },
+            {
+              "target": "動作",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "簡單"
+              ]
+            },
+            {
+              "target": "解讀",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不同"
+              ]
+            },
+            {
+              "target": "傳言",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不實"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "遭酸嫌棄",
+            "陳都靈 劇組出手喊告",
+            "兩人完成親密戲、導演喊卡後，楊洋隨即伸手擦嘴並轉身離開",
+            "簡單動作卻引發兩派網友不同解讀",
+            "有人認為他是在與女搭檔保持距離"
+          ]
+        },
+        {
+          "article_id": "上報",
+          "source": "上報",
+          "title": "《凡人修仙傳》楊洋新劇與陳都靈上演初戀情人久別重逢 他用3招狂撩她畫面曝光甜翻",
+          "lead": "這篇新聞報導了楊洋與陳都靈二搭新劇《等風熱吻你》的拍攝細節與浪漫情節，引發觀眾期待。\n《古樂風華錄》李一桐、陳鑫海戲份太少慘淪鑲邊男女主角 還因2敗筆口碑慘澹掀棄劇潮",
+          "url": "https://www.upmedia.mg/tw/popularity/chinese-dramas/275426",
+          "published_at": "2026-12-03T08:19:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 9,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "初戀",
+            "重逢",
+            "曝光",
+            "報導",
+            "引發",
+            "期待",
+            "鑲邊",
+            "慘澹"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "重逢",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "久別"
+              ]
+            },
+            {
+              "target": "鑲邊",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "慘淪"
+              ]
+            },
+            {
+              "target": "情節",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "浪漫"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "《凡人修仙傳》楊洋新劇與陳都靈上演初戀情人久別重逢 他用3招狂撩她畫面曝光甜翻",
+            "《古樂風華錄》李一桐、陳鑫海戲份太少慘淪鑲邊男女主角 還因2敗筆口碑慘澹掀棄劇潮"
+          ]
+        },
+        {
+          "article_id": "澳門日報",
+          "source": "澳門日報",
+          "title": "楊洋遭屈性騷擾劇組闢謠",
+          "lead": "楊洋近來開拍偶像新劇《等風熱吻你》，該劇不只是楊洋繼《我的人間煙火》後睽違四年再拍偶像劇，同時也是他與陳都靈繼電影《左耳》後再次合作，自開機以來就屢掀話題。卻沒想到在如火如荼拍攝期間，傳出疑似“性騷擾”的疑雲，引起熱議。\n近日一段片場臥室的親密走戲畫面，遭偷拍並外流至網上。畫面中楊洋與陳都靈穿着睡衣進行對手戲排練，卻因脫離完整拍攝語境，竟被部分網民惡意截取並指控男方是“職場性騷擾”，甚至說女方“工傷”，相關話題迅速衝上熱搜。隨後，許多看過完整畫面與熟知劇組運作的網民紛紛跳出來還原真相，指出當時片場有導演、攝影師、場記等眾多工作人員全程在場監督。且從畫面細節可見，楊洋在走戲過程中手部明顯保持懸空、態度相當紳士，屬於正常的走位與動作排練。",
+          "url": "https://www.macaodaily.com/content/202612/03/c573055.html",
+          "published_at": "2026-12-03T08:19:00+08:00",
+          "passive_ratio": 0.0952,
+          "passive_count": 2,
+          "svo_count": 21,
+          "voice_markers": [
+            "遭",
+            "被"
+          ],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "闢謠",
+            "開拍",
+            "熱吻",
+            "合作",
+            "傳出",
+            "引起",
+            "遭",
+            "進行"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "陳都靈",
+              "target_type": "PERSON",
+              "modifiers": [
+                "同時"
+              ]
+            },
+            {
+              "target": "開拍",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "近來"
+              ]
+            },
+            {
+              "target": "合作",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "同時",
+                "再次"
+              ]
+            },
+            {
+              "target": "截取",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "惡意"
+              ]
+            },
+            {
+              "target": "衝上",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "迅速"
+              ]
+            },
+            {
+              "target": "監督",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "全程",
+                "在場"
+              ]
+            },
+            {
+              "target": "保持",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "明顯"
+              ]
+            },
+            {
+              "target": "紳士",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "相當"
+              ]
+            },
+            {
+              "target": "騷擾",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "遭屈性"
+              ]
+            },
+            {
+              "target": "畫面",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "親密"
+              ]
+            },
+            {
+              "target": "話題",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "排練",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "正常"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "楊洋遭屈性騷擾劇組闢謠",
+            "該劇不只是楊洋繼《我的人間煙火》後睽違四年再拍偶像劇",
+            "該劇不只同時也是他與陳都靈繼電影《左耳》後再次合作",
+            "自開機以來就屢掀話題",
+            "引起熱議"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "楊洋",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "拍吻",
+              "合作",
+              "伸手",
+              "擦嘴"
+            ],
+            "澳門日報": [
+              "開拍",
+              "進行"
+            ]
+          }
+        },
+        {
+          "target": "劇組",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "發表"
+            ],
+            "澳門日報": [
+              "闢謠"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "陳都靈",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "嫌棄"
+              ]
+            },
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "同時"
+              ],
+              "associated_verbs": [
+                "合作",
+                "進行"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "劇組",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發表"
+              ]
+            },
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "闢謠"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "楊洋",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 5,
+              "subject_count": 5,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "拍吻",
+                "合作",
+                "伸手",
+                "擦嘴",
+                "離開"
+              ]
+            },
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "開拍",
+                "進行"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "導演攝影師場記工作人員",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "監督"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "情人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "上報",
+              "source": "上報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "重逢"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "意外",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "拍攝",
+                "掀起"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "戲份",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "上報",
+              "source": "上報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "鑲邊",
+                "掀棄"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "手部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "保持"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "觀眾",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "上報",
+              "source": "上報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "期待"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "部分網民",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "指控",
+                "截取"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "楊洋近來開拍偶像新劇《等風熱吻你》",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "上報",
+            "澳門日報"
+          ],
+          "outlets_absent": [
+            "ETtoday"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "上報",
+              "source": "上報",
+              "text": "這篇新聞報導了楊洋與陳都靈二搭新劇《等風熱吻你》的拍攝細節與浪漫情節，引發觀眾期待。",
+              "similarity": 0.7357
+            },
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "text": "楊洋近來開拍偶像新劇《等風熱吻你》，該劇不只是楊洋繼《我的人間煙火》後睽違四年再拍偶像劇，同時也是他與陳都靈繼電影《左耳》後再次合作，自開機以來就屢掀話題。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "遭酸嫌棄",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "上報",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "遭酸嫌棄",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "陳都靈 劇組出手喊告",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "上報",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "陳都靈 劇組出手喊告",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "兩人完成親密戲、導演喊卡後，楊洋隨即伸手擦嘴並轉身離開",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "上報",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "網路流傳的片段中，兩人完成親密戲、導演喊卡後，楊洋隨即伸手擦嘴並轉身離開，簡單動作卻引發兩派網友不同解讀，有人認為他是在與女搭檔保持距離，也有人質疑是在嫌棄陳都靈，甚至出現涉及「性騷擾」的指控。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "簡單動作卻引發兩派網友不同解讀",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "上報",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "網路流傳的片段中，兩人完成親密戲、導演喊卡後，楊洋隨即伸手擦嘴並轉身離開，簡單動作卻引發兩派網友不同解讀，有人認為他是在與女搭檔保持距離，也有人質疑是在嫌棄陳都靈，甚至出現涉及「性騷擾」的指控。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "有人認為他是在與女搭檔保持距離",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "上報",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "網路流傳的片段中，兩人完成親密戲、導演喊卡後，楊洋隨即伸手擦嘴並轉身離開，簡單動作卻引發兩派網友不同解讀，有人認為他是在與女搭檔保持距離，也有人質疑是在嫌棄陳都靈，甚至出現涉及「性騷擾」的指控。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "也有人質疑是在嫌棄陳都靈",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "上報",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "網路流傳的片段中，兩人完成親密戲、導演喊卡後，楊洋隨即伸手擦嘴並轉身離開，簡單動作卻引發兩派網友不同解讀，有人認為他是在與女搭檔保持距離，也有人質疑是在嫌棄陳都靈，甚至出現涉及「性騷擾」的指控。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "駁斥網路不實傳言",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "上報",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "對此，劇組12月2日正式發表聲明，駁斥網路不實傳言，並宣布已委託律師蒐證，將依法追究責任。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "對此，劇組12月2日正式發表並宣布已委託律師蒐證",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "上報",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "對此，劇組12月2日正式發表聲明，駁斥網路不實傳言，並宣布已委託律師蒐證，將依法追究責任。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "將依法追究責任",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "上報",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "對此，劇組12月2日正式發表聲明，駁斥網路不實傳言，並宣布已委託律師蒐證，將依法追究責任。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "《凡人修仙傳》楊洋新劇與陳都靈上演初戀情人久別重逢 他用3招狂撩她畫面曝光甜翻",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "上報"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "上報",
+              "source": "上報",
+              "text": "《凡人修仙傳》楊洋新劇與陳都靈上演初戀情人久別重逢 他用3招狂撩她畫面曝光甜翻",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "《古樂風華錄》李一桐、陳鑫海戲份太少慘淪鑲邊男女主角 還因2敗筆口碑慘澹掀棄劇潮",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "上報"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "澳門日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "上報",
+              "source": "上報",
+              "text": "《古樂風華錄》李一桐、陳鑫海戲份太少慘淪鑲邊男女主角 還因2敗筆口碑慘澹掀棄劇潮",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "楊洋遭屈性騷擾劇組闢謠",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "澳門日報"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "上報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "text": "楊洋遭屈性騷擾劇組闢謠",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "該劇不只是楊洋繼《我的人間煙火》後睽違四年再拍偶像劇",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "澳門日報"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "上報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "text": "楊洋近來開拍偶像新劇《等風熱吻你》，該劇不只是楊洋繼《我的人間煙火》後睽違四年再拍偶像劇，同時也是他與陳都靈繼電影《左耳》後再次合作，自開機以來就屢掀話題。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "該劇不只同時也是他與陳都靈繼電影《左耳》後再次合作",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "澳門日報"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "上報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "澳門日報",
+              "source": "澳門日報",
+              "text": "楊洋近來開拍偶像新劇《等風熱吻你》，該劇不只是楊洋繼《我的人間煙火》後睽違四年再拍偶像劇，同時也是他與陳都靈繼電影《左耳》後再次合作，自開機以來就屢掀話題。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "上報"
+          ],
+          "sources": [
+            "上報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "澳門日報"
+          ],
+          "sources": [
+            "澳門日報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0952,
+            "mean_agent_ratio": 0.55,
+            "mean_patient_ratio": 0.05,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "ETtoday"
+          ],
+          "sources": [
+            "ETtoday"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.04,
+            "mean_agent_ratio": 0.3,
+            "mean_patient_ratio": 0.1,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.3
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0451,
+        "max_passive_ratio": 0.0952,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 14,
+        "entity_count": 10,
+        "framing_cluster_count": 3
+      }
+    }
+  ]
+}
