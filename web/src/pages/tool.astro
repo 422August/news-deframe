@@ -1,19 +1,38 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteUrl } from '../lib/site';
 
-const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
-const pageTitle = '本機上傳工具（--ui / CLI） | 新聞解構工具 · news-deframe';
+const siteUrl = getSiteUrl(Astro.site);
+const pageTitle = '新聞比較與分析工具（--ui / CLI） | 新聞解構工具 · news-deframe';
 const pageDescription =
-  '在本機免費啟動 news-deframe 瀏覽器上傳介面（--ui）或終端機 CLI，自行上傳任意兩篇或多篇新聞 .txt 檔案進行繁中／英文跨媒體結構對照分析。';
+  '免費本機新聞比較工具：啟動 news-deframe 瀏覽器上傳介面（--ui）或終端機 CLI，自行上傳任意兩篇或多篇新聞 .txt 檔案，快速比較繁中／英文跨媒體用詞與事實差異。';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: pageTitle,
-  description: pageDescription,
-  url: `${siteUrl}/tool`,
-  inLanguage: 'zh-Hant-TW',
-};
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: pageTitle,
+    description: pageDescription,
+    url: `${siteUrl}/tool`,
+    inLanguage: 'zh-Hant-TW',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'news-deframe 本機新聞比較工具',
+    alternateName: '新聞比較工具 CLI / Web UI',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Linux, macOS, Windows',
+    isAccessibleForFree: true,
+    url: `${siteUrl}/tool`,
+    description: pageDescription,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+];
 ---
 
 <BaseLayout
@@ -21,7 +40,7 @@ const jsonLd = {
   description={pageDescription}
   canonicalPath="/tool"
   ogType="website"
-  keywords={['news-deframe', '新聞分析工具', '本機上傳', 'NLP', 'CLI']}
+  keywords={['新聞比較工具', '新聞比較', '新聞對比工具', 'news-deframe', '新聞分析工具', '本機上傳', 'NLP', 'CLI']}
   jsonLd={jsonLd}
 >
   <nav class="breadcrumb" aria-label="麵包屑導覽">
@@ -31,7 +50,7 @@ const jsonLd = {
   </nav>
 
   <section class="masthead" style="padding-top: 10px;">
-    <h1>本機上傳分析工具（<code>--ui</code> / CLI）</h1>
+    <h1>本機新聞比較與分析工具（<code>--ui</code> / CLI）</h1>
     <p class="masthead-desc">
       針對自己蒐集的文章或未收錄的新聞，可在本機執行內建瀏覽器上傳介面或終端機工具。運算全於本機完成，零雲端費用且資料不離機。
     </p>

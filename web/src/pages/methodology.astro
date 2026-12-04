@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteUrl } from '../lib/site';
 
-const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
-const pageTitle = '分析方法與原則 | 新聞解構工具 · news-deframe';
+const siteUrl = getSiteUrl(Astro.site);
+const pageTitle = '跨媒體新聞比較方法與原則 | 新聞解構工具 · news-deframe';
 const pageDescription =
-  '了解 news-deframe 如何透過多語語意向量分群、spaCy 中文依存句法（SVO）、動詞與修飾語對比，客觀呈現台灣各家媒體的新聞框架差異。';
+  '了解 news-deframe 新聞比較工具如何透過多語語意向量分群、spaCy 中文依存句法（SVO）、動詞與修飾語對比，客觀比較台灣各家媒體的新聞框架差異。';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -21,7 +22,7 @@ const jsonLd = {
   description={pageDescription}
   canonicalPath="/methodology"
   ogType="website"
-  keywords={['news-deframe', '新聞框架分析', 'NLP', 'spaCy', '語態分析', '台灣新聞']}
+  keywords={['新聞比較工具', '跨媒體新聞比較', 'news-deframe', '新聞框架分析', 'NLP', 'spaCy', '語態分析', '台灣新聞']}
   jsonLd={jsonLd}
 >
   <nav class="breadcrumb" aria-label="麵包屑導覽">
