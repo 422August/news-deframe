@@ -52,7 +52,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 17px;
   color-scheme: light dark;
   -webkit-text-size-adjust: 100%;
 }
@@ -62,8 +62,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.96rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -104,19 +104,19 @@ pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  min-height: 50px;
+  gap: 20px;
+  min-height: 64px;
 }
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   color: var(--ink);
   font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
@@ -124,12 +124,125 @@ pre {
   text-decoration: none;
 }
 
-.brand-sub {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
+.brand-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--accent);
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px solid var(--accent-ink);
+  border-radius: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.nav-links > a,
+.nav-mega-trigger {
+  color: var(--muted);
+  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+}
+
+.nav-links > a:hover,
+.nav-links > a[aria-current='page'],
+.nav-mega-trigger:hover,
+.nav-mega-trigger[aria-current='page'] {
+  color: var(--ink);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav-chev {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.15s ease;
+}
+
+.nav-mega-item {
+  position: static;
+}
+
+.nav-mega-item:hover .nav-chev,
+.nav-mega-item:focus-within .nav-chev {
+  transform: rotate(180deg);
+}
+
+.nav-mega-menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.22);
+  padding: 24px 0 28px;
+  z-index: 50;
+}
+
+.nav-mega-item:hover .nav-mega-menu,
+.nav-mega-item:focus-within .nav-mega-menu {
+  display: block;
+}
+
+.nav-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.nav-mega-label {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.nav-mega-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-mega-col a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 6px;
+}
+
+.nav-mega-col a:hover {
+  background: var(--bg-subtle);
+  text-decoration: none;
+}
+
+.nav-mega-col a span {
+  font-size: 0.82rem;
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -140,30 +253,36 @@ pre {
   min-width: 0;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 0.875rem;
-  white-space: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.nav-links::-webkit-scrollbar {
-  display: none;
-}
-
-.nav-links a {
+.nav-github {
   color: var(--muted);
-  padding: 6px 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.nav-links a:hover,
-.nav-links a[aria-current='page'] {
+.nav-github:hover {
   color: var(--ink);
-  font-weight: 600;
   text-decoration: none;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav-cta:hover {
+  color: var(--accent-ink);
+  text-decoration: none;
+  opacity: 0.92;
 }
 
 .theme-btn {
@@ -172,14 +291,33 @@ pre {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--muted);
-  padding: 5px 10px;
-  font-size: 0.78rem;
+  padding: 6px 12px;
+  font-size: 0.84rem;
   cursor: pointer;
 }
 
 .theme-btn:hover {
   color: var(--ink);
   border-color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 14px;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-mega-item:hover .nav-mega-menu,
+  .nav-mega-item:focus-within .nav-mega-menu {
+    display: none;
+  }
+  .nav-github,
+  .nav-cta {
+    display: none;
+  }
 }
 
 /* Broadsheet Masthead & Dateline */
@@ -265,8 +403,8 @@ pre {
 }
 
 .hero-collage-title {
-  margin: 0 0 14px;
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin: 0 0 16px;
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.08;
@@ -274,9 +412,9 @@ pre {
 }
 
 .hero-collage-lead {
-  margin: 0 0 20px;
-  font-size: 1rem;
-  line-height: 1.65;
+  margin: 0 0 22px;
+  font-size: 1.08rem;
+  line-height: 1.7;
   color: var(--muted);
   max-width: 44ch;
 }
