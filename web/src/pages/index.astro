@@ -31,6 +31,7 @@ const leadPrimary = events[0];
 const leadSecondary = events.slice(1, 3);
 const frontCount = leadPrimary ? 1 + leadSecondary.length : 0;
 const wireDefaultLimit = 12;
+const heroRows = events.slice(0, 4);
 
 const pageTitle = '新聞解構工具 · 台灣跨媒體新聞比較工具 | news-deframe';
 const pageDescription =
@@ -75,19 +76,51 @@ const jsonLd = [
   keywords={['新聞比較工具', '新聞比較', '台灣新聞比較', '媒體比較', '新聞對比', '新聞立場對照', '媒體框架', '新聞解構工具', 'news-deframe']}
   jsonLd={jsonLd}
 >
-  <section class="broadsheet-plate">
-    <div class="broadsheet-kicker">Taiwan Public Media Literacy Monitor · Civic Edition</div>
-    <h1 class="broadsheet-title">新聞比較專刊</h1>
-    <div class="dateline-bar">
-      <div class="dateline-group">
-        <span>發行日 <strong>{snapshot.date || '—'}</strong></span>
-        <span>·</span>
-        <span>編整時間 <strong>{formatTaipeiTime(snapshot.generated_at)}</strong></span>
+  <section class="hero-collage-band" aria-label="今日專刊總覽">
+    <div class="hero-collage-grid">
+      <div>
+        <p class="hero-collage-kicker">Taiwan Public Media Literacy Monitor · Civic Edition</p>
+        <h1 class="hero-collage-title">台灣跨媒體新聞比較工具</h1>
+        <p class="hero-collage-lead">
+          每日自動彙整 {uniqueSources.length} 家台灣主要媒體對同一事件的報導，拆解敘事群組、關鍵動詞與事實覆蓋率，不給立場評分。
+        </p>
+        <div class="hero-collage-actions">
+          <a href="#wire-directory" class="hero-btn-primary">比較今日新聞 →</a>
+          <a href="/methodology" class="hero-btn-secondary">了解解構方法</a>
+        </div>
+        <p class="hero-collage-proof">
+          發行日 <strong>{snapshot.date || '—'}</strong> · 編整時間 <strong>{formatTaipeiTime(snapshot.generated_at)}</strong> · 焦點事件 <strong>{events.length}</strong> 則 · 對照媒體 <strong>{uniqueSources.length}</strong> 家
+        </p>
       </div>
-      <div class="dateline-group">
-        <span>焦點事件 <strong>{events.length}</strong> 則</span>
-        <span>·</span>
-        <span>對照媒體 <strong>{uniqueSources.length}</strong> 家</span>
+
+      <div class="hero-collage-art">
+        <div class="hero-win">
+          <div class="hero-win-bar">
+            <span class="hero-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>news-deframe · {snapshot.date || '—'}</span>
+          </div>
+          <div class="hero-win-rows">
+            {heroRows.map((ev) => {
+              const segs = getClusterSegments(ev);
+              return (
+                <a href={eventHref(ev.slug)} class="hero-win-row">
+                  <span class="hero-win-count">{ev.source_count}</span>
+                  <div>
+                    <span class="hero-win-title">{ev.headline}</span>
+                    <span class="hero-win-sub">{ev.sources.slice(0, 3).join('、')}{ev.sources.length > 3 ? ` +${ev.sources.length - 3}` : ''}</span>
+                  </div>
+                  <span class="hero-win-chip">{segs.length} 群組</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+        {leadPrimary && (
+          <div class="hero-note-card">
+            <span>頭條比對 <strong>{leadPrimary.source_count} 家媒體</strong></span>
+            <span>歸納 <strong>{getClusterSegments(leadPrimary).length || 1} 個敘事群組</strong></span>
+          </div>
+        )}
       </div>
     </div>
   </section>
@@ -161,7 +194,7 @@ const jsonLd = [
     </section>
   )}
 
-  <section class="section">
+  <section class="section" id="wire-directory">
     <div class="section-header">
       <h2>即時新聞對照目錄（{snapshot.date}）</h2>
     </div>
