@@ -12,7 +12,6 @@ interface Props {
   modifiedTime?: string;
   keywords?: string[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  isHome?: boolean;
 }
 
 const {
@@ -24,7 +23,6 @@ const {
   modifiedTime,
   keywords = [],
   jsonLd,
-  isHome = false,
 } = Astro.props;
 
 const siteUrl = getSiteUrl(Astro.site);
@@ -33,77 +31,40 @@ const ogImageUrl = `${siteUrl}/og-cover.png`;
 const siteName = '新聞解構工具 · news-deframe';
 
 const navItems = [
+  { href: '/', label: '今日專刊', match: '/' },
   { href: '/archive', label: '歷史報庫', match: '/archive' },
-  { href: '/entities', label: '人物機關', match: '/entities' },
-  { href: '/methodology', label: '解構方法', match: '/methodology' },
   { href: '/tool', label: '本機工具', match: '/tool' },
 ];
 ---
 
 <!doctype html>
-<html lang="zh-Hant-TW" data-type="software" data-radius="soft" data-ground="sage" data-buttons="solid" data-motion>
+<html lang="zh-Hant-TW">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="site-kind" content="software" />
-    <meta name="page-type" content="software" />
-    <meta name="theme-color" content="#f8f8f8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Geist+Mono:wght@400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
-    <link rel="stylesheet" href="/assets/system.css" />
-    <link rel="stylesheet" href="/assets/ui/cards.css" />
-    <link rel="stylesheet" href="/assets/motion/motion.css" />
-    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
-    <link rel="stylesheet" href="/assets/layout/layout.css" />
-    <link rel="stylesheet" href="/assets/icons/icon.css" />
-    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
-    <style is:inline>
-      :root {
-        --p-bg: #f8f8f8; --p-surface: #eeeeee; --p-ink: #0a0a0a; --p-muted: #6a6a6a;
-        --p-accent: #1f6b3a; --p-accent-ink: #ffffff; --p-action: #1f6b3a; --p-action-ink: #ffffff;
-        --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #f8f8f8; --p-inv-muted: #939393;
-        --p-inv-accent: #1f6b3a; --p-inv-accent-ink: #ffffff; --p-inv-action: #1f6b3a; --p-inv-action-ink: #ffffff;
-        --font-display: "Mona Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
-        --font-text: "Mona Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
-        --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-        --display-weight: 500;
-        --display-tracking: -0.03em;
-        --display-tracking-xl: -0.04em;
-        --display-stretch: 104%;
-        --ly-scale: 0.96;
-      }
-      /* Hero collage & open-cards tokens */
-      .hero__art {
-        background:
-          radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
-          radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
-          var(--ground-bg);
-      }
-      .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
-      .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
-      .d-note__line:first-of-type { border-top: 0; }
-      .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 13px; font-weight: 700; }
-      .d-note__line i.warn { background: #fdf0dc; color: #8a5300; }
-      .d-note__line b { font-weight: 500; color: #16181a; }
-      .hero__proof { font-size: var(--t-small); color: var(--muted); }
-      .ly-piece--main .d-row { grid-template-columns: 32px minmax(0, 1fr) 56px 96px; }
-      .ly-piece--main .d-main { padding-right: var(--ly-cut-room); }
-      @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
-      @media (max-width: 639px) { .ly-piece--main .d-row { grid-template-columns: 32px minmax(0, 1fr) 88px; } }
-      .inner-main { padding-top: calc(var(--nav) + var(--s-6)); padding-bottom: var(--s-8); min-height: 70svh; }
-    </style>
-
-    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-    <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
-    <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-    <link rel="modulepreload" href="/assets/moments/moments.js" />
-    <link rel="modulepreload" href="/assets/moments/lib.js" />
-    <link rel="modulepreload" href="/assets/moments/counter-rolls/moment.js" />
-
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="新聞解構工具 · news-deframe RSS" href="/rss.xml" />
     <title>{title}</title>
@@ -135,147 +96,76 @@ const navItems = [
     )}
   </head>
   <body>
-    <!-- type: software
-         deal: hero collage, nav nav-mega, close close-word, footer footer-dark, rhythm surface-pairs, buttons solid, mark stack, ground sage, palette mint-pink-accounts, type mona
-         moments: counter-rolls (#metrics) -->
-    <header class="nav">
-      <div class="wrap nav__bar">
-        <a class="skip-link" href="#top">跳至主要內容</a>
-        <a class="nav__logo" href={isHome ? '#top' : '/'}><span class="mark" data-mark="stack" aria-hidden="true"></span>新聞解構工具</a>
-        <nav class="nav__links" aria-label="主導覽">
-          <div class="nav__item">
-            <a class="nav__link" href={isHome ? '#frontpage' : '/'}>
-              今日專刊
-              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <div class="nav__menu">
-              <div class="wrap grid">
-                <div class="menu-col span-3">
-                  <p class="t-label">每日追蹤</p>
-                  <a href={isHome ? '#frontpage' : '/#frontpage'}>今日頭版焦點<span>最多媒體同步報導的事件</span></a>
-                  <a href={isHome ? '#wire' : '/#wire'}>即時對照目錄<span>依關鍵字、媒體或人物檢索</span></a>
-                  <a href="/archive">歷史每日報庫<span>查閱過往 365 日對照存檔</span></a>
-                </div>
-                <div class="menu-col span-3">
-                  <p class="t-label">探索索引</p>
-                  <a href="/entities">人物機關索引<span>跨日報導頻率與用詞統計</span></a>
-                  <a href="/datasets">開放資料下載<span>CC BY-NC-ND 授權 JSON 與 CSV</span></a>
-                  <a href="/status">資料更新狀態<span>檢視排程抓取與快照紀錄</span></a>
-                </div>
-                <div class="menu-col span-3 start-8">
-                  <p class="t-label">方法與工具</p>
-                  <a href="/methodology">NLP 解構方法<span>繁中字詞對齊與敘事分群原理</span></a>
-                  <a href="/tool">本機離線工具<span>使用 Python CLI 與拖曳介面</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          {navItems.map((item) => {
-            const isCurrent = !isHome && canonicalPath.startsWith(item.match);
-            return (
-              <div class="nav__item">
-                <a class="nav__link" href={item.href} aria-current={isCurrent ? 'page' : undefined}>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <span>新聞解構工具</span>
+          <span class="brand-sub">Civic Media Edition</span>
+        </a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="主導覽">
+            {navItems.map((item) => {
+              const isCurrent =
+                item.match === '/'
+                  ? canonicalPath === '/'
+                  : canonicalPath.startsWith(item.match);
+              return (
+                <a href={item.href} aria-current={isCurrent ? 'page' : undefined}>
                   {item.label}
                 </a>
-              </div>
-            );
-          })}
-        </nav>
-        <div class="nav__actions">
-          <a class="nav__link" href="https://github.com/422August/news-deframe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn btn--primary" href={isHome ? '#wire' : '/#wire'}>比較今日新聞</a>
+              );
+            })}
+            <a href="/rss.xml">RSS</a>
+            <a
+              href="https://github.com/422August/news-deframe"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </nav>
+          <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換深淺色模式" aria-pressed="false">
+            深色
+          </button>
         </div>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="開啟選單">
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          </svg>
-        </button>
       </div>
     </header>
 
-    {isHome ? (
-      <main id="top">
-        <slot />
-      </main>
-    ) : (
-      <main id="top" class="inner-main">
-        <div class="wrap">
-          <slot />
-        </div>
-      </main>
-    )}
+    <main class="container">
+      <slot />
+    </main>
 
-    <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
-      <div class="wrap">
-        <div class="closing__cta close--word">
-          <div class="section-head--split">
-            <div>
-              <h2 id="close-h">開始比較今日跨媒體報導</h2>
-              <p class="t-lead">免費開放使用，亦可下載本機 CLI 與瀏覽器介面離線分析。</p>
-            </div>
-            <a class="btn btn--primary" href={isHome ? '#wire' : '/#wire'}>
-              比較今日新聞
-              <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                <path class="m-arrow__stem" d="M1 6h8" />
-                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-              </svg>
-            </a>
-          </div>
-          <p class="close__word" aria-hidden="true">news-deframe</p>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>新聞解構工具（news-deframe）</strong>
         </div>
-        <div class="closing__links">
-          <div class="grid">
-            <div class="span-4 stack-4">
-              <a class="nav__logo" href={isHome ? '#top' : '/'}><span class="mark" data-mark="stack" aria-hidden="true"></span>新聞解構工具</a>
-              <p class="footer__lede">台灣跨媒體新聞框架與用詞對照工具，只呈現語言證據，由讀者自行判讀。</p>
-            </div>
-            <div class="span-2 footer__col">
-              <h3>今日專刊</h3>
-              <ul>
-                <li><a href={isHome ? '#frontpage' : '/#frontpage'}>今日頭版焦點</a></li>
-                <li><a href={isHome ? '#wire' : '/#wire'}>即時對照目錄</a></li>
-                <li><a href="/archive">歷史每日報庫</a></li>
-              </ul>
-            </div>
-            <div class="span-2 footer__col">
-              <h3>探索索引</h3>
-              <ul>
-                <li><a href="/entities">人物機關索引</a></li>
-                <li><a href="/datasets">開放資料下載</a></li>
-                <li><a href="/status">資料更新狀態</a></li>
-              </ul>
-            </div>
-            <div class="span-2 footer__col">
-              <h3>工具與方法</h3>
-              <ul>
-                <li><a href="/tool">本機離線工具</a></li>
-                <li><a href="/methodology">NLP 解構方法</a></li>
-                <li><a href="/author">作者介紹</a></li>
-              </ul>
-            </div>
-            <div class="span-2 footer__col">
-              <h3>訂閱與原始碼</h3>
-              <ul>
-                <li><a href="/rss.xml">RSS 訂閱</a></li>
-                <li><a href="/sitemap.xml">Sitemap</a></li>
-                <li><a href="https://github.com/422August/news-deframe" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a></li>
-              </ul>
-            </div>
-          </div>
-          <div class="footer__legal">
-            <span>&copy; 2026 新聞解構工具 news-deframe · 資料授權 CC BY-NC-ND 4.0</span>
-            <div class="socials"></div>
-          </div>
+        <div class="footer-links">
+          <a href="/entities">人物機關</a> · <a href="/datasets">開放資料</a> · <a href="/status">資料狀態</a> · <a href="/author">作者介紹</a> · <a href="/methodology">解構方法</a> · <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a>
         </div>
       </div>
     </footer>
 
-    <script is:inline type="module" src="/assets/system.js"></script>
-    <script is:inline type="module" src="/assets/motion/motion.js"></script>
-    <script is:inline type="module" src="/assets/layout/layout.js"></script>
-    <script is:inline type="module" src="/assets/diagrams/mount.js"></script>
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        function syncLabel() {
+          const isDark = document.documentElement.dataset.theme === 'dark';
+          btn.textContent = isDark ? '淺色' : '深色';
+          btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+        syncLabel();
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch {}
+          syncLabel();
+        });
+      })();
+    </script>
     <Analytics />
   </body>
 </html>

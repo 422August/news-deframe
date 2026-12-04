@@ -30,25 +30,11 @@ const topEntities = Array.from(entityCounts.entries())
 const leadPrimary = events[0];
 const leadSecondary = events.slice(1, 3);
 const frontCount = leadPrimary ? 1 + leadSecondary.length : 0;
-const wireDefaultLimit = 6;
-const heroRows = events.slice(0, 5);
-const leadSegs = leadPrimary ? getClusterSegments(leadPrimary) : [];
+const wireDefaultLimit = 12;
 
-const pipelineDiagram = JSON.stringify({
-  layout: 'lanes',
-  alt: '台灣媒體 RSS 報導經由新聞解構工具處理，產出敘事群組、關鍵動詞與事實覆蓋率三項語言證據。',
-  input: { label: 'RSS 彙整', sub: `${uniqueSources.length} 家媒體` },
-  core: { label: 'news-deframe' },
-  lanes: [
-    { label: '敘事群組', done: true, sub: '依結構分群' },
-    { label: '關鍵動詞', done: true, sub: '修飾語統計' },
-    { label: '事實覆蓋', done: true, sub: '共用與獨有' },
-  ],
-});
-
-const pageTitle = '新聞解構工具：台灣跨媒體新聞比較工具';
+const pageTitle = '新聞解構工具 · 台灣跨媒體新聞比較工具 | news-deframe';
 const pageDescription =
-  '每日自動追蹤台灣主要媒體對同一事件的報導，以 NLP 拆解敘事群組、用詞動詞與事實覆蓋率，不給立場評分。';
+  '免費台灣跨媒體新聞比較工具，每日自動追蹤並比較多家主要媒體對同一熱門新聞事件的報導，透過 NLP 結構化拆解各家媒體的用詞差異、關鍵行動動詞與事實陳述覆蓋率。';
 const siteUrl = getSiteUrl(Astro.site);
 const jsonLd = [
   {
@@ -88,524 +74,251 @@ const jsonLd = [
   modifiedTime={snapshot.generated_at || undefined}
   keywords={['新聞比較工具', '新聞比較', '台灣新聞比較', '媒體比較', '新聞對比', '新聞立場對照', '媒體框架', '新聞解構工具', 'news-deframe']}
   jsonLd={jsonLd}
-  isHome={true}
 >
-  <style is:inline>
-    /* Frontpage app-frame & secondary column */
-    .fp-grid { align-items: stretch; }
-    .fp-lead {
-      display: flex;
-      flex-direction: column;
-      gap: var(--s-4);
-      padding: var(--s-6);
-      background: var(--surface);
-      border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-      border-radius: var(--r-lg);
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .fp-lead:hover { text-decoration: none; }
-    .fp-lead h3 { font-size: clamp(22px, 1.4vw + 16px, 30px); line-height: 1.25; margin: 0; }
-    .fp-lead p { font-size: var(--t-body); line-height: 1.65; color: var(--muted); margin: 0; }
-    .fp-side { display: grid; gap: var(--s-4); }
-    .fp-sub {
-      display: flex;
-      flex-direction: column;
-      gap: var(--s-2);
-      padding: var(--s-5);
-      background: var(--surface);
-      border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-      border-radius: var(--r-md);
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .fp-sub:hover { text-decoration: none; }
-    .fp-sub h3 { font-size: var(--t-card); line-height: 1.35; margin: 0; }
-    .fp-sub p { font-size: var(--t-body); line-height: 1.55; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-    /* Wire directory grid */
-    #wire .event-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--s-4);
-      margin-top: var(--s-4);
-    }
-    #wire .event-row {
-      margin: 0;
-      padding: var(--s-4);
-      background: var(--bg);
-      border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-      border-radius: var(--r-md);
-    }
-    #wire .event-row[hidden] { display: none; }
-    #wire:has(.event-row-drawer),
-    #wire:has(#show-all-events[hidden]) {
-      height: auto;
-      min-height: 100svh;
-    }
-    @media (max-width: 1023px) {
-      #wire { --h: 2; }
-      #wire .event-list { grid-template-columns: minmax(0, 1fr); }
-    }
-    @media (max-width: 639px) {
-      #frontpage { --hm: 2; }
-      #wire { --hm: 2; }
-      #how { --hm: 2; }
-      #metrics { --hm: 2; }
-    }
-
-    /* How it works open-cards */
-    .open-cards .panel {
-      --p-h: 248px;
-      background:
-        radial-gradient(80% 70% at 20% 0%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
-        var(--ground-bg);
-    }
-    .open-cards .d-card { box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 14px 32px -18px rgb(0 0 0 / .35); }
-    .open-cards .stage > .at-rise { --ax: 20px; --ay: 28px; --fit-max: 320px; }
-    .d-receipt { display: grid; gap: 2px; font: 400 13px/1.35 var(--font-text); }
-    .d-receipt .ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 7px 0; border-top: 1px solid rgb(0 0 0 / .06); color: #3d4247; }
-    .d-receipt .ln b { font-weight: 500; color: #16181a; }
-    .d-receipt .ln span:last-child { color: #7b8086; text-align: right; }
-    .open-cards > .card { grid-column: 1 / -1; }
-    @media (min-width: 1024px) { .open-cards > .card { grid-column: auto / span 4; } }
-    @media (min-width: 640px) and (max-width: 1023px) {
-      #how { --h: 2; }
-      .open-cards > .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-rows: min-content; column-gap: var(--s-6); align-content: start; }
-      .open-cards > .card > :not(.panel) { grid-column: 1; }
-      .open-cards > .card > .panel { grid-column: 2; grid-row: 1 / span 4; --p-h: 208px; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0; border-radius: calc(var(--c-r) - var(--c-gap)); }
-    }
-    @media (max-width: 639px) {
-      .open-cards .panel { --p-h: 164px; }
-      .open-cards > .card > .panel { margin-top: var(--s-5); }
-    }
-
-    /* Metrics section */
-    .metrics-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--s-6);
-      padding: var(--s-6) 0;
-      border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-      border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-    }
-    @media (max-width: 639px) {
-      .metrics-stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
-    }
-    .metrics-links { margin-top: var(--s-6); }
-    .metrics-links .card {
-      padding: var(--s-6);
-      background: var(--surface);
-      border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-      border-radius: var(--r-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--s-3);
-    }
-  </style>
-
-  <!-- 1. HERO (collage) -->
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-text grid hero__grid">
-        <div class="hero__text span-5">
-          <h1 id="hero-h">台灣跨媒體新聞比較工具</h1>
-          <p class="hero__lead">
-            每日自動彙整 {uniqueSources.length} 家台灣媒體對同一事件的報導，拆解敘事群組、關鍵動詞與事實覆蓋率，不給立場評分。
-          </p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#wire">
-              比較今日新聞
-              <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                <path class="m-arrow__stem" d="M1 6h8" />
-                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-              </svg>
-            </a>
-            <a class="btn btn--secondary" href="/methodology">了解解構方法</a>
-          </div>
-          <p class="hero__proof">
-            {snapshot.date} 收錄 {events.length} 則事件 · 每日 06:00 與 18:00 自動更新
-          </p>
-        </div>
-
-        <div class="hero__art span-6 start-7" role="img" aria-label="新聞解構工具即時對照介面與今日頭條事件分析">
-          <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
-            <div class="d-win__bar">
-              <span class="d-win__dots"><i></i><i></i><i></i></span>
-              <span>news-deframe · {snapshot.date}</span>
-            </div>
-            <div class="d-win__body">
-              <div class="d-side">
-                <span class="is-on"><i></i>今日專刊</span>
-                <span><i></i>敘事群組</span>
-                <span><i></i>動詞差異</span>
-                <span><i></i>事實覆蓋</span>
-                <span><i></i>歷史報庫</span>
-                <span class="d-side__label">篩選</span>
-                <span><i></i>5+ 媒體</span>
-                <span><i></i>人物機關</span>
-              </div>
-              <div class="d-main">
-                <div class="d-main__head">
-                  <h4>焦點事件</h4>
-                  <span class="d-btn">{uniqueSources.length} 家媒體</span>
-                </div>
-                <div class="d-tabs">
-                  <span class="is-on">全部 {events.length}</span>
-                  <span>5+ 媒體 {events.filter((e) => e.source_count >= 5).length}</span>
-                  <span>歷史 {archiveDates.length} 日</span>
-                </div>
-                <div class="d-rows">
-                  {heroRows.map((ev) => {
-                    const segs = getClusterSegments(ev);
-                    return (
-                      <div class="d-row">
-                        <span class="d-thumb" style="background:#e7f4ec; color:#17673f; display:grid; place-items:center; font-size:12px; font-weight:600;">{ev.source_count}</span>
-                        <div>
-                          <b>{ev.headline.slice(0, 18)}{ev.headline.length > 18 ? '…' : ''}</b>
-                          <small>{ev.sources.slice(0, 3).join('、')}</small>
-                        </div>
-                        <span class="num">{segs.length} 群組</span>
-                        <span class="d-chip">{ev.source_count >= 5 ? '多方聚焦' : '跨媒對照'}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {leadPrimary && (
-            <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-              <div class="d-card__row">
-                <h5>頭條結構拆解</h5>
-                <span class="d-chip" data-step data-step-at="4">已完成</span>
-              </div>
-              <div class="d-note__line" data-step>
-                <i>✓</i>
-                <span>比對 <b>{leadPrimary.source_count} 家媒體</b> 原始報導</span>
-              </div>
-              <div class="d-note__line" data-step>
-                <i>✓</i>
-                <span>歸納 <b>{leadSegs.length || 1} 個敘事群組</b></span>
-              </div>
-              <div class="d-note__line" data-step>
-                <i>✓</i>
-                <span>分離共用主張與單一媒體細節</span>
-              </div>
-            </div>
-          )}
-        </div>
+  <section class="broadsheet-plate">
+    <div class="broadsheet-kicker">Taiwan Public Media Literacy Monitor · Civic Edition</div>
+    <h1 class="broadsheet-title">新聞比較專刊</h1>
+    <div class="dateline-bar">
+      <div class="dateline-group">
+        <span>發行日 <strong>{snapshot.date || '—'}</strong></span>
+        <span>·</span>
+        <span>編整時間 <strong>{formatTaipeiTime(snapshot.generated_at)}</strong></span>
+      </div>
+      <div class="dateline-group">
+        <span>焦點事件 <strong>{events.length}</strong> 則</span>
+        <span>·</span>
+        <span>對照媒體 <strong>{uniqueSources.length}</strong> 家</span>
       </div>
     </div>
   </section>
 
-  <!-- 2. FRONTPAGE (app-frame) -->
   {leadPrimary && (
-    <section class="section" id="frontpage" aria-labelledby="frontpage-h">
-      <div class="wrap">
-        <div class="section-head" id="frontpage-section">
-          <h2 id="frontpage-h">今日頭版焦點。<span class="muted">先看最多媒體同步報導的事件。</span></h2>
-        </div>
+    <section class="section" id="frontpage-section" aria-label="今日頭版焦點">
+      <div class="section-header" style="margin-bottom: 6px;">
+        <h2>頭版焦點</h2>
+      </div>
 
-        <div class="grid fp-grid">
-          <a href={eventHref(leadPrimary.slug)} class="fp-lead span-7">
-            <div class="lead-kicker">
-              <span class={leadPrimary.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
-                頭條 · {leadPrimary.source_count} 家媒體
-              </span>
-              <span>{formatTaipeiTime(leadPrimary.updated_at || leadPrimary.date)}</span>
-              <span>·</span>
-              <span>
-                {leadPrimary.sources.slice(0, 4).join('、')}
-                {leadPrimary.sources.length > 4 ? ` +${leadPrimary.sources.length - 4}` : ''}
-              </span>
-            </div>
-            <h3>{leadPrimary.headline}</h3>
-            <p>{leadPrimary.neutral_summary}</p>
-            {leadSegs.length > 0 && (
+      <div class="frontpage-grid">
+        <a href={eventHref(leadPrimary.slug)} class="lead-primary">
+          <div class="lead-kicker">
+            <span class={leadPrimary.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
+              頭條 · {leadPrimary.source_count} 家媒體
+            </span>
+            <span>{formatTaipeiTime(leadPrimary.updated_at || leadPrimary.date)}</span>
+            <span>·</span>
+            <span>
+              {leadPrimary.sources.slice(0, 4).join('、')}
+              {leadPrimary.sources.length > 4 ? ` +${leadPrimary.sources.length - 4}` : ''}
+            </span>
+          </div>
+          <h3 class="lead-headline">{leadPrimary.headline}</h3>
+          <p class="lead-dek">{leadPrimary.neutral_summary}</p>
+          {(() => {
+            const segs = getClusterSegments(leadPrimary);
+            return segs.length > 0 && (
               <div class="spectrum-wrap">
                 <div class="spectrum-bar" aria-hidden="true">
-                  {leadSegs.map((s) => (
+                  {segs.map((s) => (
                     <span class={s.segClass} style={`width: ${s.pct}%`} />
                   ))}
                 </div>
-                <span>{leadSegs.length} 個敘事群組 · 檢視完整對照</span>
+                <span>{segs.length} 個敘事群組 · 點擊翻閱完整對照 →</span>
               </div>
-            )}
-          </a>
+            );
+          })()}
+        </a>
 
-          {leadSecondary.length > 0 && (
-            <div class="fp-side span-5 start-8">
-              {leadSecondary.map((ev) => {
-                const segs = getClusterSegments(ev);
-                return (
-                  <a href={eventHref(ev.slug)} class="fp-sub">
-                    <div class="row-meta">
-                      <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
-                        {ev.source_count} 家媒體
-                      </span>
-                      <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
-                    </div>
-                    <h3>{ev.headline}</h3>
-                    <p>{ev.neutral_summary}</p>
-                    {segs.length > 0 && (
-                      <div class="spectrum-wrap">
-                        <div class="spectrum-bar" aria-hidden="true">
-                          {segs.map((s) => (
-                            <span class={s.segClass} style={`width: ${s.pct}%`} />
-                          ))}
-                        </div>
-                        <span>{segs.length} 群組</span>
+        {leadSecondary.length > 0 && (
+          <div class="lead-secondary-col">
+            {leadSecondary.map((ev) => {
+              const segs = getClusterSegments(ev);
+              return (
+                <a href={eventHref(ev.slug)} class="lead-secondary-item">
+                  <div class="row-meta">
+                    <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
+                      {ev.source_count} 家媒體
+                    </span>
+                    <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
+                  </div>
+                  <h3 class="sub-headline">{ev.headline}</h3>
+                  <p class="sub-dek">{ev.neutral_summary}</p>
+                  {segs.length > 0 && (
+                    <div class="spectrum-wrap">
+                      <div class="spectrum-bar" aria-hidden="true">
+                        {segs.map((s) => (
+                          <span class={s.segClass} style={`width: ${s.pct}%`} />
+                        ))}
                       </div>
-                    )}
-                  </a>
-                );
-              })}
-            </div>
-          )}
-        </div>
+                      <span>{segs.length} 群組</span>
+                    </div>
+                  )}
+                </a>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   )}
 
-  <!-- 3. WIRE DIRECTORY (surface-pairs: ground-surface) -->
-  <section class="section ground-surface" id="wire" aria-labelledby="wire-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="wire-h">即時新聞對照目錄。<span class="muted">{snapshot.date} 共 {events.length} 則事件。</span></h2>
-      </div>
+  <section class="section">
+    <div class="section-header">
+      <h2>即時新聞對照目錄（{snapshot.date}）</h2>
+    </div>
 
-      {events.length > 0 && (
-        <>
-          <div class="toolbar">
-            <input
-              type="search"
-              id="event-search"
-              class="search-input"
-              placeholder="依關鍵字、人物、機構或媒體名稱檢索…"
-              aria-label="搜尋事件"
-            />
-            <select id="outlet-filter" class="filter-select" aria-label="依媒體來源篩選">
-              <option value="">所有媒體（{uniqueSources.length}）</option>
+    {events.length > 0 && (
+      <>
+        <div class="toolbar">
+          <input
+            type="search"
+            id="event-search"
+            class="search-input"
+            placeholder="依關鍵字、人物、機構或媒體名稱檢索…"
+            aria-label="搜尋事件"
+          />
+          <select id="outlet-filter" class="filter-select" aria-label="依媒體來源篩選">
+            <option value="">所有媒體（{uniqueSources.length}）</option>
+            {uniqueSources.map((src) => (
+              <option value={src}>{src}</option>
+            ))}
+          </select>
+          <button type="button" class="btn-flat" id="filter-hot-btn" aria-pressed="false">
+            5+ 媒體聚焦
+          </button>
+          <button type="button" class="btn-flat" id="toggle-all-events" aria-pressed="false">
+            全部展開
+          </button>
+        </div>
+
+        <details class="filter-more">
+          <summary>進階篩選：媒體交集對照（A vs B）／人物機關／日期切換 ▾</summary>
+          <div class="filter-more-grid">
+            <select id="outlet-filter-vs" class="filter-select" aria-label="對比第二家媒體">
+              <option value="">再選第二家媒體（交集對照）…</option>
               {uniqueSources.map((src) => (
                 <option value={src}>{src}</option>
               ))}
             </select>
-            <button type="button" class="btn-flat" id="filter-hot-btn" aria-pressed="false">
-              5+ 媒體聚焦
-            </button>
-            <button type="button" class="btn-flat" id="toggle-all-events" aria-pressed="false">
-              全部展開
-            </button>
-          </div>
-
-          <details class="filter-more">
-            <summary>進階篩選：媒體交集對照（A vs B）／人物機關／日期切換</summary>
-            <div class="filter-more-grid">
-              <select id="outlet-filter-vs" class="filter-select" aria-label="對比第二家媒體">
-                <option value="">再選第二家媒體（交集對照）…</option>
-                {uniqueSources.map((src) => (
-                  <option value={src}>{src}</option>
+            {topEntities.length > 0 && (
+              <select id="entity-filter" class="filter-select" aria-label="依焦點人物或機關篩選">
+                <option value="">依焦點人物／機關…</option>
+                {topEntities.map((ent) => (
+                  <option value={ent}>{ent}</option>
                 ))}
               </select>
-              {topEntities.length > 0 && (
-                <select id="entity-filter" class="filter-select" aria-label="依焦點人物或機關篩選">
-                  <option value="">依焦點人物／機關…</option>
-                  {topEntities.map((ent) => (
-                    <option value={ent}>{ent}</option>
-                  ))}
-                </select>
-              )}
-              {archiveDates.length > 0 && (
-                <select id="date-jump" class="filter-select" aria-label="切換歷史日期">
-                  <option value="">日期切換（今日：{snapshot.date}）</option>
-                  {archiveDates.slice(0, 30).map((d) => (
-                    <option value={`/archive/${d}`}>{d}</option>
-                  ))}
-                </select>
-              )}
-              <button type="button" class="btn-flat" id="reset-filters-btn" hidden>
-                重設篩選
-              </button>
-            </div>
-          </details>
-        </>
-      )}
+            )}
+            {archiveDates.length > 0 && (
+              <select id="date-jump" class="filter-select" aria-label="切換歷史日期">
+                <option value="">日期切換（今日：{snapshot.date}）</option>
+                {archiveDates.slice(0, 30).map((d) => (
+                  <option value={`/archive/${d}`}>{d}</option>
+                ))}
+              </select>
+            )}
+            <button type="button" class="btn-flat" id="reset-filters-btn" hidden>
+              重設篩選
+            </button>
+          </div>
+        </details>
+      </>
+    )}
 
-      <p id="wire-count-status" class="small-muted" aria-live="polite" style="margin: 0 0 8px;"></p>
+    <p id="wire-count-status" class="small-muted" aria-live="polite" style="margin: 0 0 8px;"></p>
 
-      {events.length === 0 ? (
-        <p class="small-muted">目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。</p>
-      ) : (
-        <div
-          class="event-list"
-          id="latest-events-list"
-          data-wire-list="true"
-          data-preview-url="/previews/latest.json"
-        >
-          {events.map((ev, idx) => {
-            const shownSources = ev.sources.slice(0, 3);
-            const extraCount = Math.max(0, ev.sources.length - shownSources.length);
-            const isFrontLead = idx < frontCount;
-            const isInitiallyHidden = isFrontLead || idx >= frontCount + wireDefaultLimit;
-            const segs = getClusterSegments(ev);
-            const searchHaystack = `${ev.headline} ${ev.sources.join(' ')} ${ev.key_entities.join(' ')}`.toLowerCase();
-            return (
-              <div
-                class="event-row"
-                data-slug={ev.slug}
-                data-source-count={ev.source_count}
-                data-sources={ev.sources.join('\n')}
-                data-entities={(ev.key_entities ?? []).join('\n')}
-                data-search={searchHaystack}
-                data-frontpage={isFrontLead ? 'true' : 'false'}
-                data-initial-hidden={idx >= frontCount + wireDefaultLimit ? 'true' : 'false'}
-                hidden={isInitiallyHidden}
-              >
-                <div class="event-row-main">
-                  <a href={eventHref(ev.slug)} class="event-row-link">
-                    <div class="row-meta">
-                      <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
-                        {ev.source_count} 家媒體
-                      </span>
-                      <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
-                      <span>·</span>
-                      <span>
-                        {shownSources.join('、')}{extraCount > 0 ? ` +${extraCount}` : ''}
-                      </span>
-                      {segs.length > 0 && (
-                        <>
-                          <span>·</span>
-                          <span class="spectrum-bar" title={`共 ${segs.length} 個敘事群組`} aria-hidden="true">
-                            {segs.map((s) => (
-                              <span class={s.segClass} style={`width: ${s.pct}%`} />
-                            ))}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                    <h3 class="event-title">{ev.headline}</h3>
-                  </a>
-                  <button
-                    type="button"
-                    class="expand-row-btn"
-                    aria-expanded="false"
-                  >
-                    展開
-                  </button>
-                </div>
+    {events.length === 0 ? (
+      <p class="small-muted">目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。</p>
+    ) : (
+      <div
+        class="event-list"
+        id="latest-events-list"
+        data-wire-list="true"
+        data-preview-url="/previews/latest.json"
+      >
+        {events.map((ev, idx) => {
+          const shownSources = ev.sources.slice(0, 3);
+          const extraCount = Math.max(0, ev.sources.length - shownSources.length);
+          const isFrontLead = idx < frontCount;
+          const isInitiallyHidden = isFrontLead || idx >= frontCount + wireDefaultLimit;
+          const segs = getClusterSegments(ev);
+          const searchHaystack = `${ev.headline} ${ev.sources.join(' ')} ${ev.key_entities.join(' ')}`.toLowerCase();
+          return (
+            <div
+              class="event-row"
+              data-slug={ev.slug}
+              data-source-count={ev.source_count}
+              data-sources={ev.sources.join('\n')}
+              data-entities={(ev.key_entities ?? []).join('\n')}
+              data-search={searchHaystack}
+              data-frontpage={isFrontLead ? 'true' : 'false'}
+              data-initial-hidden={idx >= frontCount + wireDefaultLimit ? 'true' : 'false'}
+              hidden={isInitiallyHidden}
+            >
+              <div class="event-row-main">
+                <a href={eventHref(ev.slug)} class="event-row-link">
+                  <div class="row-meta">
+                    <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
+                      {ev.source_count} 家媒體
+                    </span>
+                    <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
+                    <span>·</span>
+                    <span>
+                      {shownSources.join('、')}{extraCount > 0 ? ` +${extraCount}` : ''}
+                    </span>
+                    {segs.length > 0 && (
+                      <>
+                        <span>·</span>
+                        <span class="spectrum-bar" title={`共 ${segs.length} 個敘事群組`} aria-hidden="true">
+                          {segs.map((s) => (
+                            <span class={s.segClass} style={`width: ${s.pct}%`} />
+                          ))}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <h3 class="event-title">{ev.headline}</h3>
+                </a>
+                <button
+                  type="button"
+                  class="expand-row-btn"
+                  aria-expanded="false"
+                >
+                  展開
+                </button>
               </div>
-            );
-          })}
-        </div>
-      )}
+            </div>
+          );
+        })}
+      </div>
+    )}
 
-      {events.length > frontCount + wireDefaultLimit && (
-        <div class="show-more-wrap">
-          <button type="button" class="btn-flat" id="show-all-events">
-            檢視其餘 {events.length - frontCount - wireDefaultLimit} 則新聞
-          </button>
-        </div>
-      )}
-    </div>
+    {events.length > frontCount + wireDefaultLimit && (
+      <div class="show-more-wrap">
+        <button type="button" class="btn-flat" id="show-all-events">
+          檢視其餘 {events.length - frontCount - wireDefaultLimit} 則新聞
+        </button>
+      </div>
+    )}
   </section>
 
-  <!-- 4. HOW IT WORKS (bg-band) -->
-  <section class="section bg-band" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="how-h">三步驟拆解新聞框架。<span class="muted">從原始報導到可驗證的語言證據。</span></h2>
+  <section class="section">
+    <div class="flat-grid">
+      <div class="flat-item" style="border-bottom: none; padding-bottom: 0;">
+        <h3>歷史每日報庫</h3>
+        <p class="body-muted" style="margin-bottom: 6px;">
+          查閱過往每日跨媒體立場對照存檔（累計 {archiveDates.length} 日，保留一年）。
+        </p>
+        <a href="/archive" class="btn-link">前往歷史報庫 →</a>
       </div>
-      <div class="grid open-cards">
-        <article class="card card--row">
-          <h3>對齊繁中語意</h3>
-          <p>透過 1-to-1 字詞對齊與語法剖析，還原台灣報導的詞彙與專有名詞邊界。</p>
-          <div class="panel panel--inset" role="img" aria-label="繁簡字詞對齊與詞彙邊界修復示意">
-            <div class="stage">
-              <div class="at-rise fit">
-                <div class="d-card d-receipt" aria-hidden="true">
-                  <div class="d-card__row">
-                    <h5>繁中語意對齊</h5>
-                    <span class="d-chip">zhconv</span>
-                  </div>
-                  <div class="ln"><span><b>字詞映射</b> · 1-to-1 偏移還原</span><span>100%</span></div>
-                  <div class="ln"><span><b>專有名詞</b> · 跨詞邊界修復</span><span>NER</span></div>
-                  <div class="ln"><span><b>句法剖析</b> · 修飾語與動詞</span><span>SVO</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card--row">
-          <h3>分群敘事結構</h3>
-          <p>依報導語意向量與專有名詞重疊度分群，呈現多數共識與少數切角。</p>
-          <div class="panel panel--inset">
-            <div class="dg" data-diagram={pipelineDiagram}></div>
-          </div>
-        </article>
-
-        <article class="card card--row">
-          <h3>統計用詞與主張</h3>
-          <p>對照各家形容詞、關鍵動詞與單一媒體獨有細節，不對任何媒體打分數。</p>
-          <div class="panel panel--inset" role="img" aria-label="跨媒體主張覆蓋率與單一媒體細節分類">
-            <div class="stage">
-              <div class="at-rise fit">
-                <div class="d-card" aria-hidden="true">
-                  <div class="d-card__row">
-                    <h5>主張覆蓋對照</h5>
-                    <span class="d-chip">Evidence</span>
-                  </div>
-                  <div class="d-note__line"><i>✓</i><span><b>多方共用主張</b>：多家媒體皆提及</span></div>
-                  <div class="d-note__line"><i>✓</i><span><b>關鍵動詞差異</b>：宣稱、指出、強調</span></div>
-                  <div class="d-note__line"><i class="warn">!</i><span><b>單一媒體細節</b>：僅一家報導之補充</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. METRICS & ARCHIVE (bg-dots + counter-rolls moment) -->
-  <section class="section bg-dots" id="metrics" aria-labelledby="metrics-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="metrics-h">每日追蹤規模與開放資料。<span class="muted">所有統計皆來自每日自動執行的靜態快照。</span></h2>
-      </div>
-
-      <div class="metrics-stats" data-moment="counter-rolls">
-        <div class="stat">
-          <p class="t-stat">{uniqueSources.length} 家</p>
-          <p class="t-small muted">每日自動比對之台灣主要媒體</p>
-        </div>
-        <div class="stat">
-          <p class="t-stat">{events.length} 則</p>
-          <p class="t-small muted">今日收錄跨媒體焦點事件</p>
-        </div>
-        <div class="stat">
-          <p class="t-stat">{archiveDates.length} 日</p>
-          <p class="t-small muted">歷史報庫累積對照天數（保留 365 日）</p>
-        </div>
-      </div>
-
-      <div class="grid metrics-links">
-        <div class="card span-6">
-          <h3>歷史每日報庫</h3>
-          <p class="body-muted">查閱過往每日跨媒體立場對照存檔，依日期瀏覽事件群組與報導變化。</p>
-          <a class="link" href="/archive">前往歷史報庫</a>
-        </div>
-        <div class="card span-6">
-          <h3>人物索引與開放資料</h3>
-          <p class="body-muted">依人物或機關追蹤跨日報導統計，或以 CC BY-NC-ND 授權下載 JSON 與 CSV 研究資料。</p>
-          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-            <a class="link" href="/entities">人物機關索引</a>
-            <a class="link" href="/datasets">開放資料下載</a>
-            <a class="link" href="/tool">使用本機工具</a>
-          </div>
-        </div>
+      <div class="flat-item" style="border-bottom: none; padding-bottom: 0;">
+        <h3>人物索引與開放資料</h3>
+        <p class="body-muted" style="margin-bottom: 6px;">
+          依人物／機關追蹤跨日報導與用詞統計，或以 CC BY-NC-ND 授權下載 JSON / CSV 研究資料。
+        </p>
+        <a href="/entities" class="btn-link">人物機關索引 →</a>
+        <span class="small-muted" style="margin: 0 8px;">·</span>
+        <a href="/datasets" class="btn-link">開放資料下載 →</a>
+        <span class="small-muted" style="margin: 0 8px;">·</span>
+        <a href="/status" class="btn-link">資料狀態 →</a>
       </div>
     </div>
   </section>

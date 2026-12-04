@@ -1,22 +1,40 @@
 :root {
-  --bg: var(--p-bg, #f8f8f8);
+  --bg: #faf9f5;
   --bg-elevated: #ffffff;
-  --bg-subtle: var(--p-surface, #eeeeee);
-  --ink: var(--p-ink, #0a0a0a);
-  --muted: var(--p-muted, #6a6a6a);
-  --border: color-mix(in srgb, var(--ink) 14%, transparent);
-  --rule-strong: var(--ink);
-  --accent: var(--p-accent, #1f6b3a);
-  --accent-bg: color-mix(in srgb, var(--accent) 10%, transparent);
-  --emerald: #1f6b3a;
-  --emerald-bg: rgba(31, 107, 58, 0.1);
+  --bg-subtle: #f2efe7;
+  --ink: #161614;
+  --muted: #55534e;
+  --border: #dcd7cb;
+  --rule-strong: #161614;
+  --accent: #1d3557;
+  --accent-bg: rgba(29, 53, 87, 0.08);
+  --emerald: #1f513f;
+  --emerald-bg: rgba(31, 81, 63, 0.09);
   --amber: #8a4b08;
   --amber-bg: rgba(138, 75, 8, 0.09);
   --rose: #991b1b;
   --rose-bg: rgba(153, 27, 27, 0.08);
-  --radius: var(--r-sm, 6px);
-  --font-serif: var(--font-display, "Mona Sans", system-ui, sans-serif);
-  --font-sans: var(--font-text, "Mona Sans", system-ui, sans-serif);
+  --radius: 3px;
+  --font-serif: 'Source Serif 4', 'Georgia', 'Songti TC', 'PMingLiU', 'Noto Serif TC', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme='dark'] {
+  --bg: #111110;
+  --bg-elevated: #171715;
+  --bg-subtle: #1d1c19;
+  --ink: #eeebe2;
+  --muted: #a6a398;
+  --border: #2e2c26;
+  --rule-strong: #dbd7cb;
+  --accent: #91b6dc;
+  --accent-bg: rgba(145, 182, 220, 0.14);
+  --emerald: #75b59b;
+  --emerald-bg: rgba(117, 181, 155, 0.14);
+  --amber: #dba35c;
+  --amber-bg: rgba(219, 163, 92, 0.14);
+  --rose: #e38282;
+  --rose-bg: rgba(227, 130, 130, 0.14);
 }
 
 *,
@@ -26,10 +44,34 @@
 }
 
 html {
-  scroll-behavior: auto;
-  scroll-padding-top: 0;
+  scroll-behavior: smooth;
   font-size: 16px;
+  color-scheme: light dark;
   -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+pre {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 }
 
 .tnum {
@@ -37,8 +79,9 @@ html {
 }
 
 .container {
-  max-width: 1280px;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 /* Header */
