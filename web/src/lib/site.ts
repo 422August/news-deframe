@@ -1,8 +1,6 @@
 const rawLang = (
   process.env.SITE_LANG ??
-  import.meta.env.SITE_LANG ??
   process.env.PUBLIC_SITE_LANG ??
-  import.meta.env.PUBLIC_SITE_LANG ??
   ''
 )
   .trim()
