@@ -1,4 +1,13 @@
-export const SITE_LANG: 'zh' | 'en' = process.env.SITE_LANG === 'en' ? 'en' : 'zh';
+const rawLang = (
+  process.env.SITE_LANG ??
+  import.meta.env.SITE_LANG ??
+  process.env.PUBLIC_SITE_LANG ??
+  import.meta.env.PUBLIC_SITE_LANG ??
+  ''
+)
+  .trim()
+  .toLowerCase();
+export const SITE_LANG: 'zh' | 'en' = rawLang === 'en' ? 'en' : 'zh';
 export const isEn = SITE_LANG === 'en';
 export const DEFAULT_SITE_URL = isEn
   ? 'https://en.news-deframe.august0422.com'
