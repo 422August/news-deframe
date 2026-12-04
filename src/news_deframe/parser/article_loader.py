@@ -53,7 +53,10 @@ _NOISE_LINE_PATTERNS: tuple[re.Pattern[str], ...] = (
     # 6. Standalone author signature / date / timestamp / editorial code
     re.compile(r"^(?:文|記者|特派員|攝影|撰文|編譯|責任編輯|編輯|Author|By)[\s／/：:][^\s]{2,15}(?:／[^\s]{2,15})?$", re.IGNORECASE),
     re.compile(r"^\d{4}[年\.-]\d{1,2}[月\.-]\d{1,2}日?(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$"),
+    re.compile(r"^(?:首次上稿|發稿時間|更新時間|出版時間)[\s：:\d/.-]+(?:更新時間[\s：:\d/.-]+)?(?:\s*新增[^。\n]{1,40})?$"),
     re.compile(r"^[（(【\[\s]*(?:圖|翻攝|攝影|資料照|中央社|共同社|NHK|路透|美聯社|法新社|Photo|Image|Credit|Source|圖取自|翻攝自|截圖自)[：:\s／/].*[）)】\]\s]*$", re.IGNORECASE),
+    # 7. Browser compatibility / JavaScript warnings
+    re.compile(r"^(?:為達最佳瀏覽效果|建議使用.*瀏覽器|請升級.*瀏覽器|您的瀏覽器不支援|請開啟\s*JavaScript).*$", re.IGNORECASE),
 )
 
 _TRAILING_METADATA_PATTERN = re.compile(

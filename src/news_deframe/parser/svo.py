@@ -263,6 +263,23 @@ def _collect_participant_span(token: Token) -> str | None:
             collected_tokens = subtree_list
 
     sorted_toks = sorted(set(collected_tokens), key=lambda t: getattr(t, "i", 0))
+    # Retain only the contiguous run around `token` so pruning an interior gap token
+    # never stitches non-adjacent fragments together (e.g. '南鯤' + '天府' -> '南鯤天府').
+    if len(sorted_toks) > 1 and all(getattr(t, "i", None) is not None for t in sorted_toks):
+        head_idx = getattr(token, "i", 0)
+        head_pos_in_sorted = next(
+            (k for k, t in enumerate(sorted_toks) if getattr(t, "i", None) == head_idx),
+            None,
+        )
+        if head_pos_in_sorted is not None:
+            left = head_pos_in_sorted
+            while left > 0 and getattr(sorted_toks[left], "i", 0) - getattr(sorted_toks[left - 1], "i", 0) == 1:
+                left -= 1
+            right = head_pos_in_sorted
+            while right + 1 < len(sorted_toks) and getattr(sorted_toks[right + 1], "i", 0) - getattr(sorted_toks[right], "i", 0) == 1:
+                right += 1
+            sorted_toks = sorted_toks[left : right + 1]
+
     span_text = "".join(getattr(t, "text_with_ws", getattr(t, "text", "") + " ") for t in sorted_toks).strip()
 
     # If token is PROPN/NOUN and its governing verb starts with a name character (e.g. 卓榮 + 泰強 -> 卓榮泰)

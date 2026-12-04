@@ -184,6 +184,27 @@ _EXCLUDED_SOURCES: frozenset[str] = frozenset(
         "Yahoo運動",
         "自由體育",
         "自由娛樂",
+        "Facebook",
+        "Instagram",
+        "Threads",
+        "YouTube",
+        "PTT",
+        "JUKSY 街星",
+        "ELLE",
+    }
+)
+
+_EXCLUDED_URL_HOSTS: frozenset[str] = frozenset(
+    {
+        "facebook.com",
+        "www.facebook.com",
+        "m.facebook.com",
+        "instagram.com",
+        "www.instagram.com",
+        "threads.net",
+        "www.threads.net",
+        "youtube.com",
+        "www.youtube.com",
     }
 )
 
@@ -397,7 +418,7 @@ def _fetch_single_feed_status(
             continue
 
         link = (entry.get("link") or "").strip()
-        if not link:
+        if not link or urlparse(link).netloc.lower() in _EXCLUDED_URL_HOSTS:
             continue
 
         summary_html = entry.get("summary") or entry.get("description") or ""
@@ -416,7 +437,13 @@ def _fetch_single_feed_status(
                 font_tag = li.find("font")
                 li_src_raw = font_tag.get_text(" ", strip=True) if font_tag else ""
                 li_title, li_src = clean_rss_title(li_title_raw, default_source=li_src_raw)
-                if li_title and li_href and li_src not in {"Google News", "未知媒體"} and li_src not in _EXCLUDED_SOURCES:
+                if (
+                    li_title
+                    and li_href
+                    and urlparse(li_href).netloc.lower() not in _EXCLUDED_URL_HOSTS
+                    and li_src not in {"Google News", "未知媒體"}
+                    and li_src not in _EXCLUDED_SOURCES
+                ):
                     items.append(
                         RawNewsItem(
                             title=li_title,
@@ -737,6 +764,61 @@ def _build_combined_feature_matrix(
     return np.hstack([scaled_emb, scaled_ent]).astype(np.float32)
 
 
+def _split_incoherent_cluster(
+    cluster_indices: list[int],
+    cand_items: Sequence[RawNewsItem],
+    sim_emb: np.ndarray,
+    *,
+    min_emb_edge: float = 0.72,
+    min_bigram_edge: float = 0.10,
+) -> list[list[RawNewsItem]]:
+    """Split a cluster into topically cohesive connected components.
+
+    Prevents AgglomerativeClustering chaining or unrelated tabloid phrasing
+    from merging two distinct events (e.g. a social crime story and a baseball scandal).
+    """
+    m = len(cluster_indices)
+    if m <= 1:
+        return [[cand_items[i] for i in cluster_indices]]
+
+    ent_sets = [set(cand_items[i].entities) for i in cluster_indices]
+    bg_sets = [_event_bigrams(cand_items[i].title) for i in cluster_indices]
+
+    adj: list[list[int]] = [[] for _ in range(m)]
+    for a in range(m):
+        idx_a = cluster_indices[a]
+        for b in range(a + 1, m):
+            idx_b = cluster_indices[b]
+            shared_ent = bool(ent_sets[a] & ent_sets[b])
+            jacc = (
+                len(bg_sets[a] & bg_sets[b]) / len(bg_sets[a] | bg_sets[b])
+                if (bg_sets[a] and bg_sets[b])
+                else 0.0
+            )
+            emb_sim = float(sim_emb[idx_a, idx_b])
+            if shared_ent or jacc >= min_bigram_edge or emb_sim >= min_emb_edge:
+                adj[a].append(b)
+                adj[b].append(a)
+
+    visited = [False] * m
+    components: list[list[RawNewsItem]] = []
+    for start in range(m):
+        if visited[start]:
+            continue
+        stack = [start]
+        visited[start] = True
+        comp: list[RawNewsItem] = []
+        while stack:
+            cur = stack.pop()
+            comp.append(cand_items[cluster_indices[cur]])
+            for nxt in adj[cur]:
+                if not visited[nxt]:
+                    visited[nxt] = True
+                    stack.append(nxt)
+        components.append(comp)
+    return components
+
+
 def cluster_news_events(
     items: list[RawNewsItem],
     *,
@@ -790,6 +872,7 @@ def cluster_news_events(
 
     cand_items = [items[i] for i in cand_indices]
     cand_embeddings = embeddings[cand_indices]
+    cand_sim_emb = sim_emb[np.ix_(cand_indices, cand_indices)]
 
     if entity_extractor is not None:
         entity_extractor(cand_items)
@@ -806,29 +889,30 @@ def cluster_news_events(
     )
     labels = clustering.fit_predict(features)
 
-    groups: dict[int, list[RawNewsItem]] = {}
-    for item, lbl in zip(cand_items, labels):
-        groups.setdefault(int(lbl), []).append(item)
+    groups: dict[int, list[int]] = {}
+    for pos, lbl in enumerate(labels):
+        groups.setdefault(int(lbl), []).append(pos)
 
     surviving: list[list[RawNewsItem]] = []
-    for cluster_items in groups.values():
-        distinct_sources = {it.source for it in cluster_items}
-        if len(distinct_sources) < min_sources:
-            continue
+    for raw_indices in groups.values():
+        for cluster_items in _split_incoherent_cluster(raw_indices, cand_items, cand_sim_emb):
+            distinct_sources = {it.source for it in cluster_items}
+            if len(distinct_sources) < min_sources:
+                continue
 
-        # Deduplicate per outlet: keep longest lead, tie-break latest published_at
-        best_by_source: dict[str, RawNewsItem] = {}
-        for it in cluster_items:
-            prev = best_by_source.get(it.source)
-            if prev is None or (len(it.lead), it.published_at) > (len(prev.lead), prev.published_at):
-                best_by_source[it.source] = it
+            # Deduplicate per outlet: keep longest lead, tie-break latest published_at
+            best_by_source: dict[str, RawNewsItem] = {}
+            for it in cluster_items:
+                prev = best_by_source.get(it.source)
+                if prev is None or (len(it.lead), it.published_at) > (len(prev.lead), prev.published_at):
+                    best_by_source[it.source] = it
 
-        deduped_cluster = sorted(
-            best_by_source.values(),
-            key=lambda x: x.published_at,
-            reverse=True,
-        )
-        surviving.append(deduped_cluster)
+            deduped_cluster = sorted(
+                best_by_source.values(),
+                key=lambda x: x.published_at,
+                reverse=True,
+            )
+            surviving.append(deduped_cluster)
 
     surviving.sort(
         key=lambda cl: (len(cl), max(x.published_at for x in cl)),

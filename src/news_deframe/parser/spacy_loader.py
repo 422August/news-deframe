@@ -76,7 +76,7 @@ def _repair_zh_token_boundaries(doc_s: "Any") -> tuple[list[str], list[bool]] | 
         {
             ent.text.strip()
             for ent in getattr(doc_s, "ents", ())
-            if ent.label_ in {"PERSON", "PER", "ORG", "GPE"} and len(ent.text.strip()) >= 2
+            if ent.label_ in {"PERSON", "PER", "ORG", "GPE", "LOC", "FAC"} and len(ent.text.strip()) >= 2
         },
         key=len,
         reverse=True,
@@ -108,30 +108,45 @@ def _repair_zh_token_boundaries(doc_s: "Any") -> tuple[list[str], list[bool]] | 
             i += 1
             continue
 
-        # Rule 2: Repair known entity split across two adjacent tokens (e.g. '谢典' + '霖涉' -> '谢典霖' + '涉')
+        # Rule 2: Repair known entity split across 2..4 adjacent non-whitespace tokens
+        # (e.g. '谢典' + '霖涉' -> '谢典霖' + '涉', or '南鲲' + '鯓' + '代天府' -> '南鲲鯓代天府')
         if i + 1 < len(tokens) and not has_ws:
-            next_tok = tokens[i + 1]
-            combined = text + next_tok.text
-            matched_ent = None
-            for es in ent_surfaces:
-                if es in combined and es != text and es != next_tok.text:
-                    idx = combined.find(es)
-                    # Only split if entity actually crosses the boundary between tok and next_tok
-                    if idx < len(text) < idx + len(es):
-                        matched_ent = (idx, idx + len(es))
-                        break
-            if matched_ent is not None:
-                start, end = matched_ent
+            matched_merge: tuple[int, int, int, str] | None = None
+            for span_len in range(min(4, len(tokens) - i), 1, -1):
+                window = tokens[i : i + span_len]
+                if any(bool(t.whitespace_) for t in window[:-1]):
+                    continue
+                combined = "".join(t.text for t in window)
+                for es in ent_surfaces:
+                    if es in combined and all(t.text != es for t in window):
+                        idx = combined.find(es)
+                        # Confirm the entity actually bridges across multiple tokens in the window
+                        first_len = len(window[0].text)
+                        last_start = len(combined) - len(window[-1].text)
+                        if idx < first_len and idx + len(es) > last_start:
+                            matched_merge = (
+                                span_len,
+                                idx,
+                                idx + len(es),
+                                combined,
+                            )
+                            break
+                if matched_merge is not None:
+                    break
+
+            if matched_merge is not None:
+                span_len, start, end, combined = matched_merge
+                tail_ws = bool(tokens[i + span_len - 1].whitespace_)
                 if start > 0:
                     words.append(combined[:start])
                     spaces.append(False)
                 words.append(combined[start:end])
-                spaces.append(False if end < len(combined) else bool(next_tok.whitespace_))
+                spaces.append(False if end < len(combined) else tail_ws)
                 if end < len(combined):
                     words.append(combined[end:])
-                    spaces.append(bool(next_tok.whitespace_))
+                    spaces.append(tail_ws)
                 changed = True
-                i += 2
+                i += span_len
                 continue
 
         words.append(text)

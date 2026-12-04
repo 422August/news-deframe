@@ -222,6 +222,10 @@ def is_valid_predicate_token(token: Token | str | None = None, text_override: st
             return text in _ZH_VALID_SINGLE_CHAR_VERBS
         return text.isalpha()
 
+    # Reject unsegmented multi-word Chinese clauses collapsed into a single VERB token (e.g. '突然雙腳露')
+    if len(text) > 4 and all((0x4E00 <= ord(c) <= 0x9FFF) or (0x3400 <= ord(c) <= 0x4DBF) for c in text):
+        return False
+
     return True
 
 
