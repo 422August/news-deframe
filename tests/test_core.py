@@ -265,3 +265,68 @@ def test_cluster_news_events_splits_incoherent_components() -> None:
     sizes = sorted(len(c) for c in comps)
     assert sizes == [1, 2]
 
+
+def test_clean_article_text_strips_leading_agency_datelines() -> None:
+    from news_deframe.parser.article_loader import clean_article_text
+
+    raw = (
+        "（中央社紐約29日綜合外電報導）華爾街日報今天報導某科技公司進展。\n"
+        "【記者王志弘／台南報導】南鯤鯓代天府萬善堂的大金爐昨晚發生命案。"
+    )
+    cleaned = clean_article_text(raw)
+    assert "中央社" not in cleaned
+    assert "綜合外電" not in cleaned
+    assert "記者王志弘" not in cleaned
+    assert cleaned.startswith("華爾街日報今天報導")
+    assert "南鯤鯓代天府萬善堂的大金爐昨晚發生命案" in cleaned
+
+
+def test_is_eligible_news_item_filters_opinions_and_non_news() -> None:
+    from scripts.fetch_and_cluster import _is_eligible_news_item
+
+    assert _is_eligible_news_item("自由廣場》﹙林保華專欄﹚評論文章", "自由時報", "https://news.ltn.com.tw/1") is False
+    assert _is_eligible_news_item("社論》今日評論標題", "聯合新聞網", "https://udn.com/1") is False
+    assert _is_eligible_news_item("某公司發表最新聲明", "OpenAI", "https://openai.com/blog") is False
+    assert _is_eligible_news_item("立法院今日審議法案", "中央社", "https://cna.com.tw/1") is True
+
+
+def test_filter_syndicated_portal_reprints_prevents_fake_triplets() -> None:
+    from datetime import datetime, timezone
+    from scripts.fetch_and_cluster import RawNewsItem, _filter_syndicated_portal_reprints
+
+    now = datetime(2026, 12, 4, 12, 0, tzinfo=timezone.utc)
+    cna = RawNewsItem("立法院三讀通過能源相關法案條文", "", "中央社", "https://cna.com.tw/1", now)
+    ltn = RawNewsItem("能源條文三讀！立院表決過關", "", "自由時報", "https://ltn.com.tw/1", now)
+    yahoo_reprint = RawNewsItem("立法院三讀通過能源相關法案條文", "", "Yahoo奇摩新聞", "https://yahoo.com/1", now)
+    udn = RawNewsItem("立法院三讀修正能源規定 朝野回應", "", "聯合新聞網", "https://udn.com/1", now)
+
+    # 2 original outlets + 1 verbatim Yahoo reprint must NOT reach min_sources=3
+    assert _filter_syndicated_portal_reprints([cna, ltn, yahoo_reprint], min_sources=3) == []
+    # 3 distinct original outlets pass cleanly (and exact Yahoo copy of CNA is stripped)
+    res = _filter_syndicated_portal_reprints([cna, ltn, udn, yahoo_reprint], min_sources=3)
+    assert [it.source for it in res] == ["中央社", "自由時報", "聯合新聞網"]
+
+
+def test_is_coherent_analyzed_event_rejects_disconnected_zero_shared_claim() -> None:
+    from scripts.fetch_and_cluster import _is_coherent_analyzed_event
+
+    bad_ev = {
+        "metrics": {"shared_claim_count": 0},
+        "articles": [
+            {"title": "台中第三家好市多選址確定", "lead": "盧秀燕表示落腳台中精機廠區。"},
+            {"title": "王永慶故鄉祖厝首度亮相", "lead": "新店文史館推出家族特展。"},
+            {"title": "台積電擴美廠動土葉俊顯赴美", "lead": "亞利桑那州新廠加速擴產。"},
+        ],
+    }
+    good_zero_claim_ev = {
+        "metrics": {"shared_claim_count": 0},
+        "articles": [
+            {"title": "發票千萬獎開出20張", "lead": "財政部公布9-10月特別獎中獎清冊。"},
+            {"title": "4張千萬發票還沒人領 最低花10元中獎", "lead": "財政部賦稅署提醒民眾對獎。"},
+            {"title": "僅花4元外送費抱走千萬 特別獎開出20張", "lead": "財政部表示領獎期限至明年。"},
+        ],
+    }
+    assert _is_coherent_analyzed_event(bad_ev) is False
+    assert _is_coherent_analyzed_event(good_zero_claim_ev) is True
+
+

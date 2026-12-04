@@ -59,6 +59,10 @@ _NOISE_LINE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^(?:為達最佳瀏覽效果|建議使用.*瀏覽器|請升級.*瀏覽器|您的瀏覽器不支援|請開啟\s*JavaScript).*$", re.IGNORECASE),
 )
 
+_LEADING_DATELINE_PATTERN = re.compile(
+    r"^[（(【\[]\s*(?:中央社|路透社?|美聯社|法新社|共同社|韓聯社|記者|特派員|編譯|綜合)[^）)】\]]{0,55}[）)】\]]\s*"
+)
+
 _TRAILING_METADATA_PATTERN = re.compile(
     r"\s*[（(【\[](?:翻攝|圖取自|共同社|中央社|美聯社|路透|法新社|編譯|記者|攝影|資料照|NHK|Photo|Image|Credit|Source|X|Twitter|Facebook|FB)[\s\S]*?[）)】\]]\s*(?:\d{5,8})?$",
     re.IGNORECASE,
@@ -74,6 +78,7 @@ def clean_article_text(raw_text: str) -> str:
         s = line.strip()
         if not s or any(p.match(s) for p in _NOISE_LINE_PATTERNS):
             continue
+        s = _LEADING_DATELINE_PATTERN.sub("", s)
         s = _TRAILING_METADATA_PATTERN.sub("", s)
         s = _TRAILING_TIMESTAMP_PATTERN.sub("", s)
         s = s.strip()

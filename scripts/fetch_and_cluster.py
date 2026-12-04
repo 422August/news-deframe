@@ -126,6 +126,17 @@ _SOURCE_ALIASES: dict[str, str] = {
     "聯合報": "聯合新聞網",
     "udn": "聯合新聞網",
     "ettoday新聞雲": "ETtoday",
+    "ettoday財經雲": "ETtoday",
+    "ettoday ai科技": "ETtoday",
+    "自由電子報3c科技": "自由時報",
+    "自由電子報汽車頻道": "自由時報",
+    "自由健康網": "自由時報",
+    "自由軍武頻道": "自由時報",
+    "tnl the news lens 關鍵評論網": "關鍵評論網",
+    "pchome online 新聞": "PChome新聞",
+    "pchome online新聞": "PChome新聞",
+    "pchome online 股市": "PChome新聞",
+    "cmoney投資網誌": "CMoney",
     "中時新聞網": "中時新聞網",
     "中時電子報": "中時新聞網",
     "chinatimes": "中時新聞網",
@@ -191,6 +202,23 @@ _EXCLUDED_SOURCES: frozenset[str] = frozenset(
         "PTT",
         "JUKSY 街星",
         "ELLE",
+        "自由評論網",
+        "OpenAI",
+        "Vogue Taiwan",
+        "運動筆記",
+        "oneone宇宙",
+        "蘋果仁",
+        "三嘻行動哇 Yipee!",
+        "硬是要學",
+        "電腦王阿達",
+        "Mobile01",
+        "DCFever.com",
+        "T客邦",
+        "澳門日報",
+        "纽约时报中文网",
+        "紐約時報中文網",
+        "Singtaousa",
+        "singtao.ca",
     }
 )
 
@@ -205,7 +233,26 @@ _EXCLUDED_URL_HOSTS: frozenset[str] = frozenset(
         "www.threads.net",
         "youtube.com",
         "www.youtube.com",
+        "talk.ltn.com.tw",
+        "ent.ltn.com.tw",
+        "sports.ltn.com.tw",
+        "opinion.udn.com",
     }
+)
+
+_PORTAL_OUTLETS: frozenset[str] = frozenset(
+    {
+        "Yahoo奇摩新聞",
+        "LINE TODAY",
+        "PChome新聞",
+        "蕃新聞",
+        "MSN",
+    }
+)
+
+_OPINION_TITLE_PATTERN = re.compile(
+    r"^(?:自由廣場|自由開講|蘋果論壇|聯合報黑白集|黑白集|社論|短評|名家評論|觀點投書|讀者投書|投書|專欄)\s*[》〉｜|：:/／]"
+    r"|(?:專欄|社論|投書)\s*[）)】]$"
 )
 
 _PROPER_NOUN_LABELS: frozenset[str] = frozenset(
@@ -368,6 +415,19 @@ def _parse_entry_datetime(entry: Any) -> datetime | None:
     return datetime.fromtimestamp(ts, tz=timezone.utc)
 
 
+def _is_eligible_news_item(title: str, source: str, link: str) -> bool:
+    """Return True if an entry represents an eligible news article (not social, opinion, or hobby blog)."""
+    if not title or not link:
+        return False
+    if _OPINION_TITLE_PATTERN.search(title):
+        return False
+    if urlparse(link).netloc.lower() in _EXCLUDED_URL_HOSTS:
+        return False
+    if source in {"Google News", "未知媒體"} or source in _EXCLUDED_SOURCES:
+        return False
+    return True
+
+
 def _fetch_single_feed_status(
     feed_cfg: dict[str, str],
     *,
@@ -414,11 +474,9 @@ def _fetch_single_feed_status(
         # Reject photo-agency / photographer credits accidentally parsed as outlet names
         if any(tok in source for tok in ("©", "AFP", "AP", "REUTERS", "POOL", "via ")):
             source = cfg_source
-        if not title or source in {"Google News", "未知媒體"} or source in _EXCLUDED_SOURCES:
-            continue
 
         link = (entry.get("link") or "").strip()
-        if not link or urlparse(link).netloc.lower() in _EXCLUDED_URL_HOSTS:
+        if not _is_eligible_news_item(title, source, link):
             continue
 
         summary_html = entry.get("summary") or entry.get("description") or ""
@@ -437,13 +495,7 @@ def _fetch_single_feed_status(
                 font_tag = li.find("font")
                 li_src_raw = font_tag.get_text(" ", strip=True) if font_tag else ""
                 li_title, li_src = clean_rss_title(li_title_raw, default_source=li_src_raw)
-                if (
-                    li_title
-                    and li_href
-                    and urlparse(li_href).netloc.lower() not in _EXCLUDED_URL_HOSTS
-                    and li_src not in {"Google News", "未知媒體"}
-                    and li_src not in _EXCLUDED_SOURCES
-                ):
+                if _is_eligible_news_item(li_title, li_src, li_href):
                     items.append(
                         RawNewsItem(
                             title=li_title,
@@ -769,19 +821,28 @@ def _split_incoherent_cluster(
     cand_items: Sequence[RawNewsItem],
     sim_emb: np.ndarray,
     *,
-    min_emb_edge: float = 0.72,
-    min_bigram_edge: float = 0.10,
+    min_emb_edge: float = 0.78,
+    min_bigram_edge: float = 0.12,
+    entity_df: Counter[str] | None = None,
 ) -> list[list[RawNewsItem]]:
     """Split a cluster into topically cohesive connected components.
 
-    Prevents AgglomerativeClustering chaining or unrelated tabloid phrasing
-    from merging two distinct events (e.g. a social crime story and a baseball scandal).
+    Ignores overly frequent generic entities (e.g. country/common nouns) so
+    broad terms never bridge unrelated events into one cluster.
     """
     m = len(cluster_indices)
     if m <= 1:
         return [[cand_items[i] for i in cluster_indices]]
 
-    ent_sets = [set(cand_items[i].entities) for i in cluster_indices]
+    total_cands = len(cand_items)
+    max_entity_df = max(4, int(0.05 * total_cands))
+    if entity_df is not None:
+        ent_sets = [
+            {e for e in cand_items[i].entities if entity_df.get(e, 0) < max_entity_df}
+            for i in cluster_indices
+        ]
+    else:
+        ent_sets = [set(cand_items[i].entities) for i in cluster_indices]
     bg_sets = [_event_bigrams(cand_items[i].title) for i in cluster_indices]
 
     adj: list[list[int]] = [[] for _ in range(m)]
@@ -819,6 +880,76 @@ def _split_incoherent_cluster(
     return components
 
 
+def _filter_syndicated_portal_reprints(
+    cluster_items: list[RawNewsItem],
+    *,
+    min_sources: int = 3,
+    min_original_outlets: int = 2,
+) -> list[RawNewsItem]:
+    """Strip near-verbatim portal syndications and prevent portal reprints from faking min_sources."""
+    non_portals = [it for it in cluster_items if it.source not in _PORTAL_OUTLETS]
+    if len(non_portals) < min_original_outlets:
+        return []
+
+    non_portal_bgs = [_event_bigrams(it.title) for it in non_portals]
+    non_portal_norm_titles = [re.sub(r"[\s\W_]+", "", it.title.lower()) for it in non_portals]
+
+    kept_portals: list[RawNewsItem] = []
+    for it in cluster_items:
+        if it.source not in _PORTAL_OUTLETS:
+            continue
+        p_bg = _event_bigrams(it.title)
+        p_norm = re.sub(r"[\s\W_]+", "", it.title.lower())
+        is_reprint = False
+        for np_bg, np_norm in zip(non_portal_bgs, non_portal_norm_titles):
+            if p_norm and np_norm and (p_norm in np_norm or np_norm in p_norm):
+                is_reprint = True
+                break
+            if p_bg and np_bg and (len(p_bg & np_bg) / len(p_bg | np_bg)) >= 0.65:
+                is_reprint = True
+                break
+        if not is_reprint:
+            kept_portals.append(it)
+
+    merged = sorted(non_portals + kept_portals, key=lambda x: x.published_at, reverse=True)
+    return merged if len(merged) >= min_sources else []
+
+
+def _is_coherent_analyzed_event(event_dict: dict[str, Any]) -> bool:
+    """Reject events where 0 shared claims coincide with disconnected article topics."""
+    metrics = event_dict.get("metrics") or {}
+    if int(metrics.get("shared_claim_count", 0)) >= 1:
+        return True
+
+    articles = event_dict.get("articles") or []
+    n = len(articles)
+    if n < 2:
+        return False
+
+    bgs_t = [_event_bigrams(str(a.get("title", ""))) for a in articles]
+    bgs_l = [
+        _event_bigrams(f"{a.get('title', '')}{str(a.get('lead', ''))[:120]}")
+        for a in articles
+    ]
+
+    adj: list[list[int]] = [[] for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1, n):
+            if len(bgs_t[i] & bgs_t[j]) >= 1 or len(bgs_l[i] & bgs_l[j]) >= 3:
+                adj[i].append(j)
+                adj[j].append(i)
+
+    visited = {0}
+    stack = [0]
+    while stack:
+        cur = stack.pop()
+        for nxt in adj[cur]:
+            if nxt not in visited:
+                visited.add(nxt)
+                stack.append(nxt)
+    return len(visited) == n
+
+
 def cluster_news_events(
     items: list[RawNewsItem],
     *,
@@ -835,7 +966,8 @@ def cluster_news_events(
 
     from sklearn.cluster import AgglomerativeClustering
 
-    texts = [f"{item.title}\n{item.lead}".strip() for item in items]
+    # Weight headline ahead of truncated lead so multi-paragraph tangents do not dominate MiniLM
+    texts = [f"{item.title}\n{item.title}\n{item.lead[:180]}".strip() for item in items]
 
     if embed_fn is None:
         from news_deframe.diff.aligner import embed_sentences
@@ -879,6 +1011,11 @@ def cluster_news_events(
     else:
         _extract_entities_and_cache_parses(cand_items)
 
+    entity_df: Counter[str] = Counter()
+    for it in cand_items:
+        for ent in set(it.entities):
+            entity_df[ent] += 1
+
     features = _build_combined_feature_matrix(cand_items, cand_embeddings, entity_weight=entity_weight)
 
     clustering = AgglomerativeClustering(
@@ -895,7 +1032,12 @@ def cluster_news_events(
 
     surviving: list[list[RawNewsItem]] = []
     for raw_indices in groups.values():
-        for cluster_items in _split_incoherent_cluster(raw_indices, cand_items, cand_sim_emb):
+        for cluster_items in _split_incoherent_cluster(
+            raw_indices,
+            cand_items,
+            cand_sim_emb,
+            entity_df=entity_df,
+        ):
             distinct_sources = {it.source for it in cluster_items}
             if len(distinct_sources) < min_sources:
                 continue
@@ -912,7 +1054,12 @@ def cluster_news_events(
                 key=lambda x: x.published_at,
                 reverse=True,
             )
-            surviving.append(deduped_cluster)
+            filtered_cluster = _filter_syndicated_portal_reprints(
+                deduped_cluster,
+                min_sources=min_sources,
+            )
+            if filtered_cluster:
+                surviving.append(filtered_cluster)
 
     surviving.sort(
         key=lambda cl: (len(cl), max(x.published_at for x in cl)),
@@ -1509,6 +1656,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 date=taipei_date,
                 parsed_articles=cached_parsed if len(cached_parsed) == len(inputs) else None,
             )
+            if not _is_coherent_analyzed_event(event_dict):
+                logger.warning(
+                    "Dropping incoherent cluster #%d (%s: shared_claims=0 & disconnected headlines).",
+                    idx,
+                    event_dict.get("slug", ""),
+                )
+                continue
             analyzed_events.append(event_dict)
         except Exception as exc:  # noqa: BLE001
             logger.exception("Failed analyzing cluster #%d: %s", idx, exc)
