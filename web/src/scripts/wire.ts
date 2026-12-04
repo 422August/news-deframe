@@ -1,5 +1,7 @@
 import type { EventPreview } from '../lib/events';
 
+const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
+
 type PreviewMap = Record<string, EventPreview>;
 
 function createDrawerElement(data: EventPreview | undefined, href: string): HTMLDivElement {
@@ -10,7 +12,9 @@ function createDrawerElement(data: EventPreview | undefined, href: string): HTML
     const p = document.createElement('p');
     p.className = 'small-muted';
     p.style.margin = '0';
-    p.textContent = '無摘要資料，請點擊標題閱讀完整版面。';
+    p.textContent = isEn
+      ? 'No summary available. Click the headline to view the full comparison.'
+      : '無摘要資料，請點擊標題閱讀完整版面。';
     drawer.appendChild(p);
     return drawer;
   }
@@ -38,11 +42,13 @@ function createDrawerElement(data: EventPreview | undefined, href: string): HTML
     cl.className = 'small-muted';
     cl.style.marginBottom = '6px';
     const strong = document.createElement('strong');
-    strong.textContent = '框架分群：';
+    strong.textContent = isEn ? 'Framing Clusters: ' : '框架分群：';
     cl.appendChild(strong);
     cl.appendChild(
       document.createTextNode(
-        data.c.map((fc) => `群組 ${fc.id}（${fc.src.join('、')}）`).join(' ／ ')
+        isEn
+          ? data.c.map((fc) => `Cluster ${fc.id} (${fc.src.join(', ')})`).join(' / ')
+          : data.c.map((fc) => `群組 ${fc.id}（${fc.src.join('、')}）`).join(' ／ ')
       )
     );
     drawer.appendChild(cl);
@@ -81,7 +87,7 @@ function createDrawerElement(data: EventPreview | undefined, href: string): HTML
     const link = document.createElement('a');
     link.href = href;
     link.className = 'btn-link';
-    link.textContent = '翻閱完整對照版 →';
+    link.textContent = isEn ? 'Read Full Comparison →' : '翻閱完整對照版 →';
     footer.appendChild(link);
   }
 
@@ -135,7 +141,13 @@ function initWireList(): void {
       return Boolean(btn && btn.getAttribute('aria-expanded') !== 'true');
     });
     const allOpen = visible.length > 0 && !anyClosed;
-    toggleBtn.textContent = allOpen ? '全部收合' : '全部展開';
+    toggleBtn.textContent = isEn
+      ? allOpen
+        ? 'Collapse All'
+        : 'Expand All'
+      : allOpen
+        ? '全部收合'
+        : '全部展開';
     toggleBtn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
   }
 
@@ -147,7 +159,7 @@ function initWireList(): void {
     if (expanded) {
       btn.disabled = true;
       if (!drawer) {
-        btn.textContent = '載入中…';
+        btn.textContent = isEn ? 'Loading…' : '載入中…';
         const slug = row.dataset.slug || '';
         const href = row.querySelector<HTMLAnchorElement>('.event-row-link')?.getAttribute('href') || '';
         const map = await loadPreviews();
@@ -160,11 +172,11 @@ function initWireList(): void {
       drawer.hidden = false;
       btn.disabled = false;
       btn.setAttribute('aria-expanded', 'true');
-      btn.textContent = '收合';
+      btn.textContent = isEn ? 'Collapse' : '收合';
     } else {
       if (drawer) drawer.hidden = true;
       btn.setAttribute('aria-expanded', 'false');
-      btn.textContent = '展開';
+      btn.textContent = isEn ? 'Expand' : '展開';
     }
     syncToggleAllBtn();
   }
@@ -221,9 +233,13 @@ function initWireList(): void {
       if (!filtering) {
         countStatus.textContent = '';
       } else if (outletA && outletB) {
-        countStatus.textContent = `${outletA} × ${outletB} 同時報導：${visibleCount} 則事件`;
+        countStatus.textContent = isEn
+          ? `${outletA} × ${outletB}: ${visibleCount} shared events`
+          : `${outletA} × ${outletB} 同時報導：${visibleCount} 則事件`;
       } else {
-        countStatus.textContent = `符合條件：${visibleCount} 則新聞`;
+        countStatus.textContent = isEn
+          ? `Matching events: ${visibleCount}`
+          : `符合條件：${visibleCount} 則新聞`;
       }
     }
   }

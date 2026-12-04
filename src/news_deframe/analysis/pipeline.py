@@ -255,8 +255,10 @@ def _pick_neutral_headline(
 def _build_neutral_summary(
     items: Sequence[EventArticleInput],
     analysis: EventAnalysis,
+    lang: str = "zh",
 ) -> str:
     """Build a concise, neutral summary from shared claims or medoid lead."""
+    max_len = 260 if lang == "en" else 180
     shared_reps: list[str] = []
     for claim in analysis.claim_clusters:
         if claim.coverage_count >= 2:
@@ -268,19 +270,25 @@ def _build_neutral_summary(
 
     if shared_reps:
         joined = " ".join(shared_reps)
-        if len(joined) <= 180:
+        if len(joined) <= max_len:
             return joined
-        return joined[:177].rstrip("，、； ") + "…"
+        return joined[: max_len - 3].rstrip("，、；,. ") + "…"
 
     # Fallback: first sentence of longest lead + outlet coverage note
     leads = [item.lead.strip() for item in items if item.lead.strip()]
     if leads:
         first_lead = max(leads, key=len)
-        first_sent = re.split(r"[。！？\n]", first_lead, maxsplit=1)[0].strip()
+        first_sent = re.split(r"(?<=[.!?])\s+|[。！？\n]", first_lead, maxsplit=1)[0].strip()
         if first_sent:
-            summary = f"{first_sent}。"
-            return summary if len(summary) <= 180 else summary[:177] + "…"
+            if lang == "en":
+                summary = first_sent if first_sent.endswith((".", "!", "?")) else f"{first_sent}."
+            else:
+                summary = first_sent if first_sent.endswith(("。", "！", "？")) else f"{first_sent}。"
+            return summary if len(summary) <= max_len else summary[: max_len - 3].rstrip() + "…"
 
+    if lang == "en":
+        sources_str = ", ".join(_dedupe_preserve_order([i.source for i in items[:4]]))
+        return f"This event was covered by {len({i.source for i in items})} outlets (including {sources_str})."
     sources_str = "、".join(_dedupe_preserve_order([i.source for i in items[:4]]))
     return f"本事件共有 {len({i.source for i in items})} 家媒體（{sources_str}等）報導相關進展。"
 
@@ -489,37 +497,58 @@ def _build_highlights(
     wording_diffs: Sequence[WordingDifference],
     actor_framing: Sequence[ActorFramingComparison],
     claims: Sequence[ClaimComparisonItem],
+    lang: str = "zh",
 ) -> list[str]:
     """Generate 2–4 strictly objective structural framing observations."""
     highlights: list[str] = []
 
     # 1. Wording / framing verb contrasts across outlets
     for wd in wording_diffs[:2]:
-        parts = [
-            f"{src}使用「{'、'.join(mods[:2])}」"
-            for src, mods in list(wd.by_outlet.items())[:3]
-            if mods
-        ]
-        if len(parts) >= 2:
-            highlights.append(f"針對「{wd.target}」的用語，{'；'.join(parts)}。")
+        if lang == "en":
+            parts = [
+                f"{src} used {', '.join(repr(m) for m in mods[:2])}"
+                for src, mods in list(wd.by_outlet.items())[:3]
+                if mods
+            ]
+            if len(parts) >= 2:
+                highlights.append(f"On \"{wd.target}\", {'; '.join(parts)}.")
+        else:
+            parts = [
+                f"{src}使用「{'、'.join(mods[:2])}」"
+                for src, mods in list(wd.by_outlet.items())[:3]
+                if mods
+            ]
+            if len(parts) >= 2:
+                highlights.append(f"針對「{wd.target}」的用語，{'；'.join(parts)}。")
 
     # 2. Shared vs single-outlet claim distribution
     shared_n = sum(1 for c in claims if c.coverage_count >= 2)
     single_n = sum(1 for c in claims if c.coverage_count == 1)
     if claims:
-        highlights.append(
-            f"在識別出的 {len(claims)} 項事實陳述中，有 {shared_n} 項獲多家媒體共同報導，"
-            f"{single_n} 項僅見於單一媒體報導。"
-        )
+        if lang == "en":
+            highlights.append(
+                f"Of {len(claims)} identified claims, {shared_n} were reported by multiple outlets "
+                f"and {single_n} appeared in a single outlet."
+            )
+        else:
+            highlights.append(
+                f"在識別出的 {len(claims)} 項事實陳述中，有 {shared_n} 項獲多家媒體共同報導，"
+                f"{single_n} 項僅見於單一媒體報導。"
+            )
 
     # 3. Framing cluster count across outlets
     cluster_labels = {
         a.framing_cluster_label for a in articles if a.framing_cluster_label
     }
     if len(cluster_labels) >= 2:
-        highlights.append(
-            f"依各家報導動詞與事實覆蓋結構，可分為 {len(cluster_labels)} 種不同的敘事群組。"
-        )
+        if lang == "en":
+            highlights.append(
+                f"Based on verb choice and claim coverage structure, articles form {len(cluster_labels)} distinct framing clusters."
+            )
+        else:
+            highlights.append(
+                f"依各家報導動詞與事實覆蓋結構，可分為 {len(cluster_labels)} 種不同的敘事群組。"
+            )
 
     return highlights[:4]
 
@@ -540,6 +569,7 @@ def analyze_event_articles(
     parsed_articles: Sequence[ParsedArticle | None] | None = None,
     nlp: Any | None = None,
     embed_fn: Callable[[list[str]], np.ndarray] | None = None,
+    lang: str | None = None,
 ) -> dict[str, Any]:
     """Analyze multiple articles covering the same news event and return JSON-ready dict.
 
@@ -727,10 +757,15 @@ def analyze_event_articles(
         norm_inputs, parsed_by_id, source_by_id, analysis.entity_outlet_matrix
     )
     actor_framing = _build_actor_framing(analysis.entity_outlet_matrix, source_by_id)
+    from news_deframe.parser.spacy_loader import detect_language
+
+    resolved_lang = lang or detect_language(
+        " ".join(f"{item.title} {item.lead}" for item in norm_inputs[:3])
+    )
     claims_out = _build_claims_comparison(analysis, source_by_id)
-    neutral_summary = _build_neutral_summary(norm_inputs, analysis)
+    neutral_summary = _build_neutral_summary(norm_inputs, analysis, lang=resolved_lang)
     highlights = _build_highlights(
-        article_comparisons, wording_diffs, actor_framing, claims_out
+        article_comparisons, wording_diffs, actor_framing, claims_out, lang=resolved_lang
     )
 
     sources_list = _dedupe_preserve_order([item.source for item in norm_inputs])

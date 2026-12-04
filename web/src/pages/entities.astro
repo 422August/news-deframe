@@ -1,14 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { entityHref, getAllArchiveDates, getEntityProfiles } from '../lib/events';
+import { getSiteUrl, isEn } from '../lib/site';
 
 const profiles = getEntityProfiles(2, 150);
 const archiveDates = getAllArchiveDates();
 
-const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
-const pageTitle = '人物與機關索引 | 新聞解構工具 · news-deframe';
-const pageDescription =
-  '依高頻登場之政治人物、政府機構、企業與地名聚合過往新聞事件，跨日期統計各家媒體報導時常使用的動詞與修飾詞彙。';
+const siteUrl = getSiteUrl(Astro.site);
+const pageTitle = isEn
+  ? 'Entity Index | news-deframe'
+  : '人物與機關索引 | 新聞解構工具 · news-deframe';
+const pageDescription = isEn
+  ? 'Cross-day index of frequently covered people, governments, organizations, and places, aggregating verb and modifier choices across outlets.'
+  : '依高頻登場之政治人物、政府機構、企業與地名聚合過往新聞事件，跨日期統計各家媒體報導時常使用的動詞與修飾詞彙。';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -16,7 +20,7 @@ const jsonLd = {
   name: pageTitle,
   description: pageDescription,
   url: `${siteUrl}/entities`,
-  inLanguage: 'zh-Hant-TW',
+  inLanguage: isEn ? 'en-US' : 'zh-Hant-TW',
 };
 ---
 
@@ -25,19 +29,21 @@ const jsonLd = {
   description={pageDescription}
   canonicalPath="/entities"
   ogType="website"
-  keywords={['人物新聞對照', '機關索引', '台灣新聞實體', 'news-deframe']}
+  keywords={isEn ? ['entity index', 'news framing', 'news-deframe'] : ['人物新聞對照', '機關索引', '台灣新聞實體', 'news-deframe']}
   jsonLd={jsonLd}
 >
-  <nav class="breadcrumb" aria-label="麵包屑導覽">
-    <a href="/">頭版今日</a>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '麵包屑導覽'}>
+    <a href="/">{isEn ? 'Front Page' : '頭版今日'}</a>
     <span>/</span>
-    <span>人物與機關索引</span>
+    <span>{isEn ? 'Entity Index' : '人物與機關索引'}</span>
   </nav>
 
   <section class="masthead" style="padding-top: 10px;">
-    <h1>人物與機關索引</h1>
+    <h1>{isEn ? 'Entity Index' : '人物與機關索引'}</h1>
     <p class="masthead-desc">
-      彙整跨日新聞中登場 2 則以上事件之主要人物、機構、企業與地區（共收錄 {archiveDates.length} 日資料、{profiles.length} 個索引對象），檢視不同媒體對同一對象的描述用詞。
+      {isEn
+        ? `People, organizations, and places appearing in 2+ events (${archiveDates.length} days, ${profiles.length} indexed entities).`
+        : `彙整跨日新聞中登場 2 則以上事件之主要人物、機構、企業與地區（共收錄 ${archiveDates.length} 日資料、${profiles.length} 個索引對象），檢視不同媒體對同一對象的描述用詞。`}
     </p>
   </section>
 
@@ -48,17 +54,21 @@ const jsonLd = {
           type="search"
           id="entity-search-input"
           class="search-input"
-          placeholder="搜尋人物、政黨、機關、企業或地區名稱…"
-          aria-label="搜尋人物或機關"
+          placeholder={isEn ? 'Search person, party, organization, or place…' : '搜尋人物、政黨、機關、企業或地區名稱…'}
+          aria-label={isEn ? 'Search entities' : '搜尋人物或機關'}
         />
         <span id="entity-count-note" class="small-muted" aria-live="polite">
-          共 {profiles.length} 個對象
+          {isEn ? `${profiles.length} entities` : `共 ${profiles.length} 個對象`}
         </span>
       </div>
     )}
 
     {profiles.length === 0 ? (
-      <p class="small-muted">累積更多每日新聞資料後，將自動顯示重複登場之人物與機關索引。</p>
+      <p class="small-muted">
+        {isEn
+          ? 'Entity profiles will appear here once multiple daily snapshots are collected.'
+          : '累積更多每日新聞資料後，將自動顯示重複登場之人物與機關索引。'}
+      </p>
     ) : (
       <div class="event-list" id="entities-index-list">
         {profiles.map((ep) => {
@@ -73,21 +83,21 @@ const jsonLd = {
                 <a href={entityHref(ep.name)} class="event-row-link">
                   <div class="row-meta">
                     <span class={ep.eventCount >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
-                      {ep.eventCount} 則事件
+                      {isEn ? `${ep.eventCount} events` : `${ep.eventCount} 則事件`}
                     </span>
-                    <span>涵蓋 {ep.totalOutletMentions} 家次報導</span>
+                    <span>{isEn ? `${ep.totalOutletMentions} outlet mentions` : `涵蓋 ${ep.totalOutletMentions} 家次報導`}</span>
                     <span>·</span>
-                    <span>最新 {ep.latestDate}</span>
+                    <span>{isEn ? `Latest ${ep.latestDate}` : `最新 ${ep.latestDate}`}</span>
                   </div>
                   <h2 class="event-title">{ep.name}</h2>
                   {topVerbs.length > 0 && (
                     <div class="small-muted" style="margin-top: 3px;">
-                      常見搭配動詞：{topVerbs.join('、')}
+                      {isEn ? 'Common verbs: ' : '常見搭配動詞：'}{topVerbs.join(isEn ? ', ' : '、')}
                     </div>
                   )}
                 </a>
                 <a href={entityHref(ep.name)} class="btn-link">
-                  查看 →
+                  {isEn ? 'View →' : '查看 →'}
                 </a>
               </div>
             </div>
@@ -98,6 +108,7 @@ const jsonLd = {
   </section>
 
   <script>
+    const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
     const input = document.getElementById('entity-search-input') as HTMLInputElement | null;
     const rows = Array.from(document.querySelectorAll<HTMLElement>('#entities-index-list .event-row'));
     const countNote = document.getElementById('entity-count-note');
@@ -113,7 +124,13 @@ const jsonLd = {
           if (match) shown += 1;
         }
         if (countNote) {
-          countNote.textContent = q ? `符合：${shown} 個對象` : `共 ${rows.length} 個對象`;
+          countNote.textContent = isEn
+            ? q
+              ? `Matching: ${shown} entities`
+              : `${rows.length} entities`
+            : q
+              ? `符合：${shown} 個對象`
+              : `共 ${rows.length} 個對象`;
         }
       });
     }

@@ -68,10 +68,11 @@ function initShareButton(): void {
   const shareBtn = document.getElementById('share-event-btn') as HTMLButtonElement | null;
   if (!shareBtn) return;
 
+  const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
   const title = shareBtn.dataset.title || document.title;
   const text = shareBtn.dataset.summary || '';
   const url = window.location.href;
-  const defaultLabel = shareBtn.textContent || '分享此對照';
+  const defaultLabel = shareBtn.textContent || (isEn ? 'Share Comparison' : '分享此對照');
 
   shareBtn.addEventListener('click', async () => {
     if (navigator.share) {
@@ -84,23 +85,24 @@ function initShareButton(): void {
     }
     try {
       await navigator.clipboard.writeText(url);
-      shareBtn.textContent = '已複製連結 ✓';
+      shareBtn.textContent = isEn ? 'Link Copied ✓' : '已複製連結 ✓';
       window.setTimeout(() => {
         shareBtn.textContent = defaultLabel;
       }, 2000);
     } catch {
-      window.prompt('複製連結分享：', url);
+      window.prompt(isEn ? 'Copy link to share:' : '複製連結分享：', url);
     }
   });
 }
 
 function renderClaimBlock(titleText: string, items: LensClaim[], emptyText: string): HTMLElement {
+  const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
   const wrap = document.createElement('div');
   wrap.className = 'lens-group';
 
   const h3 = document.createElement('h3');
   h3.className = 'lens-group-title';
-  h3.textContent = `${titleText}（${items.length}）`;
+  h3.textContent = isEn ? `${titleText} (${items.length})` : `${titleText}（${items.length}）`;
   wrap.appendChild(h3);
 
   if (items.length === 0) {
@@ -126,7 +128,9 @@ function renderClaimBlock(titleText: string, items: LensClaim[], emptyText: stri
     meta.className = 'small-muted';
     meta.appendChild(
       document.createTextNode(
-        `見於 ${cl.coverage_count}/${cl.total_articles} 家：${cl.outlets_present.join('、')}`
+        isEn
+          ? `Reported by ${cl.coverage_count}/${cl.total_articles} outlets: ${cl.outlets_present.join(', ')}`
+          : `見於 ${cl.coverage_count}/${cl.total_articles} 家：${cl.outlets_present.join('、')}`
       )
     );
 
@@ -140,7 +144,7 @@ function renderClaimBlock(titleText: string, items: LensClaim[], emptyText: stri
       }
     });
     if (links.length > 0) {
-      meta.appendChild(document.createTextNode(' ｜ 原文：'));
+      meta.appendChild(document.createTextNode(isEn ? ' | Sources: ' : ' ｜ 原文：'));
       links.forEach((ss, idx) => {
         if (idx > 0) meta.appendChild(document.createTextNode(' · '));
         const a = document.createElement('a');
@@ -174,6 +178,7 @@ function initMissingPerspectiveLens(): void {
 
   function updateView(outlet: string): void {
     if (!output) return;
+    const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
     output.innerHTML = '';
     if (!outlet) {
       output.hidden = true;
@@ -188,16 +193,22 @@ function initMissingPerspectiveLens(): void {
 
     output.appendChild(
       renderClaimBlock(
-        `其他媒體有報導、${outlet} 未見之主張`,
+        isEn
+          ? `Claims reported by other outlets but absent in ${outlet}`
+          : `其他媒體有報導、${outlet} 未見之主張`,
         missing,
-        `本次收錄的跨媒體主張中，${outlet} 皆有涵蓋。`
+        isEn
+          ? `${outlet} covered all cross-outlet claims identified in this event.`
+          : `本次收錄的跨媒體主張中，${outlet} 皆有涵蓋。`
       )
     );
     output.appendChild(
       renderClaimBlock(
-        `僅 ${outlet} 獨有之細節`,
+        isEn ? `Details unique to ${outlet}` : `僅 ${outlet} 獨有之細節`,
         uniqueToOutlet,
-        `${outlet} 本次未見僅單一媒體獨有之主張。`
+        isEn
+          ? `No single-outlet claims were unique to ${outlet} in this event.`
+          : `${outlet} 本次未見僅單一媒體獨有之主張。`
       )
     );
     output.hidden = false;

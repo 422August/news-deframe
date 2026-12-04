@@ -1,4 +1,4 @@
-name: Daily Taiwan News Framing Update
+name: Daily News Framing Update (TW & EN)
 
 on:
   schedule:
@@ -32,9 +32,9 @@ concurrency:
 
 jobs:
   update-news:
-    name: Fetch, Cluster & Analyze Taiwan News
+    name: Fetch, Cluster & Analyze News (TW & EN)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     env:
       TZ: Asia/Taipei
@@ -50,12 +50,12 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Cache Python virtualenv and spaCy zh_core_web_trf
+      - name: Cache Python virtualenv and spaCy models (zh & en)
         id: cache-venv
         uses: actions/cache@v4
         with:
           path: .venv
-          key: venv-py311-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}-zh_core_web_trf
+          key: venv-py311-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}-zh_en_trf
 
       - name: Cache HuggingFace and PyTorch models
         uses: actions/cache@v4
@@ -65,7 +65,7 @@ jobs:
             ~/.cache/torch
           key: hf-cache-${{ runner.os }}-minilm-l12-v2
 
-      - name: Install Python dependencies and spaCy model
+      - name: Install Python dependencies and spaCy models
         run: |
           if [ ! -x ".venv/bin/python" ]; then
             python -m venv .venv
@@ -76,6 +76,8 @@ jobs:
           .venv/bin/pip install -e ".[pipeline]"
           .venv/bin/python -c "import spacy; assert spacy.util.is_package('zh_core_web_trf')" || \
             .venv/bin/python -m spacy download zh_core_web_trf
+          .venv/bin/python -c "import spacy; assert spacy.util.is_package('en_core_web_trf')" || \
+            .venv/bin/python -m spacy download en_core_web_trf
 
       - name: Fetch Taiwan news, cluster events, and run news-deframe analysis
         env:
@@ -90,6 +92,7 @@ jobs:
           MAX_EVENTS="${INPUT_MAX_EVENTS:-30}"
 
           .venv/bin/python scripts/fetch_and_cluster.py \
+            --lang zh \
             --hours "$HOURS" \
             --min-sources "$MIN_SOURCES" \
             --distance-threshold "$THRESHOLD" \
@@ -99,13 +102,34 @@ jobs:
 
           .venv/bin/python -c "import json, pathlib; from scripts.fetch_and_cluster import validate_snapshot_payload; errs = validate_snapshot_payload(json.loads(pathlib.Path('data/events.json').read_text(encoding='utf-8'))); assert not errs, errs"
 
+      - name: Fetch English news (world/economy/society), cluster events, and run analysis
+        env:
+          INPUT_HOURS: ${{ github.event.inputs.hours }}
+          INPUT_MIN_SOURCES: ${{ github.event.inputs.min_sources }}
+          INPUT_THRESHOLD: ${{ github.event.inputs.distance_threshold }}
+        run: |
+          HOURS="${INPUT_HOURS:-12}"
+          MIN_SOURCES="${INPUT_MIN_SOURCES:-3}"
+          THRESHOLD="${INPUT_THRESHOLD:-0.34}"
+
+          .venv/bin/python scripts/fetch_and_cluster.py \
+            --lang en \
+            --hours "$HOURS" \
+            --min-sources "$MIN_SOURCES" \
+            --distance-threshold "$THRESHOLD" \
+            --max-events 50 \
+            --output data/en/events.json \
+            --archive-dir data/en/archive
+
+          .venv/bin/python -c "import json, pathlib; from scripts.fetch_and_cluster import validate_snapshot_payload; errs = validate_snapshot_payload(json.loads(pathlib.Path('data/en/events.json').read_text(encoding='utf-8'))); assert not errs, errs"
+
       - name: Commit and push updated static JSON data
         run: |
           if [ -n "$(git status --porcelain data/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A data/
-            git commit -m "chore(data): daily Taiwan news framing update ($(date +'%Y-%m-%d %H:%M %Z'))"
+            git commit -m "chore(data): daily TW & EN news framing update ($(date +'%Y-%m-%d %H:%M %Z'))"
             git pull --rebase origin main
             git push
           else

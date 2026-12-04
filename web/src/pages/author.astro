@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteUrl, isEn } from '../lib/site';
 
-const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
-const pageTitle = '作者介紹 | 新聞解構工具 · news-deframe';
-const pageDescription =
-  'August0422，就讀高中三年級，曾任軟體研究社社長、服裝儀容委員會學生代表，長期關注社會議題與法律。';
+const siteUrl = getSiteUrl(Astro.site);
+const pageTitle = isEn ? 'About the Author | news-deframe' : '作者介紹 | 新聞解構工具 · news-deframe';
+const pageDescription = isEn
+  ? 'August0422 — high school senior, former Software Research Club president, and student representative interested in civic issues and law.'
+  : 'August0422，就讀高中三年級，曾任軟體研究社社長、服裝儀容委員會學生代表，長期關注社會議題與法律。';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -12,7 +14,7 @@ const jsonLd = {
   name: pageTitle,
   description: pageDescription,
   url: `${siteUrl}/author`,
-  inLanguage: 'zh-Hant-TW',
+  inLanguage: isEn ? 'en-US' : 'zh-Hant-TW',
   mainEntity: {
     '@type': 'Person',
     name: 'August0422',
@@ -36,14 +38,14 @@ const jsonLd = {
   keywords={['August0422', 'news-deframe', 'yschou.4040']}
   jsonLd={jsonLd}
 >
-  <nav class="breadcrumb" aria-label="麵包屑導覽">
-    <a href="/">頭版今日</a>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '麵包屑導覽'}>
+    <a href="/">{isEn ? 'Front Page' : '頭版今日'}</a>
     <span>/</span>
-    <span>作者介紹</span>
+    <span>{isEn ? 'Author' : '作者介紹'}</span>
   </nav>
 
   <section class="masthead" style="padding-top: 10px;">
-    <h1>作者介紹</h1>
+    <h1>{isEn ? 'About the Author' : '作者介紹'}</h1>
   </section>
 
   <section class="section">
@@ -53,31 +55,31 @@ const jsonLd = {
           August0422
         </h2>
         <p style="margin: 0 0 18px; max-width: 66ch;">
-          就讀高中三年級，曾任軟體研究社社長、服裝儀容委員會學生代表，長期關注社會議題與法律。
+          {pageDescription}
         </p>
 
         <div style="padding-top: 14px; border-top: 1px solid var(--border);">
           <ul class="highlights-list" style="margin: 0; list-style: none; padding-left: 0; font-size: 0.88rem;">
             <li style="margin-bottom: 6px;">
-              <strong>個人網站：</strong>
+              <strong>{isEn ? 'Website: ' : '個人網站：'}</strong>
               <a href="https://august0422.com/" target="_blank" rel="noopener noreferrer">
                 august0422.com
               </a>
             </li>
             <li style="margin-bottom: 6px;">
-              <strong>個人部落格：</strong>
+              <strong>{isEn ? 'Blog: ' : '個人部落格：'}</strong>
               <a href="https://blog.august0422.com/" target="_blank" rel="noopener noreferrer">
                 blog.august0422.com
               </a>
             </li>
             <li style="margin-bottom: 6px;">
-              <strong>GitHub：</strong>
+              <strong>GitHub: </strong>
               <a href="https://github.com/422August" target="_blank" rel="noopener noreferrer">
                 github.com/422August
               </a>
             </li>
             <li>
-              <strong>Threads：</strong>
+              <strong>Threads: </strong>
               <a href="https://www.threads.net/@yschou.4040" target="_blank" rel="noopener noreferrer">
                 @yschou.4040
               </a>
@@ -88,13 +90,23 @@ const jsonLd = {
 
       <aside class="broadsheet-col-aside">
         <div class="section-header">
-          <h2>座右銘</h2>
+          <h2>{isEn ? 'Mottos' : '座右銘'}</h2>
         </div>
 
         <ol style="margin: 0; padding-left: 18px; font-family: var(--font-serif); font-size: 0.92rem; line-height: 1.7; color: var(--ink);">
-          <li style="margin-bottom: 10px;">海納百川</li>
-          <li style="margin-bottom: 10px;">天行健，君子以自強不息。</li>
-          <li>只有那些瘋狂到以為自己可以改變世界的人，才能改變這個世界。</li>
+          {isEn ? (
+            <>
+              <li style="margin-bottom: 10px;">All rivers run into the sea — stay open to every perspective.</li>
+              <li style="margin-bottom: 10px;">As heaven maintains vigor through movement, strive unceasingly.</li>
+              <li>The people who are crazy enough to think they can change the world are the ones who do.</li>
+            </>
+          ) : (
+            <>
+              <li style="margin-bottom: 10px;">海納百川</li>
+              <li style="margin-bottom: 10px;">天行健，君子以自強不息。</li>
+              <li>只有那些瘋狂到以為自己可以改變世界的人，才能改變這個世界。</li>
+            </>
+          )}
         </ol>
       </aside>
     </div>

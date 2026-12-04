@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MAX_INDEXED_ENTITIES, MIN_ENTITY_EVENTS } from './site';
+import { isEn, MAX_INDEXED_ENTITIES, MIN_ENTITY_EVENTS } from './site';
 import type { EventsSnapshot, StructuredEventResult } from './types';
 
-const DATA_DIR = fileURLToPath(new URL('../../../data', import.meta.url));
+const DEFAULT_DATA_REL = isEn ? '../../../data/en' : '../../../data';
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : fileURLToPath(new URL(DEFAULT_DATA_REL, import.meta.url));
 const ARCHIVE_DIR = path.join(DATA_DIR, 'archive');
 const LATEST_FILE = path.join(DATA_DIR, 'events.json');
 
@@ -312,9 +315,22 @@ export function eventHref(slug: string): string {
 }
 
 export function formatTaipeiTime(iso: string): string {
-  if (!iso) return '尚未更新';
+  if (!iso) return isEn ? 'Not yet updated' : '尚未更新';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
+  if (isEn) {
+    return (
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: 'UTC',
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(d) + ' UTC'
+    );
+  }
   return new Intl.DateTimeFormat('zh-TW', {
     timeZone: 'Asia/Taipei',
     year: 'numeric',
@@ -331,6 +347,21 @@ export function percent(value: number): string {
 }
 
 export function coverageLabelZh(category: string): string {
+  if (isEn) {
+    switch (category) {
+      case 'Widely shared':
+        return 'Widely shared';
+      case 'Commonly reported':
+        return 'Majority coverage';
+      case 'Minority coverage':
+        return 'Minority coverage';
+      case 'Single-outlet':
+      case 'Rare claim':
+        return 'Single-outlet';
+      default:
+        return category;
+    }
+  }
   switch (category) {
     case 'Widely shared':
       return '多數共同報導';
@@ -347,6 +378,30 @@ export function coverageLabelZh(category: string): string {
 }
 
 export function targetTypeLabelZh(targetType: string): string {
+  if (isEn) {
+    switch (targetType) {
+      case 'EVENT_NOUN':
+        return 'Event Noun';
+      case 'VERB_ACTION':
+        return 'Action Modifier';
+      case 'ACTOR_VERB':
+        return 'Action Verb';
+      case 'PERSON':
+      case 'PER':
+        return 'Person';
+      case 'ORG':
+        return 'Organization';
+      case 'GPE':
+      case 'LOC':
+        return 'Location';
+      case 'NORP':
+        return 'Group';
+      case 'EVENT':
+        return 'Event';
+      default:
+        return targetType;
+    }
+  }
   switch (targetType) {
     case 'EVENT_NOUN':
       return '事件名詞';

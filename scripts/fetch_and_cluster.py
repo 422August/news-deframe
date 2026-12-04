@@ -119,6 +119,68 @@ TAIWAN_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "VOA美國之音", "url": "https://www.voacantonese.com/api/", "default_source": "美國之音"},
 ]
 
+# ── English RSS Feed Registry (World Politics, Economy & Society; Crawler-Friendly) ──
+
+ENGLISH_RSS_FEEDS: list[dict[str, str]] = [
+    # Google News US / World / Business
+    {
+        "name": "Google News World",
+        "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+        "default_source": "Google News",
+    },
+    {
+        "name": "Google News US",
+        "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
+        "default_source": "Google News",
+    },
+    {
+        "name": "Google News Business",
+        "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
+        "default_source": "Google News",
+    },
+    # BBC News
+    {"name": "BBC World", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "default_source": "BBC News"},
+    {"name": "BBC Business", "url": "https://feeds.bbci.co.uk/news/business/rss.xml", "default_source": "BBC News"},
+    {"name": "BBC Politics", "url": "https://feeds.bbci.co.uk/news/politics/rss.xml", "default_source": "BBC News"},
+    # NPR
+    {"name": "NPR News", "url": "https://feeds.npr.org/1001/rss.xml", "default_source": "NPR"},
+    {"name": "NPR World", "url": "https://feeds.npr.org/1004/rss.xml", "default_source": "NPR"},
+    {"name": "NPR Politics", "url": "https://feeds.npr.org/1014/rss.xml", "default_source": "NPR"},
+    {"name": "NPR Business", "url": "https://feeds.npr.org/1006/rss.xml", "default_source": "NPR"},
+    # The Guardian
+    {"name": "Guardian World", "url": "https://www.theguardian.com/world/rss", "default_source": "The Guardian"},
+    {"name": "Guardian US Politics", "url": "https://www.theguardian.com/us-news/us-politics/rss", "default_source": "The Guardian"},
+    {"name": "Guardian Business", "url": "https://www.theguardian.com/business/rss", "default_source": "The Guardian"},
+    # Al Jazeera English
+    {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "default_source": "Al Jazeera"},
+    # PBS NewsHour
+    {"name": "PBS World", "url": "https://www.pbs.org/newshour/feeds/rss/world", "default_source": "PBS NewsHour"},
+    {"name": "PBS Politics", "url": "https://www.pbs.org/newshour/feeds/rss/politics", "default_source": "PBS NewsHour"},
+    {"name": "PBS Economy", "url": "https://www.pbs.org/newshour/feeds/rss/economy", "default_source": "PBS NewsHour"},
+    # Deutsche Welle (DW) English
+    {"name": "DW World", "url": "https://rss.dw.com/rdf/rss-en-world", "default_source": "DW"},
+    {"name": "DW Business", "url": "https://rss.dw.com/rdf/rss-en-bus", "default_source": "DW"},
+    # France 24
+    {"name": "France 24", "url": "https://www.france24.com/en/rss", "default_source": "France 24"},
+    # CNBC
+    {"name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "default_source": "CNBC"},
+    {"name": "CNBC World", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362", "default_source": "CNBC"},
+    {"name": "CNBC Economy", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258", "default_source": "CNBC"},
+    # CBS News
+    {"name": "CBS Politics", "url": "https://www.cbsnews.com/latest/rss/politics", "default_source": "CBS News"},
+    {"name": "CBS World", "url": "https://www.cbsnews.com/latest/rss/world", "default_source": "CBS News"},
+    {"name": "CBS MoneyWatch", "url": "https://www.cbsnews.com/latest/rss/moneywatch", "default_source": "CBS News"},
+    # ABC News
+    {"name": "ABC Politics", "url": "https://abcnews.go.com/abcnews/politicsheadlines", "default_source": "ABC News"},
+    {"name": "ABC International", "url": "https://abcnews.go.com/abcnews/internationalheadlines", "default_source": "ABC News"},
+    # CBC News
+    {"name": "CBC World", "url": "https://www.cbc.ca/webfeed/rss/rss-world", "default_source": "CBC News"},
+    {"name": "CBC Politics", "url": "https://www.cbc.ca/webfeed/rss/rss-politics", "default_source": "CBC News"},
+    {"name": "CBC Business", "url": "https://www.cbc.ca/webfeed/rss/rss-business", "default_source": "CBC News"},
+    # Politico
+    {"name": "Politico", "url": "https://rss.politico.com/politics-news.xml", "default_source": "Politico"},
+]
+
 _SOURCE_ALIASES: dict[str, str] = {
     "中央通訊社": "中央社",
     "cna": "中央社",
@@ -181,6 +243,37 @@ _SOURCE_ALIASES: dict[str, str] = {
     "yahoo奇摩（即時新聞）": "Yahoo奇摩新聞",
     "yahoo新聞": "Yahoo奇摩新聞",
     "yahoo": "Yahoo奇摩新聞",
+    # English outlet aliases
+    "bbc": "BBC News",
+    "bbc news": "BBC News",
+    "bbc.com": "BBC News",
+    "npr": "NPR",
+    "the guardian": "The Guardian",
+    "guardian": "The Guardian",
+    "al jazeera": "Al Jazeera",
+    "al jazeera english": "Al Jazeera",
+    "pbs newshour": "PBS NewsHour",
+    "pbs": "PBS NewsHour",
+    "dw": "DW",
+    "deutsche welle": "DW",
+    "france 24": "France 24",
+    "france24": "France 24",
+    "cnbc": "CNBC",
+    "cbs news": "CBS News",
+    "abc news": "ABC News",
+    "cbc news": "CBC News",
+    "cbc": "CBC News",
+    "politico": "Politico",
+    "ap": "AP News",
+    "ap news": "AP News",
+    "associated press": "AP News",
+    "reuters": "Reuters",
+    "cnn": "CNN",
+    "nbc news": "NBC News",
+    "fox news": "Fox News",
+    "usa today": "USA Today",
+    "the hill": "The Hill",
+    "axios": "Axios",
 }
 
 # Pure entertainment / gaming / sports sub-channels excluded to focus on public affairs & finance
@@ -257,6 +350,48 @@ _PORTAL_OUTLETS: frozenset[str] = frozenset(
 _OPINION_TITLE_PATTERN = re.compile(
     r"^(?:自由廣場|自由開講|蘋果論壇|聯合報黑白集|黑白集|社論|短評|名家評論|觀點投書|讀者投書|投書|專欄)\s*[》〉｜|：:/／]"
     r"|(?:專欄|社論|投書)\s*[）)】]$"
+    r"|^(?:Opinion|Editorial|Commentary|Op-Ed|Letters? to the Editor)\s*[:|\-—]",
+    re.IGNORECASE,
+)
+
+# Exclude entertainment, sports, celebrity, lifestyle, and hard-paywall domains for English mode
+_EN_EXCLUDED_URL_HOSTS: frozenset[str] = frozenset(
+    {
+        "espn.com",
+        "www.espn.com",
+        "tmz.com",
+        "www.tmz.com",
+        "people.com",
+        "www.people.com",
+        "variety.com",
+        "www.variety.com",
+        "hollywoodreporter.com",
+        "www.hollywoodreporter.com",
+        "eonline.com",
+        "www.eonline.com",
+        "ew.com",
+        "ign.com",
+        "www.ign.com",
+        "bleacherreport.com",
+        "wsj.com",
+        "www.wsj.com",
+        "ft.com",
+        "www.ft.com",
+        "barrons.com",
+        "www.barrons.com",
+        "economist.com",
+        "www.economist.com",
+    }
+)
+
+_EN_EXCLUDED_PATH_PATTERN = re.compile(
+    r"/(?:entertainment|sports?|celebrity|lifestyle|culture|movies?|music|tv|gaming|arts|fashion|travel|food|horoscopes?)/",
+    re.IGNORECASE,
+)
+
+_EN_EXCLUDED_TITLE_PATTERN = re.compile(
+    r"\b(?:box office|oscar|oscars|grammy|grammys|emmy|emmys|kardashian|taylor swift|nfl|nba|mlb|nhl|premier league|champions league|world cup|horoscope|celebrity|red carpet)\b",
+    re.IGNORECASE,
 )
 
 _PROPER_NOUN_LABELS: frozenset[str] = frozenset(
@@ -419,14 +554,29 @@ def _parse_entry_datetime(entry: Any) -> datetime | None:
     return datetime.fromtimestamp(ts, tz=timezone.utc)
 
 
-def _is_eligible_news_item(title: str, source: str, link: str) -> bool:
-    """Return True if an entry represents an eligible news article (not social, opinion, or hobby blog)."""
+def _is_eligible_news_item(
+    title: str,
+    source: str,
+    link: str,
+    *,
+    lang: str = "zh",
+) -> bool:
+    """Return True if an entry represents an eligible news article (not social, opinion, or entertainment)."""
     if not title or not link:
         return False
     if _OPINION_TITLE_PATTERN.search(title):
         return False
-    if urlparse(link).netloc.lower() in _EXCLUDED_URL_HOSTS:
+    parsed_url = urlparse(link)
+    host = parsed_url.netloc.lower()
+    if host in _EXCLUDED_URL_HOSTS:
         return False
+    if lang == "en":
+        if host in _EN_EXCLUDED_URL_HOSTS:
+            return False
+        if _EN_EXCLUDED_PATH_PATTERN.search(parsed_url.path):
+            return False
+        if _EN_EXCLUDED_TITLE_PATTERN.search(title):
+            return False
     if source in {"Google News", "未知媒體"} or source in _EXCLUDED_SOURCES:
         return False
     return True
@@ -437,6 +587,7 @@ def _fetch_single_feed_status(
     *,
     now: datetime,
     hours: int,
+    lang: str = "zh",
     timeout: float = 12.0,
     client: Any | None = None,
 ) -> tuple[list[RawNewsItem], bool, str | None]:
@@ -489,11 +640,11 @@ def _fetch_single_feed_status(
         default_src = entry_source or cfg_source
         title, source = clean_rss_title(raw_title, default_source=default_src)
         # Reject photo-agency / photographer credits accidentally parsed as outlet names
-        if any(tok in source for tok in ("©", "AFP", "AP", "REUTERS", "POOL", "via ")):
+        if any(tok in source for tok in ("©", "POOL", "via ", "Getty", "Shutterstock")):
             source = cfg_source
 
         link = (entry.get("link") or "").strip()
-        if not _is_eligible_news_item(title, source, link):
+        if not _is_eligible_news_item(title, source, link, lang=lang):
             continue
 
         summary_html = entry.get("summary") or entry.get("description") or ""
@@ -512,7 +663,7 @@ def _fetch_single_feed_status(
                 font_tag = li.find("font")
                 li_src_raw = font_tag.get_text(" ", strip=True) if font_tag else ""
                 li_title, li_src = clean_rss_title(li_title_raw, default_source=li_src_raw)
-                if _is_eligible_news_item(li_title, li_src, li_href):
+                if _is_eligible_news_item(li_title, li_src, li_href, lang=lang):
                     items.append(
                         RawNewsItem(
                             title=li_title,
@@ -665,10 +816,12 @@ def fetch_taiwan_news(
     fetch_pages: bool = True,
     now: datetime | None = None,
     stats_out: dict[str, Any] | None = None,
+    lang: str = "zh",
 ) -> list[RawNewsItem]:
-    """Fetch, filter (past *hours*), deduplicate, and enrich Taiwan news items."""
+    """Fetch, filter (past *hours*), deduplicate, and enrich news items."""
     ref_now = now or datetime.now(timezone.utc)
-    feed_list = list(feeds or TAIWAN_RSS_FEEDS)
+    default_feeds = ENGLISH_RSS_FEEDS if lang == "en" else TAIWAN_RSS_FEEDS
+    feed_list = list(feeds or default_feeds)
     google_feeds = [f for f in feed_list if "news.google.com" in f["url"]]
     other_feeds = [f for f in feed_list if "news.google.com" not in f["url"]]
     raw_items: list[RawNewsItem] = []
@@ -680,7 +833,14 @@ def fetch_taiwan_news(
     with httpx.Client(limits=httpx.Limits(max_connections=12)) as rss_client:
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
             future_map = {
-                pool.submit(_fetch_single_feed_status, cfg, now=ref_now, hours=hours, client=rss_client): cfg
+                pool.submit(
+                    _fetch_single_feed_status,
+                    cfg,
+                    now=ref_now,
+                    hours=hours,
+                    lang=lang,
+                    client=rss_client,
+                ): cfg
                 for cfg in other_feeds
             }
             for fut in concurrent.futures.as_completed(future_map):
@@ -700,7 +860,13 @@ def fetch_taiwan_news(
         for idx, cfg in enumerate(google_feeds):
             if idx > 0:
                 time.sleep(0.5)
-            items, ok, _ = _fetch_single_feed_status(cfg, now=ref_now, hours=hours, client=rss_client)
+            items, ok, _ = _fetch_single_feed_status(
+                cfg,
+                now=ref_now,
+                hours=hours,
+                lang=lang,
+                client=rss_client,
+            )
             if ok:
                 succeeded += 1
                 raw_items.extend(items)
@@ -756,13 +922,17 @@ def fetch_taiwan_news(
 # ── Event Clustering (MiniLM-L12-v2 + Proper Noun Overlap) ────────────────────
 
 
-def _extract_entities_and_cache_parses(items: list[RawNewsItem]) -> None:
-    """Use spaCy zh pipeline once to extract proper nouns and cache ParsedArticles."""
+def _extract_entities_and_cache_parses(
+    items: list[RawNewsItem],
+    *,
+    lang: str = "zh",
+) -> None:
+    """Use spaCy pipeline once to extract proper nouns and cache ParsedArticles."""
     from news_deframe.parser.entities import extract_entity_modifiers
     from news_deframe.parser.spacy_loader import get_nlp_for_lang
     from news_deframe.parser.svo import extract_svo
 
-    nlp = get_nlp_for_lang("zh")
+    nlp = get_nlp_for_lang("en" if lang == "en" else "zh")
     texts = [
         clean_article_text(f"{item.title}\n{item.lead}".strip())
         for item in items
@@ -776,7 +946,7 @@ def _extract_entities_and_cache_parses(items: list[RawNewsItem]) -> None:
             else:
                 sentences.append(s)
 
-        svo_records = extract_svo(doc)
+        svo_records = extract_svo(doc, lang=lang)
         entity_modifiers = extract_entity_modifiers(doc)
 
         # Collect proper nouns for clustering overlap
@@ -986,6 +1156,7 @@ def cluster_news_events(
     min_sources: int = 3,
     entity_weight: float = 0.25,
     max_events: int = 30,
+    lang: str = "zh",
     embed_fn: Callable[[list[str]], np.ndarray] | None = None,
     entity_extractor: Callable[[list[RawNewsItem]], None] | None = None,
 ) -> list[list[RawNewsItem]]:
@@ -1038,7 +1209,7 @@ def cluster_news_events(
     if entity_extractor is not None:
         entity_extractor(cand_items)
     else:
-        _extract_entities_and_cache_parses(cand_items)
+        _extract_entities_and_cache_parses(cand_items, lang=lang)
 
     entity_df: Counter[str] = Counter()
     for it in cand_items:
@@ -1139,11 +1310,30 @@ def prune_old_archives(
     return removed
 
 
+_EN_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "the", "and", "for", "that", "with", "this", "from", "are", "was", "were",
+        "have", "has", "had", "not", "but", "will", "would", "could", "should",
+        "into", "over", "after", "about", "says", "said", "new", "more", "than",
+        "amid", "over", "its", "their", "they", "them", "who", "what", "when",
+    }
+)
+
+
 def _event_bigrams(text: str) -> set[str]:
-    cleaned = re.sub(r"[\s\W_]+", "", (text or "").lower())
-    if len(cleaned) < 2:
-        return {cleaned} if cleaned else set()
-    return {cleaned[i : i + 2] for i in range(len(cleaned) - 1)}
+    lowered = (text or "").lower()
+    tokens: set[str] = set()
+    # Latin word tokens (>= 3 chars, excluding stop words) for English headlines
+    for word in re.findall(r"[a-z0-9]{3,}", lowered):
+        if word not in _EN_STOPWORDS:
+            tokens.add(word)
+    # CJK character bigrams for Chinese headlines
+    cjk_only = "".join(re.findall(r"[\u4e00-\u9fff\u3400-\u4dbf]+", lowered))
+    if len(cjk_only) >= 2:
+        tokens.update(cjk_only[i : i + 2] for i in range(len(cjk_only) - 1))
+    elif cjk_only:
+        tokens.add(cjk_only)
+    return tokens
 
 
 def _is_same_day_duplicate(ev_a: dict[str, Any], ev_b: dict[str, Any]) -> bool:
@@ -1589,7 +1779,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
 
     parser = argparse.ArgumentParser(
-        description="Fetch Taiwan RSS news, cluster hot events, and run news-deframe analysis."
+        description="Fetch RSS news, cluster hot events, and run news-deframe analysis."
+    )
+    parser.add_argument(
+        "--lang",
+        choices=["zh", "en"],
+        default="zh",
+        help="Edition language ('zh' for Taiwan Chinese, 'en' for English world/economy/society).",
     )
     parser.add_argument("--hours", type=int, default=12, help="Lookback window in hours.")
     parser.add_argument("--min-sources", type=int, default=3, help="Minimum distinct outlets per event.")
@@ -1601,10 +1797,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--entity-weight", type=float, default=0.25, help="Proper noun overlap weight [0, 1].")
     parser.add_argument("--max-articles", type=int, default=800, help="Max articles to embed/cluster.")
-    parser.add_argument("--max-events", type=int, default=30, help="Max events to output.")
+    parser.add_argument(
+        "--max-events",
+        type=int,
+        default=None,
+        help="Max events to output (defaults to 30 for zh, 50 for en).",
+    )
     parser.add_argument("--no-fetch-pages", action="store_true", help="Skip fetching article HTML pages.")
-    parser.add_argument("--output", type=Path, default=_REPO_ROOT / "data" / "events.json")
-    parser.add_argument("--archive-dir", type=Path, default=_REPO_ROOT / "data" / "archive")
+    parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--archive-dir", type=Path, default=None)
     parser.add_argument("--date", type=str, default=None, help="Override YYYY-MM-DD output date.")
     parser.add_argument("--retention-days", type=int, default=365, help="Delete archive files older than N days (<=0 disables).")
     parser.add_argument("--allow-empty", action="store_true", help="Allow overwriting with empty events list.")
@@ -1612,14 +1813,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--seed-sample", action="store_true", help="Generate deterministic sample events offline.")
     args = parser.parse_args(argv)
 
-    taipei_date = args.date or datetime.now(_TAIPEI_TZ).strftime("%Y-%m-%d")
+    lang: str = args.lang
+    max_events: int = args.max_events if args.max_events is not None else (50 if lang == "en" else 30)
+    output_path: Path = args.output or (
+        _REPO_ROOT / "data" / "en" / "events.json" if lang == "en" else _REPO_ROOT / "data" / "events.json"
+    )
+    archive_dir: Path = args.archive_dir or (
+        _REPO_ROOT / "data" / "en" / "archive" if lang == "en" else _REPO_ROOT / "data" / "archive"
+    )
+    out_tz = timezone.utc if lang == "en" else _TAIPEI_TZ
+    taipei_date = args.date or datetime.now(out_tz).strftime("%Y-%m-%d")
 
     if args.seed_sample:
         events = build_sample_events(date_str=taipei_date)
         write_events_output(
             events,
-            output_path=args.output,
-            archive_dir=args.archive_dir,
+            output_path=output_path,
+            archive_dir=archive_dir,
             date_str=taipei_date,
             allow_empty=True,
             merge_existing=not args.replace_day,
@@ -1633,6 +1843,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         max_articles=args.max_articles,
         fetch_pages=not args.no_fetch_pages,
         stats_out=feed_stats,
+        lang=lang,
     )
     feeds_total = feed_stats.get("feeds_total", 0)
     feeds_succeeded = feed_stats.get("feeds_succeeded", 0)
@@ -1652,8 +1863,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         logger.warning("No news items fetched in the past %d hours.", args.hours)
         write_events_output(
             [],
-            output_path=args.output,
-            archive_dir=args.archive_dir,
+            output_path=output_path,
+            archive_dir=archive_dir,
             date_str=taipei_date,
             allow_empty=args.allow_empty,
             merge_existing=not args.replace_day,
@@ -1667,7 +1878,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         distance_threshold=args.distance_threshold,
         min_sources=args.min_sources,
         entity_weight=args.entity_weight,
-        max_events=args.max_events,
+        max_events=max_events,
+        lang=lang,
     )
     logger.info("Found %d hot event cluster(s) with >= %d outlets.", len(clusters), args.min_sources)
 
@@ -1682,7 +1894,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 lead=it.lead,
                 source=it.source,
                 url=it.url,
-                published_at=it.published_at.astimezone(_TAIPEI_TZ).isoformat(timespec="seconds"),
+                published_at=it.published_at.astimezone(out_tz).isoformat(timespec="seconds"),
                 article_id=it.source,
             )
             for it in cluster_items
@@ -1693,6 +1905,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 inputs,
                 date=taipei_date,
                 parsed_articles=cached_parsed if any(p is not None for p in cached_parsed) else None,
+                lang=lang,
             )
             if not _is_coherent_analyzed_event(event_dict):
                 logger.warning(
@@ -1707,8 +1920,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     write_events_output(
         analyzed_events,
-        output_path=args.output,
-        archive_dir=args.archive_dir,
+        output_path=output_path,
+        archive_dir=archive_dir,
         date_str=taipei_date,
         allow_empty=args.allow_empty,
         merge_existing=not args.replace_day,

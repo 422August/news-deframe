@@ -1,4 +1,8 @@
-export const DEFAULT_SITE_URL = 'https://news-deframe.august0422.com';
+export const SITE_LANG: 'zh' | 'en' = process.env.SITE_LANG === 'en' ? 'en' : 'zh';
+export const isEn = SITE_LANG === 'en';
+export const DEFAULT_SITE_URL = isEn
+  ? 'https://en.news-deframe.august0422.com'
+  : 'https://news-deframe.august0422.com';
 export const MIN_ENTITY_EVENTS = 2;
 export const MAX_INDEXED_ENTITIES = 150;
 

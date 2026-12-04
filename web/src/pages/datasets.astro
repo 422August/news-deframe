@@ -7,21 +7,25 @@ import {
   getLatestSnapshot,
 } from '../lib/events';
 import { OPEN_DATA_LICENSE } from '../lib/openData';
+import { getSiteUrl, isEn } from '../lib/site';
 
 const latest = getLatestSnapshot();
 const allEvents = getAllEvents();
 const archiveDates = getAllArchiveDates();
 const entities = getEntityProfiles(2, 150);
 
-const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
-const pageTitle = '開放資料下載（CC BY-NC-ND 4.0） | 新聞解構工具 · news-deframe';
-const pageDescription =
-  '提供新聞解構工具每日追蹤之跨媒體事件分群、報導指標與高頻人物機關統計 CSV / JSON 資料下載，採創用 CC BY-NC-ND 4.0 國際授權。';
+const siteUrl = getSiteUrl(Astro.site);
+const pageTitle = isEn
+  ? 'Open Data Downloads (CC BY-NC-ND 4.0) | news-deframe'
+  : '開放資料下載（CC BY-NC-ND 4.0） | 新聞解構工具 · news-deframe';
+const pageDescription = isEn
+  ? 'Download daily cross-outlet news framing clusters, coverage metrics, and entity statistics in JSON and CSV under CC BY-NC-ND 4.0.'
+  : '提供新聞解構工具每日追蹤之跨媒體事件分群、報導指標與高頻人物機關統計 CSV / JSON 資料下載，採創用 CC BY-NC-ND 4.0 國際授權。';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: '台灣跨媒體新聞框架與事件分群開放資料集',
+  name: isEn ? 'news-deframe Cross-Outlet Framing Open Dataset' : '台灣跨媒體新聞框架與事件分群開放資料集',
   description: pageDescription,
   url: `${siteUrl}/datasets`,
   license: OPEN_DATA_LICENSE.url,
@@ -29,7 +33,7 @@ const jsonLd = {
     '@type': 'Person',
     name: 'August0422',
   },
-  inLanguage: 'zh-Hant-TW',
+  inLanguage: isEn ? 'en-US' : 'zh-Hant-TW',
   distribution: [
     {
       '@type': 'DataDownload',
@@ -54,48 +58,91 @@ const jsonLd = {
   ],
 };
 
-const downloads = [
-  {
-    name: '今日熱門事件結構化資料（JSON）',
-    href: '/open-data/latest.json',
-    filename: 'news-deframe-latest.json',
-    format: 'JSON',
-    rows: `${latest.events?.length ?? 0} 則事件（${latest.date || '今日'}）`,
-    desc: '含事件標題、媒體清單、框架分群、量化指標與各篇原文連結。',
-  },
-  {
-    name: '今日熱門事件統計表（CSV）',
-    href: '/open-data/latest.csv',
-    filename: 'news-deframe-latest.csv',
-    format: 'CSV (UTF-8 BOM)',
-    rows: `${latest.events?.length ?? 0} 列`,
-    desc: '已加上 UTF-8 BOM，可直接以 Excel / Google Sheets / pandas 開啟無亂碼。',
-  },
-  {
-    name: '全歷史事件彙整（JSON）',
-    href: '/open-data/all-events.json',
-    filename: 'news-deframe-all-events.json',
-    format: 'JSON',
-    rows: `${allEvents.length} 則事件（共 ${archiveDates.length} 日）`,
-    desc: '去蕪存菁之長期研究集，移除冗餘原始長句以控制檔案體積。',
-  },
-  {
-    name: '全歷史事件統計表（CSV）',
-    href: '/open-data/archive.csv',
-    filename: 'news-deframe-archive.csv',
-    format: 'CSV (UTF-8 BOM)',
-    rows: `${allEvents.length} 列`,
-    desc: '適合時間序列分析媒體家數與共識主張比例變化。',
-  },
-  {
-    name: '跨事件高頻人物／機關清單（CSV）',
-    href: '/open-data/entities.csv',
-    filename: 'news-deframe-entities.csv',
-    format: 'CSV (UTF-8 BOM)',
-    rows: `${entities.length} 個實體（登場 >= 2 則）`,
-    desc: '依登場事件數與媒體涵蓋家次彙整主要焦點對象。',
-  },
-];
+const downloads = isEn
+  ? [
+      {
+        name: "Today's Top Events (JSON)",
+        href: '/open-data/latest.json',
+        filename: 'news-deframe-latest.json',
+        format: 'JSON',
+        rows: `${latest.events?.length ?? 0} events (${latest.date || 'latest'})`,
+        desc: 'Includes headlines, outlet lists, framing clusters, quantitative metrics, and original article URLs.',
+      },
+      {
+        name: "Today's Top Events Summary (CSV)",
+        href: '/open-data/latest.csv',
+        filename: 'news-deframe-latest.csv',
+        format: 'CSV (UTF-8 BOM)',
+        rows: `${latest.events?.length ?? 0} rows`,
+        desc: 'UTF-8 BOM encoded for direct opening in Excel, Google Sheets, or pandas.',
+      },
+      {
+        name: 'Full Historical Events (JSON)',
+        href: '/open-data/all-events.json',
+        filename: 'news-deframe-all-events.json',
+        format: 'JSON',
+        rows: `${allEvents.length} events (${archiveDates.length} days)`,
+        desc: 'Distilled longitudinal dataset omitting redundant raw sentences to keep file size compact.',
+      },
+      {
+        name: 'Full Historical Events Table (CSV)',
+        href: '/open-data/archive.csv',
+        filename: 'news-deframe-archive.csv',
+        format: 'CSV (UTF-8 BOM)',
+        rows: `${allEvents.length} rows`,
+        desc: 'Suitable for time-series analysis of outlet counts and shared claim ratios.',
+      },
+      {
+        name: 'High-Frequency Entities List (CSV)',
+        href: '/open-data/entities.csv',
+        filename: 'news-deframe-entities.csv',
+        format: 'CSV (UTF-8 BOM)',
+        rows: `${entities.length} entities (appearing in >= 2 events)`,
+        desc: 'Aggregated by event appearances and outlet mentions.',
+      },
+    ]
+  : [
+      {
+        name: '今日熱門事件結構化資料（JSON）',
+        href: '/open-data/latest.json',
+        filename: 'news-deframe-latest.json',
+        format: 'JSON',
+        rows: `${latest.events?.length ?? 0} 則事件（${latest.date || '今日'}）`,
+        desc: '含事件標題、媒體清單、框架分群、量化指標與各篇原文連結。',
+      },
+      {
+        name: '今日熱門事件統計表（CSV）',
+        href: '/open-data/latest.csv',
+        filename: 'news-deframe-latest.csv',
+        format: 'CSV (UTF-8 BOM)',
+        rows: `${latest.events?.length ?? 0} 列`,
+        desc: '已加上 UTF-8 BOM，可直接以 Excel / Google Sheets / pandas 開啟無亂碼。',
+      },
+      {
+        name: '全歷史事件彙整（JSON）',
+        href: '/open-data/all-events.json',
+        filename: 'news-deframe-all-events.json',
+        format: 'JSON',
+        rows: `${allEvents.length} 則事件（共 ${archiveDates.length} 日）`,
+        desc: '去蕪存菁之長期研究集，移除冗餘原始長句以控制檔案體積。',
+      },
+      {
+        name: '全歷史事件統計表（CSV）',
+        href: '/open-data/archive.csv',
+        filename: 'news-deframe-archive.csv',
+        format: 'CSV (UTF-8 BOM)',
+        rows: `${allEvents.length} 列`,
+        desc: '適合時間序列分析媒體家數與共識主張比例變化。',
+      },
+      {
+        name: '跨事件高頻人物／機關清單（CSV）',
+        href: '/open-data/entities.csv',
+        filename: 'news-deframe-entities.csv',
+        format: 'CSV (UTF-8 BOM)',
+        rows: `${entities.length} 個實體（登場 >= 2 則）`,
+        desc: '依登場事件數與媒體涵蓋家次彙整主要焦點對象。',
+      },
+    ];
 ---
 
 <BaseLayout
@@ -103,43 +150,56 @@ const downloads = [
   description={pageDescription}
   canonicalPath="/datasets"
   ogType="website"
-  keywords={['開放資料', 'Open Data', 'CC BY-NC-ND', '台灣新聞資料集', 'news-deframe']}
+  keywords={isEn ? ['Open Data', 'CC BY-NC-ND', 'news dataset', 'news-deframe'] : ['開放資料', 'Open Data', 'CC BY-NC-ND', '台灣新聞資料集', 'news-deframe']}
   jsonLd={jsonLd}
 >
-  <nav class="breadcrumb" aria-label="麵包屑導覽">
-    <a href="/">頭版今日</a>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '麵包屑導覽'}>
+    <a href="/">{isEn ? 'Front Page' : '頭版今日'}</a>
     <span>/</span>
-    <span>開放資料</span>
+    <span>{isEn ? 'Open Data' : '開放資料'}</span>
   </nav>
 
   <section class="masthead" style="padding-top: 10px;">
-    <h1>開放資料下載（Open Data）</h1>
+    <h1>{isEn ? 'Open Data Downloads' : '開放資料下載（Open Data）'}</h1>
     <p class="masthead-desc">
-      供研究者、教育工作者與公民記者進行量化分析與媒體識讀研究。資料僅保留結構化分群指標、中繼資訊與原新聞出處網址，不重製完整報導內文。
+      {isEn
+        ? 'For researchers, educators, and journalists studying media framing. Datasets contain structured clustering metrics, metadata, and source URLs without reproducing full article text.'
+        : '供研究者、教育工作者與公民記者進行量化分析與媒體識讀研究。資料僅保留結構化分群指標、中繼資訊與原新聞出處網址，不重製完整報導內文。'}
     </p>
   </section>
 
   <section class="section">
     <div class="quick-read-box" style="margin-top: 0;">
-      <div class="quick-read-label">授權條款 · {OPEN_DATA_LICENSE.id}</div>
+      <div class="quick-read-label">{isEn ? 'License' : '授權條款'} · {OPEN_DATA_LICENSE.id}</div>
       <p style="margin: 0 0 8px; font-weight: 600;">
         <a href={OPEN_DATA_LICENSE.url} target="_blank" rel="noopener noreferrer">
-          {OPEN_DATA_LICENSE.name}（{OPEN_DATA_LICENSE.id}）↗
+          {OPEN_DATA_LICENSE.name} ({OPEN_DATA_LICENSE.id}) ↗
         </a>
       </p>
       <ul class="quick-read-list">
-        <li><strong>姓名標示（BY）：</strong>使用或引用時請標註來源：「{OPEN_DATA_LICENSE.attribution}」。</li>
-        <li><strong>非商業性（NC）：</strong>不得用於商業販售、付費資料庫或營利產品訓練與轉售。</li>
-        <li><strong>禁止改作（ND）：</strong>請完整維持原釋出欄位數值與事件定義，若重組修改後請勿以本專案名義散佈。</li>
-        <li><strong>原新聞權利：</strong>{OPEN_DATA_LICENSE.copyrightNotice}</li>
+        {isEn ? (
+          <>
+            <li><strong>Attribution (BY):</strong> Cite “{OPEN_DATA_LICENSE.attribution}” when using or referencing this data.</li>
+            <li><strong>NonCommercial (NC):</strong> Not for commercial sale, paid databases, or for-profit model training/redistribution.</li>
+            <li><strong>NoDerivatives (ND):</strong> Keep original field values and event definitions intact; do not distribute modified datasets under this project’s name.</li>
+            <li><strong>Publisher Rights:</strong> {OPEN_DATA_LICENSE.copyrightNotice}</li>
+          </>
+        ) : (
+          <>
+            <li><strong>姓名標示（BY）：</strong>使用或引用時請標註來源：「{OPEN_DATA_LICENSE.attribution}」。</li>
+            <li><strong>非商業性（NC）：</strong>不得用於商業販售、付費資料庫或營利產品訓練與轉售。</li>
+            <li><strong>禁止改作（ND）：</strong>請完整維持原釋出欄位數值與事件定義，若重組修改後請勿以本專案名義散佈。</li>
+            <li><strong>原新聞權利：</strong>{OPEN_DATA_LICENSE.copyrightNotice}</li>
+          </>
+        )}
       </ul>
     </div>
   </section>
 
   <section class="section">
     <div class="section-header">
-      <h2>可直接下載之檔案清單</h2>
-      <span class="section-note">每日自動隨版次重建產出</span>
+      <h2>{isEn ? 'Available Files' : '可直接下載之檔案清單'}</h2>
+      <span class="section-note">{isEn ? 'Rebuilt automatically with each daily edition' : '每日自動隨版次重建產出'}</span>
     </div>
 
     <div class="dispatch-list">
@@ -153,7 +213,7 @@ const downloads = [
             <h3 class="dispatch-title">{item.name}</h3>
             <p class="dispatch-lead">{item.desc}</p>
             <a href={item.href} download={item.filename} class="btn-flat" style="display: inline-block;">
-              下載 {item.filename} ↓
+              {isEn ? `Download ${item.filename} ↓` : `下載 ${item.filename} ↓`}
             </a>
           </div>
         </div>
@@ -163,7 +223,7 @@ const downloads = [
 
   <section class="section">
     <div class="section-header">
-      <h2>Python 快速讀取範例</h2>
+      <h2>{isEn ? 'Python Quickstart' : 'Python 快速讀取範例'}</h2>
     </div>
     <pre class="code-block"><code>import pandas as pd
 

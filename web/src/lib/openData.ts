@@ -1,15 +1,27 @@
+import { DEFAULT_SITE_URL, isEn } from './site';
 import type { EntityProfile } from './events';
 import type { StructuredEventResult } from './types';
 
-export const OPEN_DATA_LICENSE = {
-  id: 'CC BY-NC-ND 4.0',
-  name: '創用 CC 姓名標示－非商業性－禁止改作 4.0 國際授權條款',
-  shortNote: '允許非商業性質之完整轉載與研究引用，須標示出處，禁止改作或衍生商業用途。',
-  url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant',
-  attribution: '新聞解構工具（news-deframe） / August0422（https://news-deframe.august0422.com）',
-  copyrightNotice:
-    '本資料集之結構化指標、事件分群與跨媒體統計資料採 CC BY-NC-ND 4.0 釋出；原始新聞標題與連結之著作權均歸原新聞媒體所有，資料集不重製原文內文。',
-};
+export const OPEN_DATA_LICENSE = isEn
+  ? {
+      id: 'CC BY-NC-ND 4.0',
+      name: 'Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International',
+      shortNote:
+        'Allows non-commercial redistribution and research citation with attribution; no derivatives or commercial use.',
+      url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+      attribution: `news-deframe / August0422 (${DEFAULT_SITE_URL})`,
+      copyrightNotice:
+        'Structured metrics, event clusters, and cross-outlet statistics in this dataset are released under CC BY-NC-ND 4.0. Copyright of original headlines and article links belongs to their respective news publishers; no full article bodies are reproduced.',
+    }
+  : {
+      id: 'CC BY-NC-ND 4.0',
+      name: '創用 CC 姓名標示－非商業性－禁止改作 4.0 國際授權條款',
+      shortNote: '允許非商業性質之完整轉載與研究引用，須標示出處，禁止改作或衍生商業用途。',
+      url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant',
+      attribution: '新聞解構工具（news-deframe） / August0422（https://news-deframe.august0422.com）',
+      copyrightNotice:
+        '本資料集之結構化指標、事件分群與跨媒體統計資料採 CC BY-NC-ND 4.0 釋出；原始新聞標題與連結之著作權均歸原新聞媒體所有，資料集不重製原文內文。',
+    };
 
 export interface DistilledOpenDataEvent {
   event_id: string;

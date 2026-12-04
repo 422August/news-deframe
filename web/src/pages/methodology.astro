@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSiteUrl } from '../lib/site';
+import { getSiteUrl, isEn } from '../lib/site';
 
 const siteUrl = getSiteUrl(Astro.site);
-const pageTitle = '跨媒體新聞比較方法與原則 | 新聞解構工具 · news-deframe';
-const pageDescription =
-  '了解 news-deframe 新聞比較工具如何透過多語語意向量分群、spaCy 中文依存句法（SVO）、動詞與修飾語對比，客觀比較台灣各家媒體的新聞框架差異。';
+const pageTitle = isEn
+  ? 'Methodology & Design Principles | news-deframe'
+  : '跨媒體新聞比較方法與原則 | 新聞解構工具 · news-deframe';
+const pageDescription = isEn
+  ? 'How news-deframe compares cross-outlet news framing using multilingual semantic clustering, spaCy dependency parsing (SVO), modifier comparison, and claim verification.'
+  : '了解 news-deframe 新聞比較工具如何透過多語語意向量分群、spaCy 中文依存句法（SVO）、動詞與修飾語對比，客觀比較台灣各家媒體的新聞框架差異。';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -13,7 +16,7 @@ const jsonLd = {
   name: pageTitle,
   description: pageDescription,
   url: `${siteUrl}/methodology`,
-  inLanguage: 'zh-Hant-TW',
+  inLanguage: isEn ? 'en-US' : 'zh-Hant-TW',
 };
 ---
 
@@ -22,53 +25,73 @@ const jsonLd = {
   description={pageDescription}
   canonicalPath="/methodology"
   ogType="website"
-  keywords={['新聞比較工具', '跨媒體新聞比較', 'news-deframe', '新聞框架分析', 'NLP', 'spaCy', '語態分析', '台灣新聞']}
+  keywords={
+    isEn
+      ? ['news comparison', 'media framing', 'news-deframe', 'NLP', 'spaCy', 'SVO analysis']
+      : ['新聞比較工具', '跨媒體新聞比較', 'news-deframe', '新聞框架分析', 'NLP', 'spaCy', '語態分析', '台灣新聞']
+  }
   jsonLd={jsonLd}
 >
-  <nav class="breadcrumb" aria-label="麵包屑導覽">
-    <a href="/">首頁</a>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '麵包屑導覽'}>
+    <a href="/">{isEn ? 'Home' : '首頁'}</a>
     <span>/</span>
-    <span>分析方法</span>
+    <span>{isEn ? 'Methodology' : '分析方法'}</span>
   </nav>
 
   <section class="masthead" style="padding-top: 10px;">
-    <h1>分析方法與設計原則</h1>
+    <h1>{isEn ? 'Methodology & Design Principles' : '分析方法與設計原則'}</h1>
     <p class="masthead-desc">
-      <strong>news-deframe</strong> 不為任何媒體打立場分數或客觀度分數，僅將報導拆解為可驗證的語言結構證據，交由讀者自行判斷。
+      {isEn ? (
+        <><strong>news-deframe</strong> never assigns bias or objectivity scores. It surfaces verifiable linguistic structure so readers can interpret coverage differences themselves.</>
+      ) : (
+        <><strong>news-deframe</strong> 不為任何媒體打立場分數或客觀度分數，僅將報導拆解為可驗證的語言結構證據，交由讀者自行判斷。</>
+      )}
     </p>
   </section>
 
   <section class="section">
     <div class="flat-grid">
       <div class="flat-item">
-        <h3>1. 跨媒體事件分群</h3>
+        <h3>{isEn ? '1. Cross-Outlet Event Clustering' : '1. 跨媒體事件分群'}</h3>
         <p class="body-muted">
-          每半天抓取台灣主要媒體 RSS 與 Google News 台灣版，使用多語語意模型
-          <code>paraphrase-multilingual-MiniLM-L12-v2</code> 結合 spaCy 專有名詞重疊度，
-          以 <code>AgglomerativeClustering</code> 自動分群，只收錄至少 3 家不同媒體報導的事件。
+          {isEn ? (
+            <>Twice daily, the pipeline fetches RSS feeds from major English-language outlets covering international politics, economy, and society. Articles are embedded with <code>paraphrase-multilingual-MiniLM-L12-v2</code>, combined with spaCy proper-noun overlap, and grouped via <code>AgglomerativeClustering</code> (requiring at least 3 distinct outlets).</>
+          ) : (
+            <>每半天抓取台灣主要媒體 RSS 與 Google News 台灣版，使用多語語意模型 <code>paraphrase-multilingual-MiniLM-L12-v2</code> 結合 spaCy 專有名詞重疊度，以 <code>AgglomerativeClustering</code> 自動分群，只收錄至少 3 家不同媒體報導的事件。</>
+          )}
         </p>
       </div>
 
       <div class="flat-item">
-        <h3>2. 關鍵動詞與敘事結構（SVO）</h3>
+        <h3>{isEn ? '2. Key Verbs & Narrative Structure (SVO)' : '2. 關鍵動詞與敘事結構（SVO）'}</h3>
         <p class="body-muted">
-          將繁體中文等長對齊至簡體進行 <code>zh_core_web_trf</code> 依存句法分析，再還原為原始繁體文字，
-          擷取各家媒體對同一人物或機構所採用的關鍵動詞與敘事角度。
+          {isEn ? (
+            <>Using spaCy’s transformer pipeline (<code>en_core_web_trf</code>), the analyzer extracts subject-verb-object triples and active/passive voice markers to surface how different outlets frame actors and actions.</>
+          ) : (
+            <>將繁體中文等長對齊至簡體進行 <code>zh_core_web_trf</code> 依存句法分析，再還原為原始繁體文字，擷取各家媒體對同一人物或機構所採用的關鍵動詞與敘事角度。</>
+          )}
         </p>
       </div>
 
       <div class="flat-item">
-        <h3>3. 修飾語與用詞選字對比</h3>
+        <h3>{isEn ? '3. Modifier & Wording Comparison' : '3. 修飾語與用詞選字對比'}</h3>
         <p class="body-muted">
-          從句法依存關係中萃取形容詞與副詞修飾語（<code>amod</code>、<code>advmod</code>），
-          並排除名詞複合碎片與時間詞，只呈現跨媒體真正存在用詞差異的項目。
+          {isEn ? (
+            <>Adjectival and adverbial modifiers (<code>amod</code>, <code>advmod</code>) attached to shared entities and action verbs are extracted and filtered to highlight genuine wording contrasts across outlets.</>
+          ) : (
+            <>從句法依存關係中萃取形容詞與副詞修飾語（<code>amod</code>、<code>advmod</code>），並排除名詞複合碎片與時間詞，只呈現跨媒體真正存在用詞差異的項目。</>
+          )}
         </p>
       </div>
 
       <div class="flat-item">
-        <h3>4. 事實陳述覆蓋率</h3>
+        <h3>{isEn ? '4. Claim Coverage & Consensus' : '4. 事實陳述覆蓋率'}</h3>
         <p class="body-muted">
-          將各篇報導拆解為原子命題並進行等價驗證分群，區分「多數共同報導」、「過半媒體報導」、「少數媒體報導」與「單一媒體獨有」。
+          {isEn ? (
+            <>Articles are decomposed into atomic claims and clustered by semantic equivalence, separating widely shared claims from details reported by only a single outlet.</>
+          ) : (
+            <>將各篇報導拆解為原子命題並進行等價驗證分群，區分「多數共同報導」、「過半媒體報導」、「少數媒體報導」與「單一媒體獨有」。</>
+          )}
         </p>
       </div>
     </div>

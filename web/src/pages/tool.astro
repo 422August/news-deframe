@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSiteUrl } from '../lib/site';
+import { getSiteUrl, isEn } from '../lib/site';
 
 const siteUrl = getSiteUrl(Astro.site);
-const pageTitle = '新聞比較與分析工具（--ui / CLI） | 新聞解構工具 · news-deframe';
-const pageDescription =
-  '免費本機新聞比較工具：啟動 news-deframe 瀏覽器上傳介面（--ui）或終端機 CLI，自行上傳任意兩篇或多篇新聞 .txt 檔案，快速比較繁中／英文跨媒體用詞與事實差異。';
+const pageTitle = isEn
+  ? 'Local CLI & Browser UI (--ui / CLI) | news-deframe'
+  : '新聞比較與分析工具（--ui / CLI） | 新聞解構工具 · news-deframe';
+const pageDescription = isEn
+  ? 'Run news-deframe locally via browser drag-and-drop UI (--ui) or CLI to compare two or more English or Chinese news articles offline.'
+  : '免費本機新聞比較工具：啟動 news-deframe 瀏覽器上傳介面（--ui）或終端機 CLI，自行上傳任意兩篇或多篇新聞 .txt 檔案，快速比較繁中／英文跨媒體用詞與事實差異。';
 
 const jsonLd = [
   {
@@ -14,13 +17,13 @@ const jsonLd = [
     name: pageTitle,
     description: pageDescription,
     url: `${siteUrl}/tool`,
-    inLanguage: 'zh-Hant-TW',
+    inLanguage: isEn ? 'en-US' : 'zh-Hant-TW',
   },
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'news-deframe 本機新聞比較工具',
-    alternateName: '新聞比較工具 CLI / Web UI',
+    name: isEn ? 'news-deframe Local CLI & Web UI' : 'news-deframe 本機新聞比較工具',
+    alternateName: isEn ? 'news-deframe' : '新聞比較工具 CLI / Web UI',
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Linux, macOS, Windows',
     isAccessibleForFree: true,
@@ -40,42 +43,60 @@ const jsonLd = [
   description={pageDescription}
   canonicalPath="/tool"
   ogType="website"
-  keywords={['新聞比較工具', '新聞比較', '新聞對比工具', 'news-deframe', '新聞分析工具', '本機上傳', 'NLP', 'CLI']}
+  keywords={
+    isEn
+      ? ['news comparison tool', 'news-deframe', 'NLP', 'CLI', 'local UI']
+      : ['新聞比較工具', '新聞比較', '新聞對比工具', 'news-deframe', '新聞分析工具', '本機上傳', 'NLP', 'CLI']
+  }
   jsonLd={jsonLd}
 >
-  <nav class="breadcrumb" aria-label="麵包屑導覽">
-    <a href="/">首頁</a>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '麵包屑導覽'}>
+    <a href="/">{isEn ? 'Home' : '首頁'}</a>
     <span>/</span>
-    <span>上傳工具</span>
+    <span>{isEn ? 'Local Tool' : '上傳工具'}</span>
   </nav>
 
   <section class="masthead" style="padding-top: 10px;">
-    <h1>本機新聞比較與分析工具（<code>--ui</code> / CLI）</h1>
+    <h1>{isEn ? 'Local News Comparison Tool (--ui / CLI)' : '本機新聞比較與分析工具（--ui / CLI）'}</h1>
     <p class="masthead-desc">
-      針對自己蒐集的文章或未收錄的新聞，可在本機執行內建瀏覽器上傳介面或終端機工具。運算全於本機完成，零雲端費用且資料不離機。
+      {isEn
+        ? 'Compare your own collected articles offline using the built-in browser UI or terminal CLI. Everything runs locally at zero cloud cost.'
+        : '針對自己蒐集的文章或未收錄的新聞，可在本機執行內建瀏覽器上傳介面或終端機工具。運算全於本機完成，零雲端費用且資料不離機。'}
     </p>
   </section>
 
   <section class="section">
     <div class="flat-grid">
       <div class="flat-item">
-        <h3>1. 啟動瀏覽器拖放上傳介面</h3>
+        <h3>{isEn ? '1. Launch Browser Drag-and-Drop UI' : '1. 啟動瀏覽器拖放上傳介面'}</h3>
         <pre class="code-block"><code>pip install news-deframe
 news-deframe --ui</code></pre>
         <p class="body-muted">
-          執行後會開啟 <code>http://127.0.0.1:8080</code>，可拖放 2 篇或多篇 <code>.txt</code> 新聞檔、調整語意門檻並匯出 JSON。首次執行會自動下載語言模型。
+          {isEn ? (
+            <>Opens <code>http://127.0.0.1:8080</code> where you can drop 2 or more <code>.txt</code> articles, adjust semantic thresholds, and export JSON. Language models download automatically on first run.</>
+          ) : (
+            <>執行後會開啟 <code>http://127.0.0.1:8080</code>，可拖放 2 篇或多篇 <code>.txt</code> 新聞檔、調整語意門檻並匯出 JSON。首次執行會自動下載語言模型。</>
+          )}
         </p>
       </div>
 
       <div class="flat-item">
-        <h3>2. 終端機指令（CLI）</h3>
-        <pre class="code-block"><code># 兩篇報導對照
+        <h3>{isEn ? '2. Terminal CLI' : '2. 終端機指令（CLI）'}</h3>
+        <pre class="code-block"><code>{isEn
+          ? `# Compare two articles
+news-deframe diff a.txt b.txt
+
+# Analyze multiple articles on the same event
+news-deframe analyze ./event_folder/ --format json -o report.json`
+          : `# 兩篇報導對照
 news-deframe diff a.txt b.txt
 
 # 多篇同事件分析並輸出 JSON
-news-deframe analyze ./event_folder/ --format json -o report.json</code></pre>
+news-deframe analyze ./event_folder/ --format json -o report.json`}</code></pre>
         <p class="body-muted">
-          自動偵測繁體中文、簡體中文與英文，無須額外指定語言參數。
+          {isEn
+            ? 'Automatically detects English, Traditional Chinese, and Simplified Chinese.'
+            : '自動偵測繁體中文、簡體中文與英文，無須額外指定語言參數。'}
         </p>
       </div>
     </div>

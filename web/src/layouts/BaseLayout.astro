@@ -1,6 +1,6 @@
 ---
 import Analytics from '@vercel/analytics/astro';
-import { getSiteUrl, safeJsonForHtml } from '../lib/site';
+import { getSiteUrl, isEn, safeJsonForHtml } from '../lib/site';
 import '../styles/global.css';
 
 interface Props {
@@ -28,18 +28,25 @@ const {
 const siteUrl = getSiteUrl(Astro.site);
 const canonicalUrl = new URL(canonicalPath, `${siteUrl}/`).toString();
 const ogImageUrl = `${siteUrl}/og-cover.png`;
-const siteName = '新聞解構工具 · news-deframe';
+const siteName = isEn ? 'news-deframe · English Edition' : '新聞解構工具 · news-deframe';
 
-const navItems = [
-  { href: '/archive', label: '歷史報庫', match: '/archive' },
-  { href: '/entities', label: '人物機關', match: '/entities' },
-  { href: '/methodology', label: '解構方法', match: '/methodology' },
-  { href: '/tool', label: '本機工具', match: '/tool' },
-];
+const navItems = isEn
+  ? [
+      { href: '/archive', label: 'Archive', match: '/archive' },
+      { href: '/entities', label: 'Entities', match: '/entities' },
+      { href: '/methodology', label: 'Methodology', match: '/methodology' },
+      { href: '/tool', label: 'CLI & UI', match: '/tool' },
+    ]
+  : [
+      { href: '/archive', label: '歷史報庫', match: '/archive' },
+      { href: '/entities', label: '人物機關', match: '/entities' },
+      { href: '/methodology', label: '解構方法', match: '/methodology' },
+      { href: '/tool', label: '本機工具', match: '/tool' },
+    ];
 ---
 
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang={isEn ? 'en-US' : 'zh-Hant-TW'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -67,7 +74,7 @@ const navItems = [
       />
     </noscript>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="新聞解構工具 · news-deframe RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={isEn ? 'news-deframe RSS' : '新聞解構工具 · news-deframe RSS'} href="/rss.xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
@@ -76,7 +83,7 @@ const navItems = [
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale" content={isEn ? 'en_US' : 'zh_TW'} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -101,12 +108,12 @@ const navItems = [
       <div class="container header-inner">
         <a href="/" class="brand">
           <span class="brand-mark" aria-hidden="true"></span>
-          <span>新聞解構工具</span>
+          <span>{isEn ? 'news-deframe' : '新聞解構工具'}</span>
         </a>
-        <nav class="nav-links" aria-label="主導覽">
+        <nav class="nav-links" aria-label={isEn ? 'Main navigation' : '主導覽'}>
           <div class="nav-mega-item">
             <a href={canonicalPath === '/' ? '#frontpage-section' : '/'} class="nav-mega-trigger" aria-current={canonicalPath === '/' ? 'page' : undefined}>
-              今日專刊
+              {isEn ? "Today's Edition" : '今日專刊'}
               <svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true">
                 <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -114,21 +121,21 @@ const navItems = [
             <div class="nav-mega-menu">
               <div class="container nav-mega-grid">
                 <div class="nav-mega-col">
-                  <p class="nav-mega-label">每日追蹤</p>
-                  <a href={canonicalPath === '/' ? '#frontpage-section' : '/#frontpage-section'}>今日頭版焦點<span>最多媒體同步報導的事件</span></a>
-                  <a href={canonicalPath === '/' ? '#wire-directory' : '/#wire-directory'}>即時對照目錄<span>依關鍵字、媒體或人物檢索</span></a>
-                  <a href="/archive">歷史每日報庫<span>查閱過往 365 日對照存檔</span></a>
+                  <p class="nav-mega-label">{isEn ? 'Daily Tracking' : '每日追蹤'}</p>
+                  <a href={canonicalPath === '/' ? '#frontpage-section' : '/#frontpage-section'}>{isEn ? 'Front Page Focus' : '今日頭版焦點'}<span>{isEn ? 'Events covered by the most outlets' : '最多媒體同步報導的事件'}</span></a>
+                  <a href={canonicalPath === '/' ? '#wire-directory' : '/#wire-directory'}>{isEn ? 'Live Wire Directory' : '即時對照目錄'}<span>{isEn ? 'Filter by keyword, outlet, or entity' : '依關鍵字、媒體或人物檢索'}</span></a>
+                  <a href="/archive">{isEn ? 'Daily Archive' : '歷史每日報庫'}<span>{isEn ? 'Browse the past 365 days of snapshots' : '查閱過往 365 日對照存檔'}</span></a>
                 </div>
                 <div class="nav-mega-col">
-                  <p class="nav-mega-label">探索索引</p>
-                  <a href="/entities">人物機關索引<span>跨日報導頻率與用詞統計</span></a>
-                  <a href="/datasets">開放資料下載<span>CC BY-NC-ND 授權 JSON 與 CSV</span></a>
-                  <a href="/status">資料更新狀態<span>檢視排程抓取與快照紀錄</span></a>
+                  <p class="nav-mega-label">{isEn ? 'Explore & Data' : '探索索引'}</p>
+                  <a href="/entities">{isEn ? 'Entity Index' : '人物機關索引'}<span>{isEn ? 'Cross-day frequency and modifier stats' : '跨日報導頻率與用詞統計'}</span></a>
+                  <a href="/datasets">{isEn ? 'Open Datasets' : '開放資料下載'}<span>{isEn ? 'CC BY-NC-ND JSON & CSV exports' : 'CC BY-NC-ND 授權 JSON 與 CSV'}</span></a>
+                  <a href="/status">{isEn ? 'Pipeline Status' : '資料更新狀態'}<span>{isEn ? 'Scheduled fetch and snapshot health' : '檢視排程抓取與快照紀錄'}</span></a>
                 </div>
                 <div class="nav-mega-col">
-                  <p class="nav-mega-label">方法與工具</p>
-                  <a href="/methodology">NLP 解構方法<span>繁中字詞對齊與敘事分群原理</span></a>
-                  <a href="/tool">本機離線工具<span>使用 Python CLI 與拖曳介面</span></a>
+                  <p class="nav-mega-label">{isEn ? 'Methods & Tools' : '方法與工具'}</p>
+                  <a href="/methodology">{isEn ? 'NLP Methodology' : 'NLP 解構方法'}<span>{isEn ? 'Framing clusters, SVO, and claim alignment' : '繁中字詞對齊與敘事分群原理'}</span></a>
+                  <a href="/tool">{isEn ? 'Local CLI & UI' : '本機離線工具'}<span>{isEn ? 'Run Python CLI and drag-and-drop UI' : '使用 Python CLI 與拖曳介面'}</span></a>
                 </div>
               </div>
             </div>
@@ -152,10 +159,10 @@ const navItems = [
             GitHub
           </a>
           <a href={canonicalPath === '/' ? '#wire-directory' : '/#wire-directory'} class="nav-cta">
-            比較今日新聞
+            {isEn ? 'Compare Today' : '比較今日新聞'}
           </a>
-          <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換深淺色模式" aria-pressed="false">
-            深色
+          <button type="button" class="theme-btn" id="theme-toggle" aria-label={isEn ? 'Toggle color theme' : '切換深淺色模式'} aria-pressed="false">
+            {isEn ? 'Dark' : '深色'}
           </button>
         </div>
       </div>
@@ -171,48 +178,54 @@ const navItems = [
           <div class="footer-brand-col">
             <a href="/" class="footer-brand">
               <span class="brand-mark" aria-hidden="true"></span>
-              <span>新聞解構工具</span>
+              <span>{isEn ? 'news-deframe' : '新聞解構工具'}</span>
             </a>
             <p class="footer-lede">
-              台灣跨媒體新聞框架與用詞對照工具，只呈現可驗證的語言證據，由讀者自行判讀。
+              {isEn
+                ? 'Objective structural comparison of how news outlets frame the same event. Exposes observable linguistic evidence; humans interpret it.'
+                : '台灣跨媒體新聞框架與用詞對照工具，只呈現可驗證的語言證據，由讀者自行判讀。'}
             </p>
           </div>
           <div class="footer-col">
-            <h3>今日專刊</h3>
+            <h3>{isEn ? "Today's Edition" : '今日專刊'}</h3>
             <ul>
-              <li><a href={canonicalPath === '/' ? '#frontpage-section' : '/#frontpage-section'}>今日頭版焦點</a></li>
-              <li><a href={canonicalPath === '/' ? '#wire-directory' : '/#wire-directory'}>即時對照目錄</a></li>
-              <li><a href="/archive">歷史每日報庫</a></li>
+              <li><a href={canonicalPath === '/' ? '#frontpage-section' : '/#frontpage-section'}>{isEn ? 'Front Page Focus' : '今日頭版焦點'}</a></li>
+              <li><a href={canonicalPath === '/' ? '#wire-directory' : '/#wire-directory'}>{isEn ? 'Live Wire Directory' : '即時對照目錄'}</a></li>
+              <li><a href="/archive">{isEn ? 'Daily Archive' : '歷史每日報庫'}</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h3>探索索引</h3>
+            <h3>{isEn ? 'Explore & Data' : '探索索引'}</h3>
             <ul>
-              <li><a href="/entities">人物機關索引</a></li>
-              <li><a href="/datasets">開放資料下載</a></li>
-              <li><a href="/status">資料更新狀態</a></li>
+              <li><a href="/entities">{isEn ? 'Entity Index' : '人物機關索引'}</a></li>
+              <li><a href="/datasets">{isEn ? 'Open Datasets' : '開放資料下載'}</a></li>
+              <li><a href="/status">{isEn ? 'Pipeline Status' : '資料更新狀態'}</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h3>工具與方法</h3>
+            <h3>{isEn ? 'Methods & Tools' : '工具與方法'}</h3>
             <ul>
-              <li><a href="/tool">本機離線工具</a></li>
-              <li><a href="/methodology">NLP 解構方法</a></li>
-              <li><a href="/author">作者介紹</a></li>
+              <li><a href="/tool">{isEn ? 'Local CLI & UI' : '本機離線工具'}</a></li>
+              <li><a href="/methodology">{isEn ? 'NLP Methodology' : 'NLP 解構方法'}</a></li>
+              <li><a href="/author">{isEn ? 'About the Author' : '作者介紹'}</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h3>訂閱與原始碼</h3>
+            <h3>{isEn ? 'Feeds & Source' : '訂閱與原始碼'}</h3>
             <ul>
-              <li><a href="/rss.xml">RSS 訂閱</a></li>
+              <li><a href="/rss.xml">{isEn ? 'RSS Feed' : 'RSS 訂閱'}</a></li>
               <li><a href="/sitemap.xml">Sitemap</a></li>
-              <li><a href="https://github.com/422August/news-deframe" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a></li>
+              <li><a href="https://github.com/422August/news-deframe" target="_blank" rel="noopener noreferrer">{isEn ? 'GitHub Repository' : 'GitHub 原始碼'}</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-legal">
-          <span>&copy; 2026 新聞解構工具 news-deframe · 資料授權 CC BY-NC-ND 4.0</span>
-          <a href="#top" class="footer-top-link">回到頂部 ↑</a>
+          <span>
+            {isEn
+              ? '© 2026 news-deframe · Open Data licensed under CC BY-NC-ND 4.0'
+              : '© 2026 新聞解構工具 news-deframe · 資料授權 CC BY-NC-ND 4.0'}
+          </span>
+          <a href="#top" class="footer-top-link">{isEn ? 'Back to top ↑' : '回到頂部 ↑'}</a>
         </div>
       </div>
     </footer>
@@ -223,7 +236,8 @@ const navItems = [
         if (!btn) return;
         function syncLabel() {
           const isDark = document.documentElement.dataset.theme === 'dark';
-          btn.textContent = isDark ? '淺色' : '深色';
+          const en = document.documentElement.lang.toLowerCase().startsWith('en');
+          btn.textContent = en ? (isDark ? 'Light' : 'Dark') : (isDark ? '淺色' : '深色');
           btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
         }
         syncLabel();

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getSiteUrl } from '../../lib/site';
+import { getSiteUrl, isEn } from '../../lib/site';
 import {
   eventHref,
   formatTaipeiTime,
@@ -20,15 +20,19 @@ const snapshot = getSnapshotByDate(date ?? '');
 const events = snapshot?.events ?? [];
 
 const siteUrl = getSiteUrl(Astro.site);
-const pageTitle = `${date} 歷史封存 | 新聞解構工具 · news-deframe`;
-const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體新聞事件立場與用詞框架對照報告。`;
+const pageTitle = isEn
+  ? `${date} Archive | news-deframe`
+  : `${date} 歷史封存 | 新聞解構工具 · news-deframe`;
+const pageDescription = isEn
+  ? `Cross-outlet news framing comparison archive for ${date} (${events.length} events).`
+  : `${date} 共收錄 ${events.length} 則台灣跨媒體新聞事件立場與用詞框架對照報告。`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: pageTitle,
   description: pageDescription,
   url: `${siteUrl}/archive/${date}`,
-  inLanguage: 'zh-Hant-TW',
+  inLanguage: isEn ? 'en-US' : 'zh-Hant-TW',
 };
 ---
 
@@ -39,30 +43,30 @@ const jsonLd = {
   ogType="website"
   jsonLd={jsonLd}
 >
-  <nav class="breadcrumb" aria-label="麵包屑導覽">
-    <a href="/">頭版今日</a>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '麵包屑導覽'}>
+    <a href="/">{isEn ? 'Front Page' : '頭版今日'}</a>
     <span>/</span>
-    <a href="/archive">歷史報庫</a>
+    <a href="/archive">{isEn ? 'Archive' : '歷史報庫'}</a>
     <span>/</span>
     <span>{date}</span>
   </nav>
 
   <section class="masthead" style="padding-top: 10px;">
-    <h1>{date} 新聞事件立場對照</h1>
-    <p class="masthead-desc">共 {events.length} 則事件</p>
+    <h1>{isEn ? `${date} News Framing Archive` : `${date} 新聞事件立場對照`}</h1>
+    <p class="masthead-desc">{isEn ? `${events.length} events` : `共 ${events.length} 則事件`}</p>
   </section>
 
   <section class="section">
     {events.length > 0 && (
       <div class="toolbar">
         <button type="button" class="btn-flat" id="toggle-all-events">
-          全部展開
+          {isEn ? 'Expand All' : '全部展開'}
         </button>
       </div>
     )}
 
     {events.length === 0 ? (
-      <p class="small-muted">此日期無事件紀錄。</p>
+      <p class="small-muted">{isEn ? 'No events recorded for this date.' : '此日期無事件紀錄。'}</p>
     ) : (
       <div
         class="event-list"
@@ -80,17 +84,17 @@ const jsonLd = {
                 <a href={eventHref(ev.slug)} class="event-row-link">
                   <div class="row-meta">
                     <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
-                      {ev.source_count} 家媒體
+                      {isEn ? `${ev.source_count} outlets` : `${ev.source_count} 家媒體`}
                     </span>
                     <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
                     <span>·</span>
                     <span>
-                      {shownSources.join('、')}{extraCount > 0 ? ` +${extraCount}` : ''}
+                      {shownSources.join(isEn ? ', ' : '、')}{extraCount > 0 ? ` +${extraCount}` : ''}
                     </span>
                     {segs.length > 0 && (
                       <>
                         <span>·</span>
-                        <span class="spectrum-bar" title={`共 ${segs.length} 個敘事群組`} aria-hidden="true">
+                        <span class="spectrum-bar" title={isEn ? `${segs.length} framing clusters` : `共 ${segs.length} 個敘事群組`} aria-hidden="true">
                           {segs.map((s) => (
                             <span class={s.segClass} style={`width: ${s.pct}%`} />
                           ))}
@@ -105,7 +109,7 @@ const jsonLd = {
                   class="expand-row-btn"
                   aria-expanded="false"
                 >
-                  展開
+                  {isEn ? 'Expand' : '展開'}
                 </button>
               </div>
             </div>

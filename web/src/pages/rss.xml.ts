@@ -5,7 +5,7 @@ import {
   getAllEvents,
   getLatestSnapshot,
 } from '../lib/events';
-import { escapeXml, getSiteUrl } from '../lib/site';
+import { escapeXml, getSiteUrl, isEn } from '../lib/site';
 
 function toRfc822(isoOrDate: string): string {
   const parsed = new Date(isoOrDate);
@@ -29,9 +29,13 @@ export const GET: APIRoute = ({ site }) => {
       const filteredHighlights = filterVisibleHighlights(ev.highlights);
       const highlightsText =
         filteredHighlights.length > 0
-          ? `｜結構差異重點：${filteredHighlights.join(' ')}`
+          ? isEn
+            ? ` | Framing highlights: ${filteredHighlights.join(' ')}`
+            : `｜結構差異重點：${filteredHighlights.join(' ')}`
           : '';
-      const description = `${ev.neutral_summary}（對照媒體：${ev.sources.join('、')}）${highlightsText}`;
+      const description = isEn
+        ? `${ev.neutral_summary} (Outlets compared: ${ev.sources.join(', ')})${highlightsText}`
+        : `${ev.neutral_summary}（對照媒體：${ev.sources.join('、')}）${highlightsText}`;
       const categories = ev.key_entities
         .slice(0, 5)
         .map((ent) => `      <category>${escapeXml(ent)}</category>`)
@@ -48,13 +52,21 @@ ${categories}
     })
     .join('\n');
 
+  const rssTitle = isEn
+    ? 'news-deframe · English Edition'
+    : '新聞解構工具 · news-deframe';
+  const rssDesc = isEn
+    ? 'Automated structural comparison of how international English-language news outlets frame the same world politics, economy, and society events.'
+    : '每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，拆解用詞差異、關鍵動詞與事實陳述覆蓋對照。';
+  const rssLang = isEn ? 'en-US' : 'zh-Hant-TW';
+
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>新聞解構工具 · news-deframe</title>
+    <title>${escapeXml(rssTitle)}</title>
     <link>${escapeXml(`${baseUrl}/`)}</link>
-    <description>每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，拆解用詞差異、關鍵動詞與事實陳述覆蓋對照。</description>
-    <language>zh-Hant-TW</language>
+    <description>${escapeXml(rssDesc)}</description>
+    <language>${rssLang}</language>
     <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>
     <atom:link href="${escapeXml(`${baseUrl}/rss.xml`)}" rel="self" type="application/rss+xml" />
 ${itemsXml}

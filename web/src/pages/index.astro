@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSiteUrl } from '../lib/site';
+import { getSiteUrl, isEn } from '../lib/site';
 import {
   eventHref,
   formatTaipeiTime,
@@ -9,12 +9,13 @@ import {
   getLatestSnapshot,
 } from '../lib/events';
 
+const locale = isEn ? 'en-US' : 'zh-Hant';
 const snapshot = getLatestSnapshot();
 const events = snapshot.events ?? [];
 const archiveDates = getAllArchiveDates();
 const uniqueSources = Array.from(
   new Set(events.flatMap((ev) => ev.sources ?? []))
-).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+).sort((a, b) => a.localeCompare(b, locale));
 
 const entityCounts = new Map<string, number>();
 for (const ev of events) {
@@ -23,7 +24,7 @@ for (const ev of events) {
   }
 }
 const topEntities = Array.from(entityCounts.entries())
-  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant'))
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], locale))
   .slice(0, 25)
   .map(([ent]) => ent);
 
@@ -33,38 +34,69 @@ const frontCount = leadPrimary ? 1 + leadSecondary.length : 0;
 const wireDefaultLimit = 12;
 const heroRows = events.slice(0, 4);
 
-const pageTitle = '新聞解構工具 · 台灣跨媒體新聞比較工具 | news-deframe';
-const pageDescription =
-  '免費台灣跨媒體新聞比較工具，每日自動追蹤並比較多家主要媒體對同一熱門新聞事件的報導，透過 NLP 結構化拆解各家媒體的用詞差異、關鍵行動動詞與事實陳述覆蓋率。';
+const pageTitle = isEn
+  ? 'news-deframe · Cross-Outlet News Framing Comparison'
+  : '新聞解構工具 · 台灣跨媒體新聞比較工具 | news-deframe';
+const pageDescription = isEn
+  ? 'Free cross-outlet news comparison platform tracking international politics, economy, and society coverage. Surfacing framing clusters, verb choices, and claim coverage without bias scores.'
+  : '免費台灣跨媒體新聞比較工具，每日自動追蹤並比較多家主要媒體對同一熱門新聞事件的報導，透過 NLP 結構化拆解各家媒體的用詞差異、關鍵行動動詞與事實陳述覆蓋率。';
 const siteUrl = getSiteUrl(Astro.site);
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: '新聞解構工具 · news-deframe',
-    alternateName: ['新聞比較工具', '台灣新聞比較工具', '跨媒體新聞比較', 'news-deframe'],
-    url: `${siteUrl}/`,
-    description: pageDescription,
-    inLanguage: 'zh-Hant-TW',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: '新聞解構工具（台灣跨媒體新聞比較工具）',
-    alternateName: '新聞比較工具',
-    url: `${siteUrl}/`,
-    applicationCategory: 'NewsApplication',
-    operatingSystem: 'All',
-    isAccessibleForFree: true,
-    inLanguage: 'zh-Hant-TW',
-    description: pageDescription,
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'TWD',
-    },
-  },
-];
+const jsonLd = isEn
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'news-deframe · English Edition',
+        alternateName: ['news-deframe', 'News Framing Comparison'],
+        url: `${siteUrl}/`,
+        description: pageDescription,
+        inLanguage: 'en-US',
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'news-deframe (Cross-Outlet News Framing Comparison)',
+        url: `${siteUrl}/`,
+        applicationCategory: 'NewsApplication',
+        operatingSystem: 'All',
+        isAccessibleForFree: true,
+        inLanguage: 'en-US',
+        description: pageDescription,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      },
+    ]
+  : [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: '新聞解構工具 · news-deframe',
+        alternateName: ['新聞比較工具', '台灣新聞比較工具', '跨媒體新聞比較', 'news-deframe'],
+        url: `${siteUrl}/`,
+        description: pageDescription,
+        inLanguage: 'zh-Hant-TW',
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: '新聞解構工具（台灣跨媒體新聞比較工具）',
+        alternateName: '新聞比較工具',
+        url: `${siteUrl}/`,
+        applicationCategory: 'NewsApplication',
+        operatingSystem: 'All',
+        isAccessibleForFree: true,
+        inLanguage: 'zh-Hant-TW',
+        description: pageDescription,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'TWD',
+        },
+      },
+    ];
 ---
 
 <BaseLayout
@@ -73,23 +105,41 @@ const jsonLd = [
   canonicalPath="/"
   ogType="website"
   modifiedTime={snapshot.generated_at || undefined}
-  keywords={['新聞比較工具', '新聞比較', '台灣新聞比較', '媒體比較', '新聞對比', '新聞立場對照', '媒體框架', '新聞解構工具', 'news-deframe']}
+  keywords={
+    isEn
+      ? ['news comparison', 'media framing', 'cross-outlet news', 'world politics', 'economy news', 'news-deframe']
+      : ['新聞比較工具', '新聞比較', '台灣新聞比較', '媒體比較', '新聞對比', '新聞立場對照', '媒體框架', '新聞解構工具', 'news-deframe']
+  }
   jsonLd={jsonLd}
 >
-  <section class="hero-collage-band" aria-label="今日專刊總覽">
+  <section class="hero-collage-band" aria-label={isEn ? "Today's Edition Overview" : '今日專刊總覽'}>
     <div class="hero-collage-grid">
       <div>
-        <p class="hero-collage-kicker">Taiwan Public Media Literacy Monitor · Civic Edition</p>
-        <h1 class="hero-collage-title">台灣跨媒體新聞比較工具</h1>
+        <p class="hero-collage-kicker">
+          {isEn ? 'Global Public Media Literacy Monitor · World, Economy & Society' : 'Taiwan Public Media Literacy Monitor · Civic Edition'}
+        </p>
+        <h1 class="hero-collage-title">
+          {isEn ? 'Cross-Outlet News Framing Comparison' : '台灣跨媒體新聞比較工具'}
+        </h1>
         <p class="hero-collage-lead">
-          每日自動彙整 {uniqueSources.length} 家台灣主要媒體對同一事件的報導，拆解敘事群組、關鍵動詞與事實覆蓋率，不給立場評分。
+          {isEn
+            ? `Automatically compares how ${uniqueSources.length} major English-language outlets frame the same world politics, economy, and society events—surfacing framing clusters, key verbs, and claim coverage without bias scores.`
+            : `每日自動彙整 ${uniqueSources.length} 家台灣主要媒體對同一事件的報導，拆解敘事群組、關鍵動詞與事實覆蓋率，不給立場評分。`}
         </p>
         <div class="hero-collage-actions">
-          <a href="#wire-directory" class="hero-btn-primary">比較今日新聞 →</a>
-          <a href="/methodology" class="hero-btn-secondary">了解解構方法</a>
+          <a href="#wire-directory" class="hero-btn-primary">
+            {isEn ? "Compare Today's News →" : '比較今日新聞 →'}
+          </a>
+          <a href="/methodology" class="hero-btn-secondary">
+            {isEn ? 'Methodology' : '了解解構方法'}
+          </a>
         </div>
         <p class="hero-collage-proof">
-          發行日 <strong>{snapshot.date || '—'}</strong> · 編整時間 <strong>{formatTaipeiTime(snapshot.generated_at)}</strong> · 焦點事件 <strong>{events.length}</strong> 則 · 對照媒體 <strong>{uniqueSources.length}</strong> 家
+          {isEn ? (
+            <>Edition <strong>{snapshot.date || '—'}</strong> · Updated <strong>{formatTaipeiTime(snapshot.generated_at)}</strong> · Events <strong>{events.length}</strong> · Outlets <strong>{uniqueSources.length}</strong></>
+          ) : (
+            <>發行日 <strong>{snapshot.date || '—'}</strong> · 編整時間 <strong>{formatTaipeiTime(snapshot.generated_at)}</strong> · 焦點事件 <strong>{events.length}</strong> 則 · 對照媒體 <strong>{uniqueSources.length}</strong> 家</>
+          )}
         </p>
       </div>
 
@@ -107,9 +157,9 @@ const jsonLd = [
                   <span class="hero-win-count">{ev.source_count}</span>
                   <div>
                     <span class="hero-win-title">{ev.headline}</span>
-                    <span class="hero-win-sub">{ev.sources.slice(0, 3).join('、')}{ev.sources.length > 3 ? ` +${ev.sources.length - 3}` : ''}</span>
+                    <span class="hero-win-sub">{ev.sources.slice(0, 3).join(isEn ? ', ' : '、')}{ev.sources.length > 3 ? ` +${ev.sources.length - 3}` : ''}</span>
                   </div>
-                  <span class="hero-win-chip">{segs.length} 群組</span>
+                  <span class="hero-win-chip">{segs.length} {isEn ? 'clusters' : '群組'}</span>
                 </a>
               );
             })}
@@ -117,8 +167,8 @@ const jsonLd = [
         </div>
         {leadPrimary && (
           <div class="hero-note-card">
-            <span>頭條比對 <strong>{leadPrimary.source_count} 家媒體</strong></span>
-            <span>歸納 <strong>{getClusterSegments(leadPrimary).length || 1} 個敘事群組</strong></span>
+            <span>{isEn ? 'Lead Story ' : '頭條比對 '}<strong>{leadPrimary.source_count} {isEn ? 'outlets' : '家媒體'}</strong></span>
+            <span>{isEn ? 'Grouped into ' : '歸納 '}<strong>{getClusterSegments(leadPrimary).length || 1} {isEn ? 'framing clusters' : '個敘事群組'}</strong></span>
           </div>
         )}
       </div>
@@ -126,21 +176,21 @@ const jsonLd = [
   </section>
 
   {leadPrimary && (
-    <section class="section" id="frontpage-section" aria-label="今日頭版焦點">
+    <section class="section" id="frontpage-section" aria-label={isEn ? 'Front Page Focus' : '今日頭版焦點'}>
       <div class="section-header" style="margin-bottom: 6px;">
-        <h2>頭版焦點</h2>
+        <h2>{isEn ? 'Front Page Focus' : '頭版焦點'}</h2>
       </div>
 
       <div class="frontpage-grid">
         <a href={eventHref(leadPrimary.slug)} class="lead-primary">
           <div class="lead-kicker">
             <span class={leadPrimary.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
-              頭條 · {leadPrimary.source_count} 家媒體
+              {isEn ? `Lead · ${leadPrimary.source_count} outlets` : `頭條 · ${leadPrimary.source_count} 家媒體`}
             </span>
             <span>{formatTaipeiTime(leadPrimary.updated_at || leadPrimary.date)}</span>
             <span>·</span>
             <span>
-              {leadPrimary.sources.slice(0, 4).join('、')}
+              {leadPrimary.sources.slice(0, 4).join(isEn ? ', ' : '、')}
               {leadPrimary.sources.length > 4 ? ` +${leadPrimary.sources.length - 4}` : ''}
             </span>
           </div>
@@ -155,7 +205,7 @@ const jsonLd = [
                     <span class={s.segClass} style={`width: ${s.pct}%`} />
                   ))}
                 </div>
-                <span>{segs.length} 個敘事群組 · 點擊翻閱完整對照 →</span>
+                <span>{isEn ? `${segs.length} framing clusters · Read full comparison →` : `${segs.length} 個敘事群組 · 點擊翻閱完整對照 →`}</span>
               </div>
             );
           })()}
@@ -169,7 +219,7 @@ const jsonLd = [
                 <a href={eventHref(ev.slug)} class="lead-secondary-item">
                   <div class="row-meta">
                     <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
-                      {ev.source_count} 家媒體
+                      {isEn ? `${ev.source_count} outlets` : `${ev.source_count} 家媒體`}
                     </span>
                     <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
                   </div>
@@ -182,7 +232,7 @@ const jsonLd = [
                           <span class={s.segClass} style={`width: ${s.pct}%`} />
                         ))}
                       </div>
-                      <span>{segs.length} 群組</span>
+                      <span>{segs.length} {isEn ? 'clusters' : '群組'}</span>
                     </div>
                   )}
                 </a>
@@ -196,7 +246,7 @@ const jsonLd = [
 
   <section class="section" id="wire-directory">
     <div class="section-header">
-      <h2>即時新聞對照目錄（{snapshot.date}）</h2>
+      <h2>{isEn ? `Live Wire Comparison (${snapshot.date})` : `即時新聞對照目錄（${snapshot.date}）`}</h2>
     </div>
 
     {events.length > 0 && (
@@ -206,50 +256,50 @@ const jsonLd = [
             type="search"
             id="event-search"
             class="search-input"
-            placeholder="依關鍵字、人物、機構或媒體名稱檢索…"
-            aria-label="搜尋事件"
+            placeholder={isEn ? 'Search by keyword, person, organization, or outlet…' : '依關鍵字、人物、機構或媒體名稱檢索…'}
+            aria-label={isEn ? 'Search events' : '搜尋事件'}
           />
-          <select id="outlet-filter" class="filter-select" aria-label="依媒體來源篩選">
-            <option value="">所有媒體（{uniqueSources.length}）</option>
+          <select id="outlet-filter" class="filter-select" aria-label={isEn ? 'Filter by outlet' : '依媒體來源篩選'}>
+            <option value="">{isEn ? `All Outlets (${uniqueSources.length})` : `所有媒體（${uniqueSources.length}）`}</option>
             {uniqueSources.map((src) => (
               <option value={src}>{src}</option>
             ))}
           </select>
           <button type="button" class="btn-flat" id="filter-hot-btn" aria-pressed="false">
-            5+ 媒體聚焦
+            {isEn ? '5+ Outlets' : '5+ 媒體聚焦'}
           </button>
           <button type="button" class="btn-flat" id="toggle-all-events" aria-pressed="false">
-            全部展開
+            {isEn ? 'Expand All' : '全部展開'}
           </button>
         </div>
 
         <details class="filter-more">
-          <summary>進階篩選：媒體交集對照（A vs B）／人物機關／日期切換 ▾</summary>
+          <summary>{isEn ? 'Advanced Filters: Outlet A vs B / Entities / Date Jump ▾' : '進階篩選：媒體交集對照（A vs B）／人物機關／日期切換 ▾'}</summary>
           <div class="filter-more-grid">
-            <select id="outlet-filter-vs" class="filter-select" aria-label="對比第二家媒體">
-              <option value="">再選第二家媒體（交集對照）…</option>
+            <select id="outlet-filter-vs" class="filter-select" aria-label={isEn ? 'Compare second outlet' : '對比第二家媒體'}>
+              <option value="">{isEn ? 'Select second outlet (A × B)…' : '再選第二家媒體（交集對照）…'}</option>
               {uniqueSources.map((src) => (
                 <option value={src}>{src}</option>
               ))}
             </select>
             {topEntities.length > 0 && (
-              <select id="entity-filter" class="filter-select" aria-label="依焦點人物或機關篩選">
-                <option value="">依焦點人物／機關…</option>
+              <select id="entity-filter" class="filter-select" aria-label={isEn ? 'Filter by entity' : '依焦點人物或機關篩選'}>
+                <option value="">{isEn ? 'Filter by person / organization…' : '依焦點人物／機關…'}</option>
                 {topEntities.map((ent) => (
                   <option value={ent}>{ent}</option>
                 ))}
               </select>
             )}
             {archiveDates.length > 0 && (
-              <select id="date-jump" class="filter-select" aria-label="切換歷史日期">
-                <option value="">日期切換（今日：{snapshot.date}）</option>
+              <select id="date-jump" class="filter-select" aria-label={isEn ? 'Jump to archive date' : '切換歷史日期'}>
+                <option value="">{isEn ? `Switch date (Today: ${snapshot.date})` : `日期切換（今日：${snapshot.date}）`}</option>
                 {archiveDates.slice(0, 30).map((d) => (
                   <option value={`/archive/${d}`}>{d}</option>
                 ))}
               </select>
             )}
             <button type="button" class="btn-flat" id="reset-filters-btn" hidden>
-              重設篩選
+              {isEn ? 'Reset Filters' : '重設篩選'}
             </button>
           </div>
         </details>
@@ -259,7 +309,11 @@ const jsonLd = [
     <p id="wire-count-status" class="small-muted" aria-live="polite" style="margin: 0 0 8px;"></p>
 
     {events.length === 0 ? (
-      <p class="small-muted">目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。</p>
+      <p class="small-muted">
+        {isEn
+          ? 'No event data available yet. Waiting for the next scheduled update.'
+          : '目前尚無最新事件資料，請等待下一次排程更新或執行資料抓取腳本。'}
+      </p>
     ) : (
       <div
         class="event-list"
@@ -290,17 +344,17 @@ const jsonLd = [
                 <a href={eventHref(ev.slug)} class="event-row-link">
                   <div class="row-meta">
                     <span class={ev.source_count >= 5 ? 'tag tag-emerald' : 'tag tag-accent'}>
-                      {ev.source_count} 家媒體
+                      {isEn ? `${ev.source_count} outlets` : `${ev.source_count} 家媒體`}
                     </span>
                     <span>{formatTaipeiTime(ev.updated_at || ev.date)}</span>
                     <span>·</span>
                     <span>
-                      {shownSources.join('、')}{extraCount > 0 ? ` +${extraCount}` : ''}
+                      {shownSources.join(isEn ? ', ' : '、')}{extraCount > 0 ? ` +${extraCount}` : ''}
                     </span>
                     {segs.length > 0 && (
                       <>
                         <span>·</span>
-                        <span class="spectrum-bar" title={`共 ${segs.length} 個敘事群組`} aria-hidden="true">
+                        <span class="spectrum-bar" title={isEn ? `${segs.length} framing clusters` : `共 ${segs.length} 個敘事群組`} aria-hidden="true">
                           {segs.map((s) => (
                             <span class={s.segClass} style={`width: ${s.pct}%`} />
                           ))}
@@ -315,7 +369,7 @@ const jsonLd = [
                   class="expand-row-btn"
                   aria-expanded="false"
                 >
-                  展開
+                  {isEn ? 'Expand' : '展開'}
                 </button>
               </div>
             </div>
@@ -327,7 +381,9 @@ const jsonLd = [
     {events.length > frontCount + wireDefaultLimit && (
       <div class="show-more-wrap">
         <button type="button" class="btn-flat" id="show-all-events">
-          檢視其餘 {events.length - frontCount - wireDefaultLimit} 則新聞
+          {isEn
+            ? `Show ${events.length - frontCount - wireDefaultLimit} more events`
+            : `檢視其餘 ${events.length - frontCount - wireDefaultLimit} 則新聞`}
         </button>
       </div>
     )}
@@ -336,23 +392,27 @@ const jsonLd = [
   <section class="section">
     <div class="home-archive-cards">
       <div class="home-archive-card">
-        <h3>歷史每日報庫</h3>
+        <h3>{isEn ? 'Daily Archive' : '歷史每日報庫'}</h3>
         <p class="body-muted">
-          查閱過往每日跨媒體立場對照存檔（累計 {archiveDates.length} 日，保留一年）。
+          {isEn
+            ? `Browse past daily cross-outlet comparisons (${archiveDates.length} days archived, 365-day retention).`
+            : `查閱過往每日跨媒體立場對照存檔（累計 ${archiveDates.length} 日，保留一年）。`}
         </p>
         <div class="home-archive-links">
-          <a href="/archive" class="btn-link">前往歷史報庫 →</a>
+          <a href="/archive" class="btn-link">{isEn ? 'Open Archive →' : '前往歷史報庫 →'}</a>
         </div>
       </div>
       <div class="home-archive-card">
-        <h3>人物索引與開放資料</h3>
+        <h3>{isEn ? 'Entity Index & Open Data' : '人物索引與開放資料'}</h3>
         <p class="body-muted">
-          依人物／機關追蹤跨日報導與用詞統計，或以 CC BY-NC-ND 授權下載 JSON / CSV 研究資料。
+          {isEn
+            ? 'Track cross-day coverage by person or organization, or download CC BY-NC-ND JSON / CSV datasets.'
+            : '依人物／機關追蹤跨日報導與用詞統計，或以 CC BY-NC-ND 授權下載 JSON / CSV 研究資料。'}
         </p>
         <div class="home-archive-links">
-          <a href="/entities" class="btn-link">人物機關索引 →</a>
-          <a href="/datasets" class="btn-link">開放資料下載 →</a>
-          <a href="/status" class="btn-link">資料狀態 →</a>
+          <a href="/entities" class="btn-link">{isEn ? 'Entity Index →' : '人物機關索引 →'}</a>
+          <a href="/datasets" class="btn-link">{isEn ? 'Open Datasets →' : '開放資料下載 →'}</a>
+          <a href="/status" class="btn-link">{isEn ? 'Pipeline Status →' : '資料狀態 →'}</a>
         </div>
       </div>
     </div>

@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteUrl, isEn } from '../../lib/site';
 import {
   getAllArchiveDates,
   getSnapshotByDate,
 } from '../../lib/events';
 
 const archiveDates = getAllArchiveDates();
-const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+const siteUrl = getSiteUrl(Astro.site);
 
 const dateSummaries = archiveDates.map((date) => {
   const snap = getSnapshotByDate(date);
@@ -17,8 +18,12 @@ const dateSummaries = archiveDates.map((date) => {
   };
 });
 
-const pageTitle = '歷史每日封存 | 新聞解構工具 · news-deframe';
-const pageDescription = `瀏覽新聞解構工具過往 ${archiveDates.length} 天的跨媒體新聞立場與用詞框架對照歷史封存。`;
+const pageTitle = isEn
+  ? 'Daily Archive | news-deframe'
+  : '歷史每日封存 | 新聞解構工具 · news-deframe';
+const pageDescription = isEn
+  ? `Browse ${archiveDates.length} days of historical cross-outlet news framing comparisons on news-deframe.`
+  : `瀏覽新聞解構工具過往 ${archiveDates.length} 天的跨媒體新聞立場與用詞框架對照歷史封存。`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -26,7 +31,7 @@ const jsonLd = {
   name: pageTitle,
   description: pageDescription,
   url: `${siteUrl}/archive`,
-  inLanguage: 'zh-Hant-TW',
+  inLanguage: isEn ? 'en-US' : 'zh-Hant-TW',
 };
 ---
 
@@ -35,23 +40,27 @@ const jsonLd = {
   description={pageDescription}
   canonicalPath="/archive"
   ogType="website"
-  keywords={['台灣新聞封存', '新聞立場歷史', 'news-deframe']}
+  keywords={isEn ? ['news archive', 'media framing history', 'news-deframe'] : ['台灣新聞封存', '新聞立場歷史', 'news-deframe']}
   jsonLd={jsonLd}
 >
-  <nav class="breadcrumb" aria-label="麵包屑導覽">
-    <a href="/">首頁</a>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '麵包屑導覽'}>
+    <a href="/">{isEn ? 'Home' : '首頁'}</a>
     <span>/</span>
-    <span>歷史封存</span>
+    <span>{isEn ? 'Archive' : '歷史封存'}</span>
   </nav>
 
   <section class="masthead" style="padding-top: 10px;">
-    <h1>歷史每日封存</h1>
-    <p class="masthead-desc">共收錄 {archiveDates.length} 日分析紀錄（保存最近 365 天）。</p>
+    <h1>{isEn ? 'Daily Archive' : '歷史每日封存'}</h1>
+    <p class="masthead-desc">
+      {isEn
+        ? `${archiveDates.length} days archived (365-day retention).`
+        : `共收錄 ${archiveDates.length} 日分析紀錄（保存最近 365 天）。`}
+    </p>
   </section>
 
   <section class="section">
     {dateSummaries.length === 0 ? (
-      <p class="small-muted">目前尚無歷史封存紀錄。</p>
+      <p class="small-muted">{isEn ? 'No archived snapshots yet.' : '目前尚無歷史封存紀錄。'}</p>
     ) : (
       <div class="event-list">
         {dateSummaries.map((item) => (
@@ -60,16 +69,16 @@ const jsonLd = {
               <a href={`/archive/${item.date}`} class="event-row-link">
                 <div class="row-meta">
                   <span class="tag tag-accent">{item.date}</span>
-                  <span>{item.eventCount} 則事件</span>
+                  <span>{isEn ? `${item.eventCount} events` : `${item.eventCount} 則事件`}</span>
                 </div>
                 {item.topHeadlines.length > 0 && (
                   <div class="small-muted" style="margin-top: 2px;">
-                    {item.topHeadlines.join(' ／ ')}
+                    {item.topHeadlines.join(' / ')}
                   </div>
                 )}
               </a>
               <a href={`/archive/${item.date}`} class="btn-link">
-                查看 →
+                {isEn ? 'View →' : '查看 →'}
               </a>
             </div>
           </div>
