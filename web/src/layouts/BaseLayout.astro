@@ -166,12 +166,53 @@ const navItems = [
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <strong>新聞解構工具（news-deframe）</strong>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="/" class="footer-brand">
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span>新聞解構工具</span>
+            </a>
+            <p class="footer-lede">
+              台灣跨媒體新聞框架與用詞對照工具，只呈現可驗證的語言證據，由讀者自行判讀。
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>今日專刊</h3>
+            <ul>
+              <li><a href={canonicalPath === '/' ? '#frontpage-section' : '/#frontpage-section'}>今日頭版焦點</a></li>
+              <li><a href={canonicalPath === '/' ? '#wire-directory' : '/#wire-directory'}>即時對照目錄</a></li>
+              <li><a href="/archive">歷史每日報庫</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>探索索引</h3>
+            <ul>
+              <li><a href="/entities">人物機關索引</a></li>
+              <li><a href="/datasets">開放資料下載</a></li>
+              <li><a href="/status">資料更新狀態</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>工具與方法</h3>
+            <ul>
+              <li><a href="/tool">本機離線工具</a></li>
+              <li><a href="/methodology">NLP 解構方法</a></li>
+              <li><a href="/author">作者介紹</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>訂閱與原始碼</h3>
+            <ul>
+              <li><a href="/rss.xml">RSS 訂閱</a></li>
+              <li><a href="/sitemap.xml">Sitemap</a></li>
+              <li><a href="https://github.com/422August/news-deframe" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-links">
-          <a href="/entities">人物機關</a> · <a href="/datasets">開放資料</a> · <a href="/status">資料狀態</a> · <a href="/author">作者介紹</a> · <a href="/methodology">解構方法</a> · <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a>
+        <div class="footer-legal">
+          <span>&copy; 2026 新聞解構工具 news-deframe · 資料授權 CC BY-NC-ND 4.0</span>
+          <a href="#top" class="footer-top-link">回到頂部 ↑</a>
         </div>
       </div>
     </footer>
