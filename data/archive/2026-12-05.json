@@ -1,0 +1,5817 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T05:06:33+08:00",
+  "event_count": 7,
+  "available_dates": [
+    "2026-12-05",
+    "2026-12-04",
+    "2026-12-03",
+    "2026-12-02",
+    "2026-12-01",
+    "2026-11-30"
+  ],
+  "events": [
+    {
+      "event_id": "2026-12-05-員工-威脅-情況-d978a9",
+      "slug": "2026-12-05-員工-威脅-情況-d978a9",
+      "date": "2026-12-05",
+      "updated_at": "2026-12-05T05:06:30+08:00",
+      "headline": "俄核研究中心火警釀5死 起火原因調查中",
+      "neutral_summary": "這起事件不會對其他地區造成威脅 俄羅斯神秘核研中心發生意外事故5死 堅稱未涉裂變核材料設施",
+      "key_entities": [
+        "員工",
+        "威脅",
+        "情況",
+        "调查委员会",
+        "一般民眾",
+        "俄羅斯緊急情況部下",
+        "克里姆林宮",
+        "克里姆林宮發言人"
+      ],
+      "source_count": 5,
+      "article_count": 5,
+      "sources": [
+        "德國之聲",
+        "新頭殼",
+        "中央社",
+        "法廣RFI",
+        "聯合新聞網"
+      ],
+      "highlights": [
+        "針對「員工」的用語，中央社使用「喪生」；新頭殼使用「死亡」；聯合新聞網使用「喪生」。",
+        "針對「設施」的用語，新頭殼使用「變核」；法廣RFI使用「非核」。",
+        "在識別出的 15 項事實陳述中，有 5 項獲多家媒體共同報導，10 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "德國之聲",
+          "source": "德國之聲",
+          "title": "俄罗斯一家核中心发生严重事故 核辐射没有外泄",
+          "lead": "（德国之声中文网） 俄罗斯 下诺夫哥罗得州民防部门周五（12月4日）告知，事故于周四发生，地点在属于研究中心的一处常规弹药生产地，“存放可裂变材料的设施未受威胁”，“周围环境和居民均未受到威胁”，周边地区未检测到辐射水平升高。\n萨罗夫核研究中心稍后发布一份声明中表示，调查委员会得出结论指出，“火药在常规弹药制造设施中自发引爆”。",
+          "url": "https://www.dw.com/zh/俄罗斯一家核中心发生严重事故-核辐射没有外泄/a-80143887?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-04T22:57:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 10,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "发生",
+            "没有",
+            "告知",
+            "检测",
+            "升高",
+            "表示",
+            "得出",
+            "指出"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "发布",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "稍后"
+              ]
+            },
+            {
+              "target": "引爆",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "自发"
+              ]
+            },
+            {
+              "target": "事故",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "严重"
+              ]
+            },
+            {
+              "target": "弹药",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "常规"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "俄罗斯一家核中心发生严重事故 核辐射没有外泄",
+            "俄罗斯 下诺夫哥罗得州民防部门周五（12月4日）告知",
+            "“存放可裂变材料的设施未受威胁”",
+            "“火药在常规弹药制造设施中自发引爆”"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "俄羅斯神秘核研中心發生意外事故5死 堅稱未涉裂變核材料設施",
+          "lead": "美國有線電視新聞網（CNN）報導，俄羅斯下諾夫哥羅德州薩羅夫（Sarov）核研究中心發生事故，造成5人死亡。當地官員今天（4日）證實此事，事故細節仍不多，但官方強調事件已控制，對民眾及含裂變核材料設施無威脅。\n薩羅夫核中心將事件描述為「非正常情況」，發生在「從事非核生產的工業場址」，官媒《塔斯社》（TASS）則稱現場起火。研究所表示事故已「控制」，輻射水平正常，其他傷亡正查核；克里姆林宮發言人也稱「情況現已解決」。俄緊急情況部等來源確認5名員工死亡，火災已撲滅，未波及含裂變材料的場址。",
+          "url": "https://newtalk.tw/news/view/2026-12-04/1075494",
+          "published_at": "2026-12-04T19:41:18+08:00",
+          "passive_ratio": 0.0455,
+          "passive_count": 1,
+          "svo_count": 22,
+          "voice_markers": [
+            "為"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "發生",
+            "堅稱",
+            "涉裂",
+            "報導",
+            "造成",
+            "死亡",
+            "證實",
+            "強調"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "生產",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "非核"
+              ]
+            },
+            {
+              "target": "設施",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "變核"
+              ]
+            },
+            {
+              "target": "材料",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "變核"
+              ]
+            },
+            {
+              "target": "情況",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "正常"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "美國有線電視新聞網（CNN）報導",
+            "當地官員今天（4日）證實此事",
+            "但官方強調事件已控制",
+            "對民眾及含裂變核材料設施無威脅",
+            "薩羅夫核中心將事件描述為「非正常情況"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "俄核研究中心火警釀5死 起火原因調查中",
+          "lead": "俄羅斯地方緊急救難部門今天表示，俄國主要核研究中心位於薩洛夫市（Sarov）的設施發生火警，造成5名員工喪生。該中心指出，這起事件不會對其他地區造成威脅。",
+          "url": "https://www.cna.com.tw/news/aopl/202612040261.aspx",
+          "published_at": "2026-12-04T19:17:17+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 6,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "表示",
+            "發生",
+            "造成",
+            "喪生",
+            "指出"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "中心",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "主要"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "法廣RFI",
+          "source": "法廣RFI",
+          "title": "俄羅斯薩羅夫一核研究中心發生事故，已致5人死亡",
+          "lead": "據塔斯社報導，俄羅斯緊急情況部下諾夫哥羅德州總局通報稱，位於薩羅夫研究中心的一處工業場所發生事故，造成5人死亡；該場所內設有非核生產設施。",
+          "url": "https://www.rfi.fr/tw/%E5%9C%8B%E9%9A%9B/20261204-%E4%BF%84%E7%BE%85%E6%96%AF%E8%96%A9%E7%BE%85%E5%A4%AB%E4%B8%80%E6%A0%B8%E7%A0%94%E7%A9%B6%E4%B8%AD%E5%BF%83%E7%99%BC%E7%94%9F%E4%BA%8B%E6%95%85%EF%BC%8C%E5%B7%B2%E8%87%B45%E4%BA%BA%E6%AD%BB%E4%BA%A1",
+          "published_at": "2026-12-04T17:58:43+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 7,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "發生",
+            "死亡",
+            "稱",
+            "造成",
+            "設有"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "設施",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "非核"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "已致5人死亡"
+          ]
+        },
+        {
+          "article_id": "聯合新聞網",
+          "source": "聯合新聞網",
+          "title": "俄羅斯核研究中心火警5死…當地背景輻射值正常起火原因調查中| 國際焦點| 全球",
+          "lead": "俄羅斯 地方緊急救難部門今天表示，俄國主要核研究中心位於薩洛夫市（Sarov）的設施發生火警，造成5名員工喪生。該中心指出，這起事件不會對其他地區造成威脅。\n法新社報導，薩洛夫市位於俄國下諾佛哥羅州（Nizhny Novgorod）境內，坐落於莫斯科以東400公里處，當地設有戒備森嚴的俄羅斯聯邦核子中心（Russian Federal Nuclear Centre），自 蘇聯 時代起便禁止一般民眾進入。",
+          "url": "https://udn.com/news/story/6809/9920953",
+          "published_at": "2026-12-04T17:21:49+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 11,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "起火",
+            "表示",
+            "發生",
+            "造成",
+            "喪生",
+            "指出",
+            "報導",
+            "坐落"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "起火",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "正常"
+              ]
+            },
+            {
+              "target": "部門",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "緊急"
+              ]
+            },
+            {
+              "target": "中心",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "主要"
+              ]
+            },
+            {
+              "target": "Centre",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "Federal"
+              ]
+            },
+            {
+              "target": "民眾",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "一般"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "薩洛夫市位於俄國下諾佛哥羅州（Nizhny Novgorod）境內",
+            "坐落於莫斯科以東400公里處",
+            "當地設有戒備森嚴的俄羅斯聯邦核子中心（Russian Federal Nuclear Centre）"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "員工",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "喪生"
+            ],
+            "新頭殼": [
+              "死亡"
+            ],
+            "聯合新聞網": [
+              "喪生"
+            ]
+          }
+        },
+        {
+          "target": "設施",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "新頭殼": [
+              "變核"
+            ],
+            "法廣RFI": [
+              "非核"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "員工",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "喪生"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "死亡"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "喪生"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "威脅",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "造成"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "造成"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "一般民眾",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "禁止"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "俄羅斯緊急情況部下",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "稱"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "克里姆林宮",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "稱"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "克里姆林宮發言人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "稱"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "塔斯社",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "稱"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "情況",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "描述",
+                "解決"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "法新社",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "報導"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "當地官員",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "證實"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "這起事件不會對其他地區造成威脅",
+          "coverage_count": 2,
+          "total_articles": 5,
+          "coverage_ratio": 0.4,
+          "coverage_category": "Minority coverage",
+          "outlets_present": [
+            "中央社",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "德國之聲",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "該中心指出，這起事件不會對其他地區造成威脅。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "該中心指出，這起事件不會對其他地區造成威脅。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "俄羅斯神秘核研中心發生意外事故5死 堅稱未涉裂變核材料設施",
+          "coverage_count": 2,
+          "total_articles": 5,
+          "coverage_ratio": 0.4,
+          "coverage_category": "Minority coverage",
+          "outlets_present": [
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "德國之聲",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "俄羅斯神秘核研中心發生意外事故5死 堅稱未涉裂變核材料設施",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "美國有線電視新聞網（CNN）報導，俄羅斯下諾夫哥羅德州薩羅夫（Sarov）核研究中心發生事故，造成5人死亡。",
+              "similarity": 0.8556
+            },
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "俄羅斯薩羅夫一核研究中心發生事故，已致5人死亡",
+              "similarity": 0.7689
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "俄國主要核研究中心位於薩洛夫市（Sarov）的設施發生火警，造成5名員工喪生",
+          "coverage_count": 2,
+          "total_articles": 5,
+          "coverage_ratio": 0.4,
+          "coverage_category": "Minority coverage",
+          "outlets_present": [
+            "中央社",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "德國之聲",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "俄羅斯地方緊急救難部門今天表示，俄國主要核研究中心位於薩洛夫市（Sarov）的設施發生火警，造成5名員工喪生。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "俄核研究中心火警釀5死 起火",
+              "similarity": 0.827
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "俄羅斯核研究中心火警5死…當地背景輻射值正常起火",
+              "similarity": 0.8158
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "地方緊急救難部門今天表示，俄國主要核研究中心位於薩洛夫市（Sarov）的設施發生火警，造成5名員工喪生。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "該場所內設有非核生產設施",
+          "coverage_count": 2,
+          "total_articles": 5,
+          "coverage_ratio": 0.4,
+          "coverage_category": "Minority coverage",
+          "outlets_present": [
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "德國之聲",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "薩羅夫核中心將事件描述為「非正常情況」，發生在「從事非核生產的工業場址」，官媒《塔斯社》（TASS）則稱現場起火。",
+              "similarity": 0.8199
+            },
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "據塔斯社報導，俄羅斯緊急情況部下諾夫哥羅德州總局通報稱，位於薩羅夫研究中心的一處工業場所發生事故，造成5人死亡；該場所內設有非核生產設施。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "原因調查中",
+          "coverage_count": 2,
+          "total_articles": 5,
+          "coverage_ratio": 0.4,
+          "coverage_category": "Minority coverage",
+          "outlets_present": [
+            "中央社",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "德國之聲",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "原因調查中",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "原因調查中| 國際焦點| 全球",
+              "similarity": 0.6986
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "已致5人死亡",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "德國之聲",
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "俄羅斯薩羅夫一核研究中心發生事故，已致5人死亡",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "據塔斯社報導，俄羅斯緊急情況部下諾夫哥羅德州總局通報稱，位於薩羅夫研究中心的一處工業場所發生事故，造成5人死亡；該場所內設有非核生產設施。",
+              "similarity": 0.7093
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "俄罗斯一家核中心发生严重事故 核辐射没有外泄",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "德國之聲"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "德國之聲",
+              "source": "德國之聲",
+              "text": "俄罗斯一家核中心发生严重事故 核辐射没有外泄",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "俄罗斯 下诺夫哥罗得州民防部门周五（12月4日）告知",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "德國之聲"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "德國之聲",
+              "source": "德國之聲",
+              "text": "俄罗斯 下诺夫哥罗得州民防部门周五（12月4日）告知，事故于周四发生，地点在属于研究中心的一处常规弹药生产地，“存放可裂变材料的设施未受威胁”，“周围环境和居民均未受到威胁”，周边地区未检测到辐射水平升高。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "“存放可裂变材料的设施未受威胁”",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "德國之聲"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "德國之聲",
+              "source": "德國之聲",
+              "text": "俄罗斯 下诺夫哥罗得州民防部门周五（12月4日）告知，事故于周四发生，地点在属于研究中心的一处常规弹药生产地，“存放可裂变材料的设施未受威胁”，“周围环境和居民均未受到威胁”，周边地区未检测到辐射水平升高。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "“火药在常规弹药制造设施中自发引爆”",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "德國之聲"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "德國之聲",
+              "source": "德國之聲",
+              "text": "萨罗夫核研究中心稍后发布一份声明中表示，调查委员会得出结论指出，“火药在常规弹药制造设施中自发引爆”。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "美國有線電視新聞網（CNN）報導",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "德國之聲",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "美國有線電視新聞網（CNN）報導，俄羅斯下諾夫哥羅德州薩羅夫（Sarov）核研究中心發生事故，造成5人死亡。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "當地官員今天（4日）證實此事",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "德國之聲",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "當地官員今天（4日）證實此事，事故細節仍不多，但官方強調事件已控制，對民眾及含裂變核材料設施無威脅。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "但官方強調事件已控制",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "德國之聲",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "當地官員今天（4日）證實此事，事故細節仍不多，但官方強調事件已控制，對民眾及含裂變核材料設施無威脅。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "對民眾及含裂變核材料設施無威脅",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "德國之聲",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "當地官員今天（4日）證實此事，事故細節仍不多，但官方強調事件已控制，對民眾及含裂變核材料設施無威脅。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "薩羅夫核中心將事件描述為「非正常情況",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "德國之聲",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "薩羅夫核中心將事件描述為「非正常情況」，發生在「從事非核生產的工業場址」，官媒《塔斯社》（TASS）則稱現場起火。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0455,
+            "mean_agent_ratio": 0.5833,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央社",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "sources": [
+            "中央社",
+            "法廣RFI",
+            "聯合新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.1111,
+            "mean_patient_ratio": 0.0833,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "德國之聲"
+          ],
+          "sources": [
+            "德國之聲"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0833,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0091,
+        "max_passive_ratio": 0.0455,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 5,
+        "single_outlet_claim_count": 10,
+        "entity_count": 12,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-05-杜承哲-盧秀燕-聖籲鄭麗文-f592b1",
+      "slug": "2026-12-05-杜承哲-盧秀燕-聖籲鄭麗文-f592b1",
+      "date": "2026-12-05",
+      "updated_at": "2026-12-05T05:06:32+08:00",
+      "headline": "陳學聖籲鄭麗文親征台中立委補選 以勝選證明領導能力",
+      "neutral_summary": "此次九合一大選被視為賴清德政府執政的期中檢驗。",
+      "key_entities": [
+        "杜承哲",
+        "盧秀燕",
+        "聖籲鄭麗文",
+        "民進黨",
+        "國民黨",
+        "張啓楷",
+        "徐博彥",
+        "澎湖縣"
+      ],
+      "source_count": 4,
+      "article_count": 4,
+      "sources": [
+        "中央廣播電台",
+        "公視",
+        "ETtoday",
+        "新頭殼"
+      ],
+      "highlights": [
+        "在識別出的 15 項事實陳述中，有 0 項獲多家媒體共同報導，15 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "中央廣播電台",
+          "source": "中央廣播電台",
+          "title": "陳學聖籲鄭麗文親征台中立委補選 以勝選證明領導能力",
+          "lead": "",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1055334",
+          "published_at": "2026-12-04T23:47:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 2,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "親征",
+            "證明"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": []
+        },
+        {
+          "article_id": "公視",
+          "source": "公視",
+          "title": "九合一大選／民進黨奪10縣市收復台中 國民黨守台北等11席首長",
+          "lead": "此次九合一大選被視為賴清德政府執政的期中檢驗。民進黨2022年只奪得5席縣市長，今年搶下10席，成功翻轉新竹縣、台中市、彰化縣、嘉義市、宜蘭縣、雲林縣6縣市，只丟失澎湖縣。\n國民黨上屆獲得13縣市長席位，這屆則保住11席，並包辦北北基桃及3個離島縣市，其中金門縣當選的陳玉珍得票率達63.5%，為全台最高；民眾黨出身、現為無黨籍的新竹市長高虹安成功連任，民眾黨提名的嘉義市長候選人張啓楷則以11%得票差距落馬。",
+          "url": "https://news.pts.org.tw/article/837805",
+          "published_at": "2026-12-04T20:13:54+08:00",
+          "passive_ratio": 0.1667,
+          "passive_count": 2,
+          "svo_count": 12,
+          "voice_markers": [
+            "大選",
+            "被",
+            "為"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "收復",
+            "視為",
+            "奪得",
+            "搶下",
+            "翻轉",
+            "丟失",
+            "獲得",
+            "保住"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "九合一大選",
+              "target_type": "EVENT",
+              "modifiers": [
+                "此次"
+              ]
+            },
+            {
+              "target": "視為",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "此次"
+              ]
+            },
+            {
+              "target": "翻轉",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "成功"
+              ]
+            },
+            {
+              "target": "連任",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "成功"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "九合一大選／民進黨奪10縣市收復台中 國民黨守台北等11席首長",
+            "此次九合一大選被視為賴清德政府執政的期中檢驗",
+            "民進黨2022年只奪得5席縣市長",
+            "成功翻轉新竹縣、台中市、彰化縣、嘉義市、宜蘭縣、雲林縣6縣市",
+            "國民黨上屆獲得13縣市長席位"
+          ]
+        },
+        {
+          "article_id": "ETtoday",
+          "source": "ETtoday",
+          "title": "快訊／台中會計師公會前副理事長涉洗錢63億 事務所遭搜索2人收押",
+          "lead": "▲台中大川會計師事務所所長洪祥文、副所長徐博彥涉嫌鉅額洗錢，今日遭收押。（圖／記者許權毅攝）\n台中市一間大川會計事務所遭檢方查出，協助博弈集團洗錢，金流高達63億元。檢方查出，該事務所所長洪祥文曾任台中市會計師公會副理事長，該事務所副所長徐博彥與洪祥文2人遭收押禁見。",
+          "url": "https://www.ettoday.net/news/20261204/3283654.htm",
+          "published_at": "2026-12-04T19:45:00+08:00",
+          "passive_ratio": 0.4286,
+          "passive_count": 3,
+          "svo_count": 7,
+          "voice_markers": [
+            "遭"
+          ],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "收押",
+            "涉嫌",
+            "協助",
+            "洗錢",
+            "高達"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "洗錢",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "鉅額"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "快訊／台中會計師公會前副理事長涉洗錢63億 事務所遭搜索2人收押",
+            "今日遭收押",
+            "台中市一間大川會計事務所遭檢方查出",
+            "金流高達63億元",
+            "該事務所副所長徐博彥與洪祥文2人遭收押禁見"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "台中空污又怪中火？杜承哲點名盧秀燕：有人八年來都在鬼打牆",
+          "lead": "台中空污升高，名醫杜承哲今(4)日發文，指下午PM2.5濃度達59微克，批評空污討論總圍繞中火，卻忽略交通與工業廢氣。他以補習比喻治理方向錯置，直言：「有人八年來都在鬼打牆」，並點名即將卸任的市長盧秀燕。\n杜承哲在文中表示，下午4時50分，台中市PM2.5濃度升至59 μg/m³，環境部也在下午4時發布防護公告。他將空污與盧秀燕任期連結，寫道：「盧秀燕卸任倒數21天，這是她谷關空氣送給市民八年後的台中市。」",
+          "url": "https://newtalk.tw/news/view/2026-12-04/1075491",
+          "published_at": "2026-12-04T18:38:33+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 20,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "點名",
+            "有人",
+            "升高",
+            "發文",
+            "批評",
+            "討論",
+            "圍繞",
+            "忽略"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "卸任",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "即將"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "有人八年來都在鬼打牆",
+            "名醫杜承哲今(4)日發文",
+            "指下午PM2.5濃度達59微克",
+            "批評空污討論總圍繞中火",
+            "台中市PM2.5濃度升至59 μg/m³"
+          ]
+        }
+      ],
+      "wording_differences": [],
+      "actor_framing": [
+        {
+          "entity_name": "國民黨",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "獲得"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "張啓楷",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "落馬"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "徐博彥",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "涉嫌"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "杜承哲",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 4,
+              "subject_count": 4,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "點名",
+                "有人",
+                "發文",
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "民進黨",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "收復",
+                "奪得"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "澎湖縣",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "丟失"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "環境部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "盧秀燕",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 4,
+              "subject_count": 2,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "卸任",
+                "倒數",
+                "點名"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "聖籲鄭麗文",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央廣播電台",
+              "source": "中央廣播電台",
+              "total_mentions": 4,
+              "subject_count": 4,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "親征",
+                "證明"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "高虹安",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "連任"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "有人八年來都在鬼打牆",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "杜承哲點名盧秀燕：有人八年來都在鬼打牆",
+              "similarity": 0.8195
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "他以補習比喻治理方向錯置，直言：「有人八年來都在鬼打牆」，並點名即將卸任的市長盧秀燕。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "九合一大選／民進黨奪10縣市收復台中 國民黨守台北等11席首長",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "九合一大選／民進黨奪10縣市收復台中 國民黨守台北等11席首長",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "此次九合一大選被視為賴清德政府執政的期中檢驗",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "此次九合一大選被視為賴清德政府執政的期中檢驗。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "民進黨2022年只奪得5席縣市長",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "民進黨2022年只奪得5席縣市長，今年搶下10席，成功翻轉新竹縣、台中市、彰化縣、嘉義市、宜蘭縣、雲林縣6縣市，只丟失澎湖縣。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "成功翻轉新竹縣、台中市、彰化縣、嘉義市、宜蘭縣、雲林縣6縣市",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "民進黨2022年只奪得5席縣市長，今年搶下10席，成功翻轉新竹縣、台中市、彰化縣、嘉義市、宜蘭縣、雲林縣6縣市，只丟失澎湖縣。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "國民黨上屆獲得13縣市長席位",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "國民黨上屆獲得13縣市長席位，這屆則保住11席，並包辦北北基桃及3個離島縣市，其中金門縣當選的陳玉珍得票率達63.5%，為全台最高；民眾黨出身、現為無黨籍的新竹市長高虹安成功連任，民眾黨提名的嘉義市長候選人張啓楷則以11%得票差距落馬。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "其中金門縣當選的陳玉珍得票率達63.5%",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "國民黨上屆獲得13縣市長席位，這屆則保住11席，並包辦北北基桃及3個離島縣市，其中金門縣當選的陳玉珍得票率達63.5%，為全台最高；民眾黨出身、現為無黨籍的新竹市長高虹安成功連任，民眾黨提名的嘉義市長候選人張啓楷則以11%得票差距落馬。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "為全台最高",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "國民黨上屆獲得13縣市長席位，這屆則保住11席，並包辦北北基桃及3個離島縣市，其中金門縣當選的陳玉珍得票率達63.5%，為全台最高；民眾黨出身、現為無黨籍的新竹市長高虹安成功連任，民眾黨提名的嘉義市長候選人張啓楷則以11%得票差距落馬。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "民眾黨出身、現為無黨籍的新竹市長高虹安成功連任",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "國民黨上屆獲得13縣市長席位，這屆則保住11席，並包辦北北基桃及3個離島縣市，其中金門縣當選的陳玉珍得票率達63.5%，為全台最高；民眾黨出身、現為無黨籍的新竹市長高虹安成功連任，民眾黨提名的嘉義市長候選人張啓楷則以11%得票差距落馬。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "民眾黨提名的嘉義市長候選人張啓楷則以11%得票差距落馬",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "國民黨上屆獲得13縣市長席位，這屆則保住11席，並包辦北北基桃及3個離島縣市，其中金門縣當選的陳玉珍得票率達63.5%，為全台最高；民眾黨出身、現為無黨籍的新竹市長高虹安成功連任，民眾黨提名的嘉義市長候選人張啓楷則以11%得票差距落馬。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "快訊／台中會計師公會前副理事長涉洗錢63億 事務所遭搜索2人收押",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "快訊／台中會計師公會前副理事長涉洗錢63億 事務所遭搜索2人收押",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "今日遭收押",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "▲台中大川會計師事務所所長洪祥文、副所長徐博彥涉嫌鉅額洗錢，今日遭收押。（圖／記者許權毅攝",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "台中市一間大川會計事務所遭檢方查出",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "台中市一間大川會計事務所遭檢方查出，協助博弈集團洗錢，金流高達63億元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "金流高達63億元",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "台中市一間大川會計事務所遭檢方查出，協助博弈集團洗錢，金流高達63億元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "該事務所副所長徐博彥與洪祥文2人遭收押禁見",
+          "coverage_count": 1,
+          "total_articles": 4,
+          "coverage_ratio": 0.25,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "檢方查出，該事務所所長洪祥文曾任台中市會計師公會副理事長，該事務所副所長徐博彥與洪祥文2人遭收押禁見。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "公視"
+          ],
+          "sources": [
+            "公視"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.1667,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.1,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "ETtoday"
+          ],
+          "sources": [
+            "ETtoday"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.4286,
+            "mean_agent_ratio": 0.1,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "sources": [
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.175,
+            "mean_patient_ratio": 0.025,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.1488,
+        "max_passive_ratio": 0.4286,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 0,
+        "single_outlet_claim_count": 15,
+        "entity_count": 10,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-05-比特幣-技術進步-50000美元關卡-df519e",
+      "slug": "2026-12-05-比特幣-技術進步-50000美元關卡-df519e",
+      "date": "2026-12-05",
+      "updated_at": "2026-12-05T05:06:32+08:00",
+      "headline": "科技疑慮加深 比特幣續弱跌破50000美元關卡",
+      "neutral_summary": "跌破50000美元關卡 根據紐約市場最新報價，繼前一個交易日下挫12%",
+      "key_entities": [
+        "比特幣",
+        "技術進步",
+        "50000美元關卡",
+        "加密貨幣",
+        "加深 比特幣",
+        "市場",
+        "美國",
+        "美國當局"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "法廣RFI",
+        "自由時報",
+        "中央社"
+      ],
+      "highlights": [
+        "針對「比特幣」的用語，中央社使用「跌破、下滑」；法廣RFI使用「跌破」；自由時報使用「跌破、下滑」。",
+        "針對「跌破」的用語，法廣RFI使用「首次」；自由時報使用「續弱」；中央社使用「續弱」。",
+        "在識別出的 8 項事實陳述中，有 2 項獲多家媒體共同報導，6 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "法廣RFI",
+          "source": "法廣RFI",
+          "title": "比特幣自2024年8月以來首次跌破50,000美元",
+          "lead": "周五，比特幣跌破象徵性的5萬美元大關，再次遭受重創，這與人們對人工智能（AI）崛起背景下加密貨幣加密技術的擔憂有關。前一天，美國當局在八家科技巨頭的支持下，呼籲“迅速”升級數據加密系統，以應對人工智能的爆炸式發展。",
+          "url": "https://www.rfi.fr/tw/%E5%9C%8B%E9%9A%9B/20261204-%E6%AF%94%E7%89%B9%E5%B9%A3%E8%87%AA2024%E5%B9%B48%E6%9C%88%E4%BB%A5%E4%BE%86%E9%A6%96%E6%AC%A1%E8%B7%8C%E7%A0%B450-000%E7%BE%8E%E5%85%83",
+          "published_at": "2026-12-05T04:23:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 5,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "跌破",
+            "有關",
+            "呼籲",
+            "升級"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "跌破",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "首次"
+              ]
+            },
+            {
+              "target": "遭受",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "再次"
+              ]
+            },
+            {
+              "target": "升級",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "迅速"
+              ]
+            },
+            {
+              "target": "大關",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "象徵性"
+              ]
+            },
+            {
+              "target": "發展",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "爆炸式"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "比特幣自2024年8月以來首次跌破50",
+            "再次遭受重創",
+            "這與人們對人工智能（AI）崛起背景下加密貨幣加密技術的擔憂有關",
+            "呼籲“迅速”升級數據加密系統，以應對人工智能的爆炸式發展"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "科技疑慮加深 比特幣續弱跌破50000美元關卡",
+          "lead": "受到市場擔憂人工智慧（AI）技術進步可能威脅加密貨幣所依賴的加密技術，比特幣今天再度大幅下滑，跌破50000美元關卡。\n根據紐約市場最新報價，繼前一個交易日下挫12%，比特幣今天再跌7.8...…",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5663547",
+          "published_at": "2026-12-05T02:30:04+08:00",
+          "passive_ratio": 0.1429,
+          "passive_count": 1,
+          "svo_count": 7,
+          "voice_markers": [
+            "受到"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "跌破",
+            "擔憂",
+            "威脅",
+            "依賴",
+            "下滑",
+            "下挫"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "跌破",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "續弱"
+              ]
+            },
+            {
+              "target": "下滑",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "再度",
+                "大幅"
+              ]
+            },
+            {
+              "target": "智慧",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "人工"
+              ]
+            },
+            {
+              "target": "報價",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最新"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "比特幣今天再跌7.8...…"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "科技疑慮加深 比特幣續弱跌破50000美元關卡",
+          "lead": "受到市場擔憂人工智慧（AI）技術進步可能威脅加密貨幣所依賴的加密技術，比特幣今天再度大幅下滑，跌破50000美元關卡。\n根據紐約市場最新報價，繼前一個交易日下挫12%，比特幣今天再跌7.8%報49500美元。",
+          "url": "https://www.cna.com.tw/news/afe/202612050004.aspx",
+          "published_at": "2026-12-05T02:22:51+08:00",
+          "passive_ratio": 0.1429,
+          "passive_count": 1,
+          "svo_count": 7,
+          "voice_markers": [
+            "受到"
+          ],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "跌破",
+            "擔憂",
+            "威脅",
+            "依賴",
+            "下滑",
+            "下挫"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "跌破",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "續弱"
+              ]
+            },
+            {
+              "target": "下滑",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "再度",
+                "大幅"
+              ]
+            },
+            {
+              "target": "智慧",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "人工"
+              ]
+            },
+            {
+              "target": "報價",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最新"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "比特幣今天再跌7.8%報49500美元"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "比特幣",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "跌破",
+              "下滑"
+            ],
+            "法廣RFI": [
+              "跌破"
+            ],
+            "自由時報": [
+              "跌破",
+              "下滑"
+            ]
+          }
+        },
+        {
+          "target": "跌破",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "法廣RFI": [
+              "首次"
+            ],
+            "自由時報": [
+              "續弱"
+            ],
+            "中央社": [
+              "續弱"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "比特幣",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "跌破",
+                "下滑"
+              ]
+            },
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "跌破"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "跌破",
+                "下滑"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "50000美元關卡",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "跌破"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "跌破"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "加密貨幣",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "威脅"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "威脅"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "加深 比特幣",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "跌破"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "跌破"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "市場",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "擔憂"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "擔憂"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "技術進步",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "威脅",
+                "依賴"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "威脅",
+                "依賴"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "美國",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呼籲"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "美國當局",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呼籲"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "跌破50000美元關卡",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "中央社",
+            "法廣RFI",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "受到市場擔憂人工智慧（AI）技術進步可能威脅加密貨幣所依賴的加密技術，比特幣今天再度大幅下滑，跌破50000美元關卡。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "受到市場擔憂人工智慧（AI）技術進步可能威脅加密貨幣所依賴的加密技術，比特幣今天再度大幅下滑，跌破50000美元關卡。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "比特幣跌破象徵性的5萬美元大關，再次遭受重創，這與人們對人工智能（AI）崛起背景下加密貨幣加密技術的擔憂有關。",
+              "similarity": 0.8693
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "科技疑慮加深 比特幣續弱跌破50000美元關卡",
+              "similarity": 0.6633
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "科技疑慮加深 比特幣續弱跌破50000美元關卡",
+              "similarity": 0.6633
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "根據紐約市場最新報價，繼前一個交易日下挫12%",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "根據紐約市場最新報價，繼前一個交易日下挫12%，比特幣今天再跌7.8...…",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "根據紐約市場最新報價，繼前一個交易日下挫12%，比特幣今天再跌7.8%報49500美元。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "比特幣自2024年8月以來首次跌破50",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "比特幣自2024年8月以來首次跌破50,000美元",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "再次遭受重創",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "比特幣跌破象徵性的5萬美元大關，再次遭受重創，這與人們對人工智能（AI）崛起背景下加密貨幣加密技術的擔憂有關。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "這與人們對人工智能（AI）崛起背景下加密貨幣加密技術的擔憂有關",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "比特幣跌破象徵性的5萬美元大關，再次遭受重創，這與人們對人工智能（AI）崛起背景下加密貨幣加密技術的擔憂有關。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "呼籲“迅速”升級數據加密系統，以應對人工智能的爆炸式發展",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "前一天，美國當局在八家科技巨頭的支持下，呼籲“迅速”升級數據加密系統，以應對人工智能的爆炸式發展。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "比特幣今天再跌7.8...…",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "根據紐約市場最新報價，繼前一個交易日下挫12%，比特幣今天再跌7.8...…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "比特幣今天再跌7.8%報49500美元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "法廣RFI",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "根據紐約市場最新報價，繼前一個交易日下挫12%，比特幣今天再跌7.8%報49500美元。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.1429,
+            "mean_agent_ratio": 0.375,
+            "mean_patient_ratio": 0.375,
+            "entity_count_norm": 0.8,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "法廣RFI"
+          ],
+          "sources": [
+            "法廣RFI"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.375,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.8,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.1429,
+            "mean_agent_ratio": 0.375,
+            "mean_patient_ratio": 0.375,
+            "entity_count_norm": 0.8,
+            "sentence_count_norm": 0.1
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0953,
+        "max_passive_ratio": 0.1429,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 2,
+        "single_outlet_claim_count": 6,
+        "entity_count": 8,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-05-美股-華爾街日報-1f76f1",
+      "slug": "2026-12-05-美股-華爾街日報-1f76f1",
+      "date": "2026-12-05",
+      "updated_at": "2026-12-05T05:06:32+08:00",
+      "headline": "OpenAI傳未達財務目標 美股早盤多走低",
+      "neutral_summary": "OpenAI未達內部營收目標",
+      "key_entities": [
+        "美股",
+        "華爾街日報"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "中央社",
+        "自由時報"
+      ],
+      "highlights": [
+        "針對「美股」的用語，中央社使用「走低、開盤」；自由時報使用「開盤、不妙」。",
+        "在識別出的 15 項事實陳述中，有 1 項獲多家媒體共同報導，14 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "OpenAI財務拉警報？年化營收落後目標兩成 7500億算力支出成重擔",
+          "lead": "華爾街日報披露，OpenAI第四季營收進度落後內部目標，年化營收停滯在500億美元，較預期低近20%。主因最新模型GPT-6.2買氣不如預期，加上強敵Anthropic激烈競爭，迫使OpenAI取消2026年上市計畫。面對高達7500億美元的算力合約與龐大財務壓力，其後續能否重燃成長動能備受市場關注。",
+          "url": "https://tw.news.yahoo.com/openai%E8%B2%A1%E5%8B%99%E6%8B%89%E8%AD%A6%E5%A0%B1-%E5%B9%B4%E5%8C%96%E7%87%9F%E6%94%B6%E8%90%BD%E5%BE%8C%E7%9B%AE%E6%A8%99%E5%85%A9%E6%88%90-7500%E5%84%84%E7%AE%97%E5%8A%9B%E6%94%AF%E5%87%BA%E6%88%90%E9%87%8D%E6%93%94-191500118.html",
+          "published_at": "2026-12-05T03:15:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 8,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "支出",
+            "披露",
+            "停滯",
+            "不如",
+            "迫使",
+            "取消",
+            "重燃",
+            "備受"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "重燃",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "後續"
+              ]
+            },
+            {
+              "target": "營收",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "年化"
+              ]
+            },
+            {
+              "target": "模型",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最新"
+              ]
+            },
+            {
+              "target": "競爭",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "激烈"
+              ]
+            },
+            {
+              "target": "壓力",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "龐大"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "OpenAI財務拉警報",
+            "年化營收落後目標兩成 7500億算力支出成重擔",
+            "OpenAI第四季營收進度落後內部目標",
+            "年化營收停滯在500億美元",
+            "主因最新模型GPT-6.2買氣不如預期"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "OpenAI傳未達財務目標 美股早盤多走低",
+          "lead": "美國就業數據不如預期，加上媒體報導人工智慧（AI）公司OpenAI未達財務目標，美股今天早盤多走低，那指跌逾1%。\n美股開盤約10分鐘，道瓊工業指數上揚0.3%，來到51308.14點。",
+          "url": "https://www.cna.com.tw/news/afe/202612040323.aspx",
+          "published_at": "2026-12-04T23:19:37+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 5,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "走低",
+            "不如",
+            "開盤",
+            "上揚"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": [
+            "美股今天早盤多走低",
+            "那指跌逾1%",
+            "美股開盤約10分鐘",
+            "道瓊工業指數上揚0.3%"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "OpenAI未達內部營收目標！美科技股盤前大跌 台積電ADR重挫3.3％",
+          "lead": "美股４日開盤不妙！由於《華爾街日報》報導，AI新創公司OpenAI年度第4季未能達到內部營收目標，受此消息影響，4日美股盤前電子交易，新型雲端公司和晶片股紛紛重挫。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5663475",
+          "published_at": "2026-12-04T21:57:59+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 4,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "開盤",
+            "不妙",
+            "影響",
+            "重挫"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "達到",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "未能"
+              ]
+            },
+            {
+              "target": "重挫",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "紛紛"
+              ]
+            },
+            {
+              "target": "公司",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "新創"
+              ]
+            },
+            {
+              "target": "晶片股",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "新型"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "美科技股盤前大跌 台積電ADR重挫3.3％",
+            "美股４日開盤不妙",
+            "由於《華爾街日報》報導，AI新創公司OpenAI年度第4季未能達到內部營收目標",
+            "受此消息影響，4日美股盤前電子交易"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "美股",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "走低",
+              "開盤"
+            ],
+            "自由時報": [
+              "開盤",
+              "不妙"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "美股",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "走低",
+                "開盤"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "開盤",
+                "不妙"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "華爾街日報",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "披露"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "OpenAI未達內部營收目標",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "OpenAI未達內部營收目標！",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "OpenAI傳未達財務目標 美股早盤多走低",
+              "similarity": 0.7962
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美國就業數據不如預期，加上媒體報導人工智慧（AI）公司OpenAI未達財務目標，美股今天早盤多走低，那指跌逾1%。",
+              "similarity": 0.7562
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "OpenAI財務拉警報",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "OpenAI財務拉警報？",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "年化營收落後目標兩成 7500億算力支出成重擔",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "年化營收落後目標兩成 7500億算力支出成重擔",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "OpenAI第四季營收進度落後內部目標",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "華爾街日報披露，OpenAI第四季營收進度落後內部目標，年化營收停滯在500億美元，較預期低近20%。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "年化營收停滯在500億美元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "華爾街日報披露，OpenAI第四季營收進度落後內部目標，年化營收停滯在500億美元，較預期低近20%。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "主因最新模型GPT-6.2買氣不如預期",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "主因最新模型GPT-6.2買氣不如預期，加上強敵Anthropic激烈競爭，迫使OpenAI取消2026年上市計畫。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "面對高達7500億美元的算力合約與龐大財務壓力",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "面對高達7500億美元的算力合約與龐大財務壓力，其後續能否重燃成長動能備受市場關注。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "美股今天早盤多走低",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美國就業數據不如預期，加上媒體報導人工智慧（AI）公司OpenAI未達財務目標，美股今天早盤多走低，那指跌逾1%。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "那指跌逾1%",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美國就業數據不如預期，加上媒體報導人工智慧（AI）公司OpenAI未達財務目標，美股今天早盤多走低，那指跌逾1%。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "美股開盤約10分鐘",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美股開盤約10分鐘，道瓊工業指數上揚0.3%，來到51308.14點。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "道瓊工業指數上揚0.3%",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美股開盤約10分鐘，道瓊工業指數上揚0.3%，來到51308.14點。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "美科技股盤前大跌 台積電ADR重挫3.3％",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "美科技股盤前大跌 台積電ADR重挫3.3％",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "美股４日開盤不妙",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "美股４日開盤不妙！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "由於《華爾街日報》報導，AI新創公司OpenAI年度第4季未能達到內部營收目標",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "由於《華爾街日報》報導，AI新創公司OpenAI年度第4季未能達到內部營收目標，受此消息影響，4日美股盤前電子交易，新型雲端公司和晶片股紛紛重挫。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "受此消息影響，4日美股盤前電子交易",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "由於《華爾街日報》報導，AI新創公司OpenAI年度第4季未能達到內部營收目標，受此消息影響，4日美股盤前電子交易，新型雲端公司和晶片股紛紛重挫。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.2,
+            "sentence_count_norm": 0.1667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 14,
+        "entity_count": 2,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-05-失業率-分析師-交通倉儲-124292",
+      "slug": "2026-12-05-失業率-分析師-交通倉儲-124292",
+      "date": "2026-12-05",
+      "updated_at": "2026-12-05T05:06:32+08:00",
+      "headline": "美國11月非農就業人數意外減少6千人 失業率降至4%",
+      "neutral_summary": "失業率則小幅下降至4% 美國政府今天公布的數據顯示，美國11月非農就業人數減少6000人",
+      "key_entities": [
+        "失業率",
+        "分析師",
+        "交通倉儲",
+        "的數據",
+        "14萬4000人",
+        "6千人",
+        "聯準會"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "LINE TODAY",
+        "自由時報",
+        "中央社"
+      ],
+      "highlights": [
+        "針對「失業率」的用語，LINE TODAY使用「下滑」；中央社使用「降至、下降」；自由時報使用「下降」。",
+        "針對「下降」的用語，自由時報使用「不過、略微」；中央社使用「小幅」。",
+        "在識別出的 15 項事實陳述中，有 2 項獲多家媒體共同報導，13 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "LINE TODAY",
+          "source": "LINE TODAY",
+          "title": "【美國】11 月非農停滯 -0.6 萬人，失業率則下滑至 4.0%",
+          "lead": "美國 11 月 非農就業 月減 -0.6 萬（前 14.4 萬），大幅低於市場預期的 9 萬， 失業率 進一步下滑至 4.0%（前 4.1%）卻反而強於市場預期。 FedWatch 顯示市場預期 12 月升息 1 碼機率近 95% 。\n11 月非農意外陷入停滯，月減 -0.6 萬大幅低於預期，前兩個月數值也合計下修 7.8 萬，使非農月增三個月平均回落至 4.7 萬（前 11.1 萬）。從 細項 來看，本次主要拖累來自休閒娛樂月減 -3.1 萬，交通倉儲也掉至月減 -1.3 萬（前 2.5 萬），部分反映促銷季活動提前開跑導致的招聘提前，而前月主力支撐的專業技術月增 1.7 萬（前 5.7 萬）與教育醫療 2.4 萬（前 5.2 萬），本月成長也明顯滑落。",
+          "url": "https://today.line.me/tw/v3/article/GgPQwmy?view=topic&referral=2024Macroeconomics",
+          "published_at": "2026-12-04T23:30:08+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 12,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "下滑",
+            "顯示",
+            "預期",
+            "升息",
+            "陷入",
+            "回落",
+            "減",
+            "掉至月"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "低於",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "大幅"
+              ]
+            },
+            {
+              "target": "下滑",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "進一步"
+              ]
+            },
+            {
+              "target": "強於",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "反而"
+              ]
+            },
+            {
+              "target": "回落",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "平均"
+              ]
+            },
+            {
+              "target": "開跑",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "提前"
+              ]
+            },
+            {
+              "target": "滑落",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "明顯"
+              ]
+            },
+            {
+              "target": "拖累",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "主要"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "美國 11 月 非農就業 月減 -0.6 萬（前 14.4 萬）",
+            "大幅低於市場預期的 9 萬",
+            "FedWatch 顯示市場預期 12 月升息 1 碼機率近 95%",
+            "11 月非農意外陷入停滯",
+            "月減 -0.6 萬大幅低於預期"
+          ]
+        },
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "美11月非農就業意外減少6000人 分析師仍預期Fed升息1碼",
+          "lead": "美國11月就業成長意外下滑，不過失業率也略微下降，顯示勞動市場並非急速惡化。經濟學家預期，聯準會（Fed）將於下週三升息1碼（0.25個百分點）。\nCNBC報導，美國勞工...…",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5663504",
+          "published_at": "2026-12-04T22:33:47+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 9,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "減少",
+            "預期",
+            "下滑",
+            "下降",
+            "顯示",
+            "惡化",
+            "升息",
+            "報導"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "下降",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不過",
+                "略微"
+              ]
+            },
+            {
+              "target": "惡化",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "並非",
+                "急速"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "聯準會（Fed）將於下週三升息1碼（0.25個百分點）"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "美國11月非農就業人數意外減少6千人 失業率降至4%",
+          "lead": "美國政府今天公布的數據顯示，美國11月非農就業人數減少6000人，不如分析師預期，失業率則小幅下降至4%。\n綜合法新社及美國財經媒體CNBC報導，美國勞工統計局（BLS）今天公布的數據顯示，經季節性調整後，美國11月非農就業人數減少6000人，10月非農就業人數增幅則下修至14萬4000人。",
+          "url": "https://www.cna.com.tw/news/aopl/202612040305.aspx",
+          "published_at": "2026-12-04T21:56:55+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 9,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "減少",
+            "降至",
+            "顯示",
+            "預期",
+            "下降",
+            "下修"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "減少",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "意外"
+              ]
+            },
+            {
+              "target": "預期",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不如"
+              ]
+            },
+            {
+              "target": "下降",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "小幅"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "美國11月非農就業人數意外減少6千人 失業率降至4%",
+            "10月非農就業人數增幅則下修至14萬4000人"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "失業率",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "LINE TODAY": [
+              "下滑"
+            ],
+            "中央社": [
+              "降至",
+              "下降"
+            ],
+            "自由時報": [
+              "下降"
+            ]
+          }
+        },
+        {
+          "target": "下降",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "自由時報": [
+              "不過",
+              "略微"
+            ],
+            "中央社": [
+              "小幅"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "失業率",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "下滑"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "降至",
+                "下降"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "下降"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "分析師",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "預期"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "預期"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "14萬4000人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "下修"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "6千人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "減少"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "交通倉儲",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "掉至月",
+                "減"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "的數據",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "顯示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "聯準會",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "升息"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "失業率則小幅下降至4%",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "LINE TODAY",
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美國政府今天公布的數據顯示，美國11月非農就業人數減少6000人，不如分析師預期，失業率則小幅下降至4%。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "美國 11 月 非農就業 月減 -0.6 萬（前 14.4 萬），大幅低於市場預期的 9 萬， 失業率 進一步下滑至 4.0%（前 4.1%）卻反而強於市場預期。",
+              "similarity": 0.8813
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "就業成長意外下滑，不過失業率也略微下降，顯示勞動市場並非急速惡化",
+              "similarity": 0.8404
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "美國政府今天公布的數據顯示，美國11月非農就業人數減少6000人",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "LINE TODAY"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美國政府今天公布的數據顯示，美國11月非農就業人數減少6000人，不如分析師預期，失業率則小幅下降至4%。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "綜合法新社及美國財經媒體CNBC報導，美國勞工統計局（BLS）今天公布的數據顯示，經季節性調整後，美國11月非農就業人數減少6000人，10月非農就業人數增幅則下修至14萬4000人。",
+              "similarity": 0.9421
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "美11月非農就業意外減少6000人 分析師仍預期Fed升息1碼",
+              "similarity": 0.7725
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "美國 11 月 非農就業 月減 -0.6 萬（前 14.4 萬）",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "美國 11 月 非農就業 月減 -0.6 萬（前 14.4 萬），大幅低於市場預期的 9 萬， 失業率 進一步下滑至 4.0%（前 4.1%）卻反而強於市場預期。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "大幅低於市場預期的 9 萬",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "美國 11 月 非農就業 月減 -0.6 萬（前 14.4 萬），大幅低於市場預期的 9 萬， 失業率 進一步下滑至 4.0%（前 4.1%）卻反而強於市場預期。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "FedWatch 顯示市場預期 12 月升息 1 碼機率近 95%",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "FedWatch 顯示市場預期 12 月升息 1 碼機率近 95% 。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "11 月非農意外陷入停滯",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "11 月非農意外陷入停滯，月減 -0.6 萬大幅低於預期，前兩個月數值也合計下修 7.8 萬，使非農月增三個月平均回落至 4.7 萬（前 11.1 萬）。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "月減 -0.6 萬大幅低於預期",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "11 月非農意外陷入停滯，月減 -0.6 萬大幅低於預期，前兩個月數值也合計下修 7.8 萬，使非農月增三個月平均回落至 4.7 萬（前 11.1 萬）。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "前兩個月數值也合計下修 7.8 萬",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "11 月非農意外陷入停滯，月減 -0.6 萬大幅低於預期，前兩個月數值也合計下修 7.8 萬，使非農月增三個月平均回落至 4.7 萬（前 11.1 萬）。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "使非農月增三個月平均回落至 4.7 萬（前 11.1 萬）",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "11 月非農意外陷入停滯，月減 -0.6 萬大幅低於預期，前兩個月數值也合計下修 7.8 萬，使非農月增三個月平均回落至 4.7 萬（前 11.1 萬）。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "從 細項 來看，本次主要拖累來自休閒娛樂月減 -3.1 萬",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "從 細項 來看，本次主要拖累來自休閒娛樂月減 -3.1 萬，交通倉儲也掉至月減 -1.3 萬（前 2.5 萬），部分反映促銷季活動提前開跑導致的招聘提前，而前月主力支撐的專業技術月增 1.7 萬（前 5.7 萬）與教育醫療 2.4 萬（前 5.2 萬），本月成長也明顯滑落。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "交通倉儲也掉至月減 -1.3 萬（前 2.5 萬）",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "從 細項 來看，本次主要拖累來自休閒娛樂月減 -3.1 萬，交通倉儲也掉至月減 -1.3 萬（前 2.5 萬），部分反映促銷季活動提前開跑導致的招聘提前，而前月主力支撐的專業技術月增 1.7 萬（前 5.7 萬）與教育醫療 2.4 萬（前 5.2 萬），本月成長也明顯滑落。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "部分反映促銷季活動提前開跑導致的招聘提前，而前月主力支撐的專業技術月增 1.7 萬（前 5.7 萬）與教育醫療 2.4 萬（前 5.2 萬）",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "LINE TODAY"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "LINE TODAY",
+              "source": "LINE TODAY",
+              "text": "從 細項 來看，本次主要拖累來自休閒娛樂月減 -3.1 萬，交通倉儲也掉至月減 -1.3 萬（前 2.5 萬），部分反映促銷季活動提前開跑導致的招聘提前，而前月主力支撐的專業技術月增 1.7 萬（前 5.7 萬）與教育醫療 2.4 萬（前 5.2 萬），本月成長也明顯滑落。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "聯準會（Fed）將於下週三升息1碼（0.25個百分點）",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "經濟學家預期，聯準會（Fed）將於下週三升息1碼（0.25個百分點）。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "美國11月非農就業人數意外減少6千人 失業率降至4%",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "美國11月非農就業人數意外減少6千人 失業率降至4%",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "10月非農就業人數增幅則下修至14萬4000人",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "LINE TODAY",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "綜合法新社及美國財經媒體CNBC報導，美國勞工統計局（BLS）今天公布的數據顯示，經季節性調整後，美國11月非農就業人數減少6000人，10月非農就業人數增幅則下修至14萬4000人。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4286,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.2333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "LINE TODAY"
+          ],
+          "sources": [
+            "LINE TODAY"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2857,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4286,
+            "mean_patient_ratio": 0.2857,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 2,
+        "single_outlet_claim_count": 13,
+        "entity_count": 7,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-05-中檢聲-不法金流-人頭公司-a2c73f",
+      "slug": "2026-12-05-中檢聲-不法金流-人頭公司-a2c73f",
+      "date": "2026-12-05",
+      "updated_at": "2026-12-05T05:06:33+08:00",
+      "headline": "會計師事務所2人涉助博弈洗錢63億 中檢聲押禁見獲准",
+      "neutral_summary": "查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流 地方檢察署偵辦博弈集團洗錢案",
+      "key_entities": [
+        "中檢聲",
+        "不法金流",
+        "人頭公司",
+        "博弈洗錢",
+        "帳務及稅務事宜",
+        "法院",
+        "罪嫌",
+        "台中會計師"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "新頭殼",
+        "中央社",
+        "聯合新聞網"
+      ],
+      "highlights": [
+        "針對「中檢聲」的用語，中央社使用「涉助」；新頭殼使用「涉助」；聯合新聞網使用「表示」。",
+        "針對「不法金流」的用語，新頭殼使用「掩飾」；聯合新聞網使用「高達、掩飾」。",
+        "在識別出的 12 項事實陳述中，有 6 項獲多家媒體共同報導，6 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "會計師事務所2人涉助博弈洗錢63億 中檢聲押禁見獲准",
+          "lead": "台灣台中地方檢察署偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准。\n根據台中地檢署發布新聞稿，檢方偵辦博弈集團洗錢案，循線查出洪姓所長及徐姓副所長涉利用會計師簽證及事務所業務，幫博弈集團人頭公司處理登記、帳務及稅務事宜，掩飾不法金流。",
+          "url": "https://newtalk.tw/news/view/2026-12-04/1075506",
+          "published_at": "2026-12-04T22:50:42+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 11,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "涉助",
+            "獲准",
+            "偵辦",
+            "作帳",
+            "掩飾",
+            "聲請",
+            "羈押",
+            "裁准"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "查出",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "循線"
+              ]
+            },
+            {
+              "target": "金流",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不法"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "會計師事務所2人涉助博弈洗錢63億 中檢聲押禁見獲准",
+          "lead": "台灣台中地方檢察署偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准。",
+          "url": "https://www.cna.com.tw/news/asoc/202612040276.aspx",
+          "published_at": "2026-12-04T20:21:50+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 7,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "涉助",
+            "獲准",
+            "偵辦",
+            "作帳",
+            "掩飾",
+            "聲請",
+            "裁准"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": []
+        },
+        {
+          "article_id": "聯合新聞網",
+          "source": "聯合新聞網",
+          "title": "台中會計師幫博弈集團洗錢63億 中檢動員23名檢察官兵分47處大搜索",
+          "lead": "台中 地檢署偵辦 會計師 幫 博弈 集團 洗錢 案，大川會計師事務所所長洪祥文曾任台中市會計師公會副理事長，卻涉嫌和徐姓副所長利用會計專業，替TU娛樂城、九州博弈等掩飾不法金流高達63億元，台中地檢署動員多達23名檢察官兵分47處搜索，今將洪、徐2人依組織等罪嫌聲押禁見獲准。\n中檢表示，全案由檢察官楊凱婷、謝孟芳主辦，查出洪祥文、徐姓副所長涉嫌利用會計師專業簽證及事務所業務，協助博弈集團之人頭公司處理登記、帳務及稅務事宜，藉此掩飾不法金流。",
+          "url": "https://udn.com/news/story/7320/9920959",
+          "published_at": "2026-12-04T19:45:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 15,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "洗錢",
+            "搜索",
+            "偵辦",
+            "涉嫌",
+            "博弈",
+            "掩飾",
+            "高達",
+            "獲准"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "掩飾",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "藉此"
+              ]
+            },
+            {
+              "target": "金流",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不法"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "台中會計師幫博弈集團洗錢63億",
+            "中檢動員23名檢察官兵分47處大搜索",
+            "替TU娛樂城、九州博弈等掩飾不法金流高達63億元",
+            "台中地檢署動員多達23名檢察官兵分47處搜索",
+            "今將洪、徐2人依組織等罪嫌聲押禁見獲准"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "中檢聲",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "涉助"
+            ],
+            "新頭殼": [
+              "涉助"
+            ],
+            "聯合新聞網": [
+              "表示"
+            ]
+          }
+        },
+        {
+          "target": "不法金流",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "新頭殼": [
+              "掩飾"
+            ],
+            "聯合新聞網": [
+              "高達",
+              "掩飾"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "中檢聲",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "涉助"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "涉助"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "不法金流",
+          "agency_gap": 0.3333,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "掩飾"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 3,
+              "subject_count": 1,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.3333,
+              "patient_ratio": 0.6667,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "高達",
+                "掩飾"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "人頭公司",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "作帳",
+                "掩飾"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "作帳",
+                "掩飾"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "博弈洗錢",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "涉助"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "涉助"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "帳務及稅務事宜",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "處理"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "處理"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "法院",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "裁准"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "裁准"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "罪嫌",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "聲請"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "聲請"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台中會計師",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "洗錢"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "地方檢察署",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "偵辦"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "徐2人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "獲准"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "中央社",
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "地方檢察署偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "根據台中地檢署發布新聞稿，檢方偵辦博弈集團洗錢案，循線查出洪姓所長及徐姓副所長涉利用會計師簽證及事務所業務，幫博弈集團人頭公司處理登記、帳務及稅務事宜，掩飾不法金流。",
+              "similarity": 0.6682
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "中檢表示，全案由檢察官楊凱婷、謝孟芳主辦，查出洪祥文、徐姓副所長涉嫌利用會計師專業簽證及事務所業務，協助博弈集團之人頭公司處理登記、帳務及稅務事宜，藉此掩飾不法金流。",
+              "similarity": 0.7013
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "地方檢察署偵辦博弈集團洗錢案",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "中央社",
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "地方檢察署偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准",
+              "similarity": 0.8224
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "偵辦 會計師 幫 博弈 集團 洗錢 案",
+              "similarity": 0.8124
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "根據台中地檢署發布新聞稿，檢方偵辦博弈集團洗錢案，循線查出洪姓所長及徐姓副所長涉利用會計師簽證及事務所業務，幫博弈集團人頭公司處理登記、帳務及稅務事宜，掩飾不法金流。",
+              "similarity": 0.8756
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "會計師事務所2人涉助博弈洗錢63億 中檢聲押禁見獲准",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "會計師事務所2人涉助博弈洗錢63億 中檢聲押禁見獲准",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "會計師事務所2人涉助博弈洗錢63億 中檢聲押禁見獲准",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "法院今天裁准",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "地方檢察署偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "依公司法等罪嫌聲請羈押禁見",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "地方檢察署偵辦博弈集團洗錢案，查出洪姓會計師事務所長與徐姓副所長涉助人頭公司作帳、掩飾超過新台幣63億元金流，依公司法等罪嫌聲請羈押禁見，法院今天裁准。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "幫博弈集團人頭公司處理登記、帳務及稅務事宜",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "新頭殼",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "根據台中地檢署發布新聞稿，檢方偵辦博弈集團洗錢案，循線查出洪姓所長及徐姓副所長涉利用會計師簽證及事務所業務，幫博弈集團人頭公司處理登記、帳務及稅務事宜，掩飾不法金流。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "中檢表示，全案由檢察官楊凱婷、謝孟芳主辦，查出洪祥文、徐姓副所長涉嫌利用會計師專業簽證及事務所業務，協助博弈集團之人頭公司處理登記、帳務及稅務事宜，藉此掩飾不法金流。",
+              "similarity": 0.9693
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "台中會計師幫博弈集團洗錢63億",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "台中會計師幫博弈集團洗錢63億",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "中檢動員23名檢察官兵分47處大搜索",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "中檢動員23名檢察官兵分47處大搜索",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "替TU娛樂城、九州博弈等掩飾不法金流高達63億元",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "大川會計師事務所所長洪祥文曾任台中市會計師公會副理事長，卻涉嫌和徐姓副所長利用會計專業，替TU娛樂城、九州博弈等掩飾不法金流高達63億元，台中地檢署動員多達23名檢察官兵分47處搜索，今將洪、徐2人依組織等罪嫌聲押禁見獲准。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "台中地檢署動員多達23名檢察官兵分47處搜索",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "大川會計師事務所所長洪祥文曾任台中市會計師公會副理事長，卻涉嫌和徐姓副所長利用會計專業，替TU娛樂城、九州博弈等掩飾不法金流高達63億元，台中地檢署動員多達23名檢察官兵分47處搜索，今將洪、徐2人依組織等罪嫌聲押禁見獲准。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "今將洪、徐2人依組織等罪嫌聲押禁見獲准",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "大川會計師事務所所長洪祥文曾任台中市會計師公會副理事長，卻涉嫌和徐姓副所長利用會計專業，替TU娛樂城、九州博弈等掩飾不法金流高達63億元，台中地檢署動員多達23名檢察官兵分47處搜索，今將洪、徐2人依組織等罪嫌聲押禁見獲准。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "全案由檢察官楊凱婷、謝孟芳主辦",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "中檢表示，全案由檢察官楊凱婷、謝孟芳主辦，查出洪祥文、徐姓副所長涉嫌利用會計師專業簽證及事務所業務，協助博弈集團之人頭公司處理登記、帳務及稅務事宜，藉此掩飾不法金流。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3636,
+            "mean_patient_ratio": 0.1818,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "聯合新聞網"
+          ],
+          "sources": [
+            "聯合新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3939,
+            "mean_patient_ratio": 0.1515,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2727,
+            "mean_patient_ratio": 0.3636,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 6,
+        "single_outlet_claim_count": 6,
+        "entity_count": 11,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-05-一等景星勳章-賴清德-楊麗花-67e7fe",
+      "slug": "2026-12-05-一等景星勳章-賴清德-楊麗花-67e7fe",
+      "date": "2026-12-05",
+      "updated_at": "2026-12-05T05:06:33+08:00",
+      "headline": "賴清德頒授「一等景星勳章」 楊麗花：歌仔戲是台灣這塊土地的靈魂與聲音",
+      "neutral_summary": "：歌仔戲是台灣這塊土地的靈魂與聲音 總統賴清德今（4）日下午頒授歌仔戲藝師林麗花（楊麗花）「一等景星勳章",
+      "key_entities": [
+        "一等景星勳章",
+        "賴清德",
+        "楊麗花",
+        "楊老師",
+        "傑出表現",
+        "國家及全國人民"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "公視",
+        "新頭殼",
+        "中央廣播電台"
+      ],
+      "highlights": [
+        "針對「一等景星勳章」的用語，中央廣播電台使用「獲頒」；公視使用「獲頒、頒授」；新頭殼使用「頒授」。",
+        "針對「賴清德」的用語，公視使用「頒授」；新頭殼使用「頒授、肯定」。",
+        "在識別出的 5 項事實陳述中，有 2 項獲多家媒體共同報導，3 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "公視",
+          "source": "公視",
+          "title": "獲頒「一等景星勳章」 楊麗花盼歌仔戲持續傳承",
+          "lead": "有「台灣第一小生」的歌仔戲演員楊麗花，長年投身傳統戲曲表演和人才培育工作，今（4）日總統賴清德親自頒授一等景星勳章。楊麗花也感念父母栽培，並期許歌仔戲文化持續傳承。",
+          "url": "https://news.pts.org.tw/article/838691",
+          "published_at": "2026-12-04T21:26:11+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 8,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "獲頒",
+            "持續",
+            "傳承",
+            "頒授",
+            "感念",
+            "栽培",
+            "期許"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "傳承",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "仔戲"
+              ]
+            },
+            {
+              "target": "投身",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "長年"
+              ]
+            },
+            {
+              "target": "頒授",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "親自"
+              ]
+            },
+            {
+              "target": "勳章",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "一等"
+              ]
+            }
+          ],
+          "unique_claims": []
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "賴清德頒授「一等景星勳章」 楊麗花：歌仔戲是台灣這塊土地的靈魂與聲音",
+          "lead": "總統賴清德今（4）日下午頒授歌仔戲藝師林麗花（楊麗花）「一等景星勳章」，表彰其在台灣傳統藝術文化及歌仔戲表演、發展、傳承與創新上的傑出表現。賴清德肯定楊老師懷抱熱情投入傳統戲曲，堅持專業、培育下一代人才，讓台灣歌仔戲世代傳承，並在台語及本土文化的傳承上做出重要貢獻。楊麗花表示，不論是人還是土地，都不能失去靈魂，而歌仔戲正是台灣這塊土地的靈魂與聲音，所唱的歌、所唸的曲，都是台灣的母語。\n賴清德 致詞時表示，今天非常榮幸代表國家及全國人民，頒授「一等景星勳章」給敬愛的楊麗花老師，表彰其多年來在傳統藝術文化及歌仔戲表演、發展、傳承與創新上的傑出表現。",
+          "url": "https://newtalk.tw/news/view/2026-12-04/1075496",
+          "published_at": "2026-12-04T19:56:55+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 17,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "頒授",
+            "表彰",
+            "肯定",
+            "懷抱",
+            "投入",
+            "堅持",
+            "培育",
+            "讓"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "代表",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "非常",
+                "榮幸"
+              ]
+            },
+            {
+              "target": "藝術",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "傳統"
+              ]
+            },
+            {
+              "target": "表現",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "傑出"
+              ]
+            },
+            {
+              "target": "貢獻",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "重要"
+              ]
+            },
+            {
+              "target": "人民",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "全國"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "讓台灣歌仔戲世代傳承",
+            "不論是人還是土地",
+            "都是台灣的母語"
+          ]
+        },
+        {
+          "article_id": "中央廣播電台",
+          "source": "中央廣播電台",
+          "title": "獲頒一等景星勳章 楊麗花：歌仔戲是台灣靈魂與聲音",
+          "lead": "",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1055601",
+          "published_at": "2026-12-04T17:45:12+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 1,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "獲頒"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "勳章",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "一等"
+              ]
+            }
+          ],
+          "unique_claims": []
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "一等景星勳章",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央廣播電台": [
+              "獲頒"
+            ],
+            "公視": [
+              "獲頒",
+              "頒授"
+            ],
+            "新頭殼": [
+              "頒授"
+            ]
+          }
+        },
+        {
+          "target": "賴清德",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "公視": [
+              "頒授"
+            ],
+            "新頭殼": [
+              "頒授",
+              "肯定",
+              "表示"
+            ]
+          }
+        },
+        {
+          "target": "楊麗花",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "公視": [
+              "感念"
+            ],
+            "新頭殼": [
+              "表示"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "一等景星勳章",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央廣播電台",
+              "source": "中央廣播電台",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "獲頒"
+              ]
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "獲頒",
+                "頒授"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 3,
+              "subject_count": 0,
+              "object_count": 3,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "頒授"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "楊麗花",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "感念"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "賴清德",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "頒授"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 4,
+              "subject_count": 4,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "頒授",
+                "肯定",
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "傑出表現",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表彰"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "國家及全國人民",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "代表"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "楊老師",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "懷抱",
+                "投入"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "：歌仔戲是台灣這塊土地的靈魂與聲音",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央廣播電台",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "：歌仔戲是台灣這塊土地的靈魂與聲音",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "楊麗花表示，不論是人還是土地，都不能失去靈魂，而歌仔戲正是台灣這塊土地的靈魂與聲音，所唱的歌、所唸的曲，都是台灣的母語。",
+              "similarity": 0.9556
+            },
+            {
+              "article_id": "中央廣播電台",
+              "source": "中央廣播電台",
+              "text": "獲頒一等景星勳章 楊麗花：歌仔戲是台灣靈魂與聲音",
+              "similarity": 0.873
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "總統賴清德今（4）日下午頒授歌仔戲藝師林麗花（楊麗花）「一等景星勳章",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "公視",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央廣播電台"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "總統賴清德今（4）日下午頒授歌仔戲藝師林麗花（楊麗花）「一等景星勳章」，表彰其在台灣傳統藝術文化及歌仔戲表演、發展、傳承與創新上的傑出表現。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "歌仔戲演員楊麗花，長年投身傳統戲曲表演和人才培育工作，今（4）日總統賴清德親自頒授一等景星勳章。",
+              "similarity": 0.8845
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "賴清德 致詞時表示，今天非常榮幸代表國家及全國人民，頒授「一等景星勳章」給敬愛的楊麗花老師，表彰其多年來在傳統藝術文化及歌仔戲表演、發展、傳承與創新上的傑出表現。",
+              "similarity": 0.7255
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "讓台灣歌仔戲世代傳承",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "賴清德肯定楊老師懷抱熱情投入傳統戲曲，堅持專業、培育下一代人才，讓台灣歌仔戲世代傳承，並在台語及本土文化的傳承上做出重要貢獻。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "不論是人還是土地",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "楊麗花表示，不論是人還是土地，都不能失去靈魂，而歌仔戲正是台灣這塊土地的靈魂與聲音，所唱的歌、所唸的曲，都是台灣的母語。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "都是台灣的母語",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "楊麗花表示，不論是人還是土地，都不能失去靈魂，而歌仔戲正是台灣這塊土地的靈魂與聲音，所唱的歌、所唸的曲，都是台灣的母語。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5,
+            "mean_patient_ratio": 0.5,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.2
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央廣播電台"
+          ],
+          "sources": [
+            "中央廣播電台"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.1667,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.0333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "公視"
+          ],
+          "sources": [
+            "公視"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3333,
+            "mean_patient_ratio": 0.1667,
+            "entity_count_norm": 0.6,
+            "sentence_count_norm": 0.2333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 2,
+        "single_outlet_claim_count": 3,
+        "entity_count": 6,
+        "framing_cluster_count": 3
+      }
+    }
+  ],
+  "feed_stats": {
+    "feeds_total": 37,
+    "feeds_succeeded": 35,
+    "feeds_failed": 2,
+    "failed_feeds": [
+      "VOA美國之音",
+      "中央廣播電台"
+    ],
+    "raw_items_count": 718,
+    "deduped_items_count": 406
+  }
+}
