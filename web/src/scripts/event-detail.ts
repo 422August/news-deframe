@@ -17,16 +17,32 @@ interface LensClaim {
 function initEventTabsAndClaims(): void {
   const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn[data-tab]'));
   const panels = Array.from(document.querySelectorAll<HTMLElement>('.tab-panel[data-panel]'));
-  for (const btn of tabBtns) {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tab;
-      for (const b of tabBtns) {
-        const active = b.dataset.tab === target;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-      }
-      for (const p of panels) {
-        p.hidden = p.dataset.panel !== target;
+  function activateTab(btn: HTMLButtonElement, moveFocus = false): void {
+    const target = btn.dataset.tab;
+    for (const b of tabBtns) {
+      const active = b.dataset.tab === target;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+      b.setAttribute('tabindex', active ? '0' : '-1');
+    }
+    for (const p of panels) {
+      p.hidden = p.dataset.panel !== target;
+    }
+    if (moveFocus) btn.focus();
+  }
+
+  for (const [idx, btn] of tabBtns.entries()) {
+    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('keydown', (e) => {
+      if (tabBtns.length < 2) return;
+      let nextIdx: number | null = null;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabBtns.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabBtns.length - 1;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        activateTab(tabBtns[nextIdx], true);
       }
     });
   }
@@ -114,13 +130,21 @@ function renderClaimBlock(titleText: string, items: LensClaim[], emptyText: stri
       )
     );
 
-    const links = cl.source_sentences.filter((ss) => Boolean(ss.url));
+    const links = cl.source_sentences.filter((ss) => {
+      if (!ss.url) return false;
+      try {
+        const u = new URL(ss.url);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    });
     if (links.length > 0) {
       meta.appendChild(document.createTextNode(' ｜ 原文：'));
       links.forEach((ss, idx) => {
         if (idx > 0) meta.appendChild(document.createTextNode(' · '));
         const a = document.createElement('a');
-        a.href = ss.url || '#';
+        a.href = ss.url!;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.textContent = `${ss.source} ↗`;

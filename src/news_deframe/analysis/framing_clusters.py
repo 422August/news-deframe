@@ -23,7 +23,6 @@ cluster assignments (0-indexed).
 """
 from __future__ import annotations
 
-import math
 from typing import Callable
 
 import numpy as np
@@ -125,22 +124,27 @@ def _kmeans_cluster(feature_matrix: np.ndarray, n_clusters: int) -> list[int]:
     except ImportError:
         pass
 
-    # Deterministic fallback: assign based on L2 distance to random-seeded centroids
+    # Deterministic fallback: standardize features (matching StandardScaler) and run k-means
     rng = np.random.default_rng(42)
     n = len(feature_matrix)
     if n <= n_clusters:
         return list(range(n))
 
+    mean = feature_matrix.mean(axis=0)
+    std = feature_matrix.std(axis=0)
+    std = np.where(std > 1e-8, std, 1.0)
+    scaled_matrix = ((feature_matrix - mean) / std).astype(np.float32)
+
     centroid_indices = rng.choice(n, size=n_clusters, replace=False)
-    centroids = feature_matrix[centroid_indices].copy()
+    centroids = scaled_matrix[centroid_indices].copy()
 
     for _ in range(50):  # max iterations
-        diffs = feature_matrix[:, None, :] - centroids[None, :, :]  # (n, k, d)
+        diffs = scaled_matrix[:, None, :] - centroids[None, :, :]  # (n, k, d)
         dists = np.sum(diffs ** 2, axis=-1)                          # (n, k)
         labels = np.argmin(dists, axis=1)                             # (n,)
         new_centroids = np.array(
             [
-                feature_matrix[labels == k].mean(axis=0)
+                scaled_matrix[labels == k].mean(axis=0)
                 if np.any(labels == k)
                 else centroids[k]
                 for k in range(n_clusters)

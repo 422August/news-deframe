@@ -98,13 +98,6 @@ class SentenceAlignment(BaseModel):
         description="Cosine similarity score [0, 1]",
     )
 
-    @model_validator(mode="after")
-    def check_none_has_low_score(self) -> "SentenceAlignment":
-        if self.sent_b is None and self.similarity_score > 0.0:
-            # Allow non-zero only when explicitly set (e.g. best available score kept for debug)
-            pass
-        return self
-
 
 class ParsedArticle(BaseModel):
     """Full parse output for one article."""

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteUrl } from '../lib/site';
 import {
   eventHref,
   formatTaipeiTime,
@@ -34,7 +35,7 @@ const wireDefaultLimit = 12;
 const pageTitle = '新聞解構工具 · news-deframe';
 const pageDescription =
   '每日自動追蹤台灣多家主要媒體對同一熱門新聞事件的報導，透過 NLP 結構化拆解各家媒體的用詞差異、關鍵行動動詞與事實陳述覆蓋率，提供零偏見的客觀對照。';
-const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+const siteUrl = getSiteUrl(Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -169,7 +170,7 @@ const jsonLd = {
           <button type="button" class="btn-flat" id="filter-hot-btn" aria-pressed="false">
             5+ 媒體聚焦
           </button>
-          <button type="button" class="btn-flat" id="toggle-all-events">
+          <button type="button" class="btn-flat" id="toggle-all-events" aria-pressed="false">
             全部展開
           </button>
         </div>

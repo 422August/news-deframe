@@ -14,24 +14,39 @@ proxies (e.g. VS Code / GitHub Codespaces) when model loading takes > ~30 s.
 from __future__ import annotations
 
 import json
+import math
+import re
 import socketserver
+import sys
 import threading
 import traceback
 import uuid
 import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
 # ── Job registry ─────────────────────────────────────────────────────────────
 
+_MAX_JOBS = 100
+_JOB_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 _jobs: dict[str, dict] = {}   # job_id → {"status": str, "result": dict|None}
 _jobs_lock = threading.Lock()
 
 
 def _new_job(jid: str | None = None) -> str:
-    if not jid:
+    if jid is not None:
+        jid = jid.strip()
+        if not _JOB_ID_RE.match(jid):
+            raise ValueError("Invalid job_id format.")
+    else:
         jid = str(uuid.uuid4())
     with _jobs_lock:
+        if jid in _jobs:
+            raise ValueError(f"Job ID '{jid}' already exists.")
+        while len(_jobs) >= _MAX_JOBS:
+            oldest_key = next(iter(_jobs))
+            _jobs.pop(oldest_key, None)
         _jobs[jid] = {"status": "pending", "result": None}
     return jid
 
@@ -224,10 +239,10 @@ function onMultiChange() {
 function removeFile(n) { multiFiles = multiFiles.filter(f => f.name !== n); renderMultiList(); }
 function renderMultiList() {
   document.getElementById('multi-list').innerHTML = multiFiles.map(f =>
-    `<div class="file-item"><span>📄 ${esc(f.name)}</span><button onclick="removeFile('${esc(f.name)}')" title="Remove">✕</button></div>`
+    `<div class="file-item"><span>📄 ${esc(f.name)}</span><button type="button" data-name="${esc(f.name)}" onclick="removeFile(this.dataset.name)" title="Remove">✕</button></div>`
   ).join('');
 }
-function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
 // ── Run ───────────────────────────────────────────────────────────────────────
 function genId() {
@@ -555,7 +570,12 @@ class _Handler(BaseHTTPRequestHandler):
         # Use a client-supplied job_id so polling works even when the POST
         # response is dropped by the proxy before reaching the browser.
         client_jid = _field(fields, "job_id")
-        jid = _new_job(client_jid)
+        try:
+            jid = _new_job(client_jid)
+        except ValueError as exc:
+            err = json.dumps({"error": str(exc)}).encode("utf-8")
+            self._send_json_or_html(err, "application/json; charset=utf-8", 400)
+            return
 
         t = threading.Thread(target=_run_job, args=(jid, fields), daemon=True)
         t.start()
@@ -662,12 +682,22 @@ def _run_job(jid: str, fields: dict) -> None:
         result = _handle_api(fields)
         _set_job(jid, "done", result)
     except Exception as exc:
-        _set_job(jid, "error", {"error": str(exc), "traceback": traceback.format_exc()})
+        traceback.print_exc(file=sys.stderr)
+        _set_job(jid, "error", {"error": str(exc), "error_type": type(exc).__name__})
+
+
+def _safe_article_stem(filename: str | None, fallback: str) -> str:
+    if not filename:
+        return fallback
+    stem = Path(filename.strip()).stem
+    return stem or fallback
 
 
 def _handle_api(fields: dict) -> dict:
     mode = _field(fields, "mode", "diff")
     threshold = float(_field(fields, "threshold") or "0.60")
+    if not math.isfinite(threshold) or not (0.0 <= threshold <= 1.0):
+        raise ValueError("threshold must be a finite number between 0.0 and 1.0.")
 
     from news_deframe.cli import _parse_article
     from news_deframe.diff.coverage import compute_coverage
@@ -680,8 +710,10 @@ def _handle_api(fields: dict) -> dict:
             raise ValueError("Both file_a and file_b are required for diff mode.")
         text_a = parts_a[0]["data"].decode("utf-8", errors="replace")
         text_b = parts_b[0]["data"].decode("utf-8", errors="replace")
-        id_a = (parts_a[0]["filename"] or "article_a").rsplit(".", 1)[0]
-        id_b = (parts_b[0]["filename"] or "article_b").rsplit(".", 1)[0]
+        id_a = _safe_article_stem(parts_a[0]["filename"], "article_a")
+        id_b = _safe_article_stem(parts_b[0]["filename"], "article_b")
+        if id_a == id_b:
+            id_b = f"{id_b}_2"
 
         art_a = _parse_article(text_a, id_a)
         art_b = _parse_article(text_b, id_b)
@@ -695,13 +727,19 @@ def _handle_api(fields: dict) -> dict:
 
         n_clusters_raw = _field(fields, "n_clusters")
         n_clusters = int(n_clusters_raw) if n_clusters_raw and n_clusters_raw.strip() else None
+        if n_clusters is not None and not (1 <= n_clusters <= len(file_parts)):
+            raise ValueError(f"n_clusters must be between 1 and {len(file_parts)}.")
 
         from news_deframe.analysis.event import run_event_analysis
 
         articles = []
-        for fp in file_parts:
+        seen_ids: dict[str, int] = {}
+        for idx, fp in enumerate(file_parts, start=1):
             text = fp["data"].decode("utf-8", errors="replace")
-            art_id = (fp["filename"] or "article").rsplit(".", 1)[0]
+            base_id = _safe_article_stem(fp["filename"], f"article_{idx}")
+            count = seen_ids.get(base_id, 0) + 1
+            seen_ids[base_id] = count
+            art_id = base_id if count == 1 else f"{base_id}_{count}"
             articles.append(_parse_article(text, art_id))
 
         analysis = run_event_analysis(

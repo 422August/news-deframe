@@ -537,7 +537,7 @@ def analyze_event_articles(
     threshold: float = 0.60,
     n_framing_clusters: int | None = None,
     coverage_thresholds: CoverageThresholds | None = None,
-    parsed_articles: list[ParsedArticle] | None = None,
+    parsed_articles: Sequence[ParsedArticle | None] | None = None,
     nlp: Any | None = None,
     embed_fn: Callable[[list[str]], np.ndarray] | None = None,
 ) -> dict[str, Any]:
@@ -593,7 +593,13 @@ def analyze_event_articles(
             )
         parsed = [
             pa.model_copy(update={"article_id": item.article_id})
-            for pa, item in zip(parsed_articles, norm_inputs)
+            if pa is not None
+            else parse_article_text(
+                f"{item.title}\n{item.lead}".strip(),
+                item.article_id or f"outlet_{i}",
+                nlp=nlp,
+            )
+            for i, (pa, item) in enumerate(zip(parsed_articles, norm_inputs), start=1)
         ]
     else:
         parsed = [

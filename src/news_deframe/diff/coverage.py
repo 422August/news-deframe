@@ -59,8 +59,8 @@ def compute_coverage(
             ],
             unshared_claims_a=list(sents_a),
             unshared_claims_b=list(sents_b),
-            passive_ratio_a=passive_ratio_a,
-            passive_ratio_b=passive_ratio_b,
+            passive_ratio_a=round(passive_ratio_a, 4),
+            passive_ratio_b=round(passive_ratio_b, 4),
         )
 
     emb_a = embed_sentences(sents_a)

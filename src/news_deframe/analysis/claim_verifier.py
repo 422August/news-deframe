@@ -1024,9 +1024,6 @@ def check_atomic_proposition_eligibility(text: str) -> ClaimEligibility:
         if len(raw) < 10 or not has_qty:
             return ClaimEligibility(False, "Missing actionable predicate, copular assertion, or quantity target.")
 
-    if not has_qty and not has_verb and not has_copula:
-        return ClaimEligibility(False, "Missing actionable predicate, copular assertion, or quantity target.")
-
     return ClaimEligibility(True, "Eligible atomic proposition.")
 
 
@@ -1139,13 +1136,6 @@ def extract_atomic_propositions(
 
             fwd.append((c_clean, chunk_speaker))
             i += 1
-
-        if pending_prefix:
-            if fwd:
-                text, spk = fwd[-1]
-                fwd[-1] = (_join_clauses(text, pending_prefix), spk)
-            else:
-                fwd.append((pending_prefix, chunk_speaker))
 
         # Pass 2: Backward reattachment for continuations, list arguments, and tallies
         bwd: list[tuple[str, str | None]] = []

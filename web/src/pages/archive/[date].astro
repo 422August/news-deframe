@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteUrl } from '../../lib/site';
 import {
   eventHref,
   formatTaipeiTime,
@@ -18,8 +19,17 @@ const { date } = Astro.params;
 const snapshot = getSnapshotByDate(date ?? '');
 const events = snapshot?.events ?? [];
 
+const siteUrl = getSiteUrl(Astro.site);
 const pageTitle = `${date} 歷史封存 | 新聞解構工具 · news-deframe`;
 const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體新聞事件立場與用詞框架對照報告。`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${siteUrl}/archive/${date}`,
+  inLanguage: 'zh-Hant-TW',
+};
 ---
 
 <BaseLayout
@@ -27,6 +37,7 @@ const pageDescription = `${date} 共收錄 ${events.length} 則台灣跨媒體�
   description={pageDescription}
   canonicalPath={`/archive/${date}`}
   ogType="website"
+  jsonLd={jsonLd}
 >
   <nav class="breadcrumb" aria-label="麵包屑導覽">
     <a href="/">頭版今日</a>

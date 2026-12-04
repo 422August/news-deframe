@@ -90,7 +90,7 @@ cd news-deframe
 # Core package (CLI + Browser UI)
 pip install -e .
 
-# Full pipeline (includes scikit-learn, feedparser, beautifulsoup4, httpx)
+# Full pipeline (includes scikit-learn, feedparser, beautifulsoup4, httpx, googlenewsdecoder)
 pip install -e ".[pipeline]"
 ```
 
@@ -109,7 +109,7 @@ python scripts/fetch_and_cluster.py \
 
 Key behaviors:
 * **3+ Outlets Minimum**: Single-outlet exclusives and 2-outlet pairs are filtered out; events with more outlets (including `5+` hot-topic events) are prioritized first.
-* **Morning & Evening Merge**: Runs in the same day merge into `data/events.json` and `data/archive/YYYY-MM-DD.json` by `slug` (use `--replace-day` to overwrite).
+* **Morning & Evening Merge**: Runs in the same day merge into `data/events.json` and `data/archive/YYYY-MM-DD.json` (deduplicating by `slug`, normalized headline, article URL overlap, and headline similarity, keeping the higher-coverage snapshot; use `--replace-day` to overwrite).
 * **365-Day Retention**: Archive files older than 365 days are pruned automatically.
 * **Offline Sample Seed**: Run `python scripts/fetch_and_cluster.py --seed-sample` to generate deterministic sample JSON data without network/model downloads.
 
@@ -218,6 +218,7 @@ result = analyze_event_articles([
 ```text
 news-deframe/
 ├── .github/workflows/
+│   ├── ci.yml                    # CI unit tests, pipeline smoke test, and web build check
 │   ├── daily_update.yml          # Scheduled 06:00 & 18:00 TW news fetch + analysis
 │   └── publish.yml               # PyPI package publishing workflow
 ├── data/

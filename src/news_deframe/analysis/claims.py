@@ -59,14 +59,10 @@ from news_deframe.analysis.claim_verifier import (
     _speakers_diverge,
 )
 
-# Candidate generation similarity cutoff — broad, picks up paraphrases and near-paraphrases.
-# Must be below the verifier's own thresholds so the verifier always gets to decide.
-_CANDIDATE_SIM_THRESHOLD = 0.50
-
 # Minimum verifier confidence to form a same-claim edge.
 _MIN_CONFIDENCE = 0.50
 
-# Minimum similarity threshold (used as a fallback sanity check alongside the verifier).
+# Default similarity threshold for claim clustering candidate generation.
 _DEFAULT_THRESHOLD = 0.60
 
 # Same-claim relations: which ClaimRelationType values create an adjacency edge.
@@ -142,7 +138,7 @@ def cluster_claims(
         if key in verif_cache:
             return verif_cache[key]
         sim = float(sim_matrix[i, j])
-        if sim < _CANDIDATE_SIM_THRESHOLD:
+        if sim < threshold:
             verif_cache[key] = False
             return False
 
@@ -171,7 +167,7 @@ def cluster_claims(
 
     for i in range(n_props):
         for j in range(i + 1, n_props):
-            if float(sim_matrix[i, j]) >= _CANDIDATE_SIM_THRESHOLD:
+            if float(sim_matrix[i, j]) >= threshold:
                 if _verified_edge(i, j):
                     adj_matrix[i][j] = True
                     adj_matrix[j][i] = True

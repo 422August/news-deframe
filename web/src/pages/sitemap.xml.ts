@@ -7,22 +7,14 @@ import {
   getEntityProfiles,
   getLatestSnapshot,
 } from '../lib/events';
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
+import { escapeXml, getSiteUrl, MAX_INDEXED_ENTITIES, MIN_ENTITY_EVENTS } from '../lib/site';
 
 export const GET: APIRoute = ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+  const baseUrl = getSiteUrl(site);
   const latest = getLatestSnapshot();
   const archiveDates = getAllArchiveDates();
   const events = getAllEvents();
-  const entityProfiles = getEntityProfiles(2, 150);
+  const entityProfiles = getEntityProfiles(MIN_ENTITY_EVENTS, MAX_INDEXED_ENTITIES);
 
   const urls: Array<{ loc: string; lastmod?: string; changefreq: string; priority: string }> = [
     {

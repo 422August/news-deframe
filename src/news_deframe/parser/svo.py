@@ -29,6 +29,7 @@ the doc text for convenience.
 """
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING, Literal
 
 if TYPE_CHECKING:
@@ -294,7 +295,6 @@ def _collect_participant_span(token: Token) -> str | None:
                         span_text = span_text + head_text[0]
 
     # Clean leading/trailing particles, temporals, and actions
-    import re
     span_text = re.sub(r"^(昨天|今天|日前|當時|過去|近期)\s*", "", span_text)
     span_text = re.sub(r"(敲槌後|受訪說|提案指出|受訪時|受訪|敲槌|簽名|協商|提案)$", "", span_text)
     span_text = re.sub(r"[的之時後前等在地向從於]+$", "", span_text).strip()
@@ -338,7 +338,7 @@ def _detect_passive_zh(verb_token: Token, sent: Span) -> tuple[bool, list[str]]:
             continue
         if child.dep_ in _ZH_PASSIVE_DEP_MARKERS or "pass" in child.dep_:
             markers.append(child.text)
-        elif child.text in {"被", "遭", "由", "经", "為"}:
+        elif child.text in {"被", "遭", "由", "經", "经", "為"}:
             if child.text not in markers:
                 markers.append(child.text)
 
@@ -492,7 +492,9 @@ def extract_svo(doc: Doc, lang: Lang | None = None) -> list[SVORecord]:
                                 objects.append(span)
                 elif verb.dep_ == "conj":
                     # Check if there is an intervening clause-level punctuation between verb.head and verb
-                    tok_range = sent[min(verb.head.i, verb.i) - sent.start:max(verb.head.i, verb.i) - sent.start]
+                    lo = max(0, min(verb.head.i, verb.i) - sent.start)
+                    hi = max(0, max(verb.head.i, verb.i) - sent.start)
+                    tok_range = sent[lo:hi]
                     has_punct = any(tok.text in ("，", "；", "。", ",", ";") for tok in tok_range)
                     if not has_punct:
                         for sibling in verb.head.children:
@@ -504,7 +506,7 @@ def extract_svo(doc: Doc, lang: Lang | None = None) -> list[SVORecord]:
                         # Search backward within the local clause for a local subject
                         min_i = max(sent.start, verb.i - 15)
                         start_i = min_i
-                        for tok in reversed(list(sent[max(0, min_i - sent.start):verb.i - sent.start])):
+                        for tok in reversed(list(sent[max(0, min_i - sent.start):max(0, verb.i - sent.start)])):
                             if tok.text in ("，", "；", "。", ",", ";", "."):
                                 start_i = tok.i + 1
                                 break

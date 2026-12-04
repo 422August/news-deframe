@@ -929,15 +929,15 @@ def _aggregate_role_stats(
     actor: CanonicalActor,
     article_id: str,
     article_modifiers: list,
+    article_mentions: list | None = None,
 ) -> ActorRoleStats:
     """Compute ActorRoleStats for actor in a specific article.
 
     Denominator: role_occurrence_count = agent_count + patient_count.
     All ratios are 0.0 when the denominator is zero.
     """
-    from news_deframe.parser.predicate_normalization import is_valid_predicate_token
-
-    article_mentions = [m for m in actor.mentions if m.article_id == article_id]
+    if article_mentions is None:
+        article_mentions = [m for m in actor.mentions if m.article_id == article_id]
 
     mention_count = len(article_mentions)
     agent_count = sum(1 for m in article_mentions if m.role == "agent")
@@ -1072,21 +1072,20 @@ def resolve_actors(
             surface_modifiers[(article.article_id, surface)].extend(modifiers)
 
     validated = []
-    seen_surf_type: set = set()
+    validated_by_key: dict[tuple[str, str], list] = {}
 
     for nkey, candidate_list in sorted(raw_candidates.items()):
         cross_article_freq = len(key_article_set[nkey])
         for surface, ner_type, mentions in candidate_list:
             key = (_normalize_key(surface), ner_type)
-            if key in seen_surf_type:
-                # Accumulate mentions into existing validated entry
-                for entry in validated:
-                    if _normalize_key(entry[0]) == _normalize_key(surface) and entry[1] == ner_type:
-                        entry[2].extend(mentions)
+            existing = validated_by_key.get(key)
+            if existing is not None:
+                existing[2].extend(mentions)
                 continue
             if _validate_actor(surface, ner_type, mentions, total_articles, cross_article_freq):
-                seen_surf_type.add(key)
-                validated.append([surface, ner_type, list(mentions)])
+                entry = [surface, ner_type, list(mentions)]
+                validated_by_key[key] = entry
+                validated.append(entry)
 
     canonical_actors = _canonicalize_actors(validated)
 
@@ -1096,12 +1095,20 @@ def resolve_actors(
 
     all_stats = []
     for actor in canonical_actors:
+        mentions_by_aid: dict[str, list] = defaultdict(list)
+        for m in actor.mentions:
+            mentions_by_aid[m.article_id].append(m)
         for aid in article_ids:
             actor_modifiers = []
             for surf in actor.surface_mentions:
                 actor_modifiers.extend(surface_modifiers.get((aid, surf), []))
             actor_modifiers = _deduplicate_ordered(actor_modifiers)
-            stats = _aggregate_role_stats(actor, aid, actor_modifiers)
+            stats = _aggregate_role_stats(
+                actor,
+                aid,
+                actor_modifiers,
+                article_mentions=mentions_by_aid.get(aid, []),
+            )
             all_stats.append(stats)
 
     canonical_actors.sort(

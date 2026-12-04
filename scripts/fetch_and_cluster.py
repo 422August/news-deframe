@@ -4,8 +4,8 @@
 Usage
 -----
     python scripts/fetch_and_cluster.py \
-        --hours 24 --min-sources 3 --distance-threshold 0.30 \
-        --max-events 15 --output data/events.json --archive-dir data/archive
+        --hours 12 --min-sources 3 --distance-threshold 0.34 \
+        --max-events 30 --output data/events.json --archive-dir data/archive
 """
 from __future__ import annotations
 
@@ -15,8 +15,12 @@ import concurrent.futures
 import json
 import logging
 import math
+import os
 import re
 import sys
+import tempfile
+import threading
+import time
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -434,6 +438,7 @@ def _fetch_single_feed_status(
     now: datetime,
     hours: int,
     timeout: float = 12.0,
+    client: Any | None = None,
 ) -> tuple[list[RawNewsItem], bool, str | None]:
     import feedparser
     import httpx
@@ -444,13 +449,25 @@ def _fetch_single_feed_status(
             "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
         )
     }
-    try:
-        resp = httpx.get(feed_cfg["url"], headers=headers, timeout=timeout, follow_redirects=True)
-        resp.raise_for_status()
-        parsed = feedparser.parse(resp.content)
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Failed to fetch RSS '%s': %s", feed_cfg["name"], exc)
-        return [], False, str(exc)
+    parsed = None
+    last_exc: Exception | None = None
+    for attempt in range(2):
+        try:
+            if client is not None:
+                resp = client.get(feed_cfg["url"], headers=headers, timeout=timeout, follow_redirects=True)
+            else:
+                resp = httpx.get(feed_cfg["url"], headers=headers, timeout=timeout, follow_redirects=True)
+            resp.raise_for_status()
+            parsed = feedparser.parse(resp.content)
+            last_exc = None
+            break
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(0.5)
+    if last_exc is not None or parsed is None:
+        logger.warning("Failed to fetch RSS '%s': %s", feed_cfg["name"], last_exc)
+        return [], False, str(last_exc)
 
     items: list[RawNewsItem] = []
     for entry in parsed.entries:
@@ -562,18 +579,21 @@ def _enrich_short_leads(items: list[RawNewsItem], *, max_workers: int = 10) -> N
         follow_redirects=True,
         limits=httpx.Limits(max_connections=max_workers),
     ) as client:
-        def _fetch_lead(item: RawNewsItem) -> None:
+        def _fetch_lead(item: RawNewsItem) -> bool:
             try:
                 resp = client.get(item.url)
                 if resp.status_code == 200 and "text/html" in resp.headers.get("content-type", ""):
                     extracted = extract_lead_paragraphs(resp.text, title=item.title, max_paragraphs=2)
                     if len(extracted) > len(item.lead):
                         item.lead = extracted
-            except Exception:  # noqa: BLE001
-                pass
+                        return True
+            except Exception as exc:  # noqa: BLE001
+                logger.debug("Lead enrichment skipped for %s: %s", item.url, exc)
+            return False
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-            list(pool.map(_fetch_lead, targets))
+            results = list(pool.map(_fetch_lead, targets))
+        logger.debug("Short-lead enrichment updated %d/%d items.", sum(results), len(targets))
 
 
 def enrich_cluster_leads(clusters: list[list[RawNewsItem]], *, max_workers: int = 8) -> None:
@@ -596,25 +616,29 @@ def enrich_cluster_leads(clusters: list[list[RawNewsItem]], *, max_workers: int 
         )
     }
 
+    gnews_sem = threading.Semaphore(2)
+
     with httpx.Client(
         headers=headers,
         timeout=5.0,
         follow_redirects=True,
         limits=httpx.Limits(max_connections=max_workers),
     ) as client:
-        def _enrich_one(item: RawNewsItem) -> None:
+        def _enrich_one(item: RawNewsItem) -> bool:
             url = item.url
             if "news.google.com/rss/articles" in url and gnewsdecoder is not None:
                 try:
-                    res = gnewsdecoder(url, interval=0.1)
+                    with gnews_sem:
+                        res = gnewsdecoder(url, interval=0.15)
                     decoded = (res or {}).get("decoded_url")
                     if decoded:
                         url = decoded
                         item.url = decoded
-                except Exception:  # noqa: BLE001
-                    return
+                except Exception as exc:  # noqa: BLE001
+                    logger.debug("gnewsdecoder failed for %s: %s", url, exc)
+                    return False
             if "news.google.com/rss/articles" in url:
-                return
+                return False
             try:
                 resp = client.get(url)
                 if resp.status_code == 200 and "text/html" in resp.headers.get("content-type", ""):
@@ -622,11 +646,14 @@ def enrich_cluster_leads(clusters: list[list[RawNewsItem]], *, max_workers: int 
                     if len(extracted) > len(item.lead):
                         item.lead = extracted
                         item.parsed_article = None  # invalidate title-only parse so lead is analyzed
-            except Exception:  # noqa: BLE001
-                pass
+                        return True
+            except Exception as exc:  # noqa: BLE001
+                logger.debug("Cluster lead fetch failed for %s: %s", url, exc)
+            return False
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-            list(pool.map(_enrich_one, targets))
+            results = list(pool.map(_enrich_one, targets))
+        logger.debug("Cluster lead enrichment updated %d/%d items.", sum(results), len(targets))
 
 
 def fetch_taiwan_news(
@@ -648,35 +675,37 @@ def fetch_taiwan_news(
     succeeded = 0
     failed_feeds: list[str] = []
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        future_map = {
-            pool.submit(_fetch_single_feed_status, cfg, now=ref_now, hours=hours): cfg
-            for cfg in other_feeds
-        }
-        for fut in concurrent.futures.as_completed(future_map):
-            cfg = future_map[fut]
-            try:
-                items, ok, _ = fut.result()
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("Unexpected error fetching RSS '%s': %s", cfg["name"], exc)
-                items, ok = [], False
+    import httpx
+
+    with httpx.Client(limits=httpx.Limits(max_connections=12)) as rss_client:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+            future_map = {
+                pool.submit(_fetch_single_feed_status, cfg, now=ref_now, hours=hours, client=rss_client): cfg
+                for cfg in other_feeds
+            }
+            for fut in concurrent.futures.as_completed(future_map):
+                cfg = future_map[fut]
+                try:
+                    items, ok, _ = fut.result()
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Unexpected error fetching RSS '%s': %s", cfg["name"], exc)
+                    items, ok = [], False
+                if ok:
+                    succeeded += 1
+                    raw_items.extend(items)
+                else:
+                    failed_feeds.append(cfg["name"])
+
+        # Fetch Google News feeds sequentially with brief spacing to avoid 429 rate limits
+        for idx, cfg in enumerate(google_feeds):
+            if idx > 0:
+                time.sleep(0.5)
+            items, ok, _ = _fetch_single_feed_status(cfg, now=ref_now, hours=hours, client=rss_client)
             if ok:
                 succeeded += 1
                 raw_items.extend(items)
             else:
                 failed_feeds.append(cfg["name"])
-
-    # Fetch Google News feeds sequentially with brief spacing to avoid 429 rate limits
-    import time
-    for idx, cfg in enumerate(google_feeds):
-        if idx > 0:
-            time.sleep(0.5)
-        items, ok, _ = _fetch_single_feed_status(cfg, now=ref_now, hours=hours)
-        if ok:
-            succeeded += 1
-            raw_items.extend(items)
-        else:
-            failed_feeds.append(cfg["name"])
 
     # Deduplicate by normalized URL and (source, normalized title), then balance across sources
     seen_urls: set[str] = set()
@@ -1259,8 +1288,17 @@ def write_events_output(
         raise ValueError(f"Snapshot schema validation failed: {schema_errors[:3]}")
 
     serialized = json.dumps(payload, ensure_ascii=False, indent=2)
-    output_path.write_text(serialized, encoding="utf-8")
-    archive_path.write_text(serialized, encoding="utf-8")
+    for target in (output_path, archive_path):
+        target.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp_name = tempfile.mkstemp(prefix=f".{target.name}.", dir=target.parent)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                fh.write(serialized)
+            os.replace(tmp_name, target)
+        except Exception:
+            if os.path.exists(tmp_name):
+                os.unlink(tmp_name)
+            raise
     logger.info(
         "Wrote %d event(s) (%d new) to %s and %s.",
         len(final_events),
@@ -1649,12 +1687,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             for it in cluster_items
         ]
-        cached_parsed = [it.parsed_article for it in cluster_items if it.parsed_article is not None]
+        cached_parsed = [it.parsed_article for it in cluster_items]
         try:
             event_dict = analyze_event_articles(
                 inputs,
                 date=taipei_date,
-                parsed_articles=cached_parsed if len(cached_parsed) == len(inputs) else None,
+                parsed_articles=cached_parsed if any(p is not None for p in cached_parsed) else None,
             )
             if not _is_coherent_analyzed_event(event_dict):
                 logger.warning(

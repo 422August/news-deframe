@@ -11,7 +11,13 @@ import {
   getIndexedEntityNames,
   targetTypeLabelZh,
 } from '../../lib/events';
-import type { StructuredEventResult } from '../../lib/types';
+import {
+  getSiteUrl,
+  MAX_INDEXED_ENTITIES,
+  MIN_ENTITY_EVENTS,
+  safeExternalUrl,
+  safeJsonForHtml,
+} from '../../lib/site';
 
 export function getStaticPaths() {
   const events = getAllEvents();
@@ -27,7 +33,7 @@ interface Props {
 
 const { event } = Astro.props;
 const visibleHighlights = filterVisibleHighlights(event.highlights);
-const indexedEntityNames = getIndexedEntityNames(2, 150);
+const indexedEntityNames = getIndexedEntityNames(MIN_ENTITY_EVENTS, MAX_INDEXED_ENTITIES);
 const clusterSegs = getClusterSegments(event);
 const totalClaims = Math.max(
   1,
@@ -39,9 +45,10 @@ const singlePct = 100 - sharedPct;
 // Resolve per-outlet article URLs so every claim citation links directly to the original report.
 const sourceUrlMap = new Map<string, string>();
 for (const art of event.articles ?? []) {
-  if (art.url) {
-    if (art.source && !sourceUrlMap.has(art.source)) sourceUrlMap.set(art.source, art.url);
-    if (art.article_id && !sourceUrlMap.has(art.article_id)) sourceUrlMap.set(art.article_id, art.url);
+  const safeUrl = safeExternalUrl(art.url);
+  if (safeUrl) {
+    if (art.article_id && !sourceUrlMap.has(art.article_id)) sourceUrlMap.set(art.article_id, safeUrl);
+    if (art.source && !sourceUrlMap.has(art.source)) sourceUrlMap.set(art.source, safeUrl);
   }
 }
 
@@ -60,16 +67,24 @@ const lensClaimsPayload = (event.claims ?? []).map((cl) => ({
   source_sentences: (cl.source_sentences ?? []).map((ss) => ({
     source: ss.source,
     text: ss.text,
-    url: sourceUrlMap.get(ss.source) || sourceUrlMap.get(ss.article_id) || undefined,
+    url: sourceUrlMap.get(ss.article_id) || sourceUrlMap.get(ss.source) || undefined,
   })),
 }));
 
 const allEvents = getAllEvents();
+const currentEntities = new Set(event.key_entities ?? []);
 const relatedEvents = allEvents
   .filter((ev) => ev.slug !== event.slug)
-  .slice(0, 3);
+  .map((ev) => {
+    const sharedCount = (ev.key_entities ?? []).filter((ent) => currentEntities.has(ent)).length;
+    const sameDateBonus = ev.date === event.date ? 1 : 0;
+    return { ev, score: sharedCount * 3 + sameDateBonus };
+  })
+  .sort((a, b) => b.score - a.score || b.ev.date.localeCompare(a.ev.date) || b.ev.source_count - a.ev.source_count)
+  .slice(0, 3)
+  .map((item) => item.ev);
 
-const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+const siteUrl = getSiteUrl(Astro.site);
 const canonicalPath = eventHref(event.slug);
 const fullCanonicalUrl = new URL(canonicalPath, `${siteUrl}/`).toString();
 const issueTitle = encodeURIComponent(`[回報分析問題] ${event.headline.slice(0, 60)}`);
@@ -86,7 +101,8 @@ const issueBody = encodeURIComponent(
 const reportIssueHref = `https://github.com/422August/news-deframe/issues/new?title=${issueTitle}&body=${issueBody}`;
 
 const pageTitle = `${event.headline} — ${event.source_count}家媒體對照 | 新聞解構工具`;
-const pageDescription = `${event.neutral_summary}（對照媒體：${event.sources.join('、')}）`.slice(0, 158);
+const rawDesc = `${event.neutral_summary}（對照媒體：${event.sources.join('、')}）`;
+const pageDescription = rawDesc.length > 158 ? `${rawDesc.slice(0, 155)}…` : rawDesc;
 
 const jsonLd = [
   {
@@ -97,7 +113,12 @@ const jsonLd = [
     datePublished: event.date,
     dateModified: event.updated_at || event.date,
     inLanguage: 'zh-Hant-TW',
+    image: `${siteUrl}/og-cover.png`,
     mainEntityOfPage: fullCanonicalUrl,
+    author: {
+      '@type': 'Organization',
+      name: '新聞解構工具 · news-deframe',
+    },
     publisher: {
       '@type': 'Organization',
       name: '新聞解構工具 · news-deframe',
@@ -275,28 +296,28 @@ const jsonLd = [
           <span class="small-muted">比較該媒體未見之其他家主張，以及僅該家提及的細節（僅呈現收錄範圍差異）</span>
         </div>
         <div id="lens-output" class="lens-results" aria-live="polite" hidden></div>
-        <script type="application/json" id="event-claims-json" set:html={JSON.stringify(lensClaimsPayload)} />
+        <script type="application/json" id="event-claims-json" set:html={safeJsonForHtml(lensClaimsPayload)} />
       </section>
     )}
 
     <div class="tabs-bar" role="tablist" aria-label="分析視圖切換">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">
+      <button type="button" id="tab-btn-overview" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-panel-overview" data-tab="overview">
         各家報導對照（{event.articles.length}）
       </button>
       {event.wording_differences.length > 0 && (
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="wording">
+        <button type="button" id="tab-btn-wording" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-wording" tabindex="-1" data-tab="wording">
           用詞與動詞差異（{event.wording_differences.length}）
         </button>
       )}
       {event.claims.length > 0 && (
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="claims">
+        <button type="button" id="tab-btn-claims" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-claims" tabindex="-1" data-tab="claims">
           事實陳述覆蓋（{event.claims.length}）
         </button>
       )}
     </div>
 
     <!-- Tab 1: Framing Clusters + 媒體對照條列（無寬表格） -->
-    <div class="tab-panel" data-panel="overview">
+    <div id="tab-panel-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-overview" data-panel="overview">
       {event.framing_clusters.length > 0 && (
         <section class="section" style="padding-top: 6px;">
           <div class="section-header">
@@ -354,13 +375,15 @@ const jsonLd = [
                     {art.framing_cluster_id && (
                       <span class="tag">群組 {art.framing_cluster_id}</span>
                     )}
-                    <a
-                      href={art.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      原文 ↗
-                    </a>
+                    {safeExternalUrl(art.url) && (
+                      <a
+                        href={safeExternalUrl(art.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        原文 ↗
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -409,7 +432,7 @@ const jsonLd = [
 
     <!-- Tab 2: 用詞與修飾語差異 -->
     {event.wording_differences.length > 0 && (
-      <div class="tab-panel" data-panel="wording" hidden>
+      <div id="tab-panel-wording" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-wording" data-panel="wording" hidden>
         <section class="section" style="padding-top: 6px;">
           <div class="section-header">
             <h2>用詞與修飾語差異對比</h2>
@@ -437,7 +460,7 @@ const jsonLd = [
 
     <!-- Tab 3: 事實陳述覆蓋 -->
     {event.claims.length > 0 && (
-      <div class="tab-panel" data-panel="claims" hidden>
+      <div id="tab-panel-claims" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-claims" data-panel="claims" hidden>
         <section class="section" style="padding-top: 6px;">
           <div class="section-header">
             <div>
@@ -484,7 +507,7 @@ const jsonLd = [
                     <summary>展開原始對應句與原文出處（{cl.source_sentences.length} 筆）</summary>
                     <ul>
                       {cl.source_sentences.map((ss) => {
-                        const artUrl = sourceUrlMap.get(ss.source) || sourceUrlMap.get(ss.article_id);
+                        const artUrl = sourceUrlMap.get(ss.article_id) || sourceUrlMap.get(ss.source);
                         return (
                           <li>
                             <strong>{ss.source}：</strong>{ss.text}

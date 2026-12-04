@@ -1,18 +1,11 @@
 import type { APIRoute } from 'astro';
 import {
   eventHref,
+  filterVisibleHighlights,
   getAllEvents,
   getLatestSnapshot,
 } from '../lib/events';
-
-function escapeXml(value: string): string {
-  return (value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
+import { escapeXml, getSiteUrl } from '../lib/site';
 
 function toRfc822(isoOrDate: string): string {
   const parsed = new Date(isoOrDate);
@@ -23,7 +16,7 @@ function toRfc822(isoOrDate: string): string {
 }
 
 export const GET: APIRoute = ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+  const baseUrl = getSiteUrl(site);
   const latest = getLatestSnapshot();
   const events = getAllEvents().slice(0, 30);
 
@@ -33,9 +26,7 @@ export const GET: APIRoute = ({ site }) => {
     .map((ev) => {
       const link = `${baseUrl}${eventHref(ev.slug)}`;
       const pubDate = toRfc822(ev.updated_at || `${ev.date}T08:00:00+08:00`);
-      const filteredHighlights = (ev.highlights ?? []).filter(
-        (hl) => !hl.includes('被動語態') && !hl.includes('主體性呈現')
-      );
+      const filteredHighlights = filterVisibleHighlights(ev.highlights);
       const highlightsText =
         filteredHighlights.length > 0
           ? `｜結構差異重點：${filteredHighlights.join(' ')}`

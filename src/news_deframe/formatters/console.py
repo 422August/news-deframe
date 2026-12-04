@@ -8,14 +8,13 @@ Renders three panels:
 from __future__ import annotations
 
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 from rich import box
 
 from news_deframe.schemas import DiffReport, ParsedArticle
-
-console = Console()
 
 
 def _passive_badge(is_passive: bool) -> Text:
@@ -41,9 +40,11 @@ def render_diff_report(
     c = Console()
 
     # ── Header ──────────────────────────────────────────────────────────────
+    id_a = escape(report.article_a_id)
+    id_b = escape(report.article_b_id)
     c.print(
         Panel(
-            f"[bold]Comparing:[/bold]  [cyan]{report.article_a_id}[/cyan]  vs  [yellow]{report.article_b_id}[/yellow]\n"
+            f"[bold]Comparing:[/bold]  [cyan]{id_a}[/cyan]  vs  [yellow]{id_b}[/yellow]\n"
             f"Passive ratio A: [red]{report.passive_ratio_a:.1%}[/red]   "
             f"Passive ratio B: [red]{report.passive_ratio_b:.1%}[/red]",
             title="[bold white]news-deframe · Framing Analysis[/bold white]",
@@ -60,15 +61,15 @@ def render_diff_report(
         expand=True,
         header_style="bold magenta",
     )
-    align_table.add_column(f"[cyan]{report.article_a_id}[/cyan]", ratio=45, no_wrap=False)
+    align_table.add_column(f"[cyan]{id_a}[/cyan]", ratio=45, no_wrap=False)
     align_table.add_column("Sim", ratio=6, justify="center")
-    align_table.add_column(f"[yellow]{report.article_b_id}[/yellow]", ratio=45, no_wrap=False)
+    align_table.add_column(f"[yellow]{id_b}[/yellow]", ratio=45, no_wrap=False)
     align_table.add_column("Voice A", ratio=12, justify="center")
 
     # Build a quick lookup: sentence_a → is_passive from SVO records
-    passive_map_a: dict[str, bool] = {
-        r.sentence: r.is_passive for r in article_a.svo_records
-    }
+    passive_map_a: dict[str, bool] = {}
+    for r in article_a.svo_records:
+        passive_map_a[r.sentence] = passive_map_a.get(r.sentence, False) or r.is_passive
 
     for alignment in report.alignments:
         score = alignment.similarity_score
@@ -83,9 +84,9 @@ def render_diff_report(
         is_passive = passive_map_a.get(alignment.sent_a, False)
 
         align_table.add_row(
-            alignment.sent_a,
+            Text(alignment.sent_a),
             Text(f"{score:.2f}", style=score_style),
-            sent_b_text,
+            Text(alignment.sent_b) if alignment.sent_b else Text("[not covered]", style="dim italic"),
             _passive_badge(is_passive),
         )
 
@@ -100,20 +101,20 @@ def render_diff_report(
             header_style="bold white",
         )
         claims_table.add_column(
-            f"Only in [cyan]{report.article_a_id}[/cyan]",
+            f"Only in [cyan]{id_a}[/cyan]",
             ratio=50,
             style="cyan",
         )
         claims_table.add_column(
-            f"Only in [yellow]{report.article_b_id}[/yellow]",
+            f"Only in [yellow]{id_b}[/yellow]",
             ratio=50,
             style="yellow",
         )
 
         max_rows = max(len(report.unshared_claims_a), len(report.unshared_claims_b))
         for i in range(max_rows):
-            cell_a = report.unshared_claims_a[i] if i < len(report.unshared_claims_a) else ""
-            cell_b = report.unshared_claims_b[i] if i < len(report.unshared_claims_b) else ""
+            cell_a = Text(report.unshared_claims_a[i]) if i < len(report.unshared_claims_a) else ""
+            cell_b = Text(report.unshared_claims_b[i]) if i < len(report.unshared_claims_b) else ""
             claims_table.add_row(cell_a, cell_b)
 
         c.print(claims_table)
@@ -127,8 +128,8 @@ def render_diff_report(
     )
     em_table.add_column("Target", style="bold")
     em_table.add_column("Type", justify="center")
-    em_table.add_column(f"Modifiers in [cyan]{report.article_a_id}[/cyan]", style="cyan")
-    em_table.add_column(f"Modifiers in [yellow]{report.article_b_id}[/yellow]", style="yellow")
+    em_table.add_column(f"Modifiers in [cyan]{id_a}[/cyan]", style="cyan")
+    em_table.add_column(f"Modifiers in [yellow]{id_b}[/yellow]", style="yellow")
 
     # Merge framing descriptors by name+type
     entity_map_a: dict[tuple[str, str], list[str]] = {
@@ -163,12 +164,12 @@ def render_diff_report(
             continue
 
         tag = _TYPE_TAG.get(label, label)
-        tagged_name = f"[{tag}] {name}"
+        tagged_name = Text(f"[{tag}] {name}")
         em_table.add_row(
             tagged_name,
-            label,
-            ", ".join(mods_a) if mods_a else "—",
-            ", ".join(mods_b) if mods_b else "—",
+            Text(label),
+            Text(", ".join(mods_a) if mods_a else "—"),
+            Text(", ".join(mods_b) if mods_b else "—"),
         )
         rows_added += 1
 

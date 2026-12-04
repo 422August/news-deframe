@@ -530,6 +530,18 @@ pre {
   border-color: var(--ink);
 }
 
+.filter-select:focus-visible,
+.search-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
 .btn-flat {
   background: transparent;
   border: 1px solid var(--border);

@@ -17,15 +17,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: pyproject.toml
 
       - name: Install lightweight runtime and test dependencies
         run: |
           python -m pip install --upgrade pip
           pip install --no-deps -e .
-          pip install pytest pydantic numpy scikit-learn click rich zhconv httpx feedparser beautifulsoup4
+          pip install pytest pydantic numpy scikit-learn click rich zhconv httpx feedparser beautifulsoup4 googlenewsdecoder
 
       - name: Run unit tests and snapshot schema validation
-        run: pytest tests/test_core.py
+        run: pytest
 
       - name: Smoke test --seed-sample pipeline output
         run: |

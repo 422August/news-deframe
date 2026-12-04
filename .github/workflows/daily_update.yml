@@ -1,6 +1,9 @@
 name: Daily Taiwan News Framing Update
 
 on:
+  schedule:
+    - cron: "47 21 * * *" # 05:47 Asia/Taipei
+    - cron: "47 9 * * *"  # 17:47 Asia/Taipei
   workflow_dispatch:
     inputs:
       hours:
@@ -103,7 +106,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A data/
             git commit -m "chore(data): daily Taiwan news framing update ($(date +'%Y-%m-%d %H:%M %Z'))"
-            git pull --rebase origin main || true
+            git pull --rebase origin main
             git push
           else
             echo "No changes in data/; skipping commit."

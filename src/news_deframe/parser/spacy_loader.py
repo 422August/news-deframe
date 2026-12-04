@@ -20,7 +20,7 @@ loaded at most once per process lifetime.
 from __future__ import annotations
 
 import threading
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 if TYPE_CHECKING:
     from spacy.language import Language
@@ -176,6 +176,9 @@ def _restore_traditional_doc(raw_nlp: "Language", doc_s: "Any", orig_text: str) 
     offset = 0
 
     for tok in tokens_s:
+        if tok.text and not tok.text[0].isspace():
+            while offset < len(orig_text) and orig_text[offset].isspace():
+                offset += 1
         tlen = len(tok.text)
         orig_slice = orig_text[offset : offset + tlen]
         words_t.append(orig_slice if len(orig_slice) == tlen else tok.text)
@@ -330,9 +333,12 @@ def get_nlp_model(model_name: str = "zh_core_web_trf") -> "Language":
             print(f"Downloading language model '{model_name}'...")
             try:
                 spacy.cli.download(model_name)
-            except SystemExit:
+            except SystemExit as exc:
                 # spacy.cli.download calls sys.exit(0) on success in some versions
-                pass
+                if exc.code not in (None, 0):
+                    raise RuntimeError(
+                        f"Failed to auto-download spaCy model '{model_name}' (exit code {exc.code})."
+                    ) from exc
             except Exception as exc:  # noqa: BLE001
                 raise RuntimeError(
                     f"Failed to auto-download spaCy model '{model_name}'.\n"

@@ -6,7 +6,7 @@ model, which supports Chinese and >50 other languages without any preprocessing.
 from __future__ import annotations
 
 import threading
-from typing import TYPE_CHECKING, Any, Optional
+from typing import Any, Optional
 
 import numpy as np
 from numpy.typing import NDArray

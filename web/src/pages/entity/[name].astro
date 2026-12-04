@@ -7,13 +7,16 @@ import {
   getEntityProfiles,
   type EntityProfile,
 } from '../../lib/events';
+import { getSiteUrl, MAX_INDEXED_ENTITIES, MIN_ENTITY_EVENTS } from '../../lib/site';
 
 export function getStaticPaths() {
-  const profiles = getEntityProfiles(2, 150);
-  return profiles.map((profile) => ({
-    params: { name: profile.name },
-    props: { profile },
-  }));
+  const profiles = getEntityProfiles(MIN_ENTITY_EVENTS, MAX_INDEXED_ENTITIES);
+  return profiles
+    .filter((profile) => !profile.name.includes('/'))
+    .map((profile) => ({
+      params: { name: profile.name },
+      props: { profile },
+    }));
 }
 
 interface Props {
@@ -21,7 +24,7 @@ interface Props {
 }
 
 const { profile } = Astro.props;
-const siteUrl = (Astro.site?.toString() || 'https://news-deframe.august0422.com').replace(/\/$/, '');
+const siteUrl = getSiteUrl(Astro.site);
 const canonicalPath = entityHref(profile.name);
 const pageTitle = `${profile.name} — 人物與機關跨媒體用詞索引 | 新聞解構工具`;
 const pageDescription = `彙整「${profile.name}」近期出現在 ${profile.eventCount} 則新聞事件的跨媒體報導記錄，並統計各家媒體選用的動詞與修飾詞彙。`;

@@ -19,13 +19,23 @@ jobs:
       - name: 設定 Python 環境
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.11"
 
-      - name: 安裝打包工具
-        run: python -m pip install build --user
+      - name: 執行單元測試
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-deps -e .
+          pip install pytest pydantic numpy scikit-learn click rich zhconv httpx feedparser beautifulsoup4 googlenewsdecoder
+          pytest
+
+      - name: 安裝打包與檢查工具
+        run: python -m pip install build twine --user
 
       - name: 構建二進位 Wheel 與原始碼壓縮包
         run: python -m build
+
+      - name: 檢查打包成果
+        run: python -m twine check dist/*
 
       - name: 暫存打包成果
         uses: actions/upload-artifact@v4

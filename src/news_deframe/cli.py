@@ -20,7 +20,6 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import re
 import click
 from rich.console import Console
 
@@ -139,7 +138,11 @@ def diff_command(
     if output_format == "json":
         json_str = report_to_json(report)
         if output:
-            output.write_text(json_str, encoding="utf-8")
+            try:
+                output.write_text(json_str, encoding="utf-8")
+            except OSError as exc:
+                err_console.print(f"[red]Cannot write {output}: {exc}[/red]")
+                sys.exit(1)
             err_console.print(f"[green]Report saved to {output}[/green]")
         else:
             click.echo(json_str)
@@ -263,13 +266,17 @@ def analyze_command(
 
     # ── Parse articles ────────────────────────────────────────────────────────
     articles: list[ParsedArticle] = []
+    seen_ids: dict[str, int] = {}
     for af in article_files:
-        err_console.print(f"[dim]  Parsing {af.article_id}…[/dim]")
+        count = seen_ids.get(af.article_id, 0) + 1
+        seen_ids[af.article_id] = count
+        unique_id = af.article_id if count == 1 else f"{af.article_id}_{count}"
+        err_console.print(f"[dim]  Parsing {unique_id}…[/dim]")
         try:
-            parsed = _parse_article(af.text, af.article_id)
+            parsed = _parse_article(af.text, unique_id)
             articles.append(parsed)
         except RuntimeError as exc:
-            err_console.print(f"[red]Error parsing {af.article_id}: {exc}[/red]")
+            err_console.print(f"[red]Error parsing {unique_id}: {exc}[/red]")
             sys.exit(1)
 
     # ── Run event analysis ────────────────────────────────────────────────────
@@ -289,7 +296,11 @@ def analyze_command(
     if output_format == "json":
         json_str = analysis.model_dump_json(indent=2)
         if output:
-            output.write_text(json_str, encoding="utf-8")
+            try:
+                output.write_text(json_str, encoding="utf-8")
+            except OSError as exc:
+                err_console.print(f"[red]Cannot write {output}: {exc}[/red]")
+                sys.exit(1)
             err_console.print(f"[green]Report saved to {output}[/green]")
         else:
             click.echo(json_str)

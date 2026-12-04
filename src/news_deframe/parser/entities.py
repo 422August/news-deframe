@@ -22,6 +22,7 @@ Pass 3 – Event / action nouns
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from typing import TYPE_CHECKING
 
@@ -118,7 +119,6 @@ def _clean_entity_surface(text: str) -> str:
     """Clean entity surface text by removing boundary punctuation, particles, and trailing verbal noise."""
     cleaned = _strip_punct(text.strip())
     # Strip leading prepositions, speech markers, politeness particles
-    import re
     cleaned = re.sub(r"^[在向從於對到與及和跟經由請要]\s*", "", cleaned)
     # Strip trailing temporal / aspect / verbal particles / copulas
     cleaned = re.sub(r"(敲槌後|受訪說|提案指出|受訪時|受訪|敲槌|簽名|協商|提案|指出|表示|喊話)$", "", cleaned)
@@ -223,12 +223,7 @@ def _extract_ner_modifiers(doc: "Doc") -> list[EntityModifier]:
     for ent in doc.ents:
         label = ent.label_
 
-        if label in _NOISE_NER_LABELS:
-            continue
-
-        if label not in _ALLOWED_NER_LABELS and label not in _NOISE_NER_LABELS:
-            pass
-        elif label not in _ALLOWED_NER_LABELS:
+        if label in _NOISE_NER_LABELS or label not in _ALLOWED_NER_LABELS:
             continue
 
         if not _is_valid_entity(ent):

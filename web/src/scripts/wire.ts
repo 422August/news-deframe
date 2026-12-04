@@ -127,6 +127,18 @@ function initWireList(): void {
     return previewPromise;
   }
 
+  function syncToggleAllBtn(): void {
+    if (!toggleBtn) return;
+    const visible = rows.filter((row) => !row.hidden);
+    const anyClosed = visible.some((row) => {
+      const btn = row.querySelector<HTMLButtonElement>('.expand-row-btn');
+      return Boolean(btn && btn.getAttribute('aria-expanded') !== 'true');
+    });
+    const allOpen = visible.length > 0 && !anyClosed;
+    toggleBtn.textContent = allOpen ? '全部收合' : '全部展開';
+    toggleBtn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+  }
+
   async function setRowExpanded(row: HTMLElement, expanded: boolean): Promise<void> {
     const btn = row.querySelector<HTMLButtonElement>('.expand-row-btn');
     if (!btn) return;
@@ -139,8 +151,11 @@ function initWireList(): void {
         const slug = row.dataset.slug || '';
         const href = row.querySelector<HTMLAnchorElement>('.event-row-link')?.getAttribute('href') || '';
         const map = await loadPreviews();
-        drawer = createDrawerElement(map[slug], href);
-        row.appendChild(drawer);
+        drawer = row.querySelector<HTMLElement>('.event-row-drawer');
+        if (!drawer) {
+          drawer = createDrawerElement(map[slug], href);
+          row.appendChild(drawer);
+        }
       }
       drawer.hidden = false;
       btn.disabled = false;
@@ -151,6 +166,7 @@ function initWireList(): void {
       btn.setAttribute('aria-expanded', 'false');
       btn.textContent = '展開';
     }
+    syncToggleAllBtn();
   }
 
   for (const row of rows) {
@@ -275,7 +291,7 @@ function initWireList(): void {
         await loadPreviews();
       }
       await Promise.all(visible.map((row) => setRowExpanded(row, anyClosed)));
-      toggleBtn.textContent = anyClosed ? '全部收合' : '全部展開';
+      syncToggleAllBtn();
     });
   }
 }

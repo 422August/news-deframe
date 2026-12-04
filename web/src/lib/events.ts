@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MAX_INDEXED_ENTITIES, MIN_ENTITY_EVENTS } from './site';
 import type { EventsSnapshot, StructuredEventResult } from './types';
 
 const DATA_DIR = fileURLToPath(new URL('../../../data', import.meta.url));
@@ -45,7 +46,9 @@ export function getAllArchiveDates(): string[] {
   const dates = new Set<string>();
   const latest = getLatestSnapshot();
   for (const d of latest.available_dates ?? []) {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) dates.add(d);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d) && fs.existsSync(path.join(ARCHIVE_DIR, `${d}.json`))) {
+      dates.add(d);
+    }
   }
   if (fs.existsSync(ARCHIVE_DIR)) {
     for (const file of fs.readdirSync(ARCHIVE_DIR)) {
@@ -276,13 +279,27 @@ function buildAllEntityProfiles(): EntityProfile[] {
   return cachedAllEntities;
 }
 
-export function getEntityProfiles(minEvents = 2, maxEntities = 150): EntityProfile[] {
+let cachedIndexedEntityNames: Set<string> | null = null;
+
+export function getEntityProfiles(
+  minEvents = MIN_ENTITY_EVENTS,
+  maxEntities = MAX_INDEXED_ENTITIES
+): EntityProfile[] {
   return buildAllEntityProfiles()
     .filter((ep) => ep.eventCount >= minEvents)
     .slice(0, maxEntities);
 }
 
-export function getIndexedEntityNames(minEvents = 2, maxEntities = 150): Set<string> {
+export function getIndexedEntityNames(
+  minEvents = MIN_ENTITY_EVENTS,
+  maxEntities = MAX_INDEXED_ENTITIES
+): Set<string> {
+  if (minEvents === MIN_ENTITY_EVENTS && maxEntities === MAX_INDEXED_ENTITIES) {
+    if (!cachedIndexedEntityNames) {
+      cachedIndexedEntityNames = new Set(getEntityProfiles(minEvents, maxEntities).map((ep) => ep.name));
+    }
+    return cachedIndexedEntityNames;
+  }
   return new Set(getEntityProfiles(minEvents, maxEntities).map((ep) => ep.name));
 }
 
