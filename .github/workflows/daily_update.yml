@@ -1,9 +1,6 @@
 name: Daily News Framing Update (TW & EN)
 
 on:
-  schedule:
-    - cron: "47 21 * * *" # 05:47 Asia/Taipei
-    - cron: "47 9 * * *"  # 17:47 Asia/Taipei
   workflow_dispatch:
     inputs:
       hours:
