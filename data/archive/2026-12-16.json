@@ -1,0 +1,6427 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T05:07:32+08:00",
+  "event_count": 7,
+  "available_dates": [
+    "2026-12-16",
+    "2026-12-15",
+    "2026-12-14",
+    "2026-12-13",
+    "2026-12-12",
+    "2026-12-11",
+    "2026-12-10",
+    "2026-12-09",
+    "2026-12-08",
+    "2026-12-07",
+    "2026-12-06",
+    "2026-12-05",
+    "2026-12-04",
+    "2026-12-03",
+    "2026-12-02",
+    "2026-12-01",
+    "2026-11-30"
+  ],
+  "events": [
+    {
+      "event_id": "2026-12-16-台股-盤中-投資人-53da27",
+      "slug": "2026-12-16-台股-盤中-投資人-53da27",
+      "date": "2026-12-16",
+      "updated_at": "2026-12-16T05:07:22+08:00",
+      "headline": "台股震盪誰最吸粉！人氣榜再改寫 熱門10檔中3檔是新兵",
+      "neutral_summary": "近幾年台股ETF規模前三大一直由元大台灣50（0050）、元大高股息（0056）、國泰永續高股息（00878）三檔分占，不過在近期股市震盪、配息金額調降頻傳下，台股ETF規模起了變化，根據最新數據顯示，挾帶著穩定配高息的光環，群益台灣精選高息（00919）在第15次配息最後買進日吸引買盤交投熱絡，不但成交量30萬張居原型台股ETF之冠，規模也超越了00…",
+      "key_entities": [
+        "台股",
+        "盤中",
+        "投資人",
+        "利空",
+        "台股",
+        "台股ETF受益人",
+        "兩情境",
+        "投信"
+      ],
+      "source_count": 5,
+      "article_count": 5,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "新頭殼",
+        "經濟日報",
+        "ETtoday",
+        "工商時報"
+      ],
+      "highlights": [
+        "針對「台股」的用語，ETtoday使用「吸睛」；Yahoo奇摩新聞使用「呈現、增長」；工商時報使用「理財」。",
+        "針對「盤中」的用語，新頭殼使用「下探、弱觸」；經濟日報使用「跌逾」。",
+        "在識別出的 15 項事實陳述中，有 0 項獲多家媒體共同報導，15 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "台股震盪誰最吸粉！人氣榜再改寫 熱門10檔中3檔是新兵",
+          "lead": "台股持續呈現震盪格局，不過投資人持續逢低買進，近一周台股ETF受益人次普遍呈現正成長。根據集保所最新統計，受益人次前十大台股ETF名單與上一周相比並無新面孔，惟凱基台灣TOP50(009816)再度超車主動統一台股增長(00981A)，重回人氣前五行列，受益人次排名再洗牌。",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E8%AA%B0%E6%9C%80%E5%90%B8%E7%B2%89-%E4%BA%BA%E6%B0%A3%E6%A6%9C%E5%86%8D%E6%94%B9%E5%AF%AB-%E7%86%B1%E9%96%8010%E6%AA%94%E4%B8%AD3%E6%AA%94%E6%98%AF%E6%96%B0%E5%85%B5-202500338.html",
+          "published_at": "2026-12-16T04:25:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 9,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "吸粉",
+            "呈現",
+            "買進",
+            "相比",
+            "增長",
+            "重回",
+            "排名",
+            "洗牌"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "呈現",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "持續"
+              ]
+            },
+            {
+              "target": "超車",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "再度"
+              ]
+            },
+            {
+              "target": "統一",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "主動"
+              ]
+            },
+            {
+              "target": "統計",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最新"
+              ]
+            },
+            {
+              "target": "人次",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "受益"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "人氣榜再改寫 熱門10檔中3檔是新兵",
+            "不過投資人持續逢低買進",
+            "根據集保所最新統計，受益人次前十大台股ETF名單與上一周相比並無新面孔，惟凱基台灣TOP50(009816)再度超車主動統一台股增長(00981A)"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "台股跌926點！投信大砍214億 外資反手賣、期貨淨空單升至9.34萬口",
+          "lead": "台股 昨（14）日才反彈站回 37,000 點，今（15）日又遇上沉重賣壓。加權指數早盤開低後一度拉升至 36,694.53 點，隨後震盪走弱，盤中最低下探 35,980.87 點，一度失守 36,000 點大關，終場下跌 926.11 點或 2.5%，收在 36,102.06 點，成交金額 6,028.02 億元；新台幣兌美元匯率盤中最弱觸及 33.18 元，逼近近一年低點。\n觀察三大法人動向，今日最大賣方並非 外資 ，而是 投信 。外資賣超 89.77 億元，投信大砍 213.99 億元， 自營商 則逆勢買超 5.33 億元，三大法人合計賣超 298.43 億元。",
+          "url": "https://newtalk.tw/news/view/2026-12-15/1077114",
+          "published_at": "2026-12-15T17:41:05+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 14,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "砍",
+            "賣",
+            "遇上",
+            "拉升",
+            "走弱",
+            "下探",
+            "失守",
+            "下跌"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "拉升",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "一度"
+              ]
+            },
+            {
+              "target": "走弱",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨後"
+              ]
+            },
+            {
+              "target": "下探",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "最低"
+              ]
+            },
+            {
+              "target": "失守",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "一度"
+              ]
+            },
+            {
+              "target": "下跌",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "終場"
+              ]
+            },
+            {
+              "target": "賣壓",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "沉重"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "投信大砍214億",
+            "台股跌926點",
+            "外資反手賣、期貨淨空單升至9.34萬口",
+            "台股 昨（14）日才反彈站回 37",
+            "今（15）日又遇上沉重賣壓"
+          ]
+        },
+        {
+          "article_id": "經濟日報",
+          "source": "經濟日報",
+          "title": "台股三大利空夾擊 面臨35,442多空攤牌點 法人推演兩情境",
+          "lead": "台股昨（15）日受聯準會偏鷹派、新台幣走貶、AI融資疑慮等三大利空夾擊，盤中一度跌逾千點，摜破36,000點大關，終場跌926點收36,102點。大盤今（16）日面臨前波低點的35,442多空攤牌點，法人推演兩情境，若順利守住，最快周五即有望反彈；若跌破，則下檔支撐暫看兩年線、約31,968點。\n綜合第一金投顧董事長黃詣庭和台新投顧策略長黃文清看法，接下來關鍵時刻是今日台指期結算後外資態度，以及美國商務部長盧特尼克17日將出席參議院聽證會，針對輝達高階AI晶片流入中國大陸的出口管制爭議作證，此外，周四還有美光盤後公布財報，國內則有國安基金公聽會、央行理監事會等。",
+          "url": "https://money.udn.com/money/story/5607/9942361",
+          "published_at": "2026-12-15T17:41:05+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 14,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "夾擊",
+            "面臨",
+            "推演",
+            "日受",
+            "跌逾",
+            "有望",
+            "看",
+            "出席"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "跌逾",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "一度"
+              ]
+            },
+            {
+              "target": "守住",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "順利"
+              ]
+            },
+            {
+              "target": "還有",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "此外"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "法人推演兩情境",
+            "台股三大利空夾擊 面臨35",
+            "台股昨（15）日受聯準會偏鷹派、新台幣走貶、AI融資疑慮等三大利空夾擊",
+            "盤中一度跌逾千點",
+            "摜破36"
+          ]
+        },
+        {
+          "article_id": "ETtoday",
+          "source": "ETtoday",
+          "title": "愈跌愈買！台股ETF受益人創高 00919湧30萬張買盤追進",
+          "lead": "▲台股ETF受益人。（圖／ETtoday整理）\n無懼大盤上周大跌逾4千點，創史上第三大周跌點，台股ETF受益人越跌越買總人數再創2125萬6411人新高，今（15）日除息最後交易日的群益台灣精選高息（00919）湧入逾30萬張買盤追進，在台股震盪下持續吸睛。",
+          "url": "https://finance.ettoday.net/news/3289084",
+          "published_at": "2026-12-15T17:35:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 10,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "買",
+            "創高",
+            "追進",
+            "整理",
+            "跌逾",
+            "創史",
+            "湧入",
+            "吸睛"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "吸睛",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "持續"
+              ]
+            },
+            {
+              "target": "交易日",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最後"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "愈跌愈買",
+            "台股ETF受益人創高 00919湧30萬張買盤追進",
+            "無懼大盤上周大跌逾4千點",
+            "創史上第三大周跌點",
+            "台股ETF受益人越跌越買總人數再創2125萬6411人新高"
+          ]
+        },
+        {
+          "article_id": "工商時報",
+          "source": "工商時報",
+          "title": "台股ETF規模大洗牌配息高又穩00919規模晉升第三大- 理財",
+          "lead": "近幾年台股ETF規模前三大一直由元大台灣50（0050）、元大高股息（0056）、國泰永續高股息（00878）三檔分占，不過在近期股市震盪、配息金額調降頻傳下，台股ETF規模起了變化，根據最新數據顯示，挾帶著穩定配高息的光環，群益台灣精選高息（00919）在第15次配息最後買進日吸引買盤交投熱絡，不但成交量30萬張居原型台股ETF之冠，規模也超越了00878，一舉晉升規模第三大的台股ETF。\n市場法人表示，台灣人的高息ETF 00919無論是配息金額、配息率均創新高，更寫下連續15季年化配息率逾10%的紀錄，顯示出穩定持續配高息的政策奏效，也因此深受投資人喜愛。現階段投資人要求的收益水準已隨著調升的利率水漲船高。因此，台股ETF成份股選股要同時兼具營運成長以及股息收益。",
+          "url": "https://www.ctee.com.tw/news/20261215701814-430403",
+          "published_at": "2026-12-15T17:35:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 16,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "晉升",
+            "理財",
+            "分占",
+            "頻傳",
+            "吸引",
+            "成交量",
+            "超越",
+            "表示"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "分占",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "一直"
+              ]
+            },
+            {
+              "target": "成交量",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不但"
+              ]
+            },
+            {
+              "target": "晉升",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "一舉"
+              ]
+            },
+            {
+              "target": "深受",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "因此"
+              ]
+            },
+            {
+              "target": "調升",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨著"
+              ]
+            },
+            {
+              "target": "兼具",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "因此",
+                "同時"
+              ]
+            },
+            {
+              "target": "數據",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最新"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "台股ETF規模大洗牌配息高又穩00919規模晉升第三大- 理財",
+            "幾年台股ETF規模前三大一直由元大台灣50（0050）、元大高股息（0056）、國泰永續高股息（00878）三檔分占",
+            "不過在近期股市震盪、配息金額調降頻傳下",
+            "根據最新數據顯示，挾帶著穩定配高息的光環",
+            "群益台灣精選高息（00919）在第15次配息最後買進日吸引買盤交投熱絡"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "台股",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "吸睛"
+            ],
+            "Yahoo奇摩新聞": [
+              "呈現",
+              "增長"
+            ],
+            "工商時報": [
+              "理財"
+            ],
+            "經濟日報": [
+              "日受"
+            ]
+          }
+        },
+        {
+          "target": "盤中",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "新頭殼": [
+              "下探",
+              "弱觸"
+            ],
+            "經濟日報": [
+              "跌逾"
+            ]
+          }
+        },
+        {
+          "target": "投資人",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "買進"
+            ],
+            "工商時報": [
+              "喜愛"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "台股",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "吸睛"
+              ]
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呈現",
+                "增長"
+              ]
+            },
+            {
+              "article_id": "工商時報",
+              "source": "工商時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "理財"
+              ]
+            },
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "日受"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台股",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "吸睛"
+              ]
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呈現",
+                "增長"
+              ]
+            },
+            {
+              "article_id": "工商時報",
+              "source": "工商時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "理財"
+              ]
+            },
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "日受"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台股",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "吸睛"
+              ]
+            },
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呈現",
+                "增長"
+              ]
+            },
+            {
+              "article_id": "工商時報",
+              "source": "工商時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "理財"
+              ]
+            },
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "日受"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "投資人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "買進"
+              ]
+            },
+            {
+              "article_id": "工商時報",
+              "source": "工商時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "喜愛"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "盤中",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "下探",
+                "弱觸"
+              ]
+            },
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "跌逾"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "兩情境",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "推演"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "利空",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "夾擊",
+                "面臨"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台股ETF受益人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "創高",
+                "買"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "市場法人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "工商時報",
+              "source": "工商時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "投信",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "砍"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "投信大砍214億",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "投信大砍214億",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "外資賣超 89.77 億元，投信大砍 213.99 億元， 自營商 則逆勢買超 5.33 億元，三大法人合計賣超 298.43 億元。",
+              "similarity": 0.8376
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "台股跌926點",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "台股跌926點！",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "加權指數早盤開低後一度拉升至 36,694.53 點，隨後震盪走弱，盤中最低下探 35,980.87 點，一度失守 36,000 點大關，終場下跌 926.11 點或 2.5%，收在 36,102.06 點，成交金額 6,028.02 億元；新台幣兌美元匯率盤中最弱觸及 33.18 元，逼近近一年低點。",
+              "similarity": 0.7958
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "法人推演兩情境",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "經濟日報"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "text": "台股三大利空夾擊 面臨35,442多空攤牌點 法人推演兩情境",
+              "similarity": 0.6422
+            },
+            {
+              "article_id": "經濟日報",
+              "source": "經濟日報",
+              "text": "大盤今（16）日面臨前波低點的35,442多空攤牌點，法人推演兩情境，若順利守住，最快周五即有望反彈；若跌破，則下檔支撐暫看兩年線、約31,968點。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "人氣榜再改寫 熱門10檔中3檔是新兵",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "工商時報",
+            "新頭殼",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股震盪誰最吸粉！人氣榜再改寫 熱門10檔中3檔是新兵",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "不過投資人持續逢低買進",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "工商時報",
+            "新頭殼",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "台股持續呈現震盪格局，不過投資人持續逢低買進，近一周台股ETF受益人次普遍呈現正成長。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "根據集保所最新統計，受益人次前十大台股ETF名單與上一周相比並無新面孔，惟凱基台灣TOP50(009816)再度超車主動統一台股增長(00981A)",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "工商時報",
+            "新頭殼",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "根據集保所最新統計，受益人次前十大台股ETF名單與上一周相比並無新面孔，惟凱基台灣TOP50(009816)再度超車主動統一台股增長(00981A)，重回人氣前五行列，受益人次排名再洗牌。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "外資反手賣、期貨淨空單升至9.34萬口",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "外資反手賣、期貨淨空單升至9.34萬口",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "台股 昨（14）日才反彈站回 37",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "台股 昨（14）日才反彈站回 37,000 點，今（15）日又遇上沉重賣壓。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "今（15）日又遇上沉重賣壓",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "台股 昨（14）日才反彈站回 37,000 點，今（15）日又遇上沉重賣壓。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "加權指數早盤開低後一度拉升至 36",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "加權指數早盤開低後一度拉升至 36,694.53 點，隨後震盪走弱，盤中最低下探 35,980.87 點，一度失守 36,000 點大關，終場下跌 926.11 點或 2.5%，收在 36,102.06 點，成交金額 6,028.02 億元；新台幣兌美元匯率盤中最弱觸及 33.18 元，逼近近一年低點。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "隨後震盪走弱",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "加權指數早盤開低後一度拉升至 36,694.53 點，隨後震盪走弱，盤中最低下探 35,980.87 點，一度失守 36,000 點大關，終場下跌 926.11 點或 2.5%，收在 36,102.06 點，成交金額 6,028.02 億元；新台幣兌美元匯率盤中最弱觸及 33.18 元，逼近近一年低點。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "收在 36",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "加權指數早盤開低後一度拉升至 36,694.53 點，隨後震盪走弱，盤中最低下探 35,980.87 點，一度失守 36,000 點大關，終場下跌 926.11 點或 2.5%，收在 36,102.06 點，成交金額 6,028.02 億元；新台幣兌美元匯率盤中最弱觸及 33.18 元，逼近近一年低點。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "新台幣兌美元匯率盤中最弱觸及 33.18 元",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "加權指數早盤開低後一度拉升至 36,694.53 點，隨後震盪走弱，盤中最低下探 35,980.87 點，一度失守 36,000 點大關，終場下跌 926.11 點或 2.5%，收在 36,102.06 點，成交金額 6,028.02 億元；新台幣兌美元匯率盤中最弱觸及 33.18 元，逼近近一年低點。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "今日最大賣方並非 外資",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "觀察三大法人動向，今日最大賣方並非 外資 ，而是 投信 。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "而是 投信",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "觀察三大法人動向，今日最大賣方並非 外資 ，而是 投信 。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.125,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "ETtoday"
+          ],
+          "sources": [
+            "ETtoday"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.125,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞",
+            "工商時報",
+            "經濟日報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2917,
+            "mean_patient_ratio": 0.0625,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1444
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 0,
+        "single_outlet_claim_count": 15,
+        "entity_count": 16,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-16-高市-中國-習近平-ffafb0",
+      "slug": "2026-12-16-高市-中國-習近平-ffafb0",
+      "date": "2026-12-16",
+      "updated_at": "2026-12-16T05:07:24+08:00",
+      "headline": "習近平在場！高市早苗G20喊話拒武力改現狀 王丹：她不退讓",
+      "neutral_summary": "20國集團（G20）峰會於美國佛州邁阿密登場，日本首相高市早苗在全體會議致詞時，當著中國國家主席習近平的面，不點名抨擊中國對日本單方面經濟制裁以及北京當局用武力或脅迫單方面改變現狀的行為。",
+      "key_entities": [
+        "高市",
+        "高市",
+        "高市",
+        "中國",
+        "習近平",
+        "峰會",
+        "矢板明夫",
+        "記者"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "新頭殼",
+        "三立新聞網"
+      ],
+      "highlights": [
+        "針對「高市」的用語，Yahoo奇摩新聞使用「喊話」；新頭殼使用「抨擊、使出」。",
+        "針對「中國」的用語，Yahoo奇摩新聞使用「直指」；新頭殼使用「使出」。",
+        "在識別出的 15 項事實陳述中，有 0 項獲多家媒體共同報導，15 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "習近平在場！高市早苗G20喊話拒武力改現狀 王丹：她不退讓",
+          "lead": "美國邁阿密G20峰會14日登場，日本首相高市早苗在習近平在場時強硬喊話，強調絕不容許以武力或脅迫單方面改變現狀，並批過度補貼與限制關鍵礦產威脅全球供應鏈。學者王丹分析，雖未點名，但矛頭直指中國，顯示在日中關係低谷之際，高市早苗毫不退讓，互動成焦點。",
+          "url": "https://tw.news.yahoo.com/%E7%BF%92%E8%BF%91%E5%B9%B3%E5%9C%A8%E5%A0%B4-%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97g20%E5%96%8A%E8%A9%B1%E6%8B%92%E6%AD%A6%E5%8A%9B%E6%94%B9%E7%8F%BE%E7%8B%80-%E7%8E%8B%E4%B8%B9-%E5%A5%B9%E4%B8%8D%E9%80%80%E8%AE%93-193900624.html",
+          "published_at": "2026-12-16T03:39:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 16,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "在場",
+            "喊話",
+            "拒",
+            "改現",
+            "登場",
+            "強調",
+            "容許",
+            "改變"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "喊話",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "強硬"
+              ]
+            },
+            {
+              "target": "容許",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "絕不"
+              ]
+            },
+            {
+              "target": "改變",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "單方面"
+              ]
+            },
+            {
+              "target": "補貼",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "過度"
+              ]
+            },
+            {
+              "target": "退讓",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "毫不"
+              ]
+            },
+            {
+              "target": "礦產",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "關鍵"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "高市早苗G20喊話拒武力改現狀 王丹：她不退讓",
+            "強調絕不容許以武力或脅迫單方面改變現狀",
+            "日本首相高市早苗在習近平在場時強硬並批過度補貼與限制關鍵礦產威脅全球供應鏈",
+            "顯示在日中關係低谷之際，高市早苗毫不退讓"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "高市早苗G20發言「句句戳到中國痛處」! 矢板明夫：恐讓習近平渾身不自在",
+          "lead": "20國集團（G20）峰會於美國佛州邁阿密登場，日本首相高市早苗在全體會議致詞時，當著中國國家主席習近平的面，不點名抨擊中國對日本單方面經濟制裁以及北京當局用武力或脅迫單方面改變現狀的行為。資深媒體人矢板明夫直言，高市句句都戳到中國的痛處，平時受中國欺負的國家恐怕都在心裡拍手稱快。給她臉色看，她不生氣；對她施加壓力，她不退讓；不主動理她，她就笑著走過來握手。握完手之後「繼續講你最不願意聽的話」。什麼叫做不卑不亢？這就是。\n矢板明夫在臉書發文寫道：「高市早苗在美國邁阿密舉行的G20峰會上的表現，恐怕讓習近平渾身不自在。一年前，高市在日本國會發表力挺台灣的言論之後，中國使出了經濟制裁、輿論攻擊、外交冷遇等各種手段，逼迫高市撤回發言。結果，高市既沒有道歉，也沒有撤回。上個月的深圳APEC峰會，中國給高市的下馬威，從下飛機就開始了。沒有鮮花、沒有歡迎人群，連專機艙門和舷梯之間，竟然都弄了約40公分的落差。」",
+          "url": "https://newtalk.tw/news/view/2026-12-16/1077165",
+          "published_at": "2026-12-16T00:04:01+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 20,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "發言",
+            "登場",
+            "抨擊",
+            "直言",
+            "拍手稱快",
+            "生氣",
+            "握手",
+            "繼續"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "發言",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "早苗"
+              ]
+            },
+            {
+              "target": "自在",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "渾身"
+              ]
+            },
+            {
+              "target": "改變",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "單方面"
+              ]
+            },
+            {
+              "target": "拍手稱快",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "恐怕"
+              ]
+            },
+            {
+              "target": "動理",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不主"
+              ]
+            },
+            {
+              "target": "沒有",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "結果"
+              ]
+            },
+            {
+              "target": "制裁",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "單方面"
+              ]
+            },
+            {
+              "target": "媒體人",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "資深"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "恐怕讓習近平渾身不自在",
+            "不點名抨擊中國對日本單方面經濟制裁以及北京當局用武力或脅迫單方面改變現狀的行為",
+            "20國集團（G20）峰會於美國佛州邁阿密登場",
+            "平時受中國欺負的國家恐怕都在心裡拍手稱快",
+            "給她臉色看"
+          ]
+        },
+        {
+          "article_id": "三立新聞網",
+          "source": "三立新聞網",
+          "title": "G20峰會登場！習近平疑用「日本虎牌保溫杯」 中國網友狂轟雙標",
+          "lead": "二十國集團（G20）峰會近日登場，英國《每日郵報》一名白宮記者在社群平二十國集團（G20）峰會近日登場，英國《每日郵報》一名白宮記者在社群平台X上傳一段影片，並寫道，「中國國家主席習近平正用金屬保溫杯喝水，而川普似乎在喝健怡可樂。」對此，知名社群帳號「李老師不是你老師」發現，習近平隨身使用的保溫杯疑似是日本知名品牌「虎牌」，相關畫面曝光後，引發網友熱議。\n「李老師不是你老師」 轉發該名白宮記者的貼文時指出，習近平手中的保溫杯來自日本品牌「虎牌」。消息傳開後，不少中國網友對此感到諷刺，認為中國官方長期煽動反日情緒，不僅抵制日本商品，也呼籲民眾減少赴日旅遊，沒想到習近平自己使用的卻疑似是日本品牌保溫杯，質疑相關立場根本是雙重標準。",
+          "url": "https://www.setn.com/news/1956101",
+          "published_at": "2026-12-15T17:21:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 15,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "登場",
+            "雙標",
+            "上傳",
+            "寫道",
+            "發現",
+            "引發",
+            "指出",
+            "認為"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "雙標",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "狂轟"
+              ]
+            },
+            {
+              "target": "發現",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "對此"
+              ]
+            },
+            {
+              "target": "使用",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨身"
+              ]
+            },
+            {
+              "target": "感到",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "對此"
+              ]
+            },
+            {
+              "target": "煽動",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "長期"
+              ]
+            },
+            {
+              "target": "抵制",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不僅"
+              ]
+            },
+            {
+              "target": "可樂",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "健怡"
+              ]
+            },
+            {
+              "target": "帳號",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "知名"
+              ]
+            },
+            {
+              "target": "品牌",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "知名"
+              ]
+            },
+            {
+              "target": "畫面",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "情緒",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "反日"
+              ]
+            },
+            {
+              "target": "立場",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "英國《每日郵報》一名白宮記者在社群平二十國集團（G20）峰會近日登場",
+            "英國《每日郵報》一名白宮記者在社群平台X上傳一段影片",
+            "知名社群帳號「李老師不是你老師」發現，習近平隨身使用的保溫杯疑似是日本知名品牌「虎牌",
+            "相關畫面曝光後，引發網友熱議",
+            "李老師不是你老師"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "高市",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "喊話"
+            ],
+            "新頭殼": [
+              "抨擊",
+              "使出",
+              "沒有",
+              "逼迫"
+            ]
+          }
+        },
+        {
+          "target": "中國",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "直指"
+            ],
+            "新頭殼": [
+              "使出"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "中國",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "直指"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "使出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "習近平",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "在場"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "讓"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "高市",
+          "agency_gap": 0.25,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "喊話",
+                "拒"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 4,
+              "subject_count": 3,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.75,
+              "patient_ratio": 0.25,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "抨擊",
+                "使出",
+                "沒有",
+                "逼迫"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "高市",
+          "agency_gap": 0.25,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "喊話",
+                "拒"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 4,
+              "subject_count": 3,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.75,
+              "patient_ratio": 0.25,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "抨擊",
+                "使出",
+                "沒有",
+                "逼迫"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "高市",
+          "agency_gap": 0.25,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "喊話",
+                "拒"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 4,
+              "subject_count": 3,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.75,
+              "patient_ratio": 0.25,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "抨擊",
+                "使出",
+                "沒有",
+                "逼迫"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "峰會",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "登場"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "登場"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "G20",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "登場"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "歡迎人群",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "沒有"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "每日郵報",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "上傳"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "民眾",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "呼籲"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "恐怕讓習近平渾身不自在",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "矢板明夫：恐讓習近平渾身不自在",
+              "similarity": 0.9188
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "矢板明夫在臉書發文寫道：「高市早苗在美國邁阿密舉行的G20峰會上的表現，恐怕讓習近平渾身不自在。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "不點名抨擊中國對日本單方面經濟制裁以及北京當局用武力或脅迫單方面改變現狀的行為",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "20國集團（G20）峰會於美國佛州邁阿密登場，日本首相高市早苗在全體會議致詞時，當著中國國家主席習近平的面，不點名抨擊中國對日本單方面經濟制裁以及北京當局用武力或脅迫單方面改變現狀的行為。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "一年前，高市在日本國會發表力挺台灣的言論之後，中國使出了經濟制裁、輿論攻擊、外交冷遇等各種手段，逼迫高市撤回發言。",
+              "similarity": 0.7591
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "高市早苗G20喊話拒武力改現狀 王丹：她不退讓",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "高市早苗G20喊話拒武力改現狀 王丹：她不退讓",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "強調絕不容許以武力或脅迫單方面改變現狀",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "美國邁阿密G20峰會14日登場，日本首相高市早苗在習近平在場時強硬喊話，強調絕不容許以武力或脅迫單方面改變現狀，並批過度補貼與限制關鍵礦產威脅全球供應鏈。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "日本首相高市早苗在習近平在場時強硬並批過度補貼與限制關鍵礦產威脅全球供應鏈",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "美國邁阿密G20峰會14日登場，日本首相高市早苗在習近平在場時強硬喊話，強調絕不容許以武力或脅迫單方面改變現狀，並批過度補貼與限制關鍵礦產威脅全球供應鏈。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "顯示在日中關係低谷之際，高市早苗毫不退讓",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "學者王丹分析，雖未點名，但矛頭直指中國，顯示在日中關係低谷之際，高市早苗毫不退讓，互動成焦點。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "20國集團（G20）峰會於美國佛州邁阿密登場",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "20國集團（G20）峰會於美國佛州邁阿密登場，日本首相高市早苗在全體會議致詞時，當著中國國家主席習近平的面，不點名抨擊中國對日本單方面經濟制裁以及北京當局用武力或脅迫單方面改變現狀的行為。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "平時受中國欺負的國家恐怕都在心裡拍手稱快",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "資深媒體人矢板明夫直言，高市句句都戳到中國的痛處，平時受中國欺負的國家恐怕都在心裡拍手稱快。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "給她臉色看",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "給她臉色看，她不生氣；對她施加壓力，她不退讓；不主動理她，她就笑著走過來握手。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "她不退讓",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "給她臉色看，她不生氣；對她施加壓力，她不退讓；不主動理她，她就笑著走過來握手。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "她就笑著走過來握手",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "給她臉色看，她不生氣；對她施加壓力，她不退讓；不主動理她，她就笑著走過來握手。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "這就是",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "這就是。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "矢板明夫在臉書發文寫道：「高市早苗在美國邁阿密舉行的G20峰會上的表現",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "矢板明夫在臉書發文寫道：「高市早苗在美國邁阿密舉行的G20峰會上的表現，恐怕讓習近平渾身不自在。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "結果，高市既沒有道歉",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "結果，高市既沒有道歉，也沒有撤回。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "也沒有撤回",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "三立新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "結果，高市既沒有道歉，也沒有撤回。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4038,
+            "mean_patient_ratio": 0.2115,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.4667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "三立新聞網"
+          ],
+          "sources": [
+            "三立新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3077,
+            "mean_patient_ratio": 0.0769,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.3
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3077,
+            "mean_patient_ratio": 0.0769,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 0,
+        "single_outlet_claim_count": 15,
+        "entity_count": 13,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-16-作戰指揮權-新聯合作戰司令部-戰時指揮權-3e2e46",
+      "slug": "2026-12-16-作戰指揮權-新聯合作戰司令部-戰時指揮權-3e2e46",
+      "date": "2026-12-16",
+      "updated_at": "2026-12-16T05:07:25+08:00",
+      "headline": "韓國考慮成立新聯合作戰司令部，韓美討論戰時指揮權移交",
+      "neutral_summary": "韓美磋商戰時作戰指揮權移交 南韓評估設立新聯合作戰司令部 首爾與華盛頓目前正就韓、美「戰時作戰指揮權」（OPCON）移交一事進行討論",
+      "key_entities": [
+        "作戰指揮權",
+        "新聯合作戰司令部",
+        "戰時指揮權",
+        "南韓",
+        "聯合作戰司令部",
+        "韓國",
+        "南韓國防部",
+        "國防部"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "自由時報",
+        "TechNews 科技新報",
+        "中央廣播電台"
+      ],
+      "highlights": [
+        "針對「作戰指揮權」的用語，中央廣播電台使用「移交、設立」；自由時報使用「移交」。",
+        "針對「新聯合作戰司令部」的用語，TechNews 科技新報使用「成立」；中央廣播電台使用「設立」。",
+        "在識別出的 7 項事實陳述中，有 2 項獲多家媒體共同報導，5 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "戰時指揮權移交爆摩擦！南韓傳設新司令部 恐取代美韓聯合司令部",
+          "lead": "美韓戰時作戰指揮權移交出現新變數！南韓國防部15日證實，隨著首爾與華府持續討論將戰時作戰指揮權（OPCON）由美方移交給南韓，正評估包括成立新聯合作戰司令部在內的軍事重組方案。...…",
+          "url": "https://news.ltn.com.tw/news/world/breakingnews/5673905",
+          "published_at": "2026-12-15T23:28:32+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 9,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "移交",
+            "傳設",
+            "出現",
+            "證實",
+            "討論",
+            "評估",
+            "成立"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "美韓聯合司令部",
+              "target_type": "ORG",
+              "modifiers": [
+                "恐取"
+              ]
+            },
+            {
+              "target": "華府",
+              "target_type": "NORP",
+              "modifiers": [
+                "隨著"
+              ]
+            },
+            {
+              "target": "討論",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨著",
+                "持續"
+              ]
+            },
+            {
+              "target": "指揮權",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "戰時"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "戰時指揮權移交爆摩擦"
+          ]
+        },
+        {
+          "article_id": "TechNews 科技新報",
+          "source": "TechNews 科技新報",
+          "title": "韓國考慮成立新聯合作戰司令部，韓美討論戰時指揮權移交",
+          "lead": "韓國國防部今天表示，韓國正考慮成立新的聯合作戰司令部；首爾與華盛頓目前正就韓、美「戰時作戰指揮權」（OPCON）移交一事進行討論。\n韓國國防部告訴路透社，當局正在「檢視各項提案」，其中包括一個由民間與軍方諮詢委員會於1月提出的軍事組織重整方案，但未進一步說明。",
+          "url": "https://technews.tw/2026/12/15/south-korea-joint-operations-command-wartime-opcon-transfer-us/",
+          "published_at": "2026-12-15T23:28:32+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 12,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "考慮",
+            "成立",
+            "討論",
+            "移交",
+            "表示",
+            "進行",
+            "告訴",
+            "檢視"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "檢視",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "正在"
+              ]
+            },
+            {
+              "target": "說明",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "進一步"
+              ]
+            },
+            {
+              "target": "方案",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "重整"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "韓國國防部告訴路透社",
+            "當局正在「檢視各項提案",
+            "其中包括一個由民間與軍方諮詢委員會於1月提出的軍事組織重整方案",
+            "但未進一步說明"
+          ]
+        },
+        {
+          "article_id": "中央廣播電台",
+          "source": "中央廣播電台",
+          "title": "韓美磋商戰時作戰指揮權移交 南韓評估設立新聯合作戰司令部",
+          "lead": "",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057579",
+          "published_at": "2026-12-15T23:28:32+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 3,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "移交",
+            "評估",
+            "設立"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "作戰",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "聯合"
+              ]
+            }
+          ],
+          "unique_claims": []
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "作戰指揮權",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央廣播電台": [
+              "移交",
+              "設立"
+            ],
+            "自由時報": [
+              "移交"
+            ]
+          }
+        },
+        {
+          "target": "新聯合作戰司令部",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "TechNews 科技新報": [
+              "成立"
+            ],
+            "中央廣播電台": [
+              "設立"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "作戰指揮權",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央廣播電台",
+              "source": "中央廣播電台",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "移交",
+                "設立"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "移交"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "戰時指揮權",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "移交"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "移交"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "新聯合作戰司令部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "成立"
+              ]
+            },
+            {
+              "article_id": "中央廣播電台",
+              "source": "中央廣播電台",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "設立"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "南韓",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "傳設",
+                "移交"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "南韓國防部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "證實"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "國防部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "證實"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "當局",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "檢視"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "聯合作戰司令部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "成立"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "路透社",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "告訴"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "韓國",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "考慮"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "韓美磋商戰時作戰指揮權移交 南韓評估設立新聯合作戰司令部",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "TechNews 科技新報",
+            "中央廣播電台",
+            "自由時報"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "中央廣播電台",
+              "source": "中央廣播電台",
+              "text": "韓美磋商戰時作戰指揮權移交 南韓評估設立新聯合作戰司令部",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "美韓戰時作戰指揮權移交出現新變數！",
+              "similarity": 0.8583
+            },
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "text": "韓國考慮成立新聯合作戰司令部，韓美討論戰時指揮權移交",
+              "similarity": 0.7861
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "首爾與華盛頓目前正就韓、美「戰時作戰指揮權」（OPCON）移交一事進行討論",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "TechNews 科技新報",
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "中央廣播電台"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "南韓國防部15日證實，隨著首爾與華府持續討論將戰時作戰指揮權（OPCON）由美方移交給南韓，正評估包括成立新聯合作戰司令部在內的軍事重組方案。",
+              "similarity": 0.8662
+            },
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "text": "今天表示，韓國正考慮成立新的聯合作戰司令部；首爾與華盛頓目前正就韓、美「戰時作戰指揮權」（OPCON）移交一事進行討論",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "戰時指揮權移交爆摩擦",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "TechNews 科技新報",
+            "中央廣播電台"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "戰時指揮權移交爆摩擦！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "韓國國防部告訴路透社",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "TechNews 科技新報"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "text": "韓國國防部告訴路透社，當局正在「檢視各項提案」，其中包括一個由民間與軍方諮詢委員會於1月提出的軍事組織重整方案，但未進一步說明。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "當局正在「檢視各項提案",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "TechNews 科技新報"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "text": "韓國國防部告訴路透社，當局正在「檢視各項提案」，其中包括一個由民間與軍方諮詢委員會於1月提出的軍事組織重整方案，但未進一步說明。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "其中包括一個由民間與軍方諮詢委員會於1月提出的軍事組織重整方案",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "TechNews 科技新報"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "text": "韓國國防部告訴路透社，當局正在「檢視各項提案」，其中包括一個由民間與軍方諮詢委員會於1月提出的軍事組織重整方案，但未進一步說明。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "但未進一步說明",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "TechNews 科技新報"
+          ],
+          "outlets_absent": [
+            "中央廣播電台",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "TechNews 科技新報",
+              "source": "TechNews 科技新報",
+              "text": "韓國國防部告訴路透社，當局正在「檢視各項提案」，其中包括一個由民間與軍方諮詢委員會於1月提出的軍事組織重整方案，但未進一步說明。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "TechNews 科技新報"
+          ],
+          "sources": [
+            "TechNews 科技新報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3846,
+            "mean_patient_ratio": 0.2308,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央廣播電台"
+          ],
+          "sources": [
+            "中央廣播電台"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0769,
+            "mean_patient_ratio": 0.0769,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.0333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4231,
+            "mean_patient_ratio": 0.0385,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 2,
+        "single_outlet_claim_count": 5,
+        "entity_count": 13,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-16-勞動部-雇主-勞動權益保障指引-429a9f",
+      "slug": "2026-12-16-勞動部-雇主-勞動權益保障指引-429a9f",
+      "date": "2026-12-16",
+      "updated_at": "2026-12-16T05:07:25+08:00",
+      "headline": "勞動部發布指引 企業用AI若業務未變不得直接資遣",
+      "neutral_summary": "勞動部於今（15）日發布「雇主運用人工智慧之勞動權益保障指引」，以協助企業掌握運用AI時應注意的相關勞動法令及風險因應作法",
+      "key_entities": [
+        "勞動部",
+        "雇主",
+        "勞動權益保障指引",
+        "勞工",
+        "技術",
+        "勞動部今",
+        "數發部"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "新頭殼",
+        "公視",
+        "中央社"
+      ],
+      "highlights": [
+        "針對「勞動部」的用語，中央社使用「發布」；公視使用「提供、強調」；新頭殼使用「發布、強調」。",
+        "針對「雇主」的用語，中央社使用「導入、資遣」；公視使用「運用」；新頭殼使用「導入、作為」。",
+        "在識別出的 14 項事實陳述中，有 1 項獲多家媒體共同報導，13 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "禁止拿導入AI當解雇理由！勞動部今發布AI勞動指引",
+          "lead": "為因應人工智慧（AI）技術快速發展及廣泛應用於職場，勞動部於今（15）日發布「雇主運用人工智慧之勞動權益保障指引」，以協助企業掌握運用AI時應注意的相關勞動法令及風險因應作法；指引中強調，需以人為決策與監督（Human-in-the-Loop）為原則運用AI。勞動部也強調，雇主不得單純以導入AI作為解雇員工的事由，解雇事由均須符合《勞動基準法》第11條5款的要件；若真的業務性質、內容明顯發生變化，也須符合法規第4款的要件。\n數發部說明，今年1月14日我國公布施行《人工智慧基本法》，由國家科學及技術委員會擔任中央主管機關，並由數發部依該法訂定「人工智慧風險分類框架」，作為各目的事業主管機關推動AI風險治理之基礎。勞動部循此政策方向，依據「人工智慧風險分類框架」，從鉅觀至微觀檢視AI運用所衍生的勞動議題，包括整體勞動市場的就業結構、人力及技能需求變化，職場中的勞資關係及人機互動，以及AI系統本身的運作及資料安全，據以研擬符合勞動領域特性之治理原則及實務建議。",
+          "url": "https://newtalk.tw/news/view/2026-12-15/1077163",
+          "published_at": "2026-12-15T22:38:48+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 24,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "禁止",
+            "發布",
+            "因應",
+            "發展",
+            "應用",
+            "協助",
+            "掌握",
+            "強調"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "發展",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "快速"
+              ]
+            },
+            {
+              "target": "應用",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "廣泛"
+              ]
+            },
+            {
+              "target": "作為",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不得",
+                "單純"
+              ]
+            },
+            {
+              "target": "符合",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "均須"
+              ]
+            },
+            {
+              "target": "發生",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "真的",
+                "明顯"
+              ]
+            },
+            {
+              "target": "作法",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "決策",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "人為"
+              ]
+            },
+            {
+              "target": "市場",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "整體"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "今年1月14日我國並由數發部依該法訂定「人工智慧風險分類框架」，作為各目的事業主管機關推動AI風險治理之基礎",
+            "需以人為決策與監督（Human-in-the-Loop）為原則運用AI",
+            "雇主不得單純以導入AI作為解雇員工的事由",
+            "若真的業務性質、內容明顯發生變化，也須符合法規第4款的要件",
+            "今年1月14日我國公布施行《人工智慧基本法》"
+          ]
+        },
+        {
+          "article_id": "公視",
+          "source": "公視",
+          "title": "勞動部推「AI勞動指引」 提供決策、監督等使用原則",
+          "lead": "企業導入AI用於績效管理，甚至由AI代理部分職務，引發勞工擔憂，勞動部今（15）日發布雇主運用人工智慧的勞動權益保障指引，提出人為決策與監督等使用原則，並且關注勞工資安、演算法歧視等的風險。勞動部強調，只要涉及員工錄取、解僱等事項，仍應適合由人工審核，雇主負決策責任。",
+          "url": "https://news.pts.org.tw/article/840176",
+          "published_at": "2026-12-15T20:53:45+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 11,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "提供",
+            "導入",
+            "代理",
+            "引發",
+            "擔憂",
+            "運用",
+            "提出",
+            "關注"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "代理",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "甚至"
+              ]
+            },
+            {
+              "target": "決策",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "人為"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "甚至由AI代理部分職務，引發勞工擔憂",
+            "提出人為決策與監督等使用原則",
+            "提出人並且關注勞工資安、演算法歧視等的風險",
+            "只要涉及員工錄取、解僱等事項",
+            "雇主負決策責任"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "勞動部發布指引 企業用AI若業務未變不得直接資遣",
+          "lead": "勞動部今天發布「雇主運用人工智慧之勞動權益保障指引」，明定雇主導入人工智慧（AI）工具提升效率，如果業務內容沒變，即使有人力調整需求，雇主也不得直接資遣勞工。",
+          "url": "https://www.cna.com.tw/news/ahel/202612150243.aspx",
+          "published_at": "2026-12-15T17:34:12+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 7,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "發布",
+            "資遣",
+            "明定",
+            "導入",
+            "提升"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "資遣",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "直接"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "勞動部發布指引 企業用AI若業務未變不得直接資遣",
+            "明定雇主導入人工智慧（AI）工具提升效率",
+            "如果業務內容沒變，即使有人力調整需求，雇主也不得直接資遣勞工"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "勞動部",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "發布"
+            ],
+            "公視": [
+              "提供",
+              "強調"
+            ],
+            "新頭殼": [
+              "發布",
+              "強調",
+              "循此"
+            ]
+          }
+        },
+        {
+          "target": "雇主",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "導入",
+              "資遣"
+            ],
+            "公視": [
+              "運用"
+            ],
+            "新頭殼": [
+              "導入",
+              "作為"
+            ]
+          }
+        },
+        {
+          "target": "勞動權益保障指引",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "發布"
+            ],
+            "公視": [
+              "運用"
+            ],
+            "新頭殼": [
+              "發布"
+            ]
+          }
+        },
+        {
+          "target": "勞工",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "中央社": [
+              "資遣"
+            ],
+            "公視": [
+              "擔憂"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "勞動權益保障指引",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布"
+              ]
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "運用"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "勞動部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布"
+              ]
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "提供",
+                "強調"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布",
+                "強調",
+                "循此"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "雇主",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "導入",
+                "資遣"
+              ]
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "運用"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "導入",
+                "作為"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "勞工",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "資遣"
+              ]
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "擔憂"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "勞動部今",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "技術",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發展",
+                "應用"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "數發部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "說明"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "勞動部於今（15）日發布「雇主運用人工智慧之勞動權益保障指引」，以協助企業掌握運用AI時應注意的相關勞動法令及風險因應作法",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "中央社",
+            "公視",
+            "新頭殼"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "人工智慧（AI）技術快速發展及廣泛應用於職場，勞動部於今（15）日發布「雇主運用人工智慧之勞動權益保障指引」，以協助企業掌握運用AI時應注意的相關勞動法令及風險因應作法",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "勞動部今天發布「雇主運用人工智慧之勞動權益保障指引」，明定雇主導入人工智慧（AI）工具提升效率，如果業務內容沒變，即使有人力調整需求，雇主也不得直接資遣勞工。",
+              "similarity": 0.9587
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "導入AI用於績效管理，甚至由AI代理部分職務，引發勞工擔憂，勞動部今（15）日發布雇主運用人工智慧的勞動權益保障指引，提出人為決策與監督等使用原則，並且關注勞工資安、演算法歧視等的風險",
+              "similarity": 0.9518
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "勞動部今發布AI勞動指引",
+              "similarity": 0.8508
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "勞動部推「AI勞動指引」 提供決策、監督等使用原則",
+              "similarity": 0.8578
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "今年1月14日我國並由數發部依該法訂定「人工智慧風險分類框架」，作為各目的事業主管機關推動AI風險治理之基礎",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "數發部說明，今年1月14日我國公布施行《人工智慧基本法》，由國家科學及技術委員會擔任中央主管機關，並由數發部依該法訂定「人工智慧風險分類框架」，作為各目的事業主管機關推動AI風險治理之基礎。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "勞動部循此政策方向，依據「人工智慧風險分類框架」，從鉅觀至微觀檢視AI運用所衍生的勞動議題，包括整體勞動市場的就業結構、人力及技能需求變化，職場中的勞資關係及人機互動，以及AI系統本身的運作及資料安全，據以研擬符合勞動領域特性之治理原則及實務建議。",
+              "similarity": 0.7254
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "需以人為決策與監督（Human-in-the-Loop）為原則運用AI",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "指引中強調，需以人為決策與監督（Human-in-the-Loop）為原則運用AI。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "雇主不得單純以導入AI作為解雇員工的事由",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "勞動部也強調，雇主不得單純以導入AI作為解雇員工的事由，解雇事由均須符合《勞動基準法》第11條5款的要件；若真的業務性質、內容明顯發生變化，也須符合法規第4款的要件。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "若真的業務性質、內容明顯發生變化，也須符合法規第4款的要件",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "勞動部也強調，雇主不得單純以導入AI作為解雇員工的事由，解雇事由均須符合《勞動基準法》第11條5款的要件；若真的業務性質、內容明顯發生變化，也須符合法規第4款的要件。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "今年1月14日我國公布施行《人工智慧基本法》",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "數發部說明，今年1月14日我國公布施行《人工智慧基本法》，由國家科學及技術委員會擔任中央主管機關，並由數發部依該法訂定「人工智慧風險分類框架」，作為各目的事業主管機關推動AI風險治理之基礎。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "甚至由AI代理部分職務，引發勞工擔憂",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "導入AI用於績效管理，甚至由AI代理部分職務，引發勞工擔憂，勞動部今（15）日發布雇主運用人工智慧的勞動權益保障指引，提出人為決策與監督等使用原則，並且關注勞工資安、演算法歧視等的風險",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "提出人為決策與監督等使用原則",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "導入AI用於績效管理，甚至由AI代理部分職務，引發勞工擔憂，勞動部今（15）日發布雇主運用人工智慧的勞動權益保障指引，提出人為決策與監督等使用原則，並且關注勞工資安、演算法歧視等的風險",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "提出人並且關注勞工資安、演算法歧視等的風險",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "導入AI用於績效管理，甚至由AI代理部分職務，引發勞工擔憂，勞動部今（15）日發布雇主運用人工智慧的勞動權益保障指引，提出人為決策與監督等使用原則，並且關注勞工資安、演算法歧視等的風險",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "只要涉及員工錄取、解僱等事項",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "勞動部強調，只要涉及員工錄取、解僱等事項，仍應適合由人工審核，雇主負決策責任。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "雇主負決策責任",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "勞動部強調，只要涉及員工錄取、解僱等事項，仍應適合由人工審核，雇主負決策責任。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "勞動部發布指引 企業用AI若業務未變不得直接資遣",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "勞動部發布指引 企業用AI若業務未變不得直接資遣",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "明定雇主導入人工智慧（AI）工具提升效率",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "勞動部今天發布「雇主運用人工智慧之勞動權益保障指引」，明定雇主導入人工智慧（AI）工具提升效率，如果業務內容沒變，即使有人力調整需求，雇主也不得直接資遣勞工。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "如果業務內容沒變，即使有人力調整需求，雇主也不得直接資遣勞工",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "勞動部今天發布「雇主運用人工智慧之勞動權益保障指引」，明定雇主導入人工智慧（AI）工具提升效率，如果業務內容沒變，即使有人力調整需求，雇主也不得直接資遣勞工。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "公視"
+          ],
+          "sources": [
+            "公視"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4286,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2857,
+            "mean_patient_ratio": 0.2857,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.0667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.7143,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.3333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 13,
+        "entity_count": 7,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-16-特朗普-峰會-普京-e28f2a",
+      "slug": "2026-12-16-特朗普-峰會-普京-e28f2a",
+      "date": "2026-12-16",
+      "updated_at": "2026-12-16T05:07:26+08:00",
+      "headline": "普廷G20發言完即退場 梅爾茨斥：不願聽取他人意見",
+      "neutral_summary": "美國總統唐納德·特朗普（Donald Trump；川普）表示，結束烏克蘭戰爭「一個巴掌拍不響」，以此反駁二十國集團（G20）峰會上針對俄羅斯總統弗拉基米爾·普京（Vladimir Putin）的批評。",
+      "key_entities": [
+        "特朗普",
+        "峰會",
+        "普京",
+        "俄羅斯",
+        "唐納德·特朗普",
+        "普廷",
+        "澤連斯基",
+        "邁阿密"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "自由時報",
+        "法廣RFI",
+        "BBC News"
+      ],
+      "highlights": [
+        "針對「特朗普」的用語，BBC News使用「普稱、表示」；法廣RFI使用「邀請」。",
+        "針對「峰會」的用語，法廣RFI使用「參加」；自由時報使用「登場」。",
+        "在識別出的 9 項事實陳述中，有 0 項獲多家媒體共同報導，9 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "自由時報",
+          "source": "自由時報",
+          "title": "普廷G20發言完即退場 梅爾茨斥：不願聽取他人意見",
+          "lead": "20大工業國（G20）峰會14日在美國總統川普位於邁阿密的高爾夫俱樂部登場。透過視訊遠端參與的俄羅斯總統普廷，藉著與大國領袖同台的難得機會，替俄羅斯對烏克蘭發動的侵略辯護。西方...…",
+          "url": "https://news.ltn.com.tw/news/world/breakingnews/5673856",
+          "published_at": "2026-12-15T21:57:22+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 5,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "發言",
+            "聽取",
+            "登場",
+            "同台",
+            "發動"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "退場",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "完即"
+              ]
+            },
+            {
+              "target": "參與",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "遠端"
+              ]
+            },
+            {
+              "target": "機會",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "難得"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "普廷G20發言完即退場",
+            "20大工業國（G20）峰會14日在美國總統川普位於邁阿密的高爾夫俱樂部登場"
+          ]
+        },
+        {
+          "article_id": "法廣RFI",
+          "source": "法廣RFI",
+          "title": "普京線上出席G20峰會 馮德萊恩等促其今日結束選擇的戰爭",
+          "lead": "西方多國領導人周一敦促俄羅斯總統普京結束其在烏克蘭發動的戰爭。此事凸顯了他們與美國總統特朗普在這一持續近五年的全面戰爭問題上存在分歧——此前，特朗普邀請普京參加在佛羅里達州其名下高爾夫度假村舉行的二十國集團（G20）峰會，卻未邀請烏克蘭總統澤連斯基出席。",
+          "url": "https://www.rfi.fr/tw/%E5%9C%8B%E9%9A%9B/20261215-%E6%99%AE%E4%BA%AC%E7%B7%9A%E4%B8%8A%E5%87%BA%E5%B8%ADg20%E5%B3%B0%E6%9C%83-%E9%A6%AE%E5%BE%B7%E8%90%8A%E6%81%A9%E7%AD%89%E4%BF%83%E5%85%B6%E4%BB%8A%E6%97%A5%E7%B5%90%E6%9D%9F%E9%81%B8%E6%93%87%E7%9A%84%E6%88%B0%E7%88%AD",
+          "published_at": "2026-12-15T18:18:11+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 8,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "結束",
+            "敦促",
+            "凸顯",
+            "邀請",
+            "參加",
+            "出席"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "邀請",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "此前"
+              ]
+            },
+            {
+              "target": "戰爭",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "全面"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "周一敦促俄羅斯總統普京結束其在烏克蘭發動的戰爭",
+            "此事凸顯了他們與美國總統特朗普在這一持續近五年的全面戰爭問題上存在分歧——此前，特朗普邀請普京參加在佛羅里達州其名下高爾夫度假村舉行的二十國集團（G20）峰會",
+            "卻未邀請烏克蘭總統澤連斯基出席"
+          ]
+        },
+        {
+          "article_id": "BBC News",
+          "source": "BBC News",
+          "title": "普京在G20發表演說後 特朗普稱結束烏克蘭戰爭「一個巴掌拍不響」",
+          "lead": "美國總統唐納德·特朗普（Donald Trump；川普）表示，結束烏克蘭戰爭「一個巴掌拍不響」，以此反駁二十國集團（G20）峰會上針對俄羅斯總統弗拉基米爾·普京（Vladimir Putin）的批評。\n特朗普在邁阿密對記者表示：「你也必須讓澤連斯基總統參與進來。他也必須為此努力。」",
+          "url": "https://www.bbc.com/zhongwen/articles/cmd913xnqpjqo/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-15T17:25:34+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 7,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "普稱",
+            "結束",
+            "表示",
+            "反駁",
+            "讓",
+            "努力"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "反駁",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "以此"
+              ]
+            },
+            {
+              "target": "努力",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "為此"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "普京在G20發表演說後 特朗普稱結束烏克蘭戰爭「一個巴掌拍不響",
+            "結束烏克蘭戰爭「一個巴掌拍不響」，以此反駁二十國集團（G20）峰會上針對俄羅斯總統弗拉基米爾·普京（Vladimir Putin）的批評",
+            "你也必須讓澤連斯基總統參與進來",
+            "他也必須為此努力"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "特朗普",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "BBC News": [
+              "普稱",
+              "表示"
+            ],
+            "法廣RFI": [
+              "邀請"
+            ]
+          }
+        },
+        {
+          "target": "峰會",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "法廣RFI": [
+              "參加"
+            ],
+            "自由時報": [
+              "登場"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "峰會",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "參加"
+              ]
+            },
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "登場"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "特朗普",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "BBC News",
+              "source": "BBC News",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "普稱",
+                "表示"
+              ]
+            },
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "邀請"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "俄羅斯",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發動"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "唐納德·特朗普",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "BBC News",
+              "source": "BBC News",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "普京",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "敦促",
+                "邀請"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "普廷",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發言"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "澤連斯基",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "邀請"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "邁阿密",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "BBC News",
+              "source": "BBC News",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "普廷G20發言完即退場",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "BBC News",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "普廷G20發言完即退場",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "20大工業國（G20）峰會14日在美國總統川普位於邁阿密的高爾夫俱樂部登場",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "自由時報"
+          ],
+          "outlets_absent": [
+            "BBC News",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "自由時報",
+              "source": "自由時報",
+              "text": "20大工業國（G20）峰會14日在美國總統川普位於邁阿密的高爾夫俱樂部登場。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "周一敦促俄羅斯總統普京結束其在烏克蘭發動的戰爭",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "BBC News",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "周一敦促俄羅斯總統普京結束其在烏克蘭發動的戰爭。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "此事凸顯了他們與美國總統特朗普在這一持續近五年的全面戰爭問題上存在分歧——此前，特朗普邀請普京參加在佛羅里達州其名下高爾夫度假村舉行的二十國集團（G20）峰會",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "BBC News",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "此事凸顯了他們與美國總統特朗普在這一持續近五年的全面戰爭問題上存在分歧——此前，特朗普邀請普京參加在佛羅里達州其名下高爾夫度假村舉行的二十國集團（G20）峰會，卻未邀請烏克蘭總統澤連斯基出席。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "卻未邀請烏克蘭總統澤連斯基出席",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "BBC News",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "此事凸顯了他們與美國總統特朗普在這一持續近五年的全面戰爭問題上存在分歧——此前，特朗普邀請普京參加在佛羅里達州其名下高爾夫度假村舉行的二十國集團（G20）峰會，卻未邀請烏克蘭總統澤連斯基出席。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "普京在G20發表演說後 特朗普稱結束烏克蘭戰爭「一個巴掌拍不響",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "BBC News"
+          ],
+          "outlets_absent": [
+            "法廣RFI",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "BBC News",
+              "source": "BBC News",
+              "text": "普京在G20發表演說後 特朗普稱結束烏克蘭戰爭「一個巴掌拍不響」",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "結束烏克蘭戰爭「一個巴掌拍不響」，以此反駁二十國集團（G20）峰會上針對俄羅斯總統弗拉基米爾·普京（Vladimir Putin）的批評",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "BBC News"
+          ],
+          "outlets_absent": [
+            "法廣RFI",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "BBC News",
+              "source": "BBC News",
+              "text": "美國總統唐納德·特朗普（Donald Trump；川普）表示，結束烏克蘭戰爭「一個巴掌拍不響」，以此反駁二十國集團（G20）峰會上針對俄羅斯總統弗拉基米爾·普京（Vladimir Putin）的批評。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "你也必須讓澤連斯基總統參與進來",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "BBC News"
+          ],
+          "outlets_absent": [
+            "法廣RFI",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "BBC News",
+              "source": "BBC News",
+              "text": "特朗普在邁阿密對記者表示：「你也必須讓澤連斯基總統參與進來。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "他也必須為此努力",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "BBC News"
+          ],
+          "outlets_absent": [
+            "法廣RFI",
+            "自由時報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "BBC News",
+              "source": "BBC News",
+              "text": "他也必須為此努力。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "法廣RFI"
+          ],
+          "sources": [
+            "法廣RFI"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.125,
+            "mean_patient_ratio": 0.375,
+            "entity_count_norm": 0.8,
+            "sentence_count_norm": 0.2
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "BBC News"
+          ],
+          "sources": [
+            "BBC News"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.375,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.8,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "自由時報"
+          ],
+          "sources": [
+            "自由時報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.375,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.8,
+            "sentence_count_norm": 0.1667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 0,
+        "single_outlet_claim_count": 9,
+        "entity_count": 8,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-16-護照-保險公司-妻子-34c01f",
+      "slug": "2026-12-16-護照-保險公司-妻子-34c01f",
+      "date": "2026-12-16",
+      "updated_at": "2026-12-16T05:07:29+08:00",
+      "headline": "出國前一天影印護照！夫妻60萬豪華之旅沒了",
+      "neutral_summary": "事後向保險公司申請理賠也遭拒絕 塔克為了預防護照遺失",
+      "key_entities": [
+        "護照",
+        "保險公司",
+        "妻子",
+        "塔克",
+        "夫妻",
+        "備份",
+        "行程"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "東森新聞",
+        "壹蘋新聞網",
+        "聯合新聞網"
+      ],
+      "highlights": [
+        "針對「撕裂」的用語，東森新聞使用「不慎」；壹蘋新聞網使用「意外」；聯合新聞網使用「不慎」。",
+        "針對「保險公司」的用語，壹蘋新聞網使用「涵蓋」；聯合新聞網使用「拒賠、申請」。",
+        "在識別出的 15 項事實陳述中，有 3 項獲多家媒體共同報導，12 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "東森新聞",
+          "source": "東森新聞",
+          "title": "出國前一天影印護照！夫妻60萬豪華之旅沒了",
+          "lead": "一張 護照 內頁的細微裂痕，竟讓一趟價值約新台幣60萬元的日本豪華之旅化為泡影！英國一對夫妻原訂9月赴日 度假 2週，沒想到妻子在出發前一天好心替丈夫 影印 護照 備份 ，卻不慎撕裂靠近裝訂處的一張內頁。儘管文字及照片均未受損，護照仍被認定失效，夫妻倆不僅被迫取消行程，還得承擔高達1.4萬英鎊（約新台幣60萬元）的取消費用，事後向保險公司申請理賠也遭拒絕。\n根據《AOL》報導，英國女子西莉亞塔克（Celia Tucker）與丈夫透過里維埃拉旅遊（Riviera Travel）旅行社，預訂為期2週的日本豪華之旅。為了避免旅途中發生護照遺失等意外，塔克特地在出發前一天影印護照留存備份，沒想到這個原本出於好意的舉動，卻讓期待已久的假期徹底泡湯。",
+          "url": "https://news.ebc.net.tw/news/living/585533",
+          "published_at": "2026-12-15T20:11:00+08:00",
+          "passive_ratio": 0.0556,
+          "passive_count": 1,
+          "svo_count": 18,
+          "voice_markers": [
+            "被"
+          ],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "影印",
+            "讓",
+            "化為",
+            "原訂",
+            "度假",
+            "備份",
+            "撕裂",
+            "認定"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "影印",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "好心"
+              ]
+            },
+            {
+              "target": "撕裂",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不慎"
+              ]
+            },
+            {
+              "target": "取消",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不僅",
+                "被迫"
+              ]
+            },
+            {
+              "target": "申請",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "事後"
+              ]
+            },
+            {
+              "target": "出於",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "原本"
+              ]
+            },
+            {
+              "target": "泡湯",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "徹底"
+              ]
+            },
+            {
+              "target": "裂痕",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "細微"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "夫妻60萬豪華之旅沒了",
+            "竟讓一趟價值約新台幣60萬元的日本豪華之旅化為泡影",
+            "英國一對夫妻原訂9月赴日 度假 2週",
+            "儘管文字及照片均未受損，護照仍被認定失效",
+            "還得承擔高達1.4萬英鎊（約新台幣60萬元）的取消費用"
+          ]
+        },
+        {
+          "article_id": "壹蘋新聞網",
+          "source": "壹蘋新聞網",
+          "title": "出國前「印護照備份」竟釀大禍！60萬豪華旅行泡湯 保險慘拒賠",
+          "lead": "根據 《AOL》 報導，塔克夫妻透過旅行社Riviera Travel，預訂9月前往日本的兩週豪華行程。塔克為了預防護照遺失，特地在出發前一天影印備份，卻意外將丈夫護照靠近書脊的內頁撕裂。她表示，當時紙張並未脫落，護照上的文字與照片也沒有受損，原以為不影響使用，於是向英國護照管理局及一名在蓋威克機場工作的親戚確認，沒想到得到的答案都是護照已經失效。\n得知護照無法使用後，塔克的丈夫立即嘗試申辦緊急護照，但最近的預約時間已經是5天後，根本趕不上原定班機。夫妻倆震驚又失望，只能聯繫旅行社取消行程，隨後收到高達1.4萬英鎊、約新台幣60萬元的取消費用帳單。更讓兩人難以接受的是，保險公司以保單僅涵蓋護照遺失或遭竊，並未將護照毀損列入保障範圍為由，拒絕支付賠償。塔克因此向英國《泰晤士報》旅遊專欄作家茱莉亞布魯克斯（Julia Brookes）求助。",
+          "url": "https://news.nextapple.com/life/20261213/F5ECBB27BB35AFEA66A3E9E9D173D079",
+          "published_at": "2026-12-15T20:11:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 24,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "出國",
+            "備份",
+            "泡湯",
+            "預訂",
+            "影印",
+            "撕裂",
+            "表示",
+            "脫落"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "茱莉亞布魯克斯",
+              "target_type": "PERSON",
+              "modifiers": [
+                "因此"
+              ]
+            },
+            {
+              "target": "影印",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "特地"
+              ]
+            },
+            {
+              "target": "撕裂",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "意外"
+              ]
+            },
+            {
+              "target": "確認",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "於是"
+              ]
+            },
+            {
+              "target": "失效",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "已經"
+              ]
+            },
+            {
+              "target": "使用",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "無法"
+              ]
+            },
+            {
+              "target": "嘗試",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "立即"
+              ]
+            },
+            {
+              "target": "聯繫",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "只能"
+              ]
+            },
+            {
+              "target": "收到",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨後"
+              ]
+            },
+            {
+              "target": "接受",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "難以"
+              ]
+            },
+            {
+              "target": "求助",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "因此"
+              ]
+            },
+            {
+              "target": "旅行",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "豪華"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "60萬豪華旅行泡湯 保險慘拒賠",
+            "當時紙張並未脫落",
+            "護照上的文字與照片也沒有受損",
+            "原以為不影響使用",
+            "於是向英國護照管理局及一名在蓋威克機場工作的親戚確認，沒想到得到的答案都是護照已經失效"
+          ]
+        },
+        {
+          "article_id": "聯合新聞網",
+          "source": "聯合新聞網",
+          "title": "出國前影印護照竟釀悲劇！夫妻59萬日本豪華之旅全毀保險公司也拒賠| 奇聞不要看| 全球",
+          "lead": "出國 前千萬要小心保管 護照 ！ 英國 一對 夫妻 原本砸下1.4萬英鎊（約新台幣59萬元），準備到 日本 旅遊兩週，沒想到妻子在出發前一天影印護照時，不小心撕破丈夫護照的其中一頁，導致整趟旅行泡湯，向保險公司申請 理賠 也遭到拒絕。\n根據英國《每日快報》 報導 ，塔克（Celia Tucker）原本只是想在出國前備份夫妻倆的護照，卻不慎將丈夫護照靠近裝訂處的內頁撕裂。雖然頁面沒有脫落，照片及個人資料也完好無損，但詢問英國護照管理機關後，才得知丈夫的護照已經失效。",
+          "url": "https://udn.com/news/story/6810/9937212",
+          "published_at": "2026-12-15T20:11:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 17,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "悲劇",
+            "拒賠",
+            "看",
+            "小心",
+            "保管",
+            "砸下",
+            "準備",
+            "旅遊"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "悲劇",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "竟釀"
+              ]
+            },
+            {
+              "target": "小心",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "千萬"
+              ]
+            },
+            {
+              "target": "砸下",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "原本"
+              ]
+            },
+            {
+              "target": "撕破",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "小心"
+              ]
+            },
+            {
+              "target": "泡湯",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "整趟"
+              ]
+            },
+            {
+              "target": "撕裂",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不慎"
+              ]
+            },
+            {
+              "target": "無損",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "完好"
+              ]
+            },
+            {
+              "target": "失效",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "已經"
+              ]
+            },
+            {
+              "target": "Tucker",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "Celia"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "夫妻59萬日本豪華之旅全毀保險公司也拒賠| 奇聞不要看| 全球",
+            "出國 前千萬要小心保管 護照",
+            "英國 一對 夫妻 原本砸下1.4萬英鎊（約新台幣59萬元）",
+            "沒想到妻子在出發前一天影印護照時，不小心撕破丈夫護照的其中一頁，導致整趟旅行泡湯",
+            "雖然頁面沒有脫落，照片及個人資料也完好無損"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "撕裂",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "東森新聞": [
+              "不慎"
+            ],
+            "壹蘋新聞網": [
+              "意外"
+            ],
+            "聯合新聞網": [
+              "不慎"
+            ]
+          }
+        },
+        {
+          "target": "保險公司",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "壹蘋新聞網": [
+              "涵蓋"
+            ],
+            "聯合新聞網": [
+              "拒賠",
+              "申請"
+            ]
+          }
+        },
+        {
+          "target": "塔克",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "壹蘋新聞網": [
+              "影印",
+              "求助"
+            ],
+            "東森新聞": [
+              "影印"
+            ]
+          }
+        },
+        {
+          "target": "妻子",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "東森新聞": [
+              "影印",
+              "備份"
+            ],
+            "聯合新聞網": [
+              "撕破"
+            ]
+          }
+        },
+        {
+          "target": "夫妻",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "東森新聞": [
+              "原訂"
+            ],
+            "聯合新聞網": [
+              "砸下"
+            ]
+          }
+        },
+        {
+          "target": "影印",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "東森新聞": [
+              "好心"
+            ],
+            "壹蘋新聞網": [
+              "特地"
+            ]
+          }
+        },
+        {
+          "target": "泡湯",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "東森新聞": [
+              "徹底"
+            ],
+            "聯合新聞網": [
+              "整趟"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "護照",
+          "agency_gap": 0.8,
+          "outlets": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "total_mentions": 5,
+              "subject_count": 4,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.8,
+              "patient_ratio": 0.2,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "備份",
+                "撕裂",
+                "失效",
+                "使用",
+                "申辦"
+              ]
+            },
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "total_mentions": 3,
+              "subject_count": 0,
+              "object_count": 3,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.3333,
+              "modifiers": [],
+              "associated_verbs": [
+                "影印",
+                "認定"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "保管"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "保險公司",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "涵蓋"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "拒賠",
+                "申請"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "備份",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "影印"
+              ]
+            },
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "影印"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "塔克",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "影印",
+                "求助"
+              ]
+            },
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "影印"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "夫妻",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "原訂"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "砸下"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "妻子",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "影印",
+                "備份"
+              ]
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "撕破"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "行程",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "取消"
+              ]
+            },
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "取消"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "事後向保險公司申請理賠也遭拒絕",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "東森新聞",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "壹蘋新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "儘管文字及照片均未受損，護照仍被認定失效，夫妻倆不僅被迫取消行程，還得承擔高達1.4萬英鎊（約新台幣60萬元）的取消費用，事後向保險公司申請理賠也遭拒絕。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "英國 一對 夫妻 原本砸下1.4萬英鎊（約新台幣59萬元），準備到 日本 旅遊兩週，沒想到妻子在出發前一天影印護照時，不小心撕破丈夫護照的其中一頁，導致整趟旅行泡湯，向保險公司申請 理賠 也遭到拒絕。",
+              "similarity": 0.9683
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "塔克為了預防護照遺失",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "壹蘋新聞網",
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "為了避免旅途中發生護照遺失等意外，塔克特地在出發前一天影印護照留存備份，沒想到這個原本出於好意的舉動，卻讓期待已久的假期徹底泡湯。",
+              "similarity": 0.805
+            },
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "text": "塔克為了預防護照遺失，特地在出發前一天影印備份，卻意外將丈夫護照靠近書脊的內頁撕裂。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "根據英國《每日快報》 報導，塔克（Celia Tucker）原本只是想在出國前備份夫妻倆的護照",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "東森新聞",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "壹蘋新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "根據《AOL》報導，英國女子西莉亞塔克（Celia Tucker）與丈夫透過里維埃拉旅遊（Riviera Travel）旅行社，預訂為期2週的日本豪華之旅。",
+              "similarity": 0.7795
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "根據英國《每日快報》 報導 ，塔克（Celia Tucker）原本只是想在出國前備份夫妻倆的護照，卻不慎將丈夫護照靠近裝訂處的內頁撕裂。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "夫妻60萬豪華之旅沒了",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "壹蘋新聞網",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "夫妻60萬豪華之旅沒了",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "竟讓一趟價值約新台幣60萬元的日本豪華之旅化為泡影",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "壹蘋新聞網",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "護照 內頁的細微裂痕，竟讓一趟價值約新台幣60萬元的日本豪華之旅化為泡影！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "英國一對夫妻原訂9月赴日 度假 2週",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "壹蘋新聞網",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "英國一對夫妻原訂9月赴日 度假 2週，沒想到妻子在出發前一天好心替丈夫 影印 護照 備份 ，卻不慎撕裂靠近裝訂處的一張內頁。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "儘管文字及照片均未受損，護照仍被認定失效",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "壹蘋新聞網",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "儘管文字及照片均未受損，護照仍被認定失效，夫妻倆不僅被迫取消行程，還得承擔高達1.4萬英鎊（約新台幣60萬元）的取消費用，事後向保險公司申請理賠也遭拒絕。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "還得承擔高達1.4萬英鎊（約新台幣60萬元）的取消費用",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "壹蘋新聞網",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "儘管文字及照片均未受損，護照仍被認定失效，夫妻倆不僅被迫取消行程，還得承擔高達1.4萬英鎊（約新台幣60萬元）的取消費用，事後向保險公司申請理賠也遭拒絕。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "預訂為期2週的日本豪華之旅",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "壹蘋新聞網",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "根據《AOL》報導，英國女子西莉亞塔克（Celia Tucker）與丈夫透過里維埃拉旅遊（Riviera Travel）旅行社，預訂為期2週的日本豪華之旅。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "卻讓期待已久的假期徹底泡湯",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "東森新聞"
+          ],
+          "outlets_absent": [
+            "壹蘋新聞網",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "東森新聞",
+              "source": "東森新聞",
+              "text": "為了避免旅途中發生護照遺失等意外，塔克特地在出發前一天影印護照留存備份，沒想到這個原本出於好意的舉動，卻讓期待已久的假期徹底泡湯。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "60萬豪華旅行泡湯 保險慘拒賠",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "壹蘋新聞網"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "text": "60萬豪華旅行泡湯 保險慘拒賠",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "當時紙張並未脫落",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "壹蘋新聞網"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "text": "她表示，當時紙張並未脫落，護照上的文字與照片也沒有受損，原以為不影響使用，於是向英國護照管理局及一名在蓋威克機場工作的親戚確認，沒想到得到的答案都是護照已經失效。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "護照上的文字與照片也沒有受損",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "壹蘋新聞網"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "text": "她表示，當時紙張並未脫落，護照上的文字與照片也沒有受損，原以為不影響使用，於是向英國護照管理局及一名在蓋威克機場工作的親戚確認，沒想到得到的答案都是護照已經失效。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "原以為不影響使用",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "壹蘋新聞網"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "text": "她表示，當時紙張並未脫落，護照上的文字與照片也沒有受損，原以為不影響使用，於是向英國護照管理局及一名在蓋威克機場工作的親戚確認，沒想到得到的答案都是護照已經失效。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "於是向英國護照管理局及一名在蓋威克機場工作的親戚確認，沒想到得到的答案都是護照已經失效",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "壹蘋新聞網"
+          ],
+          "outlets_absent": [
+            "東森新聞",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "壹蘋新聞網",
+              "source": "壹蘋新聞網",
+              "text": "她表示，當時紙張並未脫落，護照上的文字與照片也沒有受損，原以為不影響使用，於是向英國護照管理局及一名在蓋威克機場工作的親戚確認，沒想到得到的答案都是護照已經失效。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "壹蘋新聞網"
+          ],
+          "sources": [
+            "壹蘋新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.3143,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.3
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "聯合新聞網"
+          ],
+          "sources": [
+            "聯合新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4286,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.2333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "東森新聞"
+          ],
+          "sources": [
+            "東森新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0556,
+            "mean_agent_ratio": 0.4286,
+            "mean_patient_ratio": 0.4286,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.3
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0185,
+        "max_passive_ratio": 0.0556,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 3,
+        "single_outlet_claim_count": 12,
+        "entity_count": 7,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-16-夢幻客機-港口事務管理局-美國國家廣播公司新聞網-692005",
+      "slug": "2026-12-16-夢幻客機-港口事務管理局-美國國家廣播公司新聞網-692005",
+      "date": "2026-12-16",
+      "updated_at": "2026-12-16T05:07:32+08:00",
+      "headline": "紐約肯尼迪機場兩客機在地面擦撞 3人輕傷",
+      "neutral_summary": "紐約 甘迺迪國際 機場 今天凌晨發生兩架 飛機 在 停機坪 碰撞的事故，導致3名乘客受到輕傷",
+      "key_entities": [
+        "夢幻客機",
+        "港口事務管理局",
+        "美國國家廣播公司新聞網",
+        "以色列特拉維夫",
+        "紐約州水牛城"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "聯合新聞網",
+        "华尔街日报中文网",
+        "大紀元新聞網"
+      ],
+      "highlights": [
+        "在識別出的 13 項事實陳述中，有 1 項獲多家媒體共同報導，12 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "聯合新聞網",
+          "source": "聯合新聞網",
+          "title": "停機坪碰撞…紐約甘迺迪機場兩架飛機發生意外 3名乘客輕傷無生命危險",
+          "lead": "美國國家廣播公司新聞網（NBC News）引述港務當局說法報導， 紐約 甘迺迪國際 機場 今天凌晨發生兩架 飛機 在 停機坪 碰撞的事故，導致3名乘客受到輕傷。\n紐約與紐澤西港口事務管理局（Port Authority ofNew York and New Jersey）發布簡短聲明指出，今天凌晨零時11分許，兩架飛機的機尾在甘迺迪國際機場（John F. Kennedy International Airport）航廈停機坪發生碰撞。",
+          "url": "https://udn.com/news/story/6813/9941900",
+          "published_at": "2026-12-15T17:56:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 10,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "碰撞",
+            "發生",
+            "輕傷",
+            "引述",
+            "報導",
+            "導致",
+            "發布",
+            "指出"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "Jersey",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "New"
+              ]
+            },
+            {
+              "target": "聲明",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "簡短"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "停機坪碰撞…",
+            "兩架飛機發生意外 3名乘客輕傷無生命危險",
+            "美國國家廣播公司新聞網（NBC News）引述港務當局說法報導",
+            "紐約與紐澤西港口事務管理局（Port Authority ofNew York and New Jersey）發布簡短聲明指出"
+          ]
+        },
+        {
+          "article_id": "华尔街日报中文网",
+          "source": "华尔街日报中文网",
+          "title": "兩架飛機在紐約甘迺迪國際機場滑行道上相撞",
+          "lead": "",
+          "url": "https://cn.wsj.com/articles/%E5%85%A9%E6%9E%B6%E9%A3%9B%E6%A9%9F%E5%9C%A8%E7%B4%90%E7%B4%84%E7%94%98%E8%BF%BA%E8%BF%AA%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%E6%BB%91%E8%A1%8C%E9%81%93%E4%B8%8A%E7%9B%B8%E6%92%9E-93b85fbe",
+          "published_at": "2026-12-15T17:56:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 1,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "相撞"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": []
+        },
+        {
+          "article_id": "大紀元新聞網",
+          "source": "大紀元新聞網",
+          "title": "紐約肯尼迪機場兩客機在地面擦撞 3人輕傷",
+          "lead": "【大紀元2026年12月15日訊】（大紀元記者王蘭報導）美國紐約肯尼迪國際機場（JFK）週二（12月15日）凌晨發生兩架客機地面碰撞事故。兩架飛機上共載有310名乘客，其中3人受輕傷。\n據《紐約郵報》報導，事故發生於當地時間12月15日凌晨約12時11分，當時正值濃霧籠罩，一架以色列航空（El Al）波音787「夢幻客機」（Dreamliner），正由拖車牽引離開登機閘口，準備飛往以色列特拉維夫。飛機仍連接地勤拖車，機上引擎尚未啟動，卻撞上另一架正準備飛往紐約州水牛城（Buffalo）的達美航空（Delta Connection）班機的機尾。",
+          "url": "https://www.epochtimes.com/b5/26/12/15/n14907599.htm",
+          "published_at": "2026-12-15T17:56:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 14,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "擦撞",
+            "輕傷",
+            "報導",
+            "發生",
+            "籠罩",
+            "牽引",
+            "離開",
+            "準備"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "啟動",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "尚未"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "兩架飛機上共載有310名乘客",
+            "其中3人受輕傷",
+            "事故發生於當地時間12月15日凌晨約12時11分",
+            "一架以色列航空（El Al）波音787「夢幻客機」（Dreamliner）",
+            "事故正由拖車牽引離開登機閘口"
+          ]
+        }
+      ],
+      "wording_differences": [],
+      "actor_framing": [
+        {
+          "entity_name": "以色列特拉維夫",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "飛往"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "夢幻客機",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "牽引",
+                "離開"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "港口事務管理局",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布",
+                "指出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "紐約州水牛城",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "飛往"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "美國國家廣播公司新聞網",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引述",
+                "報導"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "紐約 甘迺迪國際 機場 今天凌晨發生兩架 飛機 在 停機坪 碰撞的事故，導致3名乘客受到輕傷",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "大紀元新聞網",
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "美國國家廣播公司新聞網（NBC News）引述港務當局說法報導， 紐約 甘迺迪國際 機場 今天凌晨發生兩架 飛機 在 停機坪 碰撞的事故，導致3名乘客受到輕傷。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "紐約肯尼迪機場兩客機在地面擦撞 3人輕傷",
+              "similarity": 0.8884
+            },
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "紐約與紐澤西港口事務管理局（Port Authority ofNew York and New Jersey）發布簡短聲明指出，今天凌晨零時11分許，兩架飛機的機尾在甘迺迪國際機場（John F. Kennedy International Airport）航廈停機坪發生碰撞。",
+              "similarity": 0.8715
+            },
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "美國紐約肯尼迪國際機場（JFK）週二（12月15日）凌晨發生兩架客機地面碰撞事故。",
+              "similarity": 0.806
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "停機坪碰撞…",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "大紀元新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "停機坪碰撞…",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "兩架飛機發生意外 3名乘客輕傷無生命危險",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "大紀元新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "兩架飛機發生意外 3名乘客輕傷無生命危險",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "美國國家廣播公司新聞網（NBC News）引述港務當局說法報導",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "大紀元新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "美國國家廣播公司新聞網（NBC News）引述港務當局說法報導， 紐約 甘迺迪國際 機場 今天凌晨發生兩架 飛機 在 停機坪 碰撞的事故，導致3名乘客受到輕傷。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "紐約與紐澤西港口事務管理局（Port Authority ofNew York and New Jersey）發布簡短聲明指出",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "聯合新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "大紀元新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "聯合新聞網",
+              "source": "聯合新聞網",
+              "text": "紐約與紐澤西港口事務管理局（Port Authority ofNew York and New Jersey）發布簡短聲明指出，今天凌晨零時11分許，兩架飛機的機尾在甘迺迪國際機場（John F. Kennedy International Airport）航廈停機坪發生碰撞。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "兩架飛機上共載有310名乘客",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "大紀元新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "兩架飛機上共載有310名乘客，其中3人受輕傷。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "其中3人受輕傷",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "大紀元新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "兩架飛機上共載有310名乘客，其中3人受輕傷。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "事故發生於當地時間12月15日凌晨約12時11分",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "大紀元新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "據《紐約郵報》報導，事故發生於當地時間12月15日凌晨約12時11分，當時正值濃霧籠罩，一架以色列航空（El Al）波音787「夢幻客機」（Dreamliner），正由拖車牽引離開登機閘口，準備飛往以色列特拉維夫。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "一架以色列航空（El Al）波音787「夢幻客機」（Dreamliner）",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "大紀元新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "據《紐約郵報》報導，事故發生於當地時間12月15日凌晨約12時11分，當時正值濃霧籠罩，一架以色列航空（El Al）波音787「夢幻客機」（Dreamliner），正由拖車牽引離開登機閘口，準備飛往以色列特拉維夫。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "事故正由拖車牽引離開登機閘口",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "大紀元新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "據《紐約郵報》報導，事故發生於當地時間12月15日凌晨約12時11分，當時正值濃霧籠罩，一架以色列航空（El Al）波音787「夢幻客機」（Dreamliner），正由拖車牽引離開登機閘口，準備飛往以色列特拉維夫。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "準備飛往以色列特拉維夫",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "大紀元新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "據《紐約郵報》報導，事故發生於當地時間12月15日凌晨約12時11分，當時正值濃霧籠罩，一架以色列航空（El Al）波音787「夢幻客機」（Dreamliner），正由拖車牽引離開登機閘口，準備飛往以色列特拉維夫。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "機上引擎尚未啟動",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "大紀元新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "飛機仍連接地勤拖車，機上引擎尚未啟動，卻撞上另一架正準備飛往紐約州水牛城（Buffalo）的達美航空（Delta Connection）班機的機尾。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "卻撞上另一架正準備飛往紐約州水牛城（Buffalo）的達美航空（Delta Connection）班機的機尾",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "大紀元新聞網"
+          ],
+          "outlets_absent": [
+            "华尔街日报中文网",
+            "聯合新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "大紀元新聞網",
+              "source": "大紀元新聞網",
+              "text": "飛機仍連接地勤拖車，機上引擎尚未啟動，卻撞上另一架正準備飛往紐約州水牛城（Buffalo）的達美航空（Delta Connection）班機的機尾。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "华尔街日报中文网"
+          ],
+          "sources": [
+            "华尔街日报中文网"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.0333
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "大紀元新聞網"
+          ],
+          "sources": [
+            "大紀元新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2,
+            "mean_patient_ratio": 0.4,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.2333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "聯合新聞網"
+          ],
+          "sources": [
+            "聯合新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.5,
+            "sentence_count_norm": 0.1667
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 12,
+        "entity_count": 5,
+        "framing_cluster_count": 3
+      }
+    }
+  ],
+  "feed_stats": {
+    "feeds_total": 37,
+    "feeds_succeeded": 35,
+    "feeds_failed": 2,
+    "failed_feeds": [
+      "VOA美國之音",
+      "中央廣播電台"
+    ],
+    "raw_items_count": 654,
+    "deduped_items_count": 354
+  }
+}
