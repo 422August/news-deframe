@@ -1,0 +1,6386 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T05:06:29+08:00",
+  "event_count": 6,
+  "available_dates": [
+    "2026-12-20",
+    "2026-12-19",
+    "2026-12-18",
+    "2026-12-17",
+    "2026-12-16",
+    "2026-12-15",
+    "2026-12-14",
+    "2026-12-13",
+    "2026-12-12",
+    "2026-12-11",
+    "2026-12-10",
+    "2026-12-09",
+    "2026-12-08",
+    "2026-12-07",
+    "2026-12-06",
+    "2026-12-05",
+    "2026-12-04",
+    "2026-12-03",
+    "2026-12-02",
+    "2026-12-01",
+    "2026-11-30"
+  ],
+  "events": [
+    {
+      "event_id": "2026-12-20-黃國昌-民眾黨-黨主席-d47e35",
+      "slug": "2026-12-20-黃國昌-民眾黨-黨主席-d47e35",
+      "date": "2026-12-20",
+      "updated_at": "2026-12-20T05:06:21+08:00",
+      "headline": "比上屆少2762票連任民眾黨主席 黃國昌發聲",
+      "neutral_summary": "民眾黨今（19）日舉行第三屆黨主席、第四屆黨員代表選舉投票 總投票人數為6141人",
+      "key_entities": [
+        "黃國昌",
+        "民眾黨",
+        "黨主席",
+        "6141票",
+        "台灣民眾黨",
+        "新局",
+        "的挑戰",
+        "社會"
+      ],
+      "source_count": 5,
+      "article_count": 5,
+      "sources": [
+        "新頭殼",
+        "中華新聞雲／中華日報",
+        "風傳媒",
+        "三立新聞網",
+        "法廣RFI"
+      ],
+      "highlights": [
+        "針對「黃國昌」的用語，三立新聞網使用「競選、連任」；中華新聞雲／中華日報使用「連任」；新頭殼使用「連任」。",
+        "針對「主席」的用語，新頭殼使用「現任」；風傳媒使用「創黨」；三立新聞網使用「現任」。",
+        "在識別出的 15 項事實陳述中，有 4 項獲多家媒體共同報導，11 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "民眾黨今舉行黨職選舉 僅1人登記黃國昌連任黨主席",
+          "lead": "民眾黨今（19）日舉行第三屆黨主席、第四屆黨員代表選舉投票。其中，本屆黨主席選舉僅現任主席黃國昌一人登記。而稍早，民眾黨宣布，黃國昌以得6141票方式，順利連任黨主席。\n民眾黨表示， 本屆黨主席選舉投票總選舉人數為 1人 ，總投票人數為 6141人 。而現任黨主席黃國昌 得6141票 ，並由黃國昌勝出。",
+          "url": "https://newtalk.tw/news/view/2026-12-19/1077857",
+          "published_at": "2026-12-19T22:56:05+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 9,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "舉行",
+            "登記",
+            "連任",
+            "宣布",
+            "表示",
+            "勝出"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "民眾黨",
+              "target_type": "ORG",
+              "modifiers": [
+                "稍早"
+              ]
+            },
+            {
+              "target": "宣布",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "稍早"
+              ]
+            },
+            {
+              "target": "連任",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "順利"
+              ]
+            },
+            {
+              "target": "主席",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "現任"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "民眾黨今舉行黨職選舉 僅1人登記"
+          ]
+        },
+        {
+          "article_id": "中華新聞雲／中華日報",
+          "source": "中華新聞雲／中華日報",
+          "title": "黃國昌連任民眾黨主席",
+          "lead": "",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5XRFY5ZU9OTlFkc1p1WjFOQ2Nic2xkeWN2aVlLZHAyVEpuRkozYi1CUGJFVjIzcUl5M0I0M0Z2ekYxQy1lU21wT0h0VElMX0RYSFE?oc=5",
+          "published_at": "2026-12-19T20:39:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 1,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "連任"
+          ],
+          "evaluative_modifiers": [],
+          "unique_claims": []
+        },
+        {
+          "article_id": "風傳媒",
+          "source": "風傳媒",
+          "title": "6141票連任黨主席 黃國昌：吹響迎向2028的集結號角 | 羅立邦",
+          "lead": "民眾黨今（19）日舉行第三屆黨主席、第四屆黨員代表選舉投票，1號黨主席候選人黃國昌得票數為6141票，投票結果由1號黨主席候選人黃國昌勝出。黃國昌表示，感謝每一位投票的黨員同志，謝謝再一次將信任託付給他，他深感榮幸，更明白肩上的重任。今天的選舉結果，是台灣民眾黨正式吹響迎向2028、開創新局的集結號角。 黃國昌說，各位夥伴，真正的挑戰現在才開始，他會延續創黨主席柯文哲教導科學、理性、務實的精神，並以最謙卑的態度，聆聽人民的聲音、傾聽基層的需要，帶領這個戰鬥的團隊向光前行、實現目標。 選舉委員會委員李偉華表示，本次黨主席、黨員代表選舉，依照公開、公平、公正的黨內民主程序進行，是一次深化黨內民主、落實黨員參與的重要展現，期盼黨主席、黨員代表當選人承載黨員託付，凝聚共識共同團結向前，感謝黨員朋友參與，黨主席、黨員代表選舉順利圓滿落幕。",
+          "url": "https://www.storm.mg/article/11192558",
+          "published_at": "2026-12-19T20:39:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 29,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "連任",
+            "舉行",
+            "勝出",
+            "表示",
+            "感謝",
+            "託付",
+            "深感",
+            "明白"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "吹響",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "正式"
+              ]
+            },
+            {
+              "target": "前行",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "向光"
+              ]
+            },
+            {
+              "target": "團結",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "共同"
+              ]
+            },
+            {
+              "target": "落幕",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "順利",
+                "圓滿"
+              ]
+            },
+            {
+              "target": "主席",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "創黨"
+              ]
+            },
+            {
+              "target": "展現",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "重要"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "6141票連任黨主席 黃國昌：吹響迎向2028的集結號角 | 羅立邦",
+            "感謝每一位投票的黨員同志",
+            "謝謝再一次將信任託付給他",
+            "真正的挑戰現在才開始",
+            "帶領這個戰鬥的團隊向光前行、實現目標"
+          ]
+        },
+        {
+          "article_id": "三立新聞網",
+          "source": "三立新聞網",
+          "title": "比上屆少2762票連任民眾黨主席 黃國昌發聲",
+          "lead": "台灣民眾黨今（19）日展開黨主席選舉投票，現任主席黃國昌無對手、同額競選最終以6141票連任，與上一屆的8903票相比，本次黃國昌少拿2762票。對於連任民眾黨主席，黃國昌表示，這次選舉結果是黨正式吹響迎向2028、開創新局的集結號角「真正的挑戰現在才開始！」也強調會延續創黨主席柯文哲的理念。\n今天上午民眾黨進行第3屆黨主席選舉暨第4屆黨代表投票，本次採線上投票、於下午4時結束，經選舉委員會委員李偉華與律師賴苡安見證之下進行開票作業；民眾黨主席方面，黃國昌同額競選，總投票人數為6141人，他取得6141票確定連任。回顧2025年黃國昌與前立委蔡壁如的競選，當時他以8903票勝出，比本次多2762票。",
+          "url": "https://www.setn.com/news/1958506",
+          "published_at": "2026-12-19T20:16:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 20,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "連任",
+            "發聲",
+            "開黨",
+            "競選",
+            "相比",
+            "表示",
+            "開創",
+            "開始"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "競選",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "同額"
+              ]
+            },
+            {
+              "target": "連任",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "最終"
+              ]
+            },
+            {
+              "target": "吹響",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "黨正式"
+              ]
+            },
+            {
+              "target": "主席",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "現任"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "比上屆少2762票連任民眾黨主席 黃國昌發聲",
+            "現任主席黃國昌無對手、同額競選最終以6141票連任",
+            "本次黃國昌少拿2762票",
+            "也強調會延續創黨主席柯文哲的理念",
+            "經選舉委員會委員李偉華與律師賴苡安見證之下進行開票作業"
+          ]
+        },
+        {
+          "article_id": "法廣RFI",
+          "source": "法廣RFI",
+          "title": "黃國昌提2028總統大選藍白合 民眾黨候選人做副手也願意",
+          "lead": "民眾黨主席黃國昌近期動作頻頻，先是宣布要把民眾黨的總統提名門票「捐給社會」，向公民社會廣徵總統人選。再提將於明年3月中旬前提出總統參選人，且民眾黨最終推出的人，必須要能夠接受擔任藍營副手。",
+          "url": "https://www.rfi.fr/tw/%E6%B8%AF%E6%BE%B3%E5%8F%B0/20261219-%E9%BB%83%E5%9C%8B%E6%98%8C%E6%8F%902028%E7%B8%BD%E7%B5%B1%E5%A4%A7%E9%81%B8%E8%97%8D%E7%99%BD%E5%90%88-%E6%B0%91%E7%9C%BE%E9%BB%A8%E5%80%99%E9%81%B8%E4%BA%BA%E5%81%9A%E5%89%AF%E6%89%8B%E4%B9%9F%E9%A1%98%E6%84%8F",
+          "published_at": "2026-12-19T17:14:02+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 8,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "願意",
+            "頻頻",
+            "宣布",
+            "捐給",
+            "廣徵",
+            "提",
+            "提出",
+            "擔任"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "推出",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "最終"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "再提將於明年3月中旬前提出總統參選人",
+            "黃國昌提2028總統大選藍白合 民眾黨候選人做副手也願意",
+            "先是宣布要把民眾黨的總統提名門票「捐給社會"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "黃國昌",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "三立新聞網": [
+              "競選",
+              "連任",
+              "發聲",
+              "表示"
+            ],
+            "中華新聞雲／中華日報": [
+              "連任"
+            ],
+            "新頭殼": [
+              "連任"
+            ],
+            "風傳媒": [
+              "表示"
+            ]
+          }
+        },
+        {
+          "target": "主席",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "新頭殼": [
+              "現任"
+            ],
+            "風傳媒": [
+              "創黨"
+            ],
+            "三立新聞網": [
+              "現任"
+            ]
+          }
+        },
+        {
+          "target": "6141票",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "三立新聞網": [
+              "取得"
+            ],
+            "風傳媒": [
+              "連任"
+            ]
+          }
+        },
+        {
+          "target": "台灣民眾黨",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "三立新聞網": [
+              "開黨"
+            ],
+            "風傳媒": [
+              "吹響"
+            ]
+          }
+        },
+        {
+          "target": "吹響",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "風傳媒": [
+              "正式"
+            ],
+            "三立新聞網": [
+              "黨正式"
+            ]
+          }
+        },
+        {
+          "target": "連任",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "新頭殼": [
+              "順利"
+            ],
+            "三立新聞網": [
+              "最終"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "黃國昌",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 7,
+              "subject_count": 7,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "競選",
+                "連任",
+                "發聲",
+                "表示"
+              ]
+            },
+            {
+              "article_id": "中華新聞雲／中華日報",
+              "source": "中華新聞雲／中華日報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "連任"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "連任"
+              ]
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示",
+                "說"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "6141票",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "取得"
+              ]
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "連任"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台灣民眾黨",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "開黨"
+              ]
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "吹響"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "新局",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "開創"
+              ]
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "開創"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "民眾黨",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "開黨",
+                "進行"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "稍早"
+              ],
+              "associated_verbs": [
+                "宣布",
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "的挑戰",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "開始"
+              ]
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "開始"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "黨主席",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中華新聞雲／中華日報",
+              "source": "中華新聞雲／中華日報",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "連任"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "連任"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "僅1人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "登記"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "民眾黨今",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "舉行"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "社會",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "廣徵",
+                "捐給"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "民眾黨今（19）日舉行第三屆黨主席、第四屆黨員代表選舉投票",
+          "coverage_count": 3,
+          "total_articles": 5,
+          "coverage_ratio": 0.6,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "三立新聞網",
+            "新頭殼",
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "中華新聞雲／中華日報",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "民眾黨今（19）日舉行第三屆黨主席、第四屆黨員代表選舉投票。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "黨今（19）日舉行第三屆黨主席、第四屆黨員代表選舉投票，1號黨主席候選人黃國昌得票數為6141票，投票結果由1號黨主席候選人黃國昌勝出。",
+              "similarity": 0.9915
+            },
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "台灣民眾黨今（19）日展開黨主席選舉投票，現任主席黃國昌無對手、同額競選最終以6141票連任，與上一屆的8903票相比，本次黃國昌少拿2762票。",
+              "similarity": 0.6909
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "總投票人數為6141人",
+          "coverage_count": 2,
+          "total_articles": 5,
+          "coverage_ratio": 0.4,
+          "coverage_category": "Minority coverage",
+          "outlets_present": [
+            "三立新聞網",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中華新聞雲／中華日報",
+            "法廣RFI",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "民眾黨表示， 本屆黨主席選舉投票總選舉人數為 1人 ，總投票人數為 6141人 。",
+              "similarity": 0.9498
+            },
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "今天上午民眾黨進行第3屆黨主席選舉暨第4屆黨代表投票，本次採線上投票、於下午4時結束，經選舉委員會委員李偉華與律師賴苡安見證之下進行開票作業；民眾黨主席方面，黃國昌同額競選，總投票人數為6141人，他取得6141票確定連任。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "而現任黨主席黃國昌 得6141票",
+          "coverage_count": 2,
+          "total_articles": 5,
+          "coverage_ratio": 0.4,
+          "coverage_category": "Minority coverage",
+          "outlets_present": [
+            "新頭殼",
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "中華新聞雲／中華日報",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "而現任黨主席黃國昌 得6141票 ，並由黃國昌勝出。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "黨今（19）日舉行第三屆黨主席、第四屆黨員代表選舉投票，1號黨主席候選人黃國昌得票數為6141票，投票結果由1號黨主席候選人黃國昌勝出。",
+              "similarity": 0.9313
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "而稍早，民眾黨宣布，黃國昌以得6141票方式，順利連任黨主席。",
+              "similarity": 0.9153
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "今天的選舉結果，是台灣民眾黨正式吹響迎向2028、開創新局的集結號角",
+          "coverage_count": 2,
+          "total_articles": 5,
+          "coverage_ratio": 0.4,
+          "coverage_category": "Minority coverage",
+          "outlets_present": [
+            "三立新聞網",
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "今天的選舉結果，是台灣民眾黨正式吹響迎向2028、開創新局的集結號角。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "對於連任民眾黨主席，黃國昌表示，這次選舉結果是黨正式吹響迎向2028、開創新局的集結號角「真正的挑戰現在才開始！",
+              "similarity": 0.7755
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "民眾黨今舉行黨職選舉 僅1人登記",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "中華新聞雲／中華日報",
+            "法廣RFI",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "民眾黨今舉行黨職選舉 僅1人登記",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "民眾黨表示， 本屆黨主席選舉投票總選舉人數為 1人 ，總投票人數為 6141人 。",
+              "similarity": 0.8072
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "其中，本屆黨主席選舉僅現任主席黃國昌一人登記。",
+              "similarity": 0.7586
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "再提將於明年3月中旬前提出總統參選人",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "法廣RFI"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "法廣RFI",
+              "source": "法廣RFI",
+              "text": "再提將於明年3月中旬前提出總統參選人，且民眾黨最終推出的人，必須要能夠接受擔任藍營副手。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "6141票連任黨主席 黃國昌：吹響迎向2028的集結號角 | 羅立邦",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "6141票連任黨主席 黃國昌：吹響迎向2028的集結號角 | 羅立邦",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "感謝每一位投票的黨員同志",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "黃國昌表示，感謝每一位投票的黨員同志，謝謝再一次將信任託付給他，他深感榮幸，更明白肩上的重任。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "謝謝再一次將信任託付給他",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "黃國昌表示，感謝每一位投票的黨員同志，謝謝再一次將信任託付給他，他深感榮幸，更明白肩上的重任。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "真正的挑戰現在才開始",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "黃國昌說，各位夥伴，真正的挑戰現在才開始，他會延續創黨主席柯文哲教導科學、理性、務實的精神，並以最謙卑的態度，聆聽人民的聲音、傾聽基層的需要，帶領這個戰鬥的團隊向光前行、實現目標。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "帶領這個戰鬥的團隊向光前行、實現目標",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "黃國昌說，各位夥伴，真正的挑戰現在才開始，他會延續創黨主席柯文哲教導科學、理性、務實的精神，並以最謙卑的態度，聆聽人民的聲音、傾聽基層的需要，帶領這個戰鬥的團隊向光前行、實現目標。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "依照公開、公平、公正的黨內民主程序進行，是一次深化黨內民主、落實黨員參與的重要展現",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "三立新聞網",
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "選舉委員會委員李偉華表示，本次黨主席、黨員代表選舉，依照公開、公平、公正的黨內民主程序進行，是一次深化黨內民主、落實黨員參與的重要展現，期盼黨主席、黨員代表當選人承載黨員託付，凝聚共識共同團結向前，感謝黨員朋友參與，黨主席、黨員代表選舉順利圓滿落幕。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "比上屆少2762票連任民眾黨主席 黃國昌發聲",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "三立新聞網"
+          ],
+          "outlets_absent": [
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "比上屆少2762票連任民眾黨主席 黃國昌發聲",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "現任主席黃國昌無對手、同額競選最終以6141票連任",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "三立新聞網"
+          ],
+          "outlets_absent": [
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "台灣民眾黨今（19）日展開黨主席選舉投票，現任主席黃國昌無對手、同額競選最終以6141票連任，與上一屆的8903票相比，本次黃國昌少拿2762票。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "本次黃國昌少拿2762票",
+          "coverage_count": 1,
+          "total_articles": 5,
+          "coverage_ratio": 0.2,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "三立新聞網"
+          ],
+          "outlets_absent": [
+            "中華新聞雲／中華日報",
+            "新頭殼",
+            "法廣RFI",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "三立新聞網",
+              "source": "三立新聞網",
+              "text": "台灣民眾黨今（19）日展開黨主席選舉投票，現任主席黃國昌無對手、同額競選最終以6141票連任，與上一屆的8903票相比，本次黃國昌少拿2762票。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "中華新聞雲／中華日報",
+            "法廣RFI"
+          ],
+          "sources": [
+            "中華新聞雲／中華日報",
+            "法廣RFI"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.0577,
+            "mean_patient_ratio": 0.0961,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.0833
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "三立新聞網"
+          ],
+          "sources": [
+            "三立新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3077,
+            "mean_patient_ratio": 0.1538,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2333
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "新頭殼",
+            "風傳媒"
+          ],
+          "sources": [
+            "新頭殼",
+            "風傳媒"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3461,
+            "mean_patient_ratio": 0.1153,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 4,
+        "single_outlet_claim_count": 11,
+        "entity_count": 13,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-20-黃仁勳-晶片出口管制-紐約時報-0cab2f",
+      "slug": "2026-12-20-黃仁勳-晶片出口管制-紐約時報-0cab2f",
+      "date": "2026-12-20",
+      "updated_at": "2026-12-20T05:06:21+08:00",
+      "headline": "紐時：黃仁勳曾施壓拜登政府 要求放寬晶片出口管制",
+      "neutral_summary": "輝達執行長黃仁勳就強烈反對實施晶片出口管制 紐約時報」引述知情人士報導",
+      "key_entities": [
+        "黃仁勳",
+        "晶片出口管制",
+        "紐約時報",
+        "知情人士",
+        "拜登",
+        "拜登政府",
+        "視訊會議",
+        "國安團隊"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "Yahoo奇摩新聞",
+        "新頭殼",
+        "中央社"
+      ],
+      "highlights": [
+        "針對「黃仁勳」的用語，Yahoo奇摩新聞使用「反對、施壓」；中央社使用「反對、施壓」；新頭殼使用「備受、決策」。",
+        "針對「晶片出口管制」的用語，Yahoo奇摩新聞使用「實施」；中央社使用「放寬、實施」；新頭殼使用「放寬」。",
+        "在識別出的 13 項事實陳述中，有 3 項獲多家媒體共同報導，10 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "Yahoo奇摩新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "輝達營收比國安重要？紐時揭「黃仁勳施壓拜登政府」擋晶片出口管制",
+          "lead": "《紐約時報》引述知情人士報導，早在美國前總統拜登執政時期，輝達執行長黃仁勳就強烈反對實施晶片出口管制，與華府官員討論國安疑慮時態度相當強硬，甚至曾在白宮視訊會議中，當著時任國安顧問蘇利文的面稱他「這個傢伙」，要求白宮幕僚長設法約束他。視訊會議點名蘇利文 沒發現對方就在線上《紐時》報導，2025年1月初，拜登政府發布限制先進人工智慧（AI）晶片銷往海外的規定前......",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E7%87%9F%E6%94%B6%E6%AF%94%E5%9C%8B%E5%AE%89%E9%87%8D%E8%A6%81-%E7%B4%90%E6%99%82%E6%8F%AD-%E9%BB%83%E4%BB%81%E5%8B%B3%E6%96%BD%E5%A3%93%E6%8B%9C%E7%99%BB%E6%94%BF%E5%BA%9C-%E6%93%8B%E6%99%B6%E7%89%87%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6-174123089.html",
+          "published_at": "2026-12-20T01:41:23+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 15,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "重要",
+            "施壓",
+            "引述",
+            "報導",
+            "反對",
+            "實施",
+            "強硬",
+            "面稱"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "蘇利文",
+              "target_type": "PERSON",
+              "modifiers": [
+                "甚至"
+              ]
+            },
+            {
+              "target": "反對",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "強烈"
+              ]
+            },
+            {
+              "target": "強硬",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "相當"
+              ]
+            },
+            {
+              "target": "面稱",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "甚至"
+              ]
+            },
+            {
+              "target": "時任",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "當著"
+              ]
+            },
+            {
+              "target": "智慧",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "先進"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "輝達營收比國安重要",
+            "紐時揭「黃仁勳施壓拜登政府」擋晶片出口管制",
+            "當著時任國安顧問蘇利文的面稱他「這個傢伙",
+            "要求白宮幕僚長設法約束他"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "不只川普！紐時揭黃仁勳早在拜登時期就施壓白宮 要求放寬晶片出口管制",
+          "lead": "輝達（NVIDIA）執行長黃仁勳對美國總統川普政府的影響力備受關注，不過，美國《紐約時報》揭露，早在前總統拜登執政期間，黃仁勳就已多次向華府決策高層施壓，要求放寬先進晶片出口管制，甚至直接槓上白宮國安團隊，部分美國官員質疑他將企業營收置於國家安全之上。\n《紐時》18日報導，黃仁勳多年來刻意塑造遠離政治的形象，還曾向美國眾議院調查人員表示，拜登執政期間，輝達在華府仍是「生面孔」，甚至不知道該找誰溝通。然而，多名知情人士透露，黃仁勳當時就已頻繁與負責制定晶片出口政策的高層官員交涉。",
+          "url": "https://newtalk.tw/news/view/2026-12-19/1077858",
+          "published_at": "2026-12-19T20:54:24+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 18,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "施壓",
+            "要求",
+            "放寬",
+            "備受",
+            "揭露",
+            "決策",
+            "槓上",
+            "質疑"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "川普",
+              "target_type": "PERSON",
+              "modifiers": [
+                "不只"
+              ]
+            },
+            {
+              "target": "紐約時報",
+              "target_type": "ORG",
+              "modifiers": [
+                "不過"
+              ]
+            },
+            {
+              "target": "華府",
+              "target_type": "ORG",
+              "modifiers": [
+                "多次"
+              ]
+            },
+            {
+              "target": "揭露",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不過"
+              ]
+            },
+            {
+              "target": "決策",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "多次"
+              ]
+            },
+            {
+              "target": "槓上",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "甚至",
+                "直接"
+              ]
+            },
+            {
+              "target": "塑造",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "刻意"
+              ]
+            },
+            {
+              "target": "知道",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "甚至"
+              ]
+            },
+            {
+              "target": "透露",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "然而"
+              ]
+            },
+            {
+              "target": "交涉",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "頻繁"
+              ]
+            },
+            {
+              "target": "晶片",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "先進"
+              ]
+            },
+            {
+              "target": "政治",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "遠離"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "輝達（NVIDIA）執行長黃仁勳對美國總統川普政府的影響力備受關注",
+            "早在前總統拜登執政期間，黃仁勳就已多次向華府決策高層施壓",
+            "要求放寬先進晶片出口管制",
+            "部分美國官員質疑他將企業營收置於國家安全之上",
+            "拜登執政期間，輝達在華府仍是「生面孔"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "紐時：黃仁勳曾施壓拜登政府 要求放寬晶片出口管制",
+          "lead": "「紐約時報」引述知情人士報導，美國前總統拜登執政時期，輝達執行長黃仁勳就已強烈反對實施晶片出口管制，並在與華府官員討論相關國安疑慮時，展現相當強硬的態度。",
+          "url": "https://www.cna.com.tw/news/aopl/202612190165.aspx",
+          "published_at": "2026-12-19T19:24:50+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 8,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "施壓",
+            "要求",
+            "放寬",
+            "引述",
+            "報導",
+            "反對",
+            "實施",
+            "展現"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "反對",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "強烈"
+              ]
+            },
+            {
+              "target": "強硬",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "相當"
+              ]
+            },
+            {
+              "target": "疑慮",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "輝達並在與華府官員討論相關國安疑慮時，展現相當強硬的態度"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "黃仁勳",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "反對",
+              "施壓"
+            ],
+            "中央社": [
+              "反對",
+              "施壓",
+              "要求"
+            ],
+            "新頭殼": [
+              "備受",
+              "決策",
+              "交涉"
+            ]
+          }
+        },
+        {
+          "target": "晶片出口管制",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "Yahoo奇摩新聞": [
+              "實施"
+            ],
+            "中央社": [
+              "放寬",
+              "實施"
+            ],
+            "新頭殼": [
+              "放寬"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "晶片出口管制",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "實施"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "放寬",
+                "實施"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "放寬"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "紐約時報",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引述"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "引述"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [
+                "不過"
+              ],
+              "associated_verbs": [
+                "揭露"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "黃仁勳",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 3,
+              "subject_count": 3,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "反對",
+                "施壓"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 4,
+              "subject_count": 4,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "反對",
+                "施壓",
+                "要求"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 4,
+              "subject_count": 4,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "備受",
+                "決策",
+                "交涉"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "知情人士",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "報導"
+              ]
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "報導"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "國安團隊",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "槓上"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "拜登",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布",
+                "施壓"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "拜登政府",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "發布",
+                "施壓"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "政府",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "施壓"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "白宮",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "要求"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "美國眾議院",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "輝達執行長黃仁勳就強烈反對實施晶片出口管制",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "outlets_absent": [
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "《紐約時報》引述知情人士報導，早在美國前總統拜登執政時期，輝達執行長黃仁勳就強烈反對實施晶片出口管制，與華府官員討論國安疑慮時態度相當強硬，甚至曾在白宮視訊會議中，當著時任國安顧問蘇利文的面稱他「這個傢伙」，要求白宮幕僚長設法約束他。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "紐約時報」引述知情人士報導，美國前總統拜登執政時期，輝達執行長黃仁勳就已強烈反對實施晶片出口管制，並在與華府官員討論相關國安疑慮時，展現相當強硬的態度。",
+              "similarity": 0.9982
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "紐約時報」引述知情人士報導",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "outlets_absent": [
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "《紐約時報》引述知情人士報導，早在美國前總統拜登執政時期，輝達執行長黃仁勳就強烈反對實施晶片出口管制，與華府官員討論國安疑慮時態度相當強硬，甚至曾在白宮視訊會議中，當著時任國安顧問蘇利文的面稱他「這個傢伙」，要求白宮幕僚長設法約束他。",
+              "similarity": 0.9937
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "紐約時報」引述知情人士報導，美國前總統拜登執政時期，輝達執行長黃仁勳就已強烈反對實施晶片出口管制，並在與華府官員討論相關國安疑慮時，展現相當強硬的態度。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "紐時：黃仁勳曾施壓拜登政府 要求放寬晶片出口管制",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "紐時揭黃仁勳早在拜登時期就施壓白宮 要求放寬晶片出口管制",
+              "similarity": 0.7731
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "紐時：黃仁勳曾施壓拜登政府 要求放寬晶片出口管制",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "輝達營收比國安重要",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "輝達營收比國安重要？",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "紐時揭「黃仁勳施壓拜登政府」擋晶片出口管制",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "紐時揭「黃仁勳施壓拜登政府」擋晶片出口管制",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "當著時任國安顧問蘇利文的面稱他「這個傢伙",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "《紐約時報》引述知情人士報導，早在美國前總統拜登執政時期，輝達執行長黃仁勳就強烈反對實施晶片出口管制，與華府官員討論國安疑慮時態度相當強硬，甚至曾在白宮視訊會議中，當著時任國安顧問蘇利文的面稱他「這個傢伙」，要求白宮幕僚長設法約束他。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "要求白宮幕僚長設法約束他",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "Yahoo奇摩新聞"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "Yahoo奇摩新聞",
+              "source": "Yahoo奇摩新聞",
+              "text": "《紐約時報》引述知情人士報導，早在美國前總統拜登執政時期，輝達執行長黃仁勳就強烈反對實施晶片出口管制，與華府官員討論國安疑慮時態度相當強硬，甚至曾在白宮視訊會議中，當著時任國安顧問蘇利文的面稱他「這個傢伙」，要求白宮幕僚長設法約束他。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "輝達（NVIDIA）執行長黃仁勳對美國總統川普政府的影響力備受關注",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "輝達（NVIDIA）執行長黃仁勳對美國總統川普政府的影響力備受關注，不過，美國《紐約時報》揭露，早在前總統拜登執政期間，黃仁勳就已多次向華府決策高層施壓，要求放寬先進晶片出口管制，甚至直接槓上白宮國安團隊，部分美國官員質疑他將企業營收置於國家安全之上。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "早在前總統拜登執政期間，黃仁勳就已多次向華府決策高層施壓",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "輝達（NVIDIA）執行長黃仁勳對美國總統川普政府的影響力備受關注，不過，美國《紐約時報》揭露，早在前總統拜登執政期間，黃仁勳就已多次向華府決策高層施壓，要求放寬先進晶片出口管制，甚至直接槓上白宮國安團隊，部分美國官員質疑他將企業營收置於國家安全之上。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "要求放寬先進晶片出口管制",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "輝達（NVIDIA）執行長黃仁勳對美國總統川普政府的影響力備受關注，不過，美國《紐約時報》揭露，早在前總統拜登執政期間，黃仁勳就已多次向華府決策高層施壓，要求放寬先進晶片出口管制，甚至直接槓上白宮國安團隊，部分美國官員質疑他將企業營收置於國家安全之上。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "部分美國官員質疑他將企業營收置於國家安全之上",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "輝達（NVIDIA）執行長黃仁勳對美國總統川普政府的影響力備受關注，不過，美國《紐約時報》揭露，早在前總統拜登執政期間，黃仁勳就已多次向華府決策高層施壓，要求放寬先進晶片出口管制，甚至直接槓上白宮國安團隊，部分美國官員質疑他將企業營收置於國家安全之上。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "拜登執政期間，輝達在華府仍是「生面孔",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "中央社"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "《紐時》18日報導，黃仁勳多年來刻意塑造遠離政治的形象，還曾向美國眾議院調查人員表示，拜登執政期間，輝達在華府仍是「生面孔」，甚至不知道該找誰溝通。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "輝達並在與華府官員討論相關國安疑慮時，展現相當強硬的態度",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "Yahoo奇摩新聞",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "紐約時報」引述知情人士報導，美國前總統拜登執政時期，輝達執行長黃仁勳就已強烈反對實施晶片出口管制，並在與華府官員討論相關國安疑慮時，展現相當強硬的態度。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.4286,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2143,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "Yahoo奇摩新聞"
+          ],
+          "sources": [
+            "Yahoo奇摩新聞"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3571,
+            "mean_patient_ratio": 0.2143,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 3,
+        "single_outlet_claim_count": 10,
+        "entity_count": 14,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-20-低溫-鋒面-冷空氣-2ee2e7",
+      "slug": "2026-12-20-低溫-鋒面-冷空氣-2ee2e7",
+      "date": "2026-12-20",
+      "updated_at": "2026-12-20T05:06:22+08:00",
+      "headline": "冷氣團南下 21日清晨低溫下探11度",
+      "neutral_summary": "今晚鋒面通過",
+      "key_entities": [
+        "低溫",
+        "鋒面",
+        "冷空氣",
+        "強烈大陸冷氣團",
+        "氣溫",
+        "冷氣團",
+        "北部",
+        "台灣"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "新頭殼",
+        "公視",
+        "中央社"
+      ],
+      "highlights": [
+        "針對「冷氣團」的用語，新頭殼使用「強烈」；公視使用「首波」。",
+        "針對「大陸」的用語，新頭殼使用「強烈」；公視使用「首波」。",
+        "在識別出的 15 項事實陳述中，有 1 項獲多家媒體共同報導，14 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "強烈冷氣團要來了！全台急凍一地區體感剩2度 聖誕節後恐再迎強冷空氣",
+          "lead": "冷空氣接力襲台！鋒面今（19）日晚間至明晨通過台灣，中部以北雨勢增強，緊接著強烈大陸冷氣團南下，全台氣溫溜滑梯，週一（21日）清晨最冷，台南以北及宜蘭低溫下探11至14度，馬祖體感溫度更僅剩2度。值得注意的是，聖誕節過後恐還有另一波強冷空氣報到，部分數值模式甚至預測出現極端低溫。\n氣象粉專「台灣颱風論壇｜天氣特急」指出，今晚鋒面通過，中部以北可能出現一陣陣大雨，明天白天雨勢逐漸趨緩，但天氣仍不穩定，入夜後水氣才會進一步減少，強烈大陸冷氣團接棒登場。",
+          "url": "https://newtalk.tw/news/view/2026-12-19/1077860",
+          "published_at": "2026-12-19T22:16:42+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 16,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "迎強",
+            "襲台",
+            "通過",
+            "增強",
+            "南下",
+            "下探",
+            "還有",
+            "預測"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "大陸",
+              "target_type": "GPE",
+              "modifiers": [
+                "強烈"
+              ]
+            },
+            {
+              "target": "預測",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "甚至"
+              ]
+            },
+            {
+              "target": "趨緩",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "逐漸"
+              ]
+            },
+            {
+              "target": "減少",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "進一步"
+              ]
+            },
+            {
+              "target": "冷氣團",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "強烈"
+              ]
+            },
+            {
+              "target": "低溫",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "極端"
+              ]
+            },
+            {
+              "target": "大雨",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "一陣陣"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "中部以北雨勢增強",
+            "聖誕節過後恐還有另一波強冷空氣報到",
+            "鋒面今（19）日晚間至明晨通過台灣",
+            "台南以北及宜蘭低溫下探11至14度",
+            "馬祖體感溫度更僅剩2度"
+          ]
+        },
+        {
+          "article_id": "公視",
+          "source": "公視",
+          "title": "入冬首波大陸冷氣團明報到 估中部以北低溫下探12℃",
+          "lead": "入冬以來第一波大陸冷氣團將在明（20）日報到，今（19）日晚間開始各地會越晚越冷，中部以北的低溫，有可能會下滑到12℃到14℃，而最冷的時間點，將落在週一（21日）的清晨，預計週二白天開始，氣溫才會一天天回升。而緊接著第二波大陸冷氣團接力報到，影響時間在下週五（25日）和下週六，全台將再次有感氣溫下滑。",
+          "url": "https://news.pts.org.tw/article/840743",
+          "published_at": "2026-12-19T19:10:58+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 7,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "下探",
+            "開始",
+            "下滑",
+            "預計",
+            "回升"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "大陸",
+              "target_type": "GPE",
+              "modifiers": [
+                "首波"
+              ]
+            },
+            {
+              "target": "報到",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "緊接著"
+              ]
+            },
+            {
+              "target": "冷氣團",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "首波"
+              ]
+            },
+            {
+              "target": "氣溫",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "有感"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "入冬首波大陸冷氣團明報到 估中部以北低溫下探12℃",
+            "入冬以來第一波大陸冷氣團將在明（20）日報到",
+            "今（19）日晚間開始各地會越晚越冷",
+            "有可能會下滑到12℃到14℃",
+            "預計週二白天開始"
+          ]
+        },
+        {
+          "article_id": "中央社",
+          "source": "中央社",
+          "title": "冷氣團南下 21日清晨低溫下探11度",
+          "lead": "氣象署表示，今晚至明天清晨鋒面通過，降雨明顯，北部留意局部大雨，而大陸冷氣團南下，各地氣溫將明顯下降，最冷時間點將出現在21日清晨，台南以北與宜蘭低溫下探攝氏11度。",
+          "url": "https://www.cna.com.tw/news/ahel/202612190135.aspx",
+          "published_at": "2026-12-19T17:12:41+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 10,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "南下",
+            "下探",
+            "表示",
+            "通過",
+            "明顯",
+            "留意",
+            "下降",
+            "出現"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "下降",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "明顯"
+              ]
+            },
+            {
+              "target": "大雨",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "局部"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "最冷時間點將出現在21日清晨",
+            "降雨明顯",
+            "各地氣溫將明顯下降",
+            "台南以北與宜蘭低溫下探攝氏11度"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "冷氣團",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "新頭殼": [
+              "強烈"
+            ],
+            "公視": [
+              "首波"
+            ]
+          }
+        },
+        {
+          "target": "大陸",
+          "target_type": "GPE",
+          "by_outlet": {
+            "新頭殼": [
+              "強烈"
+            ],
+            "公視": [
+              "首波"
+            ]
+          }
+        },
+        {
+          "target": "大雨",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "新頭殼": [
+              "一陣陣"
+            ],
+            "中央社": [
+              "局部"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "低溫",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "下探"
+              ]
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "下探",
+                "下滑"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "鋒面",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "通過"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "通過"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "冷氣團",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "南下"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "冷空氣",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "襲台",
+                "迎強"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "北部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "留意"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台灣",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "通過"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "強烈大陸冷氣團",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "南下",
+                "登場"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "氣溫",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "回升",
+                "下滑"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "氣象署",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "今晚鋒面通過",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "中央社",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "氣象粉專「台灣颱風論壇｜天氣特急」指出，今晚鋒面通過，中部以北可能出現一陣陣大雨，明天白天雨勢逐漸趨緩，但天氣仍不穩定，入夜後水氣才會進一步減少，強烈大陸冷氣團接棒登場。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "氣象署表示，今晚至明天清晨鋒面通過，降雨明顯，北部留意局部大雨，而大陸冷氣團南下，各地氣溫將明顯下降，最冷時間點將出現在21日清晨，台南以北與宜蘭低溫下探攝氏11度。",
+              "similarity": 0.8608
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "中部以北雨勢增強",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "鋒面今（19）日晚間至明晨通過台灣，中部以北雨勢增強，緊接著強烈大陸冷氣團南下，全台氣溫溜滑梯，週一（21日）清晨最冷，台南以北及宜蘭低溫下探11至14度，馬祖體感溫度更僅剩2度。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "氣象粉專「台灣颱風論壇｜天氣特急」指出，今晚鋒面通過，中部以北可能出現一陣陣大雨，明天白天雨勢逐漸趨緩，但天氣仍不穩定，入夜後水氣才會進一步減少，強烈大陸冷氣團接棒登場。",
+              "similarity": 0.8641
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "聖誕節過後恐還有另一波強冷空氣報到",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "全台急凍一地區體感剩2度 聖誕節後恐再迎強冷空氣",
+              "similarity": 0.8516
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "值得注意的是，聖誕節過後恐還有另一波強冷空氣報到，部分數值模式甚至預測出現極端低溫。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "最冷時間點將出現在21日清晨",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中央社"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "冷氣團南下 21日清晨低溫下探11度",
+              "similarity": 0.8111
+            },
+            {
+              "article_id": "中央社",
+              "source": "中央社",
+              "text": "氣象署表示，今晚至明天清晨鋒面通過，降雨明顯，北部留意局部大雨，而大陸冷氣團南下，各地氣溫將明顯下降，最冷時間點將出現在21日清晨，台南以北與宜蘭低溫下探攝氏11度。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "鋒面今（19）日晚間至明晨通過台灣",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "鋒面今（19）日晚間至明晨通過台灣，中部以北雨勢增強，緊接著強烈大陸冷氣團南下，全台氣溫溜滑梯，週一（21日）清晨最冷，台南以北及宜蘭低溫下探11至14度，馬祖體感溫度更僅剩2度。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "台南以北及宜蘭低溫下探11至14度",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "鋒面今（19）日晚間至明晨通過台灣，中部以北雨勢增強，緊接著強烈大陸冷氣團南下，全台氣溫溜滑梯，週一（21日）清晨最冷，台南以北及宜蘭低溫下探11至14度，馬祖體感溫度更僅剩2度。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "馬祖體感溫度更僅剩2度",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "鋒面今（19）日晚間至明晨通過台灣，中部以北雨勢增強，緊接著強烈大陸冷氣團南下，全台氣溫溜滑梯，週一（21日）清晨最冷，台南以北及宜蘭低溫下探11至14度，馬祖體感溫度更僅剩2度。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "值得注意的是",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "值得注意的是，聖誕節過後恐還有另一波強冷空氣報到，部分數值模式甚至預測出現極端低溫。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "部分數值模式甚至預測出現極端低溫",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "值得注意的是，聖誕節過後恐還有另一波強冷空氣報到，部分數值模式甚至預測出現極端低溫。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "入夜後水氣才會進一步減少",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "氣象粉專「台灣颱風論壇｜天氣特急」指出，今晚鋒面通過，中部以北可能出現一陣陣大雨，明天白天雨勢逐漸趨緩，但天氣仍不穩定，入夜後水氣才會進一步減少，強烈大陸冷氣團接棒登場。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "入冬首波大陸冷氣團明報到 估中部以北低溫下探12℃",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "入冬首波大陸冷氣團明報到 估中部以北低溫下探12℃",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "入冬以來第一波大陸冷氣團將在明（20）日報到",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "入冬以來第一波大陸冷氣團將在明（20）日報到，今（19）日晚間開始各地會越晚越冷，中部以北的低溫，有可能會下滑到12℃到14℃，而最冷的時間點，將落在週一（21日）的清晨，預計週二白天開始，氣溫才會一天天回升。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "今（19）日晚間開始各地會越晚越冷",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "入冬以來第一波大陸冷氣團將在明（20）日報到，今（19）日晚間開始各地會越晚越冷，中部以北的低溫，有可能會下滑到12℃到14℃，而最冷的時間點，將落在週一（21日）的清晨，預計週二白天開始，氣溫才會一天天回升。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "有可能會下滑到12℃到14℃",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "入冬以來第一波大陸冷氣團將在明（20）日報到，今（19）日晚間開始各地會越晚越冷，中部以北的低溫，有可能會下滑到12℃到14℃，而最冷的時間點，將落在週一（21日）的清晨，預計週二白天開始，氣溫才會一天天回升。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "預計週二白天開始",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "中央社",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "入冬以來第一波大陸冷氣團將在明（20）日報到，今（19）日晚間開始各地會越晚越冷，中部以北的低溫，有可能會下滑到12℃到14℃，而最冷的時間點，將落在週一（21日）的清晨，預計週二白天開始，氣溫才會一天天回升。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "公視"
+          ],
+          "sources": [
+            "公視"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2222,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.9,
+            "sentence_count_norm": 0.1
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "中央社"
+          ],
+          "sources": [
+            "中央社"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5556,
+            "mean_patient_ratio": 0.0,
+            "entity_count_norm": 0.9,
+            "sentence_count_norm": 0.0667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2778,
+            "mean_patient_ratio": 0.1667,
+            "entity_count_norm": 0.9,
+            "sentence_count_norm": 0.2
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 1,
+        "single_outlet_claim_count": 14,
+        "entity_count": 9,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-20-經濟部-濟部-實體清單-141172",
+      "slug": "2026-12-20-經濟部-濟部-實體清單-141172",
+      "date": "2026-12-20",
+      "updated_at": "2026-12-20T05:06:24+08:00",
+      "headline": "美商務部公布最新出口管制名單 台灣12個實體入列",
+      "neutral_summary": "也會持續與美方合作打擊不法行為 台灣製造就是台灣製造",
+      "key_entities": [
+        "經濟部",
+        "濟部",
+        "實體清單",
+        "業者",
+        "美國商務部工業與安全局",
+        "德晉科技",
+        "濟部今",
+        "3 點回應"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "科技新報",
+        "公視",
+        "新頭殼"
+      ],
+      "highlights": [
+        "針對「行為」的用語，科技新報使用「私人」；公視使用「不法」；新頭殼使用「不法」。",
+        "針對「濟部」的用語，公視使用「表示」；新頭殼使用「回應、提出」。",
+        "在識別出的 15 項事實陳述中，有 3 項獲多家媒體共同報導，12 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "科技新報",
+          "source": "科技新報",
+          "title": "德晉遭美列入出口管制實體清單，重訊強調為前員工個人行為",
+          "lead": "美國商務部工業與安全局（BIS）於18日宣布，新增47個實體列入出口管制「實體清單」（Entity List），涉及12個司法管轄區，並於公告當日生效，最終規則預定於22日正式刊登。此次名單中，台灣新增10個實體，其中包括10家企業及2名個人，上櫃公司德晉科技及優必達台灣均名列其中。\n針對媒體報導公司及前員工遭列入實體清單一事，德晉科技也發布澄清聲明指出，美方管制事由純屬前員工王凱平個人於公司外部所為的私人行為。",
+          "url": "https://finance.technews.tw/2026/12/19/dejin-added-to-u-s-export-control-entity-list/",
+          "published_at": "2026-12-19T21:30:12+08:00",
+          "passive_ratio": 0.0667,
+          "passive_count": 1,
+          "svo_count": 15,
+          "voice_markers": [
+            "遭"
+          ],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "列入",
+            "強調",
+            "宣布",
+            "新增",
+            "生效",
+            "預定",
+            "刊登",
+            "包括"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "刊登",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "正式"
+              ]
+            },
+            {
+              "target": "規則",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最終"
+              ]
+            },
+            {
+              "target": "公司",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "上櫃"
+              ]
+            },
+            {
+              "target": "行為",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "私人"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "新增47個實體列入出口並於公告當日生效",
+            "重訊強調為前員工個人行為",
+            "涉及12個司法管轄區",
+            "台灣新增10個實體",
+            "其中包括10家企業及2名個人"
+          ]
+        },
+        {
+          "article_id": "公視",
+          "source": "公視",
+          "title": "美商務部公布最新出口管制名單 台灣12個實體入列",
+          "lead": "為了防堵先進晶片走私中國，美國商務部公布最新出口管制名單，台灣有10家企業和2名個人上榜，有2家台灣企業，更被加註適用「更嚴格」的管制措施。經濟部表示，將主動了解業者是否有違反我國貿易法規，也會持續與美方合作打擊不法行為。另外，美國總統川普，週五（18日）接受媒體訪問時，多次將台灣生產的晶片說成中國製造。我外交部強調，台灣和中華人民共和國，互不隸屬，台灣製造就是台灣製造。",
+          "url": "https://news.pts.org.tw/article/840725",
+          "published_at": "2026-12-19T19:50:55+08:00",
+          "passive_ratio": 0.0667,
+          "passive_count": 1,
+          "svo_count": 15,
+          "voice_markers": [
+            "被"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "公布",
+            "走私",
+            "上榜",
+            "加註",
+            "適用",
+            "表示",
+            "了解",
+            "是否"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "川普",
+              "target_type": "PERSON",
+              "modifiers": [
+                "另外"
+              ]
+            },
+            {
+              "target": "了解",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "主動"
+              ]
+            },
+            {
+              "target": "隸屬",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "互不"
+              ]
+            },
+            {
+              "target": "管制",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "最新"
+              ]
+            },
+            {
+              "target": "晶片",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "先進"
+              ]
+            },
+            {
+              "target": "行為",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不法"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "美商務部公布最新出口管制名單 台灣12個實體入列",
+            "台灣有10家企業和2名個人上榜",
+            "更被加註適用「更嚴格」的管制措施",
+            "將主動了解業者是否有違反我國貿易法規",
+            "週五（18日）接受媒體訪問時，多次將台灣生產的晶片說成中國製造"
+          ]
+        },
+        {
+          "article_id": "新頭殼",
+          "source": "新頭殼",
+          "title": "美擴大出口管制！台灣10家企業、2個人遭列實體清單 經濟部三點回應",
+          "lead": "美國商務部工業與安全局（BIS）擴大出口管制名單，將台灣 10 家企業及 2 名個人列入實體清單（Entity List），涉及敏感技術非法轉運等疑慮。經濟部今（19）日對此提出 3 點回應強調， 將發函相關公會，要求函轉提醒業者注意法規遵行，並持續舉辦宣導會，累計今年度已辦理 18 場次，同時呼籲業者勿因圖謀暴利，以身試法。\n經濟部提出 3 點回應。首先，經濟部指出，美方本次納入之我國實體、個人，部分已因相關案件遭我地檢署起訴，經濟部過往多次配合我檢調單位調查並提供資料，未來也將持續與美方合作協同打擊不法行為。",
+          "url": "https://newtalk.tw/news/view/2026-12-19/1077845",
+          "published_at": "2026-12-19T17:29:31+08:00",
+          "passive_ratio": 0.125,
+          "passive_count": 3,
+          "svo_count": 24,
+          "voice_markers": [
+            "遭列",
+            "遭"
+          ],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "擴大",
+            "遭列",
+            "回應",
+            "列入",
+            "提出",
+            "強調",
+            "發函",
+            "要求"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "提出",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "對此"
+              ]
+            },
+            {
+              "target": "辦理",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "累計"
+              ]
+            },
+            {
+              "target": "呼籲",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "同時"
+              ]
+            },
+            {
+              "target": "配合",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "多次"
+              ]
+            },
+            {
+              "target": "技術",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "敏感"
+              ]
+            },
+            {
+              "target": "公會",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "案件",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            },
+            {
+              "target": "行為",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不法"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "台灣10家企業、2個人遭列實體清單",
+            "商務部工業與安全局（BIS）擴大出口管制名單",
+            "將台灣 10 家企業及 2 名個人列入實體清單（Entity List）",
+            "涉及敏感技術非法轉運等疑慮",
+            "要求函轉提醒業者注意法規遵行"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "行為",
+          "target_type": "EVENT_NOUN",
+          "by_outlet": {
+            "科技新報": [
+              "私人"
+            ],
+            "公視": [
+              "不法"
+            ],
+            "新頭殼": [
+              "不法"
+            ]
+          }
+        },
+        {
+          "target": "濟部",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "公視": [
+              "表示"
+            ],
+            "新頭殼": [
+              "回應",
+              "提出",
+              "指出",
+              "配合"
+            ]
+          }
+        },
+        {
+          "target": "經濟部",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "公視": [
+              "表示"
+            ],
+            "新頭殼": [
+              "回應",
+              "提出",
+              "指出",
+              "強調"
+            ]
+          }
+        },
+        {
+          "target": "實體清單",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "新頭殼": [
+              "遭列",
+              "列入"
+            ],
+            "科技新報": [
+              "列入"
+            ]
+          }
+        },
+        {
+          "target": "業者",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "公視": [
+              "違反"
+            ],
+            "新頭殼": [
+              "提醒",
+              "呼籲"
+            ]
+          }
+        },
+        {
+          "target": "美國商務部工業與安全局",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "新頭殼": [
+              "擴大"
+            ],
+            "科技新報": [
+              "宣布"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "業者",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "違反"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "提醒",
+                "呼籲"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "濟部",
+          "agency_gap": 0.25,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 4,
+              "subject_count": 3,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.75,
+              "patient_ratio": 0.25,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "回應",
+                "提出",
+                "指出",
+                "配合"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "經濟部",
+          "agency_gap": 0.1667,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 6,
+              "subject_count": 5,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.8333,
+              "patient_ratio": 0.1667,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "回應",
+                "提出",
+                "指出",
+                "強調",
+                "配合"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "實體清單",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "遭列",
+                "列入"
+              ]
+            },
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "列入"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "美國商務部工業與安全局",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "擴大"
+              ]
+            },
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "宣布"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "3 點回應",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "提出"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "中國",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "走私"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台灣",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "新增"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "商務部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "公布"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "外交部",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "強調"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "也會持續與美方合作打擊不法行為",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "公視",
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "經濟部表示，將主動了解業者是否有違反我國貿易法規，也會持續與美方合作打擊不法行為。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "首先，經濟部指出，美方本次納入之我國實體、個人，部分已因相關案件遭我地檢署起訴，經濟部過往多次配合我檢調單位調查並提供資料，未來也將持續與美方合作協同打擊不法行為。",
+              "similarity": 0.9137
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "台灣製造就是台灣製造",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "公視",
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "我外交部強調，台灣和中華人民共和國，互不隸屬，台灣製造就是台灣製造。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "為了防堵先進晶片走私中國，美國商務部公布最新出口管制名單，台灣有10家企業和2名個人上榜，有2家台灣企業，更被加註適用「更嚴格」的管制措施。",
+              "similarity": 0.8482
+            },
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "此次名單中，台灣新增10個實體，其中包括10家企業及2名個人，上櫃公司德晉科技及優必達台灣均名列其中。",
+              "similarity": 0.805
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "美擴大出口管制",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "新頭殼",
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "公視"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "德晉遭美列入出口管制實體清單，重訊強調為前員工個人行為",
+              "similarity": 0.7194
+            },
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "美擴大出口管制！",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "新增47個實體列入出口並於公告當日生效",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "美國商務部工業與安全局（BIS）於18日宣布，新增47個實體列入出口管制「實體清單」（Entity List），涉及12個司法管轄區，並於公告當日生效，最終規則預定於22日正式刊登。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "美商務部公布最新出口管制名單 台灣12個實體入列",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "美商務部公布最新出口管制名單 台灣12個實體入列",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "為了防堵先進晶片走私中國，美國商務部公布最新出口管制名單，台灣有10家企業和2名個人上榜，有2家台灣企業，更被加註適用「更嚴格」的管制措施。",
+              "similarity": 0.6925
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "重訊強調為前員工個人行為",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "德晉遭美列入出口管制實體清單，重訊強調為前員工個人行為",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "涉及12個司法管轄區",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "美國商務部工業與安全局（BIS）於18日宣布，新增47個實體列入出口管制「實體清單」（Entity List），涉及12個司法管轄區，並於公告當日生效，最終規則預定於22日正式刊登。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "台灣新增10個實體",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "此次名單中，台灣新增10個實體，其中包括10家企業及2名個人，上櫃公司德晉科技及優必達台灣均名列其中。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "其中包括10家企業及2名個人",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "此次名單中，台灣新增10個實體，其中包括10家企業及2名個人，上櫃公司德晉科技及優必達台灣均名列其中。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "美方管制事由純屬前員工王凱平個人於公司外部所為的私人行為",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "科技新報"
+          ],
+          "outlets_absent": [
+            "公視",
+            "新頭殼"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "科技新報",
+              "source": "科技新報",
+              "text": "針對媒體報導公司及前員工遭列入實體清單一事，德晉科技也發布澄清聲明指出，美方管制事由純屬前員工王凱平個人於公司外部所為的私人行為。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "台灣有10家企業和2名個人上榜",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "為了防堵先進晶片走私中國，美國商務部公布最新出口管制名單，台灣有10家企業和2名個人上榜，有2家台灣企業，更被加註適用「更嚴格」的管制措施。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "更被加註適用「更嚴格」的管制措施",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "為了防堵先進晶片走私中國，美國商務部公布最新出口管制名單，台灣有10家企業和2名個人上榜，有2家台灣企業，更被加註適用「更嚴格」的管制措施。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "將主動了解業者是否有違反我國貿易法規",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "經濟部表示，將主動了解業者是否有違反我國貿易法規，也會持續與美方合作打擊不法行為。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "週五（18日）接受媒體訪問時，多次將台灣生產的晶片說成中國製造",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "公視"
+          ],
+          "outlets_absent": [
+            "新頭殼",
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "公視",
+              "source": "公視",
+              "text": "另外，美國總統川普，週五（18日）接受媒體訪問時，多次將台灣生產的晶片說成中國製造。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "台灣10家企業、2個人遭列實體清單",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "新頭殼"
+          ],
+          "outlets_absent": [
+            "公視",
+            "科技新報"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "新頭殼",
+              "source": "新頭殼",
+              "text": "台灣10家企業、2個人遭列實體清單",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "公視"
+          ],
+          "sources": [
+            "公視"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0667,
+            "mean_agent_ratio": 0.4706,
+            "mean_patient_ratio": 0.1176,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "新頭殼"
+          ],
+          "sources": [
+            "新頭殼"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.125,
+            "mean_agent_ratio": 0.2402,
+            "mean_patient_ratio": 0.1716,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "科技新報"
+          ],
+          "sources": [
+            "科技新報"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0667,
+            "mean_agent_ratio": 0.2647,
+            "mean_patient_ratio": 0.0294,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.1333
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0861,
+        "max_passive_ratio": 0.125,
+        "min_passive_ratio": 0.0667,
+        "shared_claim_count": 3,
+        "single_outlet_claim_count": 12,
+        "entity_count": 17,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-20-網友-台電-民眾-fc10ce",
+      "slug": "2026-12-20-網友-台電-民眾-fc10ce",
+      "date": "2026-12-20",
+      "updated_at": "2026-12-20T05:06:27+08:00",
+      "headline": "測量員「包緊防曬」遭街頭獵巫！家屬喊告 台電證實是包商人員",
+      "neutral_summary": "包緊緊只是為了防曬 測量員「包緊防曬」遭街頭獵巫",
+      "key_entities": [
+        "網友",
+        "台電",
+        "民眾",
+        "身分",
+        "家屬",
+        "行跡",
+        "哥哥",
+        "家屬與業者"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "風傳媒",
+        "中時新聞網",
+        "ETtoday"
+      ],
+      "highlights": [
+        "針對「網友」的用語，ETtoday使用「冠上」；中時新聞網使用「感嘆」；風傳媒使用「轉傳、辱罵」。",
+        "針對「台電」的用語，ETtoday使用「證實」；中時新聞網使用「包商」；風傳媒使用「回覆」。",
+        "在識別出的 15 項事實陳述中，有 2 項獲多家媒體共同報導，13 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "風傳媒",
+          "source": "風傳媒",
+          "title": "台電測量員辛苦防曬被當可疑人物！影片瘋傳遭獵巫「有國安問題」 親妹喊告造謠者：他很努力賺錢| 蕭宥宸",
+          "lead": "繼日前 有女實況主在台北街頭直播 ，遭陌生人攔路質疑拍街景恐危害國安後，又有網友在國防部附近拍下一名「全身包緊緊」、手拿桿子的男子， 質疑行跡可疑並上網公開影片 ，引發大批網友轉傳、辱罵。沒想到男子其實是在做地下管線測量的工作人員，包緊緊只是為了防曬，家屬氣炸表示，將對散播不實言論的網友提告。\n一名網友在Threads發文表示，在台北市內湖靠近國防部的地方，發現一名全身包緊緊、行跡可疑的人，拿著一根桿子不知道在做什麼。原PO說，詢問後對方自稱是台電的，正在用衛星定位測量地下管線，但他還是覺得怪怪的，加上台電要等到周一才會回覆，因此直接把影片、照片放上網。",
+          "url": "https://www.storm.mg/article/11192516",
+          "published_at": "2026-12-19T20:15:56+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 26,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "防曬",
+            "瘋傳",
+            "賺錢",
+            "質疑",
+            "危害",
+            "拍下",
+            "可疑",
+            "上網"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "防曬",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "辛苦"
+              ]
+            },
+            {
+              "target": "測量",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "正在"
+              ]
+            },
+            {
+              "target": "覺得",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "還是"
+              ]
+            },
+            {
+              "target": "等到",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "加上"
+              ]
+            },
+            {
+              "target": "人物",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "可疑"
+              ]
+            },
+            {
+              "target": "言論",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "不實"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "影片瘋傳遭獵巫「有國安問題」 親妹喊告造謠者：他很努力賺錢| 蕭宥宸",
+            "有女實況主",
+            "在台北街頭直播，遭陌生人攔路質疑拍街景恐危害國安後，又有網友在國防部附近拍下一名「全身包緊緊」、手拿桿子的男子",
+            "質疑行跡可疑並上網公開影片，引發大批網友轉傳、辱罵",
+            "沒想到男子其實是在做地下管線測量的工作人員"
+          ]
+        },
+        {
+          "article_id": "中時新聞網",
+          "source": "中時新聞網",
+          "title": "台電測量員「包緊緊」防曬竟遭疑涉國安網嘆：這社會到底怎麼了",
+          "lead": "近期台北街頭有台電包商測量人員因防曬包緊緊、手持衛星定位儀器在靠近國防部附近進行地下管線測量，卻遭民眾拍下並影射涉國安問題，家屬與業者已出面澄清並蒐證擬提告，引發網路熱議。《政客爽》粉專表示，人家在測量管線，某些青鳥卻在測量自己的想像力。有網友不禁感嘆，「這社會到底怎麼了，一堆人被洗腦教育到要懷疑身邊每一個人，懷疑任何一個看到的人」\n《政客爽》粉專今(18日)在臉書貼文表示，現在台灣的測量人員上班，除了要具備專業技術，可能還得具備自證清白的能力。戴安全帽，被懷疑掩飾身分；包得密不透風，被懷疑形跡可疑；拿著衛星定位儀器，又被懷疑在蒐集情資。人家在測量管線，某些青鳥卻在測量自己的想像力。",
+          "url": "https://www.chinatimes.com/realtimenews/20261219002913-260407",
+          "published_at": "2026-12-19T20:15:56+08:00",
+          "passive_ratio": 0.1613,
+          "passive_count": 5,
+          "svo_count": 31,
+          "voice_markers": [
+            "遭",
+            "人",
+            "被"
+          ],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "防曬",
+            "怎麼",
+            "包商",
+            "緊緊",
+            "手持",
+            "進行",
+            "拍下",
+            "影射"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "怎麼",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "到底"
+              ]
+            },
+            {
+              "target": "感嘆",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不禁"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "近期台北街頭有台電包商測量人員因防曬包緊緊、手持衛星定位儀器在靠近國防部附近進行地下管線測量",
+            "卻遭民眾拍下並影射涉國安問題",
+            "家屬與業者已出面澄清並蒐證擬提告，引發網路熱議",
+            "有網友不禁感嘆",
+            "一堆人被洗腦教育到要懷疑身邊每一個人"
+          ]
+        },
+        {
+          "article_id": "ETtoday",
+          "source": "ETtoday",
+          "title": "測量員「包緊防曬」遭街頭獵巫！家屬喊告 台電證實是包商人員",
+          "lead": "▲台電一名包商工作人員遭獵巫式公審，家屬喊告。（圖／翻攝Threads）\n台電包商人員近日在台北市大直區北安路周邊從事地下管線位置測繪，因穿戴防護裝備、全身遮蔽，被民眾拍照上網質疑身分，甚至遭網友冠上「匪諜」、「走狗」等標籤。工作人員妹妹出面澄清，哥哥只是配合工程進行測量，包覆身體是為了防曬，家屬已保存相關貼文及留言，準備採取法律行動。台電也證實對方為承包商人員。",
+          "url": "https://www.ettoday.net/news/20261219/3291691.htm",
+          "published_at": "2026-12-19T20:15:56+08:00",
+          "passive_ratio": 0.2353,
+          "passive_count": 4,
+          "svo_count": 17,
+          "voice_markers": [
+            "遭",
+            "遭獵",
+            "被"
+          ],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "獵巫",
+            "喊告",
+            "證實",
+            "翻攝",
+            "從事",
+            "遮蔽",
+            "拍照",
+            "質疑"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "遮蔽",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "全身"
+              ]
+            },
+            {
+              "target": "配合",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "只是"
+              ]
+            },
+            {
+              "target": "公審",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "巫式"
+              ]
+            },
+            {
+              "target": "留言",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "相關"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "家屬喊告",
+            "▲台電一名包商工作人員遭獵巫式公審",
+            "甚至遭網友冠上「匪諜」、「走狗」等標籤",
+            "工作人員妹妹出面澄清",
+            "哥哥只是配合工程進行測量"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "網友",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "冠上"
+            ],
+            "中時新聞網": [
+              "感嘆"
+            ],
+            "風傳媒": [
+              "轉傳",
+              "辱罵",
+              "拍下"
+            ]
+          }
+        },
+        {
+          "target": "台電",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "證實"
+            ],
+            "中時新聞網": [
+              "包商"
+            ],
+            "風傳媒": [
+              "回覆"
+            ]
+          }
+        },
+        {
+          "target": "民眾",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "質疑",
+              "拍照"
+            ],
+            "中時新聞網": [
+              "影射",
+              "拍下"
+            ]
+          }
+        },
+        {
+          "target": "身分",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "質疑"
+            ],
+            "中時新聞網": [
+              "掩飾"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "網友",
+          "agency_gap": 1.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "冠上"
+              ]
+            },
+            {
+              "article_id": "中時新聞網",
+              "source": "中時新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "感嘆"
+              ]
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 5,
+              "subject_count": 5,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "轉傳",
+                "辱罵",
+                "拍下"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台電",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "證實"
+              ]
+            },
+            {
+              "article_id": "中時新聞網",
+              "source": "中時新聞網",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "包商"
+              ]
+            },
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "回覆"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "民眾",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "質疑",
+                "拍照"
+              ]
+            },
+            {
+              "article_id": "中時新聞網",
+              "source": "中時新聞網",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "影射",
+                "拍下"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "身分",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "質疑"
+              ]
+            },
+            {
+              "article_id": "中時新聞網",
+              "source": "中時新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "掩飾"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "一堆人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中時新聞網",
+              "source": "中時新聞網",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 1,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 1.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "懷疑"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "人家",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "中時新聞網",
+              "source": "中時新聞網",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "測量"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "包商人員",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "從事"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "台電測量員",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "防曬"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "哥哥",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "配合",
+                "進行"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "國安",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "危害"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "包緊緊只是為了防曬",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "ETtoday",
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "沒想到男子其實是在做地下管線測量的工作人員，包緊緊只是為了防曬，家屬氣炸表示，將對散播不實言論的網友提告。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "工作人員妹妹出面澄清，哥哥只是配合工程進行測量，包覆身體是為了防曬，家屬已保存相關貼文及留言，準備採取法律行動。",
+              "similarity": 0.775
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "測量員「包緊防曬」遭街頭獵巫",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "outlets_absent": [
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中時新聞網",
+              "source": "中時新聞網",
+              "text": "台電測量員「包緊緊」防曬竟遭疑涉",
+              "similarity": 0.7122
+            },
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "測量員「包緊防曬」遭街頭獵巫",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "家屬喊告",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "中時新聞網",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "家屬喊告 台電證實是包商人員",
+              "similarity": 0.7514
+            },
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "▲台電一名包商工作人員遭獵巫式公審，家屬喊告。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "影片瘋傳遭獵巫「有國安問題」 親妹喊告造謠者：他很努力賺錢| 蕭宥宸",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "影片瘋傳遭獵巫「有國安問題」 親妹喊告造謠者：他很努力賺錢| 蕭宥宸",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "有女實況主",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "有女實況主",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "在台北街頭直播，遭陌生人攔路質疑拍街景恐危害國安後，又有網友在國防部附近拍下一名「全身包緊緊」、手拿桿子的男子",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "在台北街頭直播 ，遭陌生人攔路質疑拍街景恐危害國安後，又有網友在國防部附近拍下一名「全身包緊緊」、手拿桿子的男子， 質疑行跡可疑並上網公開影片 ，引發大批網友轉傳、辱罵。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "質疑行跡可疑並上網公開影片，引發大批網友轉傳、辱罵",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "在台北街頭直播 ，遭陌生人攔路質疑拍街景恐危害國安後，又有網友在國防部附近拍下一名「全身包緊緊」、手拿桿子的男子， 質疑行跡可疑並上網公開影片 ，引發大批網友轉傳、辱罵。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "沒想到男子其實是在做地下管線測量的工作人員",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "沒想到男子其實是在做地下管線測量的工作人員，包緊緊只是為了防曬，家屬氣炸表示，將對散播不實言論的網友提告。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "將對散播不實言論的網友提告",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "沒想到男子其實是在做地下管線測量的工作人員，包緊緊只是為了防曬，家屬氣炸表示，將對散播不實言論的網友提告。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "在台北市內湖靠近國防部的地方，發現一名全身包緊緊、行跡可疑的人",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "一名網友在Threads發文表示，在台北市內湖靠近國防部的地方，發現一名全身包緊緊、行跡可疑的人，拿著一根桿子不知道在做什麼。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "詢問後對方自稱是台電的",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "原PO說，詢問後對方自稱是台電的，正在用衛星定位測量地下管線，但他還是覺得怪怪的，加上台電要等到周一才會回覆，因此直接把影片、照片放上網。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "詢問後對方自稱正在用衛星定位測量地下管線",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "原PO說，詢問後對方自稱是台電的，正在用衛星定位測量地下管線，但他還是覺得怪怪的，加上台電要等到周一才會回覆，因此直接把影片、照片放上網。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "但他還是覺得怪怪的",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "原PO說，詢問後對方自稱是台電的，正在用衛星定位測量地下管線，但他還是覺得怪怪的，加上台電要等到周一才會回覆，因此直接把影片、照片放上網。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "因此直接把影片、照片放上網",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "風傳媒"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "中時新聞網"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "風傳媒",
+              "source": "風傳媒",
+              "text": "原PO說，詢問後對方自稱是台電的，正在用衛星定位測量地下管線，但他還是覺得怪怪的，加上台電要等到周一才會回覆，因此直接把影片、照片放上網。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "近期台北街頭有台電包商測量人員因防曬包緊緊、手持衛星定位儀器在靠近國防部附近進行地下管線測量",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "中時新聞網"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "風傳媒"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "中時新聞網",
+              "source": "中時新聞網",
+              "text": "近期台北街頭有台電包商測量人員因防曬包緊緊、手持衛星定位儀器在靠近國防部附近進行地下管線測量，卻遭民眾拍下並影射涉國安問題，家屬與業者已出面澄清並蒐證擬提告，引發網路熱議。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "中時新聞網"
+          ],
+          "sources": [
+            "中時新聞網"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.1613,
+            "mean_agent_ratio": 0.3158,
+            "mean_patient_ratio": 0.2632,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.3
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "ETtoday"
+          ],
+          "sources": [
+            "ETtoday"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.2353,
+            "mean_agent_ratio": 0.2193,
+            "mean_patient_ratio": 0.1491,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.2667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "風傳媒"
+          ],
+          "sources": [
+            "風傳媒"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.2895,
+            "mean_patient_ratio": 0.0789,
+            "entity_count_norm": 1.0,
+            "sentence_count_norm": 0.3
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.1322,
+        "max_passive_ratio": 0.2353,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 2,
+        "single_outlet_claim_count": 13,
+        "entity_count": 19,
+        "framing_cluster_count": 3
+      }
+    },
+    {
+      "event_id": "2026-12-20-女方-律師-法院-eed4fc",
+      "slug": "2026-12-20-女方-律師-法院-eed4fc",
+      "date": "2026-12-20",
+      "updated_at": "2026-12-20T05:06:29+08:00",
+      "headline": "訂婚後才知未婚夫是「試管嬰兒」！她秒退婚登熱搜 律師說話了",
+      "neutral_summary": "提出退婚要求 訂婚後才知未婚夫是「試管嬰兒",
+      "key_entities": [
+        "女方",
+        "律師",
+        "法院",
+        "熱搜",
+        "男女",
+        "重大疾病",
+        "兩人"
+      ],
+      "source_count": 3,
+      "article_count": 3,
+      "sources": [
+        "ETtoday",
+        "鏡週刊",
+        "GOtrip.hk"
+      ],
+      "highlights": [
+        "針對「女方」的用語，ETtoday使用「得知」；GOtrip.hk使用「得知」；鏡週刊使用「得知、發現」。",
+        "針對「律師」的用語，ETtoday使用「打臉」；GOtrip.hk使用「指出」；鏡週刊使用「表示」。",
+        "在識別出的 15 項事實陳述中，有 3 項獲多家媒體共同報導，12 項僅見於單一媒體報導。",
+        "依各家報導動詞與事實覆蓋結構，可分為 3 種不同的敘事群組。"
+      ],
+      "articles": [
+        {
+          "article_id": "ETtoday",
+          "source": "ETtoday",
+          "title": "訂婚才知未婚夫是「試管嬰兒」 女退婚鬧上法院！醫、律師全打臉",
+          "lead": "▲示意圖，與本文無關。（圖／VCG）\n大陸近日發生一起因「試管嬰兒」身分引發的感情糾紛，一對男女透過相親訂婚後，女方意外得知男方是試管嬰兒，隨即要求退婚，雙方更為此鬧上法院，所幸經法院調解後目前已達成和解。不過，這起事件在網路上曝光後掀起熱議，有法律與醫界人士紛紛強調試管嬰兒既非疾病，健康狀況也與自然受孕無異。",
+          "url": "https://www.ettoday.net/news/20261219/3291623.htm",
+          "published_at": "2026-12-19T18:24:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 12,
+          "voice_markers": [],
+          "framing_cluster_id": 3,
+          "framing_cluster_label": "Framing Cluster 3",
+          "key_verbs": [
+            "退婚",
+            "鬧上",
+            "打臉",
+            "無關",
+            "發生",
+            "得知",
+            "要求",
+            "達成"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "得知",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "意外"
+              ]
+            },
+            {
+              "target": "要求",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "隨即"
+              ]
+            },
+            {
+              "target": "達成",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "所幸"
+              ]
+            },
+            {
+              "target": "掀起",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不過"
+              ]
+            },
+            {
+              "target": "強調",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "紛紛"
+              ]
+            },
+            {
+              "target": "嬰兒",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "試管"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "醫、律師全打臉",
+            "大陸近日發生一起因「試管嬰兒」身分引發的感情糾紛",
+            "雙方更為此鬧上法院",
+            "所幸經法院調解後目前已達成和解",
+            "有法律與醫界人士紛紛強調試管嬰兒既非疾病"
+          ]
+        },
+        {
+          "article_id": "鏡週刊",
+          "source": "鏡週刊",
+          "title": "訂婚後才知未婚夫是「試管嬰兒」！她秒退婚登熱搜 律師說話了",
+          "lead": "傻眼！中國一對男女相親並訂婚後，女方得知男方是「試管嬰兒」，因此提出退婚。不過，律師則表示，試管嬰兒是輔助生殖的方法，不代表本人有健康問題，依法不需要主動告知。\n根據《荔枝新聞》報導，中國一對男女相親訂婚後，女方發現男方是透過試管嬰兒技術出生，因此提出退婚請求，所幸經法庭調解，兩人已經和解。不過，事件曝光後，一度衝上熱搜，引發網友熱議。",
+          "url": "https://www.mirrormedia.mg/external/mirrordaily_104903",
+          "published_at": "2026-12-19T18:24:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 16,
+          "voice_markers": [],
+          "framing_cluster_id": 1,
+          "framing_cluster_label": "Framing Cluster 1",
+          "key_verbs": [
+            "訂婚",
+            "退婚",
+            "說話",
+            "得知",
+            "提出",
+            "表示",
+            "代表",
+            "需要"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "提出",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "因此"
+              ]
+            },
+            {
+              "target": "表示",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不過"
+              ]
+            },
+            {
+              "target": "告知",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "依法",
+                "主動"
+              ]
+            },
+            {
+              "target": "和解",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "所幸",
+                "已經"
+              ]
+            },
+            {
+              "target": "衝上",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "不過",
+                "一度"
+              ]
+            },
+            {
+              "target": "嬰兒",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "試管"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "中國一對男女相親並訂婚後，女方得知男方是「試管嬰兒",
+            "她秒退婚登熱搜 律師說話了",
+            "因此提出退婚",
+            "試管嬰兒是輔助生殖的方法",
+            "不代表本人有健康問題"
+          ]
+        },
+        {
+          "article_id": "GOtrip.hk",
+          "source": "GOtrip.hk",
+          "title": "內地訂婚男女因試管嬰兒身分退婚｜律師指現行法律只明文要求告知重大疾病",
+          "lead": "內地一對男女經相親認識並訂婚後，女方得知未婚夫是經試管嬰兒技術出生，提出退婚要求，雙方最終經法庭調解和解。有律師指出，內地現行法律只明文要求婚前如實告知「重大疾病」，試管嬰兒身分不在必須主動披露之列。\n兩人的退婚爭議最終由法庭調解處理，結果屬雙方達成的協議，並非法院就披露責任作出的裁決。事件公開後在微博成為熱搜，網上討論主要涉及婚前披露義務的適用範圍與界線，以及對試管嬰兒技術的科學理解。",
+          "url": "https://www.gotrip.hk/%E4%BA%BA%E6%B0%A3%E8%A9%B1%E9%A1%8C/%E5%85%A7%E5%9C%B0%E8%A8%82%E5%A9%9A%E7%94%B7%E5%A5%B3%E5%9B%A0%E8%A9%A6%E7%AE%A1%E5%AC%B0%E5%85%92%E8%BA%AB%E5%88%86%E9%80%80%E5%A9%9A-%E5%BE%8B%E5%B8%AB%E6%8C%87%E7%8F%BE%E8%A1%8C%E6%B3%95%E5%BE%8B-1925059/",
+          "published_at": "2026-12-19T18:24:00+08:00",
+          "passive_ratio": 0.0,
+          "passive_count": 0,
+          "svo_count": 15,
+          "voice_markers": [],
+          "framing_cluster_id": 2,
+          "framing_cluster_label": "Framing Cluster 2",
+          "key_verbs": [
+            "退婚",
+            "要求",
+            "告知",
+            "訂婚",
+            "得知",
+            "出生",
+            "提出",
+            "調解"
+          ],
+          "evaluative_modifiers": [
+            {
+              "target": "要求",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "明文"
+              ]
+            },
+            {
+              "target": "調解",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "最終"
+              ]
+            },
+            {
+              "target": "告知",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "婚前",
+                "如實"
+              ]
+            },
+            {
+              "target": "披露",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "主動"
+              ]
+            },
+            {
+              "target": "處理",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "最終"
+              ]
+            },
+            {
+              "target": "涉及",
+              "target_type": "VERB_ACTION",
+              "modifiers": [
+                "主要"
+              ]
+            },
+            {
+              "target": "嬰兒",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "試管"
+              ]
+            },
+            {
+              "target": "法律",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "現行"
+              ]
+            },
+            {
+              "target": "疾病",
+              "target_type": "EVENT_NOUN",
+              "modifiers": [
+                "重大"
+              ]
+            }
+          ],
+          "unique_claims": [
+            "內地現行法律只明文要求婚前如實告知「重大疾病",
+            "兩人的退婚爭議最終由法庭調解處理",
+            "結果屬雙方達成的協議",
+            "結果屬雙方並非法院就披露責任作出的裁決",
+            "網上討論主要涉及婚前披露義務的適用範圍與界線，以及對試管嬰兒技術的科學理解"
+          ]
+        }
+      ],
+      "wording_differences": [
+        {
+          "target": "女方",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "得知"
+            ],
+            "GOtrip.hk": [
+              "得知"
+            ],
+            "鏡週刊": [
+              "得知",
+              "發現"
+            ]
+          }
+        },
+        {
+          "target": "律師",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "打臉"
+            ],
+            "GOtrip.hk": [
+              "指出"
+            ],
+            "鏡週刊": [
+              "表示"
+            ]
+          }
+        },
+        {
+          "target": "告知",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "鏡週刊": [
+              "依法",
+              "主動"
+            ],
+            "GOtrip.hk": [
+              "婚前",
+              "如實"
+            ]
+          }
+        },
+        {
+          "target": "法院",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "ETtoday": [
+              "達成",
+              "鬧上"
+            ],
+            "GOtrip.hk": [
+              "披露"
+            ]
+          }
+        },
+        {
+          "target": "熱搜",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "GOtrip.hk": [
+              "成為"
+            ],
+            "鏡週刊": [
+              "衝上"
+            ]
+          }
+        },
+        {
+          "target": "男女",
+          "target_type": "ACTOR_VERB",
+          "by_outlet": {
+            "GOtrip.hk": [
+              "退婚"
+            ],
+            "鏡週刊": [
+              "訂婚"
+            ]
+          }
+        },
+        {
+          "target": "要求",
+          "target_type": "VERB_ACTION",
+          "by_outlet": {
+            "ETtoday": [
+              "隨即"
+            ],
+            "GOtrip.hk": [
+              "明文"
+            ]
+          }
+        }
+      ],
+      "actor_framing": [
+        {
+          "entity_name": "女方",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "得知"
+              ]
+            },
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "得知"
+              ]
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 2,
+              "subject_count": 2,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "得知",
+                "發現"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "律師",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "打臉"
+              ]
+            },
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "指出"
+              ]
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "表示"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "法院",
+          "agency_gap": 0.5,
+          "outlets": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "total_mentions": 2,
+              "subject_count": 1,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.5,
+              "patient_ratio": 0.5,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "達成",
+                "鬧上"
+              ]
+            },
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "披露"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "熱搜",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "成為"
+              ]
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 1,
+              "subject_count": 0,
+              "object_count": 1,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "衝上"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "男女",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "退婚"
+              ]
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "訂婚"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "兩人",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "total_mentions": 1,
+              "subject_count": 1,
+              "object_count": 0,
+              "passive_count": 0,
+              "agent_ratio": 1.0,
+              "patient_ratio": 0.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "和解"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_name": "重大疾病",
+          "agency_gap": 0.0,
+          "outlets": [
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "total_mentions": 2,
+              "subject_count": 0,
+              "object_count": 2,
+              "passive_count": 0,
+              "agent_ratio": 0.0,
+              "patient_ratio": 1.0,
+              "passive_ratio": 0.0,
+              "modifiers": [],
+              "associated_verbs": [
+                "告知"
+              ]
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "cluster_id": "C01",
+          "representative": "提出退婚要求",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "ETtoday",
+            "GOtrip.hk",
+            "鏡週刊"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "text": "內地一對男女經相親認識並訂婚後，女方得知未婚夫是經試管嬰兒技術出生，提出退婚要求，雙方最終經法庭調解和解。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "大陸近日發生一起因「試管嬰兒」身分引發的感情糾紛，一對男女透過相親訂婚後，女方意外得知男方是試管嬰兒，隨即要求退婚，雙方更為此鬧上法院，所幸經法院調解後目前已達成和解。",
+              "similarity": 0.9463
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "根據《荔枝新聞》報導，中國一對男女相親訂婚後，女方發現男方是透過試管嬰兒技術出生，因此提出退婚請求，所幸經法庭調解，兩人已經和解。",
+              "similarity": 0.7756
+            }
+          ]
+        },
+        {
+          "cluster_id": "C02",
+          "representative": "訂婚後才知未婚夫是「試管嬰兒",
+          "coverage_count": 3,
+          "total_articles": 3,
+          "coverage_ratio": 1.0,
+          "coverage_category": "Widely shared",
+          "outlets_present": [
+            "ETtoday",
+            "GOtrip.hk",
+            "鏡週刊"
+          ],
+          "outlets_absent": [],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "訂婚後才知未婚夫是「試管嬰兒」！",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "大陸近日發生一起因「試管嬰兒」身分引發的感情糾紛，一對男女透過相親訂婚後，女方意外得知男方是試管嬰兒，隨即要求退婚，雙方更為此鬧上法院，所幸經法院調解後目前已達成和解。",
+              "similarity": 0.8801
+            },
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "訂婚才知未婚夫是「試管嬰兒」 女退婚鬧上法院",
+              "similarity": 0.8782
+            },
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "text": "內地一對男女經相親認識並訂婚後，女方得知未婚夫是經試管嬰兒技術出生，提出退婚要求，雙方最終經法庭調解和解。",
+              "similarity": 0.8595
+            }
+          ]
+        },
+        {
+          "cluster_id": "C03",
+          "representative": "事件公開後在微博成為熱搜",
+          "coverage_count": 2,
+          "total_articles": 3,
+          "coverage_ratio": 0.6667,
+          "coverage_category": "Commonly reported",
+          "outlets_present": [
+            "GOtrip.hk",
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "ETtoday"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "不過，事件曝光後，一度衝上熱搜，引發網友熱議。",
+              "similarity": 0.8548
+            },
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "text": "事件公開後在微博成為熱搜，網上討論主要涉及婚前披露義務的適用範圍與界線，以及對試管嬰兒技術的科學理解。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C04",
+          "representative": "中國一對男女相親並訂婚後，女方得知男方是「試管嬰兒",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "GOtrip.hk"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "中國一對男女相親並訂婚後，女方得知男方是「試管嬰兒」，因此提出退婚。",
+              "similarity": 1.0
+            },
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "根據《荔枝新聞》報導，中國一對男女相親訂婚後，女方發現男方是透過試管嬰兒技術出生，因此提出退婚請求，所幸經法庭調解，兩人已經和解。",
+              "similarity": 0.9153
+            }
+          ]
+        },
+        {
+          "cluster_id": "C05",
+          "representative": "內地現行法律只明文要求婚前如實告知「重大疾病",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "GOtrip.hk"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "text": "內地訂婚男女因試管嬰兒身分退婚｜律師指現行法律只明文要求告知重大疾病",
+              "similarity": 0.8099
+            },
+            {
+              "article_id": "GOtrip.hk",
+              "source": "GOtrip.hk",
+              "text": "有律師指出，內地現行法律只明文要求婚前如實告知「重大疾病」，試管嬰兒身分不在必須主動披露之列。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C06",
+          "representative": "醫、律師全打臉",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "GOtrip.hk",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "！醫、律師全打臉",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C07",
+          "representative": "大陸近日發生一起因「試管嬰兒」身分引發的感情糾紛",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "GOtrip.hk",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "大陸近日發生一起因「試管嬰兒」身分引發的感情糾紛，一對男女透過相親訂婚後，女方意外得知男方是試管嬰兒，隨即要求退婚，雙方更為此鬧上法院，所幸經法院調解後目前已達成和解。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C08",
+          "representative": "雙方更為此鬧上法院",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "GOtrip.hk",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "大陸近日發生一起因「試管嬰兒」身分引發的感情糾紛，一對男女透過相親訂婚後，女方意外得知男方是試管嬰兒，隨即要求退婚，雙方更為此鬧上法院，所幸經法院調解後目前已達成和解。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C09",
+          "representative": "所幸經法院調解後目前已達成和解",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "GOtrip.hk",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "大陸近日發生一起因「試管嬰兒」身分引發的感情糾紛，一對男女透過相親訂婚後，女方意外得知男方是試管嬰兒，隨即要求退婚，雙方更為此鬧上法院，所幸經法院調解後目前已達成和解。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C10",
+          "representative": "有法律與醫界人士紛紛強調試管嬰兒既非疾病",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "GOtrip.hk",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "不過，這起事件在網路上曝光後掀起熱議，有法律與醫界人士紛紛強調試管嬰兒既非疾病，健康狀況也與自然受孕無異。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C11",
+          "representative": "健康狀況也與自然受孕無異",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "ETtoday"
+          ],
+          "outlets_absent": [
+            "GOtrip.hk",
+            "鏡週刊"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "ETtoday",
+              "source": "ETtoday",
+              "text": "不過，這起事件在網路上曝光後掀起熱議，有法律與醫界人士紛紛強調試管嬰兒既非疾病，健康狀況也與自然受孕無異。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C12",
+          "representative": "她秒退婚登熱搜 律師說話了",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "GOtrip.hk"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "她秒退婚登熱搜 律師說話了",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C13",
+          "representative": "因此提出退婚",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "GOtrip.hk"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "中國一對男女相親並訂婚後，女方得知男方是「試管嬰兒」，因此提出退婚。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C14",
+          "representative": "試管嬰兒是輔助生殖的方法",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "GOtrip.hk"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "不過，律師則表示，試管嬰兒是輔助生殖的方法，不代表本人有健康問題，依法不需要主動告知。",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "cluster_id": "C15",
+          "representative": "不代表本人有健康問題",
+          "coverage_count": 1,
+          "total_articles": 3,
+          "coverage_ratio": 0.3333,
+          "coverage_category": "Single-outlet",
+          "outlets_present": [
+            "鏡週刊"
+          ],
+          "outlets_absent": [
+            "ETtoday",
+            "GOtrip.hk"
+          ],
+          "source_sentences": [
+            {
+              "article_id": "鏡週刊",
+              "source": "鏡週刊",
+              "text": "不過，律師則表示，試管嬰兒是輔助生殖的方法，不代表本人有健康問題，依法不需要主動告知。",
+              "similarity": 1.0
+            }
+          ]
+        }
+      ],
+      "framing_clusters": [
+        {
+          "cluster_id": 1,
+          "label": "Framing Cluster 1",
+          "article_ids": [
+            "鏡週刊"
+          ],
+          "sources": [
+            "鏡週刊"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5714,
+            "mean_patient_ratio": 0.1429,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.2667
+          }
+        },
+        {
+          "cluster_id": 2,
+          "label": "Framing Cluster 2",
+          "article_ids": [
+            "GOtrip.hk"
+          ],
+          "sources": [
+            "GOtrip.hk"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.5714,
+            "mean_patient_ratio": 0.2857,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.1667
+          }
+        },
+        {
+          "cluster_id": 3,
+          "label": "Framing Cluster 3",
+          "article_ids": [
+            "ETtoday"
+          ],
+          "sources": [
+            "ETtoday"
+          ],
+          "centroid_description": {
+            "passive_ratio": 0.0,
+            "mean_agent_ratio": 0.3571,
+            "mean_patient_ratio": 0.0714,
+            "entity_count_norm": 0.7,
+            "sentence_count_norm": 0.3
+          }
+        }
+      ],
+      "metrics": {
+        "avg_passive_ratio": 0.0,
+        "max_passive_ratio": 0.0,
+        "min_passive_ratio": 0.0,
+        "shared_claim_count": 3,
+        "single_outlet_claim_count": 12,
+        "entity_count": 7,
+        "framing_cluster_count": 3
+      }
+    }
+  ],
+  "feed_stats": {
+    "feeds_total": 37,
+    "feeds_succeeded": 35,
+    "feeds_failed": 2,
+    "failed_feeds": [
+      "VOA美國之音",
+      "中央廣播電台"
+    ],
+    "raw_items_count": 578,
+    "deduped_items_count": 298
+  }
+}
