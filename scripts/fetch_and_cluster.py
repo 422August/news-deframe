@@ -849,11 +849,43 @@ def _enrich_short_leads(items: list[RawNewsItem], *, max_workers: int = 10) -> N
         logger.debug("Short-lead enrichment updated %d/%d items.", sum(results), len(targets))
 
 
-def enrich_cluster_leads(clusters: list[list[RawNewsItem]], *, max_workers: int = 8) -> None:
-    """Decode Google News URLs and fetch lead paragraphs ONLY for surviving clustered events."""
+def enrich_cluster_leads(
+    clusters: list[list[RawNewsItem]],
+    *,
+    max_workers: int = 8,
+    max_leads_per_cluster: int = 5,
+    max_gnews_decodes: int = 60,
+) -> None:
+    """Decode Google News URLs and fetch lead paragraphs ONLY for surviving clustered events.
+
+    Caps per-cluster lead enrichment and total ``gnewsdecoder`` calls so expanded
+    events stay fast on CPU-only GitHub Actions runners.
+    """
     import httpx
 
-    targets = [it for cl in clusters for it in cl if len(it.lead) < 60]
+    targets: list[RawNewsItem] = []
+    gnews_target_urls: set[int] = set()
+    gnews_count = 0
+
+    for cl in clusters:
+        have_lead = sum(1 for it in cl if len(it.lead) >= 60)
+        if have_lead >= max_leads_per_cluster:
+            continue
+        need = max_leads_per_cluster - have_lead
+        for it in cl:
+            if len(it.lead) >= 60:
+                continue
+            is_gnews = "news.google.com/rss/articles" in it.url
+            if is_gnews:
+                if gnews_count >= max_gnews_decodes:
+                    continue
+                gnews_count += 1
+                gnews_target_urls.add(id(it))
+            targets.append(it)
+            need -= 1
+            if need <= 0:
+                break
+
     if not targets:
         return
 
@@ -869,7 +901,7 @@ def enrich_cluster_leads(clusters: list[list[RawNewsItem]], *, max_workers: int 
         )
     }
 
-    gnews_sem = threading.Semaphore(2)
+    gnews_sem = threading.Semaphore(5)
 
     with httpx.Client(
         headers=headers,
@@ -879,10 +911,10 @@ def enrich_cluster_leads(clusters: list[list[RawNewsItem]], *, max_workers: int 
     ) as client:
         def _enrich_one(item: RawNewsItem) -> bool:
             url = item.url
-            if "news.google.com/rss/articles" in url and gnewsdecoder is not None:
+            if id(item) in gnews_target_urls and "news.google.com/rss/articles" in url and gnewsdecoder is not None:
                 try:
                     with gnews_sem:
-                        res = gnewsdecoder(url, interval=0.15)
+                        res = gnewsdecoder(url, interval=0.05)
                     decoded = (res or {}).get("decoded_url")
                     if decoded:
                         url = decoded
@@ -898,7 +930,7 @@ def enrich_cluster_leads(clusters: list[list[RawNewsItem]], *, max_workers: int 
                     extracted = extract_lead_paragraphs(resp.text, title=item.title, max_paragraphs=2)
                     if len(extracted) > len(item.lead):
                         item.lead = extracted
-                        item.parsed_article = None  # invalidate title-only parse so lead is analyzed
+                        item.parsed_article = None  # invalidate title-only parse so lead is batch re-parsed
                         return True
             except Exception as exc:  # noqa: BLE001
                 logger.debug("Cluster lead fetch failed for %s: %s", url, exc)
@@ -906,7 +938,12 @@ def enrich_cluster_leads(clusters: list[list[RawNewsItem]], *, max_workers: int 
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
             results = list(pool.map(_enrich_one, targets))
-        logger.debug("Cluster lead enrichment updated %d/%d items.", sum(results), len(targets))
+        logger.info(
+            "Cluster lead enrichment updated %d/%d items (%d gnews decodes attempted).",
+            sum(results),
+            len(targets),
+            gnews_count,
+        )
 
 
 def fetch_taiwan_news(
@@ -1131,33 +1168,51 @@ def _build_combined_feature_matrix(
     return np.hstack([scaled_emb, scaled_ent]).astype(np.float32)
 
 
+_GENERIC_CLUSTER_ENTITIES: frozenset[str] = frozenset(
+    {
+        "台灣", "臺灣", "中華民國", "美國", "中國", "大陸", "日本", "韓國",
+        "政府", "行政院", "立法院", "國民黨", "民進黨", "民眾黨", "藍營", "綠營", "白營",
+        "總統", "院長", "部長", "市長", "縣長", "議員", "立委", "議長", "副議長",
+        "主席", "黨部", "黨籍", "黨紀", "選舉", "警方", "台灣人",
+    }
+)
+
+
 def _split_incoherent_cluster(
     cluster_indices: list[int],
     cand_items: Sequence[RawNewsItem],
     sim_emb: np.ndarray,
     *,
     min_emb_edge: float = 0.78,
-    min_bigram_edge: float = 0.12,
+    min_bigram_edge: float = 0.15,
+    min_ent_emb_edge: float = 0.60,
+    min_bigram_emb_edge: float = 0.55,
     entity_df: Counter[str] | None = None,
 ) -> list[list[RawNewsItem]]:
     """Split a cluster into topically cohesive connected components.
 
-    Ignores overly frequent generic entities (e.g. country/common nouns) so
-    broad terms never bridge unrelated events into one cluster.
+    Ignores generic party/office/country entities and requires semantic support
+    so broad terms (e.g. '國民黨' / '議長') never bridge unrelated local stories.
     """
     m = len(cluster_indices)
     if m <= 1:
         return [[cand_items[i] for i in cluster_indices]]
 
     total_cands = len(cand_items)
-    max_entity_df = max(4, int(0.05 * total_cands))
+    max_entity_df = max(3, int(0.03 * total_cands))
     if entity_df is not None:
         ent_sets = [
-            {e for e in cand_items[i].entities if entity_df.get(e, 0) < max_entity_df}
+            {
+                e for e in cand_items[i].entities
+                if entity_df.get(e, 0) < max_entity_df and e not in _GENERIC_CLUSTER_ENTITIES
+            }
             for i in cluster_indices
         ]
     else:
-        ent_sets = [set(cand_items[i].entities) for i in cluster_indices]
+        ent_sets = [
+            {e for e in cand_items[i].entities if e not in _GENERIC_CLUSTER_ENTITIES}
+            for i in cluster_indices
+        ]
     bg_sets = [_event_bigrams(cand_items[i].title) for i in cluster_indices]
 
     adj: list[list[int]] = [[] for _ in range(m)]
@@ -1172,7 +1227,11 @@ def _split_incoherent_cluster(
                 else 0.0
             )
             emb_sim = float(sim_emb[idx_a, idx_b])
-            if shared_ent or jacc >= min_bigram_edge or emb_sim >= min_emb_edge:
+            if (
+                (shared_ent and emb_sim >= min_ent_emb_edge)
+                or (jacc >= min_bigram_edge and emb_sim >= min_bigram_emb_edge)
+                or emb_sim >= min_emb_edge
+            ):
                 adj[a].append(b)
                 adj[b].append(a)
 
@@ -1268,7 +1327,7 @@ def _is_coherent_analyzed_event(event_dict: dict[str, Any]) -> bool:
 def cluster_news_events(
     items: list[RawNewsItem],
     *,
-    distance_threshold: float = 0.36,
+    distance_threshold: float = 0.32,
     min_sources: int = 3,
     entity_weight: float = 0.25,
     max_events: int = 30,
@@ -1654,7 +1713,7 @@ def expand_clusters_via_google_news(
     now: datetime | None = None,
     hours: int = 12,
     lang: str = "zh",
-    max_outlets_per_event: int = 15,
+    max_outlets_per_event: int = 8,
     request_delay: float = 0.35,
     min_title_sim: float = 0.60,
     embed_fn: Callable[[list[str]], np.ndarray] | None = None,
@@ -1976,7 +2035,7 @@ def _union_event_articles(
     articles_b: Sequence[dict[str, Any]],
     *,
     lang: str = "zh",
-    max_outlets_per_event: int = 15,
+    max_outlets_per_event: int = 8,
 ) -> list[dict[str, Any]]:
     """Union article dicts from two same-day snapshots of the same event."""
     normalized_all: list[dict[str, Any]] = []
@@ -2056,7 +2115,7 @@ def _merge_day_events(
     new_events: list[dict[str, Any]],
     *,
     lang: str = "zh",
-    max_outlets_per_event: int = 15,
+    max_outlets_per_event: int = 8,
     reanalyze_fn: Callable[[list[dict[str, Any]], dict[str, Any]], dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Merge same-day runs by unioning distinct outlets and preserving published slugs."""
@@ -2174,7 +2233,8 @@ def write_events_output(
     retention_days: int = 365,
     feed_stats: dict[str, Any] | None = None,
     lang: str = "zh",
-    max_outlets_per_event: int = 15,
+    max_outlets_per_event: int = 8,
+    max_events: int | None = None,
     reanalyze_fn: Callable[[list[dict[str, Any]], dict[str, Any]], dict[str, Any]] | None = None,
 ) -> Path | None:
     """Write ``events.json`` and ``archive/YYYY-MM-DD.json`` (merging same-day runs)."""
@@ -2213,6 +2273,9 @@ def write_events_output(
                 )
         except Exception as exc:  # noqa: BLE001
             logger.warning("Could not merge existing %s: %s", archive_path, exc)
+
+    if max_events is not None and max_events > 0 and len(final_events) > max_events:
+        final_events = final_events[:max_events]
 
     available_dates = _scan_available_dates(archive_dir, resolved_date)
     payload: dict[str, Any] = {
@@ -2544,7 +2607,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--distance-threshold",
         type=float,
-        default=0.36,
+        default=0.32,
         help="Cosine distance threshold for AgglomerativeClustering.",
     )
     parser.add_argument("--entity-weight", type=float, default=0.25, help="Proper noun overlap weight [0, 1].")
@@ -2563,7 +2626,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--allow-empty", action="store_true", help="Allow overwriting with empty events list.")
     parser.add_argument("--replace-day", action="store_true", help="Overwrite same-day archive instead of merging morning/evening runs.")
     parser.add_argument("--no-expand-clusters", action="store_true", help="Skip expanding clusters via Google News RSS search.")
-    parser.add_argument("--max-outlets-per-event", type=int, default=15, help="Maximum outlets kept per expanded event.")
+    parser.add_argument("--max-outlets-per-event", type=int, default=8, help="Maximum outlets kept per expanded event.")
     parser.add_argument("--seed-sample", action="store_true", help="Generate deterministic sample events offline.")
     args = parser.parse_args(argv)
 
@@ -2654,6 +2717,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 deduped_clusters.append(cleaned_cl)
         clusters = deduped_clusters
 
+    # Batch-parse all expanded or lead-updated articles once via nlp.pipe instead of
+    # falling back to slow single-article transformer calls inside analyze_event_articles.
+    to_parse = [it for cl in clusters for it in cl if it.parsed_article is None]
+    if to_parse:
+        logger.info("Batch-parsing %d new/updated cluster article(s) via spaCy nlp.pipe.", len(to_parse))
+        _extract_entities_and_cache_parses(to_parse, lang=lang)
+
     analyzed_events: list[dict[str, Any]] = []
     for idx, cluster_items in enumerate(clusters, start=1):
         inputs = [
@@ -2720,6 +2790,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         feed_stats=feed_stats,
         lang=lang,
         max_outlets_per_event=args.max_outlets_per_event,
+        max_events=max_events,
         reanalyze_fn=_reanalyze_merged,
     )
     return 0

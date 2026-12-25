@@ -506,3 +506,28 @@ def test_merge_day_events_unions_articles_and_preserves_slug() -> None:
     assert set(merged[0]["sources"]) == {"聯合新聞網", "自由時報", "ETtoday", "TVBS", "東森新聞"}
 
 
+def test_split_incoherent_cluster_blocks_generic_party_and_office_bridging() -> None:
+    from datetime import datetime, timezone
+    import numpy as np
+    from scripts.fetch_and_cluster import RawNewsItem, _split_incoherent_cluster
+
+    now = datetime(2026, 12, 25, 10, 0, tzinfo=timezone.utc)
+    changhua_1 = RawNewsItem("彰化議長確定變天！許原龍勝出 謝典霖無緣六連霸", "", "中天新聞網", "https://example.com/1", now, entities=["彰化", "許原龍", "國民黨", "議長"])
+    changhua_2 = RawNewsItem("民進黨助攻！國民黨許原龍31票奪得彰化縣議長", "", "鏡週刊", "https://example.com/2", now, entities=["彰化", "許原龍", "民進黨", "國民黨", "議長"])
+    penghu = RawNewsItem("國民黨失守澎湖議會龍頭！無黨籍藍凱元扶正 許國政當選副議長", "", "民視", "https://example.com/3", now, entities=["澎湖", "藍凱元", "國民黨", "議長"])
+    kaohsiung = RawNewsItem("創合併後歷史！康裕成39票連任高市議長", "", "三立新聞網", "https://example.com/4", now, entities=["康裕成", "民進黨", "議長"])
+
+    # Moderate similarity between different county speaker races, high similarity within Changhua
+    sim = np.array(
+        [
+            [1.00, 0.80, 0.65, 0.62],
+            [0.80, 1.00, 0.66, 0.64],
+            [0.65, 0.66, 1.00, 0.63],
+            [0.62, 0.64, 0.63, 1.00],
+        ],
+        dtype=np.float32,
+    )
+    comps = _split_incoherent_cluster([0, 1, 2, 3], [changhua_1, changhua_2, penghu, kaohsiung], sim)
+    assert sorted(len(c) for c in comps) == [1, 1, 2]
+
+
