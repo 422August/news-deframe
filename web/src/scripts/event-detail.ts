@@ -224,6 +224,31 @@ function initMissingPerspectiveLens(): void {
   }
 }
 
+function initDispatchClusterFilter(): void {
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-dispatch-cluster-filter]')
+  );
+  const rows = Array.from(
+    document.querySelectorAll<HTMLElement>('.dispatch-list .dispatch-row')
+  );
+  if (buttons.length === 0 || rows.length === 0) return;
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.dispatchClusterFilter || 'all';
+      for (const b of buttons) {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+      for (const row of rows) {
+        row.hidden = target !== 'all' && row.dataset.clusterId !== target;
+      }
+    });
+  }
+}
+
 initEventTabsAndClaims();
+initDispatchClusterFilter();
 initShareButton();
 initMissingPerspectiveLens();

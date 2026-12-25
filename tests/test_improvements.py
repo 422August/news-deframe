@@ -216,3 +216,48 @@ def test_framing_clusters_scales_k_and_avoids_single_outlet_collapse() -> None:
     # Small event (n=3) still caps cleanly at <= 3 clusters
     small_clusters = cluster_articles(articles[:3], matrix, [], n_clusters=None)
     assert len(small_clusters) <= 3
+
+
+def test_analyze_event_articles_populates_cluster_focus_and_top_verbs() -> None:
+    def fake_embed(texts: list[str]) -> np.ndarray:
+        vecs = []
+        for t in texts:
+            if "開除" in t:
+                vecs.append([1.0, 0.0])
+            else:
+                vecs.append([0.0, 1.0])
+        return np.array(vecs, dtype=np.float32)
+
+    pa = [
+        ParsedArticle(
+            article_id="A",
+            sentences=["國民黨強調一律開除黨籍。"],
+            svo_records=[SVORecord(sentence="國民黨強調一律開除黨籍。", verb="開除", is_passive=False)],
+        ),
+        ParsedArticle(
+            article_id="B",
+            sentences=["國民黨表示違紀一律開除黨籍。"],
+            svo_records=[SVORecord(sentence="國民黨表示違紀一律開除黨籍。", verb="開除", is_passive=False)],
+        ),
+        ParsedArticle(
+            article_id="C",
+            sentences=["議員強調自己是為落實藍白合作。"],
+            svo_records=[SVORecord(sentence="議員強調自己是為落實藍白合作。", verb="落實", is_passive=False)],
+        ),
+    ]
+    res = analyze_event_articles(
+        [
+            {"title": "標題A", "lead": "導言A", "source": "媒體A", "url": "https://a.test/1", "published_at": "2026-12-25T08:00:00+08:00"},
+            {"title": "標題B", "lead": "導言B", "source": "媒體B", "url": "https://b.test/1", "published_at": "2026-12-25T08:05:00+08:00"},
+            {"title": "標題C", "lead": "導言C", "source": "媒體C", "url": "https://c.test/1", "published_at": "2026-12-25T08:10:00+08:00"},
+        ],
+        date="2026-12-25",
+        parsed_articles=pa,
+        embed_fn=fake_embed,
+    )
+    assert len(res["framing_clusters"]) >= 1
+    for fc in res["framing_clusters"]:
+        assert "focus_claim" in fc
+        assert "top_verbs" in fc
+        assert isinstance(fc["top_verbs"], list)
+    assert any(fc["focus_claim"] and "開除" in fc["focus_claim"] for fc in res["framing_clusters"])

@@ -492,6 +492,63 @@ def _build_claims_comparison(
     return items
 
 
+def _build_cluster_focus(
+    fc: FramingCluster,
+    analysis: EventAnalysis,
+    parsed_by_id: dict[str, ParsedArticle],
+    lang: str = "zh",
+) -> tuple[str | None, list[str]]:
+    """Derive objective, non-ideological focus claim and distinctive verbs for one framing cluster."""
+    member_ids = set(fc.article_ids)
+    n_in = len(member_ids)
+    if n_in == 0:
+        return None, []
+    n_out = max(1, len(analysis.article_ids) - n_in)
+
+    # 1. Highest-lift representative claim inside this cluster
+    max_len = 110 if lang == "en" else 72
+    best_claim: tuple[tuple[int, float, int, int], str] | None = None
+    for cc in analysis.claim_clusters:
+        in_cnt = sum(1 for aid in cc.article_ids if aid in member_ids)
+        if in_cnt == 0:
+            continue
+        out_cnt = cc.coverage_count - in_cnt
+        lift = (in_cnt / n_in) - (out_cnt / n_out)
+        if lift <= 0:
+            continue
+        rep = cc.representative.strip()
+        if not rep:
+            continue
+        score = (1 if (n_in >= 2 and in_cnt >= 2) else 0, round(lift, 4), in_cnt, -len(rep))
+        if best_claim is None or score > best_claim[0]:
+            best_claim = (score, rep)
+
+    focus_claim: str | None = None
+    if best_claim is not None:
+        rep = best_claim[1]
+        focus_claim = rep if len(rep) <= max_len else f"{rep[: max_len - 1].rstrip('，、；,. ')}…"
+
+    # 2. Distinctive SVO verbs appearing more often inside this cluster than outside
+    in_verb_counts: dict[str, int] = {}
+    out_verb_counts: dict[str, int] = {}
+    for aid in analysis.article_ids:
+        pa = parsed_by_id.get(aid)
+        if not pa:
+            continue
+        seen_verbs = {r.verb.strip() for r in pa.svo_records if r.verb and len(r.verb.strip()) >= 2}
+        target_map = in_verb_counts if aid in member_ids else out_verb_counts
+        for verb in seen_verbs:
+            target_map[verb] = target_map.get(verb, 0) + 1
+
+    ranked_verbs = sorted(
+        in_verb_counts.items(),
+        key=lambda kv: (kv[1] - 0.5 * out_verb_counts.get(kv[0], 0), kv[1], kv[0]),
+        reverse=True,
+    )
+    top_verbs = [v for v, _ in ranked_verbs[:4]]
+    return focus_claim, top_verbs
+
+
 def _build_highlights(
     articles: Sequence[OutletFramingComparison],
     wording_diffs: Sequence[WordingDifference],
@@ -675,12 +732,21 @@ def analyze_event_articles(
     resolved_slug = slug or generate_event_slug(date_str, resolved_headline, key_entities)
     resolved_event_id = event_id or resolved_slug
 
+    from news_deframe.parser.spacy_loader import detect_language
+
+    resolved_lang = lang or detect_language(
+        " ".join(f"{item.title} {item.lead}" for item in norm_inputs[:3])
+    )
+
     # Map article_id -> framing cluster
     cluster_by_aid: dict[str, FramingCluster] = {}
     framing_clusters_out: list[dict[str, Any]] = []
     for fc in analysis.framing_clusters:
         for aid in fc.article_ids:
             cluster_by_aid[aid] = fc
+        focus_claim, top_verbs = _build_cluster_focus(
+            fc, analysis, parsed_by_id, lang=resolved_lang
+        )
         framing_clusters_out.append(
             {
                 "cluster_id": fc.cluster_id,
@@ -690,6 +756,8 @@ def analyze_event_articles(
                     [source_by_id.get(aid, aid) for aid in fc.article_ids]
                 ),
                 "centroid_description": dict(fc.centroid_description),
+                "focus_claim": focus_claim,
+                "top_verbs": top_verbs,
             }
         )
 
@@ -757,11 +825,6 @@ def analyze_event_articles(
         norm_inputs, parsed_by_id, source_by_id, analysis.entity_outlet_matrix
     )
     actor_framing = _build_actor_framing(analysis.entity_outlet_matrix, source_by_id)
-    from news_deframe.parser.spacy_loader import detect_language
-
-    resolved_lang = lang or detect_language(
-        " ".join(f"{item.title} {item.lead}" for item in norm_inputs[:3])
-    )
     claims_out = _build_claims_comparison(analysis, source_by_id)
     neutral_summary = _build_neutral_summary(norm_inputs, analysis, lang=resolved_lang)
     highlights = _build_highlights(

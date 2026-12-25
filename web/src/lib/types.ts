@@ -73,6 +73,8 @@ export interface FramingClusterItem {
   article_ids: string[];
   sources: string[];
   centroid_description: Record<string, number>;
+  focus_claim?: string | null;
+  top_verbs?: string[];
 }
 
 export interface EventMetrics {

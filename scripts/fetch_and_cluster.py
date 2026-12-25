@@ -428,6 +428,87 @@ _PORTAL_OUTLETS: frozenset[str] = frozenset(
     }
 )
 
+_MAINSTREAM_OUTLETS_ZH: frozenset[str] = frozenset(
+    {
+        "中央社",
+        "自由時報",
+        "聯合新聞網",
+        "中時新聞網",
+        "ETtoday",
+        "TVBS",
+        "三立新聞網",
+        "民視",
+        "公視",
+        "東森新聞",
+        "華視",
+        "台視",
+        "新頭殼",
+        "風傳媒",
+        "鏡週刊",
+        "鏡新聞",
+        "上報",
+        "太報",
+        "經濟日報",
+        "工商時報",
+        "鉅亨網",
+        "NOWnews",
+        "中央廣播電台",
+        "關鍵評論網",
+        "科技新報",
+        "報導者",
+        "天下雜誌",
+        "遠見雜誌",
+        "今周刊",
+        "BBC中文",
+        "德國之聲",
+        "法廣RFI",
+        "壹蘋新聞網",
+        "中天新聞網",
+    }
+)
+
+_MAINSTREAM_OUTLETS_EN: frozenset[str] = frozenset(
+    {
+        "BBC News",
+        "Reuters",
+        "AP News",
+        "NPR",
+        "Al Jazeera",
+        "The Guardian",
+        "PBS NewsHour",
+        "DW",
+        "France 24",
+        "CNBC",
+        "CBS News",
+        "ABC News",
+        "NBC News",
+        "CBC News",
+        "Politico",
+        "CNN",
+        "Fox News",
+        "USA Today",
+        "The Hill",
+        "Axios",
+        "Sky News",
+        "The New York Times",
+        "The Washington Post",
+        "Bloomberg.com",
+    }
+)
+
+
+def _outlet_priority_tier(source: str, *, lang: str = "zh") -> int:
+    """Return outlet priority tier: 2=mainstream, 1=other named outlet, 0=portal or raw domain."""
+    s = (source or "").strip()
+    if not s or s in _PORTAL_OUTLETS:
+        return 0
+    mainstream = _MAINSTREAM_OUTLETS_EN if lang == "en" else _MAINSTREAM_OUTLETS_ZH
+    if s in mainstream:
+        return 2
+    if "." in s and re.search(r"\.[a-z]{2,}", s.lower()):
+        return 0
+    return 1
+
 _OPINION_TITLE_PATTERN = re.compile(
     r"^(?:自由廣場|自由開講|蘋果論壇|聯合報黑白集|黑白集|社論|短評|名家評論|觀點投書|讀者投書|投書|專欄)\s*[》〉｜|：:/／]"
     r"|(?:專欄|社論|投書)\s*[）)】]$"
@@ -485,6 +566,14 @@ _BOILERPLATE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^（圖／.*）$"),
 )
 
+_BOILERPLATE_CONTAINS_PATTERN = re.compile(
+    r"本網站使用\s*cookie|cookie\s*政策|隱私權政策|同意使用|IWIN網路內容防護|人才招募|"
+    r"關於[^\s]{1,10}\s+RSS|"
+    r"\b(?:we use cookies|accept all cookies|cookie policy|privacy policy|"
+    r"enable javascript|please subscribe|sign in to continue|all rights reserved)\b",
+    re.IGNORECASE,
+)
+
 
 @dataclass
 class RawNewsItem:
@@ -522,7 +611,10 @@ def normalize_source_name(raw_source: str, *, lang: str = "zh") -> str:
 
 
 _CATEGORY_SUFFIX_PATTERN = re.compile(
-    r"\s*(?:\||[-–—])\s*(?:政治|財經焦點|財經|社會|生活|國際|運動|娛樂|金融|證券|即時|焦點|地方|要聞|產經|體育)\s*$"
+    r"\s*[|｜\-–—]\s*(?:政治快訊|政治焦點|政治|財經焦點|財經|社會|生活|國際|運動|娛樂|金融|證券|"
+    r"即時|焦點|地方|要聞|產經|體育|科技|兩岸|健康|旅遊|汽車|軍武|"
+    r"2026九合一選舉|九合一選舉|CTWANT|青年日報|加拿大新闻网|民視新聞網)\s*$",
+    re.IGNORECASE,
 )
 
 
@@ -532,12 +624,12 @@ def clean_rss_title(
     *,
     lang: str = "zh",
 ) -> tuple[str, str]:
-    """Strip Google News trailing ' - OutletName' suffix and category tags."""
+    """Strip Google News trailing ' - OutletName' suffix and multi-layer category tags."""
     title = re.sub(r"\s+", " ", (raw_title or "").strip())
     source = default_source
 
     # Google News format: "Headline text - 中央社"
-    match = re.match(r"^(?P<head>.+?)\s+[-–—|]\s+(?P<src>[^-–—|]{2,25})$", title)
+    match = re.match(r"^(?P<head>.+?)\s+[-–—|｜]\s+(?P<src>[^-–—|｜]{2,25})$", title)
     if match:
         head_candidate = match.group("head").strip()
         src_candidate = match.group("src").strip()
@@ -549,10 +641,24 @@ def clean_rss_title(
     # Strip leading bracketed category tags such as "[國際] "
     title = re.sub(r"^\[[^\]]{1,8}\]\s*", "", title)
 
-    # Strip trailing section/category markers such as "- 政治" or "| 財經焦點"
-    title = _CATEGORY_SUFFIX_PATTERN.sub("", title).strip()
+    # Strip multi-layer trailing section/category markers such as "| 生活 | CTWANT" or "| 2026九合一選舉"
+    for _ in range(3):
+        stripped = _CATEGORY_SUFFIX_PATTERN.sub("", title).strip()
+        if stripped == title:
+            break
+        title = stripped
 
-    return title, normalize_source_name(source, lang=lang)
+    resolved_source = normalize_source_name(source, lang=lang)
+    # Strip trailing exact outlet name suffix left behind when default_source was already provided
+    if resolved_source:
+        title = re.sub(
+            rf"\s*[|｜]\s*{re.escape(resolved_source)}\s*$",
+            "",
+            title,
+            flags=re.IGNORECASE,
+        ).strip()
+
+    return title, resolved_source
 
 
 def normalize_url(url: str) -> str:
@@ -586,6 +692,16 @@ def extract_lead_paragraphs(
     from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(raw, "html.parser")
+
+    # Capture meta descriptions before decomposing tags for Cookie-banner/JS-page fallbacks
+    meta_candidates: list[str] = []
+    for attrs in ({"property": "og:description"}, {"name": "description"}):
+        tag = soup.find("meta", attrs=attrs)
+        if tag is not None:
+            content = str(tag.get("content") or "").strip()
+            if content:
+                meta_candidates.append(content)
+
     for tag in soup(["script", "style", "noscript", "aside", "nav", "footer", "header", "img", "figure", "figcaption", "iframe"]):
         tag.decompose()
 
@@ -594,7 +710,7 @@ def extract_lead_paragraphs(
     p_tags = container.find_all("p")
 
     # Google News RSS <description> is an <ol><li> link list without <p> prose — skip it
-    if not p_tags and container.find(["ol", "ul"]):
+    if not p_tags and container.find(["ol", "ul"]) and not meta_candidates:
         return ""
 
     if p_tags:
@@ -603,29 +719,44 @@ def extract_lead_paragraphs(
         # Always extract plain text via BeautifulSoup so raw HTML tags never leak
         candidates = container.get_text("\n", strip=True).splitlines()
 
-    paragraphs: list[str] = []
-    norm_title = re.sub(r"\s+", "", title)
-    for cand in candidates:
-        # Strip inline URLs if any
+    def _clean_lead_candidate(cand: str, norm_t: str) -> str | None:
         cand_no_url = re.sub(r"https?://\S+", "", cand)
         cleaned = clean_article_text(cand_no_url)
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
         if len(cleaned) < 15:
-            continue
-        if norm_title and re.sub(r"\s+", "", cleaned) == norm_title:
-            continue
+            return None
+        if norm_t and re.sub(r"\s+", "", cleaned) == norm_t:
+            return None
         if any(pat.match(cleaned) for pat in _BOILERPLATE_PATTERNS):
-            continue
-        if cleaned not in paragraphs:
+            return None
+        if _BOILERPLATE_CONTAINS_PATTERN.search(cleaned):
+            return None
+        return cleaned
+
+    paragraphs: list[str] = []
+    norm_title = re.sub(r"\s+", "", title)
+    for cand in candidates:
+        cleaned = _clean_lead_candidate(cand, norm_title)
+        if cleaned and cleaned not in paragraphs:
             paragraphs.append(cleaned)
         if len(paragraphs) >= max_paragraphs:
             break
 
     if not paragraphs:
+        for meta_cand in meta_candidates:
+            cleaned_meta = _clean_lead_candidate(meta_cand, norm_title)
+            if cleaned_meta:
+                return cleaned_meta[:400]
+
+    if not paragraphs:
         fallback = re.sub(r"https?://\S+", "", container.get_text(" ", strip=True))
         fallback = clean_article_text(fallback)
         fallback = re.sub(r"\s+", " ", fallback).strip()
-        if len(fallback) >= 15 and (not norm_title or re.sub(r"\s+", "", fallback) != norm_title):
+        if (
+            len(fallback) >= 15
+            and (not norm_title or re.sub(r"\s+", "", fallback) != norm_title)
+            and not _BOILERPLATE_CONTAINS_PATTERN.search(fallback)
+        ):
             return fallback[:400]
         return ""
 
@@ -666,6 +797,12 @@ def _is_eligible_news_item(
     """Return True if an entry represents an eligible news article (not social, opinion, or entertainment)."""
     if not title or not link:
         return False
+    if lang == "en":
+        if len(re.findall(r"[A-Za-z0-9]+", title)) < 3:
+            return False
+    else:
+        if len(re.findall(r"[\u4e00-\u9fff\u3400-\u4dbfA-Za-z0-9]", title)) < 7:
+            return False
     if _OPINION_TITLE_PATTERN.search(title):
         return False
     parsed_url = urlparse(link)
@@ -1842,7 +1979,11 @@ def expand_clusters_via_google_news(
             if not (shares_ent or max_jacc >= 0.12 or max_sim >= 0.78):
                 continue
 
-            rank_key = (cand.source not in _PORTAL_OUTLETS, max_sim, cand.published_at)
+            rank_key = (
+                _outlet_priority_tier(cand.source, lang=lang),
+                max_sim,
+                cand.published_at,
+            )
             accepted.append((rank_key, cand))
 
         if not accepted:
@@ -2104,7 +2245,7 @@ def _union_event_articles(
         filtered = deduped
 
     filtered.sort(
-        key=lambda a: (a["source"] not in _PORTAL_OUTLETS, a["published_at"]),
+        key=lambda a: (_outlet_priority_tier(a["source"], lang=lang), a["published_at"]),
         reverse=True,
     )
     return filtered[:max_outlets_per_event]

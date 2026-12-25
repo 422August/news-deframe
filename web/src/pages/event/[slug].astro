@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { FramingClusterItem } from '../../lib/types';
 import {
   coverageLabelZh,
   entityHref,
@@ -86,6 +87,74 @@ const relatedEvents = allEvents
   .map((item) => item.ev);
 
 const sep = isEn ? ', ' : '、';
+
+function deriveClusterFocus(fc: FramingClusterItem): string | null {
+  if (fc.focus_claim && fc.focus_claim.trim()) return fc.focus_claim.trim();
+  const memberSources = new Set(fc.sources);
+  const nIn = memberSources.size;
+  if (nIn === 0) return null;
+  const nOut = Math.max(1, event.sources.length - nIn);
+  const maxLen = isEn ? 105 : 68;
+  let bestRep: string | null = null;
+  let bestMulti = -1;
+  let bestLift = 0;
+  let bestIn = 0;
+
+  for (const cl of event.claims ?? []) {
+    const inCnt = cl.outlets_present.filter((s) => memberSources.has(s)).length;
+    if (inCnt === 0) continue;
+    const outCnt = cl.outlets_present.length - inCnt;
+    const lift = inCnt / nIn - outCnt / nOut;
+    if (lift <= 0) continue;
+    const multi = nIn >= 2 && inCnt >= 2 ? 1 : 0;
+    const rep = cl.representative.trim();
+    if (!rep) continue;
+    if (
+      multi > bestMulti ||
+      (multi === bestMulti && lift > bestLift) ||
+      (multi === bestMulti && lift === bestLift && inCnt > bestIn)
+    ) {
+      bestMulti = multi;
+      bestLift = lift;
+      bestIn = inCnt;
+      bestRep = rep;
+    }
+  }
+  if (!bestRep) return null;
+  return bestRep.length <= maxLen ? bestRep : `${bestRep.slice(0, maxLen - 1).trim()}…`;
+}
+
+function deriveClusterVerbs(fc: FramingClusterItem): string[] {
+  if (fc.top_verbs && fc.top_verbs.length > 0) return fc.top_verbs.slice(0, 4);
+  const memberSources = new Set(fc.sources);
+  const memberIds = new Set(fc.article_ids);
+  const inCounts = new Map<string, number>();
+  const outCounts = new Map<string, number>();
+  for (const art of event.articles ?? []) {
+    const inCluster = memberIds.has(art.article_id) || memberSources.has(art.source);
+    const seen = new Set((art.key_verbs ?? []).filter((v) => v.trim().length >= 2));
+    for (const v of seen) {
+      const target = inCluster ? inCounts : outCounts;
+      target.set(v, (target.get(v) ?? 0) + 1);
+    }
+  }
+  return Array.from(inCounts.entries())
+    .sort((a, b) => {
+      const sa = a[1] - 0.5 * (outCounts.get(a[0]) ?? 0);
+      const sb = b[1] - 0.5 * (outCounts.get(b[0]) ?? 0);
+      return sb - sa || b[1] - a[1] || a[0].localeCompare(b[0]);
+    })
+    .slice(0, 4)
+    .map(([v]) => v);
+}
+
+const mastheadSourcesLabel =
+  event.sources.length > 6
+    ? isEn
+      ? `${event.sources.slice(0, 6).join(sep)} +${event.sources.length - 6} more`
+      : `${event.sources.slice(0, 6).join(sep)} 等 ${event.sources.length} 家`
+    : event.sources.join(sep);
+
 const siteUrl = getSiteUrl(Astro.site);
 const canonicalPath = eventHref(event.slug);
 const fullCanonicalUrl = new URL(canonicalPath, `${siteUrl}/`).toString();
@@ -197,7 +266,7 @@ const jsonLd = [
         </span>
         <span>{event.date}</span>
         <span>·</span>
-        <span>{event.sources.join(sep)}</span>
+        <span title={event.sources.join(sep)}>{mastheadSourcesLabel}</span>
       </div>
 
       <h1>{event.headline}</h1>
@@ -373,6 +442,8 @@ const jsonLd = [
               const clusterArticles = event.articles.filter((a) =>
                 fc.article_ids.includes(a.article_id) || fc.sources.includes(a.source)
               );
+              const focusClaim = deriveClusterFocus(fc);
+              const topVerbs = deriveClusterVerbs(fc);
               const dotClass = `seg-${Math.min(idx, 4)}`;
               return (
                 <div class="flat-item">
@@ -386,6 +457,18 @@ const jsonLd = [
                   <div class="small-muted" style="margin-bottom: 6px;">
                     {fc.sources.join(sep)}
                   </div>
+                  {focusClaim && (
+                    <div class="small-muted" style="margin-bottom: 6px; color: var(--ink);">
+                      <strong>{isEn ? 'Focus: ' : '敘事焦點：'}</strong>{focusClaim}
+                    </div>
+                  )}
+                  {topVerbs.length > 0 && (
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px;">
+                      {topVerbs.map((v) => (
+                        <span class="verb-chip">{v}</span>
+                      ))}
+                    </div>
+                  )}
                   {clusterArticles.length > 0 && (
                     <ul class="highlights-list" style="margin-bottom: 0; font-size: 0.84rem;">
                       {clusterArticles.map((art) => (
@@ -404,17 +487,40 @@ const jsonLd = [
 
       <section class="section">
         <div class="section-header">
-          <h2>{isEn ? 'Headlines & Key Verbs by Outlet' : '各家媒體標題與用詞對照'}</h2>
-          <span class="section-note">
-            {isEn ? 'Headlines, lead paragraphs, key verbs, and modifiers per outlet' : '依媒體逐篇列出標題、導言重點與關鍵動詞'}
-          </span>
+          <div>
+            <h2>{isEn ? 'Headlines & Key Verbs by Outlet' : '各家媒體標題與用詞對照'}</h2>
+            <span class="section-note">
+              {isEn ? 'Headlines, lead paragraphs, key verbs, and modifiers per outlet' : '依媒體逐篇列出標題、導言重點與關鍵動詞'}
+            </span>
+          </div>
+          {event.framing_clusters.length >= 2 && (
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;" aria-label={isEn ? 'Filter outlets by framing cluster' : '依敘事群組篩選媒體'}>
+              <button type="button" class="btn-flat active" data-dispatch-cluster-filter="all" aria-pressed="true">
+                {isEn ? `All (${event.articles.length})` : `全部（${event.articles.length}）`}
+              </button>
+              {event.framing_clusters.map((fc, idx) => (
+                <button
+                  type="button"
+                  class="btn-flat"
+                  data-dispatch-cluster-filter={String(fc.cluster_id)}
+                  aria-pressed="false"
+                >
+                  <i class={`legend-dot seg-${Math.min(idx, 4)}`} />
+                  {isEn ? `Cluster ${fc.cluster_id} (${fc.sources.length})` : `群組 ${fc.cluster_id}（${fc.sources.length}）`}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <div class="dispatch-list">
           {event.articles.map((art) => {
             const isLongLead = (art.lead ?? '').length > (isEn ? 180 : 100);
             const leadPreviewLen = isEn ? 170 : 96;
             return (
-              <div class="dispatch-row">
+              <div
+                class="dispatch-row"
+                data-cluster-id={art.framing_cluster_id != null ? String(art.framing_cluster_id) : ''}
+              >
                 <div class="dispatch-source">
                   <span class="dispatch-source-name">{art.source}</span>
                   <div class="dispatch-meta">

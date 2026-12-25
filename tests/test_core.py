@@ -531,3 +531,66 @@ def test_split_incoherent_cluster_blocks_generic_party_and_office_bridging() -> 
     assert sorted(len(c) for c in comps) == [1, 1, 2]
 
 
+def test_extract_lead_paragraphs_skips_cookie_banner_and_uses_og_description() -> None:
+    from scripts.fetch_and_cluster import extract_lead_paragraphs
+
+    html = (
+        '<html><head>'
+        '<meta property="og:description" content="檢調今天針對涉貪案件發動第二波搜索，約談相關承辦人員到案說明。">'
+        '</head><body><article>'
+        '<p>本網站使用Cookie以便為您提供更優質的使用體驗，若您點擊下方同意或繼續瀏覽本網站，即表示您同意我們的Cookie政策。</p>'
+        '<p>關於壹電視 RSS 隱私權政策 IWIN網路內容防護機構 人才招募</p>'
+        '</article></body></html>'
+    )
+    lead = extract_lead_paragraphs(html, title="涉貪案件第二波搜索")
+    assert "Cookie" not in lead
+    assert "RSS" not in lead
+    assert "檢調今天針對涉貪案件發動第二波搜索" in lead
+
+
+def test_clean_rss_title_strips_multilayer_channel_and_outlet_suffixes() -> None:
+    t1, s1 = clean_rss_title(
+        "寒流強勢南下！衛星雲圖驚見「冷平流雲街」 專家示警：午後快速降溫 | 生活 | CTWANT",
+        default_source="CTWANT",
+    )
+    assert t1 == "寒流強勢南下！衛星雲圖驚見「冷平流雲街」 專家示警：午後快速降溫"
+    assert s1 == "CTWANT"
+
+    t2, s2 = clean_rss_title(
+        "基層安心過年 中市約聘僱人員契約延長3個月 | 青年日報",
+        default_source="青年日報",
+    )
+    assert t2 == "基層安心過年 中市約聘僱人員契約延長3個月"
+    assert s2 == "青年日報"
+
+    t3, _ = clean_rss_title(
+        "阿波羅8號意外拍下中國氫彈試爆近60年後AI揭開謎團| 科技",
+        default_source="聯合新聞網",
+    )
+    assert t3 == "阿波羅8號意外拍下中國氫彈試爆近60年後AI揭開謎團"
+
+    t4, _ = clean_rss_title(
+        "副議長跑票投兒子民眾黨陳世軒陳明義：是為落實藍白合| 2026九合一選舉",
+        default_source="聯合新聞網",
+    )
+    assert t4 == "副議長跑票投兒子民眾黨陳世軒陳明義：是為落實藍白合"
+
+
+def test_is_eligible_news_item_rejects_micro_greeting_titles() -> None:
+    from scripts.fetch_and_cluster import _is_eligible_news_item
+
+    assert _is_eligible_news_item("聖誕節快 樂🥳", "NOWnews", "https://nownews.com/1") is False
+    assert _is_eligible_news_item("Hi!", "BBC News", "https://bbc.com/1", lang="en") is False
+    assert _is_eligible_news_item("立法院今日審議法案", "中央社", "https://cna.com.tw/1") is True
+    assert _is_eligible_news_item("Trump signs new trade order", "Reuters", "https://reuters.com/1", lang="en") is True
+
+
+def test_outlet_priority_tier_prefers_mainstream_over_domain_sites() -> None:
+    from scripts.fetch_and_cluster import _outlet_priority_tier
+
+    assert _outlet_priority_tier("中央社", lang="zh") > _outlet_priority_tier("觀傳媒", lang="zh")
+    assert _outlet_priority_tier("觀傳媒", lang="zh") > _outlet_priority_tier("www.5news.com.hk", lang="zh")
+    assert _outlet_priority_tier("聯合新聞網", lang="zh") > _outlet_priority_tier("Yahoo奇摩新聞", lang="zh")
+    assert _outlet_priority_tier("BBC News", lang="en") > _outlet_priority_tier("Howl.link", lang="en")
+
+
