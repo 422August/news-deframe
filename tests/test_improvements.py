@@ -158,3 +158,61 @@ def test_analyze_event_articles_supports_partial_cached_parsed() -> None:
         embed_fn=fake_embed,
     )
     assert res["source_count"] == 2
+
+
+def test_framing_clusters_scales_k_and_avoids_single_outlet_collapse() -> None:
+    from news_deframe.analysis.framing_clusters import cluster_articles
+    from news_deframe.analysis.schemas import ClaimCluster, EntityOutletMatrix, EntityOutletProfile
+
+    aids = [f"o{i}" for i in range(12)]
+    articles = [
+        ParsedArticle(
+            article_id=aid,
+            sentences=[f"句{i}。"] * (2 + (i % 4)),
+            svo_records=[
+                SVORecord(sentence=f"句{i}。", verb="表示", is_passive=(i % 3 == 0))
+            ],
+        )
+        for i, aid in enumerate(aids)
+    ]
+    matrix = EntityOutletMatrix(
+        entity_names=["甲"],
+        article_ids=aids,
+        profiles=[
+            EntityOutletProfile(
+                entity_name="甲",
+                article_id=aid,
+                total_mentions=2,
+                subject_count=1 + (i % 2),
+                object_count=1,
+                passive_count=1 if i % 3 == 0 else 0,
+            )
+            for i, aid in enumerate(aids)
+        ],
+    )
+    # 5 shared claims creating distinct framing profiles
+    shared_claims = [
+        ClaimCluster(cluster_id=f"s{g}", representative=f"shared {g}", article_ids=group, coverage_count=len(group), total_articles=12, coverage_ratio=len(group) / 12)
+        for g, group in enumerate([
+            ["o0", "o1", "o2"],
+            ["o3", "o4", "o5"],
+            ["o6", "o7"],
+            ["o8", "o9"],
+            ["o10", "o11"],
+        ])
+    ]
+    # Heavy single-outlet noise claims (would previously cause [10, 1, 1] collapse)
+    noise_claims = [
+        ClaimCluster(cluster_id=f"n{i}_{j}", representative=f"unique {i} {j}", article_ids=[aid], coverage_count=1, total_articles=12, coverage_ratio=1 / 12)
+        for i, aid in enumerate(aids)
+        for j in range(4)
+    ]
+
+    clusters = cluster_articles(articles, matrix, shared_claims + noise_claims, n_clusters=None)
+    assert len(clusters) == 5
+    assert max(len(c.article_ids) for c in clusters) <= 6
+    assert [len(c.article_ids) for c in clusters] == sorted((len(c.article_ids) for c in clusters), reverse=True)
+
+    # Small event (n=3) still caps cleanly at <= 3 clusters
+    small_clusters = cluster_articles(articles[:3], matrix, [], n_clusters=None)
+    assert len(small_clusters) <= 3

@@ -106,51 +106,82 @@ def _build_feature_matrix(
     return np.array(rows, dtype=np.float32)
 
 
+def _default_n_clusters(n: int) -> int:
+    """Choose a balanced default cluster count (aligned with 5 UI color slots)."""
+    if n <= 5:
+        return min(3, n)
+    if n <= 8:
+        return 4
+    return 5
+
+
+def _standardize_and_l2_normalize(feature_matrix: np.ndarray) -> np.ndarray:
+    """Standardize columns (zero-variance -> 0.0) and L2-normalize each row."""
+    mean = feature_matrix.mean(axis=0)
+    std = feature_matrix.std(axis=0)
+    zero_var = std <= 1e-8
+    safe_std = np.where(zero_var, 1.0, std)
+    scaled = ((feature_matrix - mean) / safe_std).astype(np.float32)
+    if np.any(zero_var):
+        scaled[:, zero_var] = 0.0
+
+    norms = np.linalg.norm(scaled, axis=1, keepdims=True)
+    safe_norms = np.where(norms > 1e-8, norms, 1.0)
+    return (scaled / safe_norms).astype(np.float32)
+
+
 def _kmeans_cluster(feature_matrix: np.ndarray, n_clusters: int) -> list[int]:
-    """K-means clustering using sklearn (preferred) with numpy fallback."""
+    """Spherical k-means clustering (standardized + L2-normalized rows)."""
+    n = len(feature_matrix)
+    if n <= 1:
+        return [0] * n
+
+    normalized = _standardize_and_l2_normalize(feature_matrix)
+    unique_rows = len({tuple(float(v) for v in row) for row in np.round(normalized, 6)})
+    effective_k = max(1, min(n_clusters, unique_rows))
+    if effective_k == 1:
+        return [0] * n
+
     try:
         from sklearn.cluster import KMeans  # type: ignore[import]
-        from sklearn.preprocessing import StandardScaler  # type: ignore[import]
 
-        scaler = StandardScaler()
-        scaled = scaler.fit_transform(feature_matrix)
         km = KMeans(
-            n_clusters=n_clusters,
+            n_clusters=effective_k,
             random_state=42,
             n_init="auto",
         )
-        km.fit(scaled)
+        km.fit(normalized)
         return [int(label) for label in km.labels_]
     except ImportError:
         pass
 
-    # Deterministic fallback: standardize features (matching StandardScaler) and run k-means
-    rng = np.random.default_rng(42)
-    n = len(feature_matrix)
-    if n <= n_clusters:
-        return list(range(n))
-
-    mean = feature_matrix.mean(axis=0)
-    std = feature_matrix.std(axis=0)
-    std = np.where(std > 1e-8, std, 1.0)
-    scaled_matrix = ((feature_matrix - mean) / std).astype(np.float32)
-
-    centroid_indices = rng.choice(n, size=n_clusters, replace=False)
-    centroids = scaled_matrix[centroid_indices].copy()
-
-    for _ in range(50):  # max iterations
-        diffs = scaled_matrix[:, None, :] - centroids[None, :, :]  # (n, k, d)
-        dists = np.sum(diffs ** 2, axis=-1)                          # (n, k)
-        labels = np.argmin(dists, axis=1)                             # (n,)
-        new_centroids = np.array(
-            [
-                scaled_matrix[labels == k].mean(axis=0)
-                if np.any(labels == k)
-                else centroids[k]
-                for k in range(n_clusters)
-            ],
-            dtype=np.float32,
+    # Deterministic fallback: farthest-first initialization + spherical k-means updates
+    centroid_indices = [0]
+    for _ in range(1, effective_k):
+        best_idx = max(
+            range(n),
+            key=lambda i: min(
+                float(np.sum((normalized[i] - normalized[c]) ** 2))
+                for c in centroid_indices
+            ),
         )
+        centroid_indices.append(best_idx)
+    centroids = normalized[centroid_indices].copy()
+
+    labels = np.zeros(n, dtype=np.int64)
+    for _ in range(50):  # max iterations
+        diffs = normalized[:, None, :] - centroids[None, :, :]  # (n, k, d)
+        dists = np.sum(diffs ** 2, axis=-1)                     # (n, k)
+        labels = np.argmin(dists, axis=1)                       # (n,)
+        new_rows = []
+        for k in range(effective_k):
+            if np.any(labels == k):
+                mean_vec = normalized[labels == k].mean(axis=0)
+                norm = float(np.linalg.norm(mean_vec))
+                new_rows.append(mean_vec / norm if norm > 1e-8 else centroids[k])
+            else:
+                new_rows.append(centroids[k])
+        new_centroids = np.array(new_rows, dtype=np.float32)
         if np.allclose(centroids, new_centroids, atol=1e-6):
             break
         centroids = new_centroids
@@ -178,7 +209,7 @@ def cluster_articles(
         Claim clusters (used for coverage participation features).
     n_clusters:
         Number of framing clusters to produce.  Defaults to
-        ``min(3, len(articles))``.
+        ``_default_n_clusters(len(articles))`` (3 for <=5, 4 for 6-8, 5 for >=9).
     cluster_fn:
         Optional clustering algorithm override with signature
         ``(feature_matrix, n_clusters) -> list[int]``.
@@ -186,19 +217,25 @@ def cluster_articles(
     Returns
     -------
     list[FramingCluster]
-        Clusters sorted by cluster ID, each with a neutral label.
+        Clusters sorted by descending size (tie-broken by member IDs),
+        each with a neutral label.
     """
     n = len(articles)
     if n < 2:
         return []
 
-    k = n_clusters if n_clusters is not None else min(3, n)
+    k = n_clusters if n_clusters is not None else _default_n_clusters(n)
     k = max(1, min(k, n))
 
     all_article_ids = [a.article_id for a in articles]
 
+    # Use only discriminative shared claims (2 <= coverage < n) when available so
+    # single-outlet one-hot dimensions cannot force degenerate [N-2, 1, 1] splits.
+    informative_claims = [c for c in claim_clusters if 2 <= c.coverage_count < n]
+    claims_for_features = informative_claims if informative_claims else claim_clusters
+
     feature_records = [
-        _build_feature_vector(a, matrix, claim_clusters, all_article_ids)
+        _build_feature_vector(a, matrix, claims_for_features, all_article_ids)
         for a in articles
     ]
     feature_matrix = _build_feature_matrix(feature_records)
@@ -206,15 +243,18 @@ def cluster_articles(
     fn = cluster_fn or _kmeans_cluster
     labels = fn(feature_matrix, k)
 
-    # Build cluster objects
+    # Build cluster objects sorted by descending size, then sorted member IDs
     clusters_map: dict[int, list[int]] = {}
     for i, label in enumerate(labels):
         clusters_map.setdefault(label, []).append(i)
 
+    ordered_groups = sorted(
+        clusters_map.values(),
+        key=lambda idxs: (-len(idxs), sorted(articles[i].article_id for i in idxs)),
+    )
+
     result: list[FramingCluster] = []
-    for cluster_idx, (label_int, indices) in enumerate(
-        sorted(clusters_map.items()), start=1
-    ):
+    for cluster_idx, indices in enumerate(ordered_groups, start=1):
         member_ids = [articles[i].article_id for i in indices]
 
         # Centroid description: mean of base features for this cluster

@@ -1713,7 +1713,7 @@ def expand_clusters_via_google_news(
     now: datetime | None = None,
     hours: int = 12,
     lang: str = "zh",
-    max_outlets_per_event: int = 8,
+    max_outlets_per_event: int = 12,
     request_delay: float = 0.35,
     min_title_sim: float = 0.60,
     embed_fn: Callable[[list[str]], np.ndarray] | None = None,
@@ -2035,7 +2035,7 @@ def _union_event_articles(
     articles_b: Sequence[dict[str, Any]],
     *,
     lang: str = "zh",
-    max_outlets_per_event: int = 8,
+    max_outlets_per_event: int = 12,
 ) -> list[dict[str, Any]]:
     """Union article dicts from two same-day snapshots of the same event."""
     normalized_all: list[dict[str, Any]] = []
@@ -2115,7 +2115,7 @@ def _merge_day_events(
     new_events: list[dict[str, Any]],
     *,
     lang: str = "zh",
-    max_outlets_per_event: int = 8,
+    max_outlets_per_event: int = 12,
     reanalyze_fn: Callable[[list[dict[str, Any]], dict[str, Any]], dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Merge same-day runs by unioning distinct outlets and preserving published slugs."""
@@ -2233,7 +2233,7 @@ def write_events_output(
     retention_days: int = 365,
     feed_stats: dict[str, Any] | None = None,
     lang: str = "zh",
-    max_outlets_per_event: int = 8,
+    max_outlets_per_event: int = 12,
     max_events: int | None = None,
     reanalyze_fn: Callable[[list[dict[str, Any]], dict[str, Any]], dict[str, Any]] | None = None,
 ) -> Path | None:
@@ -2626,7 +2626,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--allow-empty", action="store_true", help="Allow overwriting with empty events list.")
     parser.add_argument("--replace-day", action="store_true", help="Overwrite same-day archive instead of merging morning/evening runs.")
     parser.add_argument("--no-expand-clusters", action="store_true", help="Skip expanding clusters via Google News RSS search.")
-    parser.add_argument("--max-outlets-per-event", type=int, default=8, help="Maximum outlets kept per expanded event.")
+    parser.add_argument("--max-outlets-per-event", type=int, default=12, help="Maximum outlets kept per expanded event.")
     parser.add_argument("--seed-sample", action="store_true", help="Generate deterministic sample events offline.")
     args = parser.parse_args(argv)
 
