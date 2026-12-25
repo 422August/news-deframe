@@ -144,7 +144,8 @@ pre {
 
 .nav-links {
   display: flex;
-  align-items: center;
+  align-items: stretch;
+  align-self: stretch;
   gap: 22px;
   font-size: 0.95rem;
   white-space: nowrap;
@@ -177,6 +178,8 @@ pre {
 
 .nav-mega-item {
   position: static;
+  display: flex;
+  align-items: stretch;
 }
 
 .nav-mega-item:hover .nav-chev,
@@ -195,6 +198,16 @@ pre {
   box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.22);
   padding: 24px 0 28px;
   z-index: 50;
+}
+
+/* Invisible hover bridge so moving the cursor from trigger into the menu never drops :hover */
+.nav-mega-menu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
 }
 
 .nav-mega-item:hover .nav-mega-menu,
