@@ -330,3 +330,179 @@ def test_is_coherent_analyzed_event_rejects_disconnected_zero_shared_claim() -> 
     assert _is_coherent_analyzed_event(good_zero_claim_ev) is True
 
 
+def test_normalize_url_preserves_id_query_and_strips_tracking() -> None:
+    from scripts.fetch_and_cluster import normalize_url
+
+    rti_1 = normalize_url("https://www.rti.org.tw/news?uid=3&pid=1055737&utm_source=rss")
+    rti_2 = normalize_url("https://www.rti.org.tw/news?pid=1055738&uid=3")
+    assert rti_1 != rti_2
+    assert "utm_source" not in rti_1
+    assert "pid=1055737" in rti_1 and "uid=3" in rti_1
+
+    setn = normalize_url("https://www.setn.com/News.aspx?NewsID=1&utm_source=rss&fbclid=xyz")
+    assert setn == "https://www.setn.com/News.aspx?NewsID=1"
+
+    gn = normalize_url("https://news.google.com/rss/articles/ABC?oc=5")
+    assert gn == "https://news.google.com/rss/articles/ABC"
+
+
+def test_normalize_source_name_lang_and_word_boundary() -> None:
+    assert normalize_source_name("Yahoo News", lang="en") == "Yahoo News"
+    assert normalize_source_name("Yahoo Finance", lang="en") == "Yahoo Finance"
+    assert normalize_source_name("Japan Times", lang="en") == "Japan Times"
+    assert normalize_source_name("BBC", lang="en") == "BBC News"
+    assert normalize_source_name("BBC", lang="zh") == "BBC中文"
+    assert normalize_source_name("TechNews 科技新報", lang="zh") == "科技新報"
+    assert normalize_source_name("TVBS新聞", lang="zh") == "TVBS"
+    assert normalize_source_name("鏡週刊Mirror Media", lang="zh") == "鏡週刊"
+    assert normalize_source_name("CNA中央社", lang="zh") == "中央社"
+
+
+def test_build_cluster_search_query_extracts_specific_terms() -> None:
+    from datetime import datetime, timezone
+    from scripts.fetch_and_cluster import RawNewsItem, _build_cluster_search_query
+
+    now = datetime(2026, 12, 25, 0, 0, tzinfo=timezone.utc)
+    cluster = [
+        RawNewsItem(
+            title="33年黨齡面臨二度開除！嘉義縣議員黃榮利宣布退出民進黨",
+            lead="",
+            source="自由時報",
+            url="https://news.ltn.com.tw/1",
+            published_at=now,
+            entities=["黃榮利", "嘉義縣", "民進黨"],
+        ),
+        RawNewsItem(
+            title="就職前夕 綠營嘉義縣資深議員黃榮利拋「退黨」震撼彈 控黨部淪派系掌控",
+            lead="",
+            source="中時新聞網",
+            url="https://www.chinatimes.com/1",
+            published_at=now,
+            entities=["黃榮利", "嘉義縣"],
+        ),
+        RawNewsItem(
+            title="資深議員黃榮利突「宣布退黨」！ 就職前夕斷開33年黨齡",
+            lead="",
+            source="ETtoday",
+            url="https://www.ettoday.net/1",
+            published_at=now,
+            entities=["黃榮利"],
+        ),
+        RawNewsItem(
+            title="嘉義縣資深議員黃榮利宣布退黨 控民進黨地方黨部淪派系掌控",
+            lead="",
+            source="聯合新聞網",
+            url="https://udn.com/1",
+            published_at=now,
+            entities=["黃榮利", "嘉義縣", "民進黨"],
+        ),
+    ]
+    query = _build_cluster_search_query(cluster, lang="zh", hours=12)
+    assert "黃榮利" in query
+    assert ("退黨" in query or "嘉義縣" in query)
+    assert query.endswith("when:1d")
+
+
+def test_expand_clusters_via_google_news_adds_relevant_and_rejects_unrelated() -> None:
+    from datetime import datetime, timezone
+    import numpy as np
+    from scripts.fetch_and_cluster import RawNewsItem, expand_clusters_via_google_news
+
+    now = datetime(2026, 12, 25, 2, 0, tzinfo=timezone.utc)
+    base = [
+        RawNewsItem("嘉義縣資深議員黃榮利宣布退黨", "", "聯合新聞網", "https://udn.com/1", now, entities=["黃榮利", "嘉義縣"]),
+        RawNewsItem("資深議員黃榮利宣布退出民進黨", "", "自由時報", "https://ltn.com.tw/1", now, entities=["黃榮利", "民進黨"]),
+        RawNewsItem("黃榮利突宣布退黨 斷開33年黨齡", "", "ETtoday", "https://ettoday.net/1", now, entities=["黃榮利"]),
+    ]
+
+    def fake_search(query: str, lang: str) -> list[RawNewsItem]:
+        return [
+            RawNewsItem("黃榮利怒退民進黨 轟黨部淪派系掌控", "", "TVBS", "https://tvbs.com.tw/1", now),
+            RawNewsItem("綠營黃榮利宣布退黨 控派系掌控", "", "東森新聞", "https://ebc.net.tw/1", now),
+            RawNewsItem("嘉義縣資深議員黃榮利宣布退黨", "", "Yahoo奇摩新聞", "https://yahoo.com/reprint", now),
+            RawNewsItem("黃榮利退黨 民視追蹤後續", "", "民視", "https://ftv.com.tw/1", now),
+            RawNewsItem("黃榮利退黨 太報專訪", "", "太報", "https://taisounds.com/1", now),
+            RawNewsItem("今日天氣濕冷 台北低溫下探12度", "", "三立新聞網", "https://setn.com/weather", now),
+        ]
+
+    def fake_embed(texts: list[str]) -> np.ndarray:
+        vecs = []
+        for t in texts:
+            if "天氣" in t:
+                vecs.append([0.0, 1.0])
+            else:
+                vecs.append([1.0, 0.0])
+        return np.array(vecs, dtype=np.float32)
+
+    expanded = expand_clusters_via_google_news(
+        [base],
+        now=now,
+        hours=12,
+        lang="zh",
+        max_outlets_per_event=5,
+        request_delay=0.0,
+        embed_fn=fake_embed,
+        fetch_search_fn=fake_search,
+    )
+    assert len(expanded) == 1
+    sources = {it.source for it in expanded[0]}
+    assert len(expanded[0]) == 5  # capped at max_outlets_per_event=5
+    assert "三立新聞網" not in sources  # unrelated weather article rejected
+    assert "Yahoo奇摩新聞" not in sources  # verbatim portal reprint rejected
+    assert {"聯合新聞網", "自由時報", "ETtoday"}.issubset(sources)
+
+
+def test_merge_day_events_unions_articles_and_preserves_slug() -> None:
+    from scripts.fetch_and_cluster import _merge_day_events
+
+    existing_ev = {
+        "event_id": "2026-12-25-huang-abc123",
+        "slug": "2026-12-25-huang-abc123",
+        "date": "2026-12-25",
+        "updated_at": "2026-12-25T05:00:00+08:00",
+        "headline": "嘉義縣資深議員黃榮利宣布退黨 控民進黨地方黨部淪派系掌控",
+        "key_entities": ["黃榮利", "嘉義縣", "民進黨"],
+        "source_count": 3,
+        "articles": [
+            {"source": "聯合新聞網", "title": "黃榮利宣布退黨", "lead": "導言1", "url": "https://udn.com/1", "published_at": "2026-12-25T01:00:00+08:00"},
+            {"source": "自由時報", "title": "嘉義議員黃榮利退黨", "lead": "導言2", "url": "https://ltn.com.tw/1", "published_at": "2026-12-25T01:05:00+08:00"},
+            {"source": "ETtoday", "title": "黃榮利斷開33年黨齡", "lead": "導言3", "url": "https://ettoday.net/1", "published_at": "2026-12-25T01:10:00+08:00"},
+        ],
+    }
+    new_ev = {
+        "event_id": "2026-12-25-huang-new999",
+        "slug": "2026-12-25-huang-new999",
+        "date": "2026-12-25",
+        "updated_at": "2026-12-25T18:00:00+08:00",
+        "headline": "嘉義縣資深議員黃榮利宣布退黨 控地方黨部淪派系掌控",
+        "key_entities": ["黃榮利", "嘉義縣", "黨部"],
+        "source_count": 3,
+        "articles": [
+            {"source": "聯合新聞網", "title": "黃榮利宣布退黨", "lead": "導言1", "url": "https://udn.com/1", "published_at": "2026-12-25T01:00:00+08:00"},
+            {"source": "TVBS新聞", "title": "黃榮利轟黨部淪派系掌控退黨", "lead": "導言4", "url": "https://tvbs.com.tw/1", "published_at": "2026-12-25T09:00:00+08:00"},
+            {"source": "東森新聞", "title": "黃榮利怒退民進黨", "lead": "導言5", "url": "https://ebc.net.tw/1", "published_at": "2026-12-25T10:00:00+08:00"},
+        ],
+    }
+
+    called: list[int] = []
+
+    def fake_reanalyze(articles: list[dict], base_ev: dict) -> dict:
+        called.append(len(articles))
+        return {
+            **base_ev,
+            "slug": "should-be-overwritten",
+            "event_id": "should-be-overwritten",
+            "source_count": len(articles),
+            "sources": [a["source"] for a in articles],
+            "articles": articles,
+        }
+
+    merged = _merge_day_events([existing_ev], [new_ev], lang="zh", reanalyze_fn=fake_reanalyze)
+    assert len(merged) == 1
+    assert called == [5]
+    assert merged[0]["slug"] == "2026-12-25-huang-abc123"
+    assert merged[0]["event_id"] == "2026-12-25-huang-abc123"
+    assert merged[0]["source_count"] == 5
+    assert set(merged[0]["sources"]) == {"聯合新聞網", "自由時報", "ETtoday", "TVBS", "東森新聞"}
+
+

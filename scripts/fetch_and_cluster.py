@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Sequence
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import parse_qsl, quote, urlencode, urlparse, urlunparse
 
 import numpy as np
 
@@ -72,12 +72,18 @@ TAIWAN_RSS_FEEDS: list[dict[str, str]] = [
         "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
         "default_source": "Google News",
     },
+    {
+        "name": "Google News 科技",
+        "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "default_source": "Google News",
+    },
     # 中央社 CNA
     {"name": "中央社 政治", "url": "https://feeds.feedburner.com/rsscna/politics", "default_source": "中央社"},
     {"name": "中央社 財經", "url": "https://feeds.feedburner.com/rsscna/finance", "default_source": "中央社"},
     {"name": "中央社 社會", "url": "https://feeds.feedburner.com/rsscna/social", "default_source": "中央社"},
     {"name": "中央社 生活", "url": "https://feeds.feedburner.com/rsscna/lifehealth", "default_source": "中央社"},
     {"name": "中央社 國際", "url": "https://feeds.feedburner.com/rsscna/intworld", "default_source": "中央社"},
+    {"name": "中央社 兩岸", "url": "https://feeds.feedburner.com/rsscna/mainland", "default_source": "中央社"},
     # 自由時報 LTN
     {"name": "自由時報 即時", "url": "https://news.ltn.com.tw/rss/all.xml", "default_source": "自由時報"},
     {"name": "自由時報 政治", "url": "https://news.ltn.com.tw/rss/politics.xml", "default_source": "自由時報"},
@@ -86,19 +92,32 @@ TAIWAN_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "自由時報 生活", "url": "https://news.ltn.com.tw/rss/life.xml", "default_source": "自由時報"},
     {"name": "自由時報 國際", "url": "https://news.ltn.com.tw/rss/world.xml", "default_source": "自由時報"},
     {"name": "自由時報 地方", "url": "https://news.ltn.com.tw/rss/local.xml", "default_source": "自由時報"},
-    # ETtoday 新聞雲
+    # ETtoday 新聞雲（即時 + 分類，避免單一 realtime 覆蓋不足 12 小時）
     {"name": "ETtoday 即時", "url": "https://feeds.feedburner.com/ettoday/realtime", "default_source": "ETtoday"},
-    # 公視新聞網 PTS
+    {"name": "ETtoday 政治焦點", "url": "https://feeds.feedburner.com/ettoday/news", "default_source": "ETtoday"},
+    {"name": "ETtoday 財經", "url": "https://feeds.feedburner.com/ettoday/finance", "default_source": "ETtoday"},
+    {"name": "ETtoday 社會", "url": "https://feeds.feedburner.com/ettoday/society", "default_source": "ETtoday"},
+    {"name": "ETtoday 國際", "url": "https://feeds.feedburner.com/ettoday/global", "default_source": "ETtoday"},
+    {"name": "ETtoday 生活", "url": "https://feeds.feedburner.com/ettoday/lifestyle", "default_source": "ETtoday"},
+    # 經濟日報（聯合報系財經/產業/政經）
+    {"name": "經濟日報 即時", "url": "https://money.udn.com/rssfeed/news/1001/5588?ch=money", "default_source": "經濟日報"},
+    {"name": "經濟日報 產業", "url": "https://money.udn.com/rssfeed/news/1001/5591?ch=money", "default_source": "經濟日報"},
+    {"name": "經濟日報 政經", "url": "https://money.udn.com/rssfeed/news/1001/10846?ch=money", "default_source": "經濟日報"},
+    # 公視新聞網 PTS（註：中央廣播電台 RTI 與 VOA 在 GitHub Actions 長期失敗，RTI 改由 Google News 搜尋補收）
     {"name": "公視新聞網", "url": "https://news.pts.org.tw/xml/newsfeed.xml", "default_source": "公視"},
-    # 中央廣播電台 RTI
-    {"name": "中央廣播電台", "url": "https://www.rti.org.tw/rss", "default_source": "中央廣播電台"},
     # Yahoo 奇摩新聞（綜合 + 政治 + 財經 + 社會）
     {"name": "Yahoo奇摩新聞", "url": "https://tw.news.yahoo.com/rss", "default_source": "Yahoo奇摩新聞"},
     {"name": "Yahoo奇摩新聞 政治", "url": "https://tw.news.yahoo.com/rss/politics", "default_source": "Yahoo奇摩新聞"},
     {"name": "Yahoo奇摩新聞 財經", "url": "https://tw.news.yahoo.com/rss/finance", "default_source": "Yahoo奇摩新聞"},
     {"name": "Yahoo奇摩新聞 社會", "url": "https://tw.news.yahoo.com/rss/society", "default_source": "Yahoo奇摩新聞"},
-    # 新頭殼 Newtalk
+    # 新頭殼 Newtalk（全站 + 分類）
     {"name": "新頭殼", "url": "https://newtalk.tw/rss/all", "default_source": "新頭殼"},
+    {"name": "新頭殼 政治", "url": "https://newtalk.tw/rss/category/2", "default_source": "新頭殼"},
+    {"name": "新頭殼 國際", "url": "https://newtalk.tw/rss/category/1", "default_source": "新頭殼"},
+    {"name": "新頭殼 財經", "url": "https://newtalk.tw/rss/category/3", "default_source": "新頭殼"},
+    {"name": "新頭殼 社會", "url": "https://newtalk.tw/rss/category/14", "default_source": "新頭殼"},
+    # 鏡週刊 Mirror Media
+    {"name": "鏡週刊", "url": "https://www.mirrormedia.mg/rss/rss.xml", "default_source": "鏡週刊"},
     # 關鍵評論網 The News Lens
     {"name": "關鍵評論網", "url": "https://feeds.feedburner.com/TheNewsLens", "default_source": "關鍵評論網"},
     # 科技新報 TechNews
@@ -112,11 +131,10 @@ TAIWAN_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "iThome", "url": "https://www.ithome.com.tw/rss", "default_source": "iThome"},
     {"name": "泛科學", "url": "https://pansci.asia/feed", "default_source": "泛科學"},
     {"name": "苦勞網", "url": "https://www.coolloud.org.tw/rss.xml", "default_source": "苦勞網"},
-    # 國際繁中媒體（BBC / DW / RFI / VOA）
+    # 國際繁中媒體（BBC / DW / RFI）
     {"name": "BBC中文", "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml", "default_source": "BBC中文"},
     {"name": "DW德國之聲", "url": "https://rss.dw.com/xml/rss-chi-all", "default_source": "德國之聲"},
     {"name": "RFI法廣", "url": "https://www.rfi.fr/tw/rss", "default_source": "法廣RFI"},
-    {"name": "VOA美國之音", "url": "https://www.voacantonese.com/api/", "default_source": "美國之音"},
 ]
 
 # ── English RSS Feed Registry (World Politics, Economy & Society; Crawler-Friendly) ──
@@ -147,10 +165,13 @@ ENGLISH_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "NPR World", "url": "https://feeds.npr.org/1004/rss.xml", "default_source": "NPR"},
     {"name": "NPR Politics", "url": "https://feeds.npr.org/1014/rss.xml", "default_source": "NPR"},
     {"name": "NPR Business", "url": "https://feeds.npr.org/1006/rss.xml", "default_source": "NPR"},
-    # The Guardian
-    {"name": "Guardian World", "url": "https://www.theguardian.com/world/rss", "default_source": "The Guardian"},
-    {"name": "Guardian US Politics", "url": "https://www.theguardian.com/us-news/us-politics/rss", "default_source": "The Guardian"},
-    {"name": "Guardian Business", "url": "https://www.theguardian.com/business/rss", "default_source": "The Guardian"},
+    # Sky News (replaces Guardian RSS which returns HTTP 403)
+    {"name": "Sky News World", "url": "https://feeds.skynews.com/feeds/rss/world.xml", "default_source": "Sky News"},
+    {"name": "Sky News Politics", "url": "https://feeds.skynews.com/feeds/rss/politics.xml", "default_source": "Sky News"},
+    {"name": "Sky News Business", "url": "https://feeds.skynews.com/feeds/rss/business.xml", "default_source": "Sky News"},
+    # The Hill & Axios
+    {"name": "The Hill", "url": "https://thehill.com/feed/", "default_source": "The Hill"},
+    {"name": "Axios", "url": "https://api.axios.com/feed/", "default_source": "Axios"},
     # Al Jazeera English
     {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "default_source": "Al Jazeera"},
     # PBS NewsHour
@@ -181,7 +202,7 @@ ENGLISH_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "Politico", "url": "https://rss.politico.com/politics-news.xml", "default_source": "Politico"},
 ]
 
-_SOURCE_ALIASES: dict[str, str] = {
+_ZH_SOURCE_ALIASES: dict[str, str] = {
     "中央通訊社": "中央社",
     "cna": "中央社",
     "中央社即時新聞": "中央社",
@@ -194,10 +215,16 @@ _SOURCE_ALIASES: dict[str, str] = {
     "ettoday新聞雲": "ETtoday",
     "ettoday財經雲": "ETtoday",
     "ettoday ai科技": "ETtoday",
+    "ettoday健康雲": "ETtoday",
+    "ettoday旅遊雲": "ETtoday",
+    "ettoday車雲": "ETtoday",
+    "ettoday寵物雲": "ETtoday",
     "自由電子報3c科技": "自由時報",
     "自由電子報汽車頻道": "自由時報",
     "自由健康網": "自由時報",
     "自由軍武頻道": "自由時報",
+    "technews 科技新報": "科技新報",
+    "technews": "科技新報",
     "tnl the news lens 關鍵評論網": "關鍵評論網",
     "pchome online 新聞": "PChome新聞",
     "pchome online新聞": "PChome新聞",
@@ -207,22 +234,25 @@ _SOURCE_ALIASES: dict[str, str] = {
     "中時電子報": "中時新聞網",
     "chinatimes": "中時新聞網",
     "tvbs新聞網": "TVBS",
+    "tvbs新聞": "TVBS",
     "tvbs": "TVBS",
     "三立新聞網 setn.com": "三立新聞網",
     "三立新聞": "三立新聞網",
     "setn": "三立新聞網",
+    "民視健康長照網": "民視",
     "民視新聞網": "民視",
     "ftv": "民視",
+    "公視新聞網 pnn": "公視",
     "公視新聞網": "公視",
     "公視新聞": "公視",
     "pts": "公視",
-    "公視新聞網 pnn": "公視",
     "rti 中央廣播電臺": "中央廣播電台",
     "中央廣播電臺": "中央廣播電台",
     "中央廣播電台": "中央廣播電台",
     "風傳媒": "風傳媒",
     "storm": "風傳媒",
     "鏡週刊 mirror media": "鏡週刊",
+    "鏡週刊mirror media": "鏡週刊",
     "鏡週刊": "鏡週刊",
     "上報 up media": "上報",
     "上報": "上報",
@@ -236,6 +266,7 @@ _SOURCE_ALIASES: dict[str, str] = {
     "新頭殼newtalk": "新頭殼",
     "菱傳媒": "菱傳媒",
     "太報 taisounds": "太報",
+    "太報taisounds": "太報",
     "太報": "太報",
     "nownews今日新聞": "NOWnews",
     "nownews": "NOWnews",
@@ -243,7 +274,17 @@ _SOURCE_ALIASES: dict[str, str] = {
     "yahoo奇摩（即時新聞）": "Yahoo奇摩新聞",
     "yahoo新聞": "Yahoo奇摩新聞",
     "yahoo": "Yahoo奇摩新聞",
-    # English outlet aliases
+    "bbc中文": "BBC中文",
+    "bbc 中文": "BBC中文",
+    "bbc news": "BBC中文",
+    "bbc.com": "BBC中文",
+    "bbc": "BBC中文",
+    "sky news": "Sky News",
+    "the hill": "The Hill",
+    "axios": "Axios",
+}
+
+_EN_SOURCE_ALIASES: dict[str, str] = {
     "bbc": "BBC News",
     "bbc news": "BBC News",
     "bbc.com": "BBC News",
@@ -272,9 +313,49 @@ _SOURCE_ALIASES: dict[str, str] = {
     "nbc news": "NBC News",
     "fox news": "Fox News",
     "usa today": "USA Today",
+    "sky news": "Sky News",
     "the hill": "The Hill",
     "axios": "Axios",
+    "yahoo": "Yahoo News",
+    "yahoo news": "Yahoo News",
+    "yahoo finance": "Yahoo Finance",
 }
+
+# Backward-compatible export (Chinese aliases)
+_SOURCE_ALIASES: dict[str, str] = _ZH_SOURCE_ALIASES
+
+_ZH_SOURCE_ALIASES_SORTED: tuple[tuple[str, str], ...] = tuple(
+    sorted(_ZH_SOURCE_ALIASES.items(), key=lambda kv: len(kv[0]), reverse=True)
+)
+_EN_SOURCE_ALIASES_SORTED: tuple[tuple[str, str], ...] = tuple(
+    sorted(_EN_SOURCE_ALIASES.items(), key=lambda kv: len(kv[0]), reverse=True)
+)
+
+_TRACKING_QUERY_PARAMS: frozenset[str] = frozenset(
+    {
+        "fbclid",
+        "gclid",
+        "yclid",
+        "msclkid",
+        "oc",
+        "from",
+        "ref",
+        "source",
+        "maca",
+        "cvid",
+        "guccounter",
+        "guce_referrer",
+        "guce_referrer_sig",
+        "cmpid",
+        "share",
+        "mc_cid",
+        "mc_eid",
+        "spm",
+        "s",
+        "si",
+        "feature",
+    }
+)
 
 # Pure entertainment / gaming / sports sub-channels excluded to focus on public affairs & finance
 _EXCLUDED_SOURCES: frozenset[str] = frozenset(
@@ -421,16 +502,21 @@ class RawNewsItem:
 # ── Normalization & Extraction Helpers ────────────────────────────────────────
 
 
-def normalize_source_name(raw_source: str) -> str:
-    """Normalize Taiwanese news outlet names to canonical display labels."""
+def normalize_source_name(raw_source: str, *, lang: str = "zh") -> str:
+    """Normalize news outlet names to canonical display labels (language-aware)."""
     cleaned = re.sub(r"\s+", " ", (raw_source or "").strip())
     if not cleaned:
         return "未知媒體"
     key = cleaned.lower()
-    if key in _SOURCE_ALIASES:
-        return _SOURCE_ALIASES[key]
-    for alias, canonical in _SOURCE_ALIASES.items():
-        if alias in key:
+    aliases = _EN_SOURCE_ALIASES if lang == "en" else _ZH_SOURCE_ALIASES
+    aliases_sorted = _EN_SOURCE_ALIASES_SORTED if lang == "en" else _ZH_SOURCE_ALIASES_SORTED
+    if key in aliases:
+        return aliases[key]
+    for alias, canonical in aliases_sorted:
+        if alias.isascii():
+            if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", key):
+                return canonical
+        elif alias in key:
             return canonical
     return cleaned
 
@@ -440,7 +526,12 @@ _CATEGORY_SUFFIX_PATTERN = re.compile(
 )
 
 
-def clean_rss_title(raw_title: str, default_source: str = "") -> tuple[str, str]:
+def clean_rss_title(
+    raw_title: str,
+    default_source: str = "",
+    *,
+    lang: str = "zh",
+) -> tuple[str, str]:
     """Strip Google News trailing ' - OutletName' suffix and category tags."""
     title = re.sub(r"\s+", " ", (raw_title or "").strip())
     source = default_source
@@ -461,13 +552,24 @@ def clean_rss_title(raw_title: str, default_source: str = "") -> tuple[str, str]
     # Strip trailing section/category markers such as "- 政治" or "| 財經焦點"
     title = _CATEGORY_SUFFIX_PATTERN.sub("", title).strip()
 
-    return title, normalize_source_name(source)
+    return title, normalize_source_name(source, lang=lang)
 
 
 def normalize_url(url: str) -> str:
-    """Normalize URL for deduplication (strip tracking query params & fragments)."""
+    """Normalize URL for deduplication while preserving content-identifying query params."""
     parsed = urlparse((url or "").strip())
-    return urlunparse((parsed.scheme, parsed.netloc.lower(), parsed.path.rstrip("/"), "", "", ""))
+    kept_params = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=False)
+        if not (
+            k.lower().startswith("utm_")
+            or k.lower().startswith("at_")
+            or k.lower() in _TRACKING_QUERY_PARAMS
+        )
+    ]
+    kept_params.sort(key=lambda kv: (kv[0].lower(), kv[1]))
+    query = urlencode(kept_params)
+    return urlunparse((parsed.scheme, parsed.netloc.lower(), parsed.path.rstrip("/"), "", query, ""))
 
 
 def extract_lead_paragraphs(
@@ -638,7 +740,7 @@ def _fetch_single_feed_status(
                 entry_source = str(entry.source.title)
 
         default_src = entry_source or cfg_source
-        title, source = clean_rss_title(raw_title, default_source=default_src)
+        title, source = clean_rss_title(raw_title, default_source=default_src, lang=lang)
         # Reject photo-agency / photographer credits accidentally parsed as outlet names
         if any(tok in source for tok in ("©", "POOL", "via ", "Getty", "Shutterstock")):
             source = cfg_source
@@ -662,7 +764,7 @@ def _fetch_single_feed_status(
                 li_href = (a_tag.get("href") or "").strip()
                 font_tag = li.find("font")
                 li_src_raw = font_tag.get_text(" ", strip=True) if font_tag else ""
-                li_title, li_src = clean_rss_title(li_title_raw, default_source=li_src_raw)
+                li_title, li_src = clean_rss_title(li_title_raw, default_source=li_src_raw, lang=lang)
                 if _is_eligible_news_item(li_title, li_src, li_href, lang=lang):
                     items.append(
                         RawNewsItem(
@@ -811,8 +913,8 @@ def fetch_taiwan_news(
     feeds: Sequence[dict[str, str]] | None = None,
     *,
     hours: int = 12,
-    max_articles: int = 800,
-    max_per_source: int = 60,
+    max_articles: int = 1200,
+    max_per_source: int = 120,
     fetch_pages: bool = True,
     now: datetime | None = None,
     stats_out: dict[str, Any] | None = None,
@@ -873,22 +975,36 @@ def fetch_taiwan_news(
             else:
                 failed_feeds.append(cfg["name"])
 
-    # Deduplicate by normalized URL and (source, normalized title), then balance across sources
+    # Pass 1: Deduplicate preferring direct URLs and richer leads over Google News proxy entries
     seen_urls: set[str] = set()
     seen_titles: set[tuple[str, str]] = set()
-    source_counts: Counter[str] = Counter()
-    deduped: list[RawNewsItem] = []
+    deduped_all: list[RawNewsItem] = []
 
-    raw_items.sort(key=lambda x: x.published_at, reverse=True)
+    raw_items.sort(
+        key=lambda x: (
+            "news.google.com/rss/articles" not in x.url,
+            len(x.lead) > 0,
+            len(x.lead),
+            x.published_at,
+        ),
+        reverse=True,
+    )
     for item in raw_items:
         norm_u = normalize_url(item.url)
         norm_t = re.sub(r"\s+", "", item.title)
         if norm_u in seen_urls or (item.source, norm_t) in seen_titles:
             continue
-        if source_counts[item.source] >= max_per_source:
-            continue
         seen_urls.add(norm_u)
         seen_titles.add((item.source, norm_t))
+        deduped_all.append(item)
+
+    # Pass 2: Sort by recency, then balance per source and apply overall cap
+    deduped_all.sort(key=lambda x: x.published_at, reverse=True)
+    source_counts: Counter[str] = Counter()
+    deduped: list[RawNewsItem] = []
+    for item in deduped_all:
+        if source_counts[item.source] >= max_per_source:
+            continue
         source_counts[item.source] += 1
         deduped.append(item)
 
@@ -1152,7 +1268,7 @@ def _is_coherent_analyzed_event(event_dict: dict[str, Any]) -> bool:
 def cluster_news_events(
     items: list[RawNewsItem],
     *,
-    distance_threshold: float = 0.34,
+    distance_threshold: float = 0.36,
     min_sources: int = 3,
     entity_weight: float = 0.25,
     max_events: int = 30,
@@ -1166,8 +1282,9 @@ def cluster_news_events(
 
     from sklearn.cluster import AgglomerativeClustering
 
-    # Weight headline ahead of truncated lead so multi-paragraph tangents do not dominate MiniLM
-    texts = [f"{item.title}\n{item.title}\n{item.lead[:180]}".strip() for item in items]
+    # Title-only embeddings keep direct RSS items (with leads) and Google News items (empty leads)
+    # in the exact same semantic space; spaCy NER/SVO still parses title + lead below.
+    texts = [item.title.strip() for item in items]
 
     if embed_fn is None:
         from news_deframe.diff.aligner import embed_sentences
@@ -1266,6 +1383,491 @@ def cluster_news_events(
         reverse=True,
     )
     return surviving[:max_events]
+
+
+_GENERIC_QUERY_TERMS_ZH: frozenset[str] = frozenset(
+    {
+        "台灣", "臺灣", "美國", "中國", "大陸", "日本", "政府",
+        "新聞", "報導", "快訊", "今日", "今天", "表示", "指出",
+        "最新", "曝光", "回應", "宣布", "出現", "引發", "持續",
+        "議員", "立委", "總統", "院長", "部長", "市長", "縣長",
+        "主席", "黨員", "記者", "網友", "警方", "民眾", "資深",
+    }
+)
+
+_GENERIC_QUERY_TERMS_EN: frozenset[str] = frozenset(
+    {
+        "taiwan", "us", "usa", "china", "world", "news", "report",
+        "reports", "today", "says", "said", "amid", "after", "over",
+        "new", "breaking", "live", "update", "updates",
+    }
+)
+
+
+def _build_cluster_search_query(
+    cluster_items: Sequence[RawNewsItem],
+    *,
+    lang: str = "zh",
+    hours: int = 12,
+    max_terms: int = 3,
+) -> str:
+    """Build a concise Google News RSS search query from a cluster's entities and titles."""
+    if not cluster_items:
+        return ""
+
+    generic = _GENERIC_QUERY_TERMS_EN if lang == "en" else _GENERIC_QUERY_TERMS_ZH
+    titles = [it.title or "" for it in cluster_items]
+    titles_lower = [t.lower() for t in titles]
+
+    def _is_generic(t: str) -> bool:
+        return t.lower() in generic
+
+    def _title_hit_count(term: str, pool: Sequence[str]) -> int:
+        tl = term.lower()
+        return sum(1 for t in pool if tl in t)
+
+    def _extract_candidates(pool: Sequence[str], *, include_entities: bool) -> dict[str, list[int]]:
+        term_stats: dict[str, list[int]] = {}  # term -> [article_freq, is_entity]
+        if include_entities:
+            ent_counts: Counter[str] = Counter()
+            for it in cluster_items:
+                seen_in_art: set[str] = set()
+                for ent in it.entities:
+                    e = re.sub(r"\s+", " ", (ent or "").strip())
+                    if not e:
+                        continue
+                    if lang == "en":
+                        if len(e) < 2 or len(e) > 30:
+                            continue
+                        key = e.lower()
+                    else:
+                        if len(e) < 2 or len(e) > 8:
+                            continue
+                        key = e
+                    if key not in seen_in_art:
+                        seen_in_art.add(key)
+                        ent_counts[e] += 1
+
+            for ent, cnt in ent_counts.items():
+                if cnt < 2 and len(cluster_items) >= 3:
+                    continue
+                term_stats[ent] = [cnt, 1]
+
+        title_term_counts: Counter[str] = Counter()
+        for title in pool:
+            seen_in_title: set[str] = set()
+            if lang == "en":
+                for word in re.findall(r"[A-Za-z0-9]{3,}", title):
+                    low = word.lower()
+                    if low in _EN_STOPWORDS:
+                        continue
+                    if low not in seen_in_title:
+                        seen_in_title.add(low)
+                        title_term_counts[word] += 1
+            else:
+                for chunk in re.findall(r"[\u4e00-\u9fff\u3400-\u4dbf]+|[A-Za-z0-9]{2,}", title):
+                    if chunk.isascii():
+                        if chunk not in seen_in_title:
+                            seen_in_title.add(chunk)
+                            title_term_counts[chunk] += 1
+                    else:
+                        clen = len(chunk)
+                        for size in range(2, min(6, clen) + 1):
+                            for start in range(clen - size + 1):
+                                sub = chunk[start : start + size]
+                                if sub not in seen_in_title:
+                                    seen_in_title.add(sub)
+                                    title_term_counts[sub] += 1
+
+        # Prune CJK substrings strictly contained in a longer term with equal/higher frequency
+        # (prevents emitting fragments like '嘉義' / '義縣' instead of '嘉義縣').
+        pruned_title_terms: dict[str, int] = {}
+        if lang == "en":
+            pruned_title_terms = {t: c for t, c in title_term_counts.items() if c >= 2}
+        else:
+            freq_items = [(t, c) for t, c in title_term_counts.items() if c >= 2]
+            for t, c in freq_items:
+                if t.isascii():
+                    pruned_title_terms[t] = c
+                    continue
+                if any(
+                    len(sup) > len(t) and t in sup and sc >= c
+                    for sup, sc in freq_items
+                ):
+                    continue
+                pruned_title_terms[t] = c
+
+        for term, cnt in pruned_title_terms.items():
+            existing = term_stats.get(term)
+            if existing is not None:
+                existing[0] = max(existing[0], cnt)
+            else:
+                if lang == "en" and any(k.lower() == term.lower() for k in term_stats):
+                    continue
+                term_stats[term] = [cnt, 0]
+        return term_stats
+
+    def _pick_best(
+        term_stats: dict[str, list[int]],
+        pool_lower: Sequence[str],
+        *,
+        allow_generic: bool,
+        selected: Sequence[str],
+    ) -> str | None:
+        cands = []
+        for term, (cnt, is_ent) in term_stats.items():
+            if not allow_generic and _is_generic(term):
+                continue
+            if allow_generic and not _is_generic(term):
+                continue
+            tl = term.lower()
+            if any(tl in s.lower() or s.lower() in tl for s in selected):
+                continue
+            compact_bonus = 1 if (lang == "en" or 2 <= len(term) <= 4) else 0
+            hits = _title_hit_count(term, pool_lower)
+            score = (
+                hits,
+                cnt,
+                is_ent,
+                compact_bonus,
+                -len(term) if (lang != "en" and not is_ent and len(term) > 4) else len(term),
+                term,
+            )
+            cands.append((score, term))
+        if not cands:
+            return None
+        cands.sort(key=lambda x: x[0], reverse=True)
+        return cands[0][1]
+
+    # Iteratively pick the best term, masking it out of titles so boundary bigrams
+    # (e.g. '員黃' spanning '議員' + '黃榮利') can never be selected next.
+    # For non-generic ZH residual n-grams, also break chunks on generic terms so
+    # compounds like '資深議員' or '宣布退' do not crowd out '嘉義縣' / '退黨'.
+    selected: list[str] = []
+    masked_titles = list(titles)
+    masked_lower = list(titles_lower)
+    zh_generic_pat = (
+        re.compile("|".join(sorted((re.escape(g) for g in _GENERIC_QUERY_TERMS_ZH), key=len, reverse=True)))
+        if lang != "en"
+        else None
+    )
+
+    for allow_generic in (False, True):
+        if allow_generic and len(selected) >= 2:
+            break
+        while len(selected) < max_terms:
+            pool_for_extract = (
+                [zh_generic_pat.sub(" ", t) for t in masked_titles]
+                if (not allow_generic and zh_generic_pat is not None)
+                else masked_titles
+            )
+            stats = _extract_candidates(pool_for_extract, include_entities=True)
+            best = _pick_best(stats, masked_lower, allow_generic=allow_generic, selected=selected)
+            if best is None:
+                break
+            selected.append(best)
+            pat = re.compile(re.escape(best), re.IGNORECASE)
+            masked_titles = [pat.sub(" ", t) for t in masked_titles]
+            masked_lower = [t.lower() for t in masked_titles]
+
+    if len(selected) < 2:
+        return ""
+
+    days = max(1, math.ceil(hours / 24))
+    return f"{' '.join(selected)} when:{days}d"
+
+
+def _fetch_google_news_search_items(
+    query: str,
+    *,
+    lang: str = "zh",
+    now: datetime,
+    hours: int = 12,
+    timeout: float = 10.0,
+    client: Any | None = None,
+) -> list[RawNewsItem]:
+    """Query Google News RSS search for a cluster query and return eligible items."""
+    import feedparser
+    import httpx
+
+    locale = "hl=en-US&gl=US&ceid=US:en" if lang == "en" else "hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+    url = f"https://news.google.com/rss/search?q={quote(query)}&{locale}"
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        )
+    }
+
+    try:
+        if client is not None:
+            resp = client.get(url, headers=headers, timeout=timeout, follow_redirects=True)
+        else:
+            resp = httpx.get(url, headers=headers, timeout=timeout, follow_redirects=True)
+        resp.raise_for_status()
+        parsed = feedparser.parse(resp.content)
+    except Exception as exc:  # noqa: BLE001
+        logger.debug("Google News search failed for '%s': %s", query, exc)
+        return []
+
+    window_hours = max(hours, 24)
+    results: list[RawNewsItem] = []
+    for entry in parsed.entries:
+        pub_dt = _parse_entry_datetime(entry)
+        if pub_dt is None or not is_within_window(pub_dt, now=now, hours=window_hours):
+            continue
+
+        entry_source = ""
+        if hasattr(entry, "source") and isinstance(entry.source, dict):
+            entry_source = entry.source.get("title", "")
+        elif hasattr(entry, "source") and hasattr(entry.source, "title"):
+            entry_source = str(entry.source.title)
+
+        raw_title = entry.get("title", "")
+        title, source = clean_rss_title(
+            raw_title,
+            default_source=entry_source or "Google News",
+            lang=lang,
+        )
+        if any(tok in source for tok in ("©", "POOL", "via ", "Getty", "Shutterstock")):
+            continue
+
+        link = (entry.get("link") or "").strip()
+        if not _is_eligible_news_item(title, source, link, lang=lang):
+            continue
+
+        results.append(
+            RawNewsItem(
+                title=title,
+                lead="",
+                source=source,
+                url=link,
+                published_at=pub_dt,
+            )
+        )
+    return results
+
+
+def expand_clusters_via_google_news(
+    clusters: list[list[RawNewsItem]],
+    *,
+    now: datetime | None = None,
+    hours: int = 12,
+    lang: str = "zh",
+    max_outlets_per_event: int = 15,
+    request_delay: float = 0.35,
+    min_title_sim: float = 0.60,
+    embed_fn: Callable[[list[str]], np.ndarray] | None = None,
+    fetch_search_fn: Callable[[str, str], list[RawNewsItem]] | None = None,
+) -> list[list[RawNewsItem]]:
+    """Expand surviving hot event clusters with additional outlets via Google News RSS search."""
+    if not clusters:
+        return clusters
+
+    ref_now = now or datetime.now(timezone.utc)
+    queries: dict[int, str] = {}
+    candidates_by_cluster: dict[int, list[RawNewsItem]] = {}
+
+    def _run_fetches(client: Any | None) -> None:
+        first_req = True
+        for idx, cl in enumerate(clusters):
+            non_portal_sources = {it.source for it in cl if it.source not in _PORTAL_OUTLETS}
+            if len(non_portal_sources) >= max_outlets_per_event:
+                continue
+            query = _build_cluster_search_query(cl, lang=lang, hours=hours)
+            if not query:
+                continue
+            queries[idx] = query
+            if fetch_search_fn is not None:
+                cands = fetch_search_fn(query, lang)
+            else:
+                if not first_req and request_delay > 0:
+                    time.sleep(request_delay)
+                first_req = False
+                cands = _fetch_google_news_search_items(
+                    query,
+                    lang=lang,
+                    now=ref_now,
+                    hours=hours,
+                    client=client,
+                )
+            if cands:
+                # Filter out sources / URLs already present in this cluster before embedding
+                existing_sources = {it.source for it in cl}
+                existing_urls = {normalize_url(it.url) for it in cl if it.url}
+                filtered = [
+                    c for c in cands
+                    if c.source not in existing_sources
+                    and normalize_url(c.url) not in existing_urls
+                ]
+                if filtered:
+                    candidates_by_cluster[idx] = filtered
+
+    if fetch_search_fn is not None:
+        _run_fetches(None)
+    else:
+        import httpx
+
+        with httpx.Client(limits=httpx.Limits(max_connections=4)) as client:
+            _run_fetches(client)
+
+    if not candidates_by_cluster:
+        return clusters
+
+    # Single batched title-only embedding call for speed and title-to-title symmetry
+    all_texts: list[str] = []
+    cluster_title_slices: dict[int, slice] = {}
+    cand_title_slices: dict[int, slice] = {}
+
+    for idx in sorted(candidates_by_cluster):
+        cl = clusters[idx]
+        start = len(all_texts)
+        all_texts.extend(it.title.strip() for it in cl)
+        cluster_title_slices[idx] = slice(start, len(all_texts))
+
+        cands = candidates_by_cluster[idx]
+        c_start = len(all_texts)
+        all_texts.extend(c.title.strip() for c in cands)
+        cand_title_slices[idx] = slice(c_start, len(all_texts))
+
+    if embed_fn is None:
+        from news_deframe.diff.aligner import embed_sentences
+
+        all_embs = embed_sentences(all_texts)
+    else:
+        all_embs = embed_fn(all_texts)
+
+    updated: list[list[RawNewsItem]] = []
+    total_added = 0
+
+    for idx, cl in enumerate(clusters):
+        cands = candidates_by_cluster.get(idx)
+        if not cands:
+            updated.append(cl)
+            continue
+
+        cl_embs = all_embs[cluster_title_slices[idx]]
+        cand_embs = all_embs[cand_title_slices[idx]]
+        sim_mat = cand_embs @ cl_embs.T  # (n_cand, n_cl)
+
+        cluster_entities = {
+            e.strip()
+            for it in cl
+            for e in it.entities
+            if len(e.strip()) >= 2
+        }
+        cl_bgs = [_event_bigrams(it.title) for it in cl]
+
+        accepted: list[tuple[tuple[bool, float, datetime], RawNewsItem]] = []
+        for c_i, cand in enumerate(cands):
+            sims = [float(x) for x in sim_mat[c_i]]
+            if not sims:
+                continue
+            max_sim = max(sims)
+            mean_sim = sum(sims) / len(sims)
+            if max_sim < min_title_sim or mean_sim < (min_title_sim - 0.08):
+                continue
+
+            # Lexical / entity coherence guard matching _split_incoherent_cluster
+            cand_lower = cand.title.lower()
+            shares_ent = any(ent.lower() in cand_lower for ent in cluster_entities)
+            cand_bg = _event_bigrams(cand.title)
+            max_jacc = (
+                max(
+                    (len(cand_bg & bg) / len(cand_bg | bg) for bg in cl_bgs if bg),
+                    default=0.0,
+                )
+                if cand_bg
+                else 0.0
+            )
+            if not (shares_ent or max_jacc >= 0.12 or max_sim >= 0.78):
+                continue
+
+            rank_key = (cand.source not in _PORTAL_OUTLETS, max_sim, cand.published_at)
+            accepted.append((rank_key, cand))
+
+        if not accepted:
+            updated.append(cl)
+            continue
+
+        accepted.sort(key=lambda pair: pair[0], reverse=True)
+        best_new_by_source: dict[str, RawNewsItem] = {}
+        for _, cand in accepted:
+            if cand.source not in best_new_by_source:
+                best_new_by_source[cand.source] = cand
+
+        existing_non_portals = [it for it in cl if it.source not in _PORTAL_OUTLETS]
+        existing_portals = [it for it in cl if it.source in _PORTAL_OUTLETS]
+        new_non_portals = [it for it in best_new_by_source.values() if it.source not in _PORTAL_OUTLETS]
+        new_portals = [it for it in best_new_by_source.values() if it.source in _PORTAL_OUTLETS]
+
+        combined = existing_non_portals + new_non_portals + existing_portals + new_portals
+        filtered = _filter_syndicated_portal_reprints(combined, min_sources=1, min_original_outlets=1)
+        if not filtered:
+            updated.append(cl)
+            continue
+
+        # Preserve all existing non-portals first, then top new non-portals, then non-reprint portals
+        existing_src_set = {it.source for it in existing_non_portals}
+        kept_existing_np = [it for it in filtered if it.source in existing_src_set]
+        kept_new_np = [
+            it for it in new_non_portals
+            if any(f.source == it.source for f in filtered)
+        ]
+        kept_portals = [it for it in filtered if it.source in _PORTAL_OUTLETS]
+
+        capped = (kept_existing_np + kept_new_np + kept_portals)[:max_outlets_per_event]
+        added_here = max(0, len(capped) - len(cl))
+        total_added += added_here
+        if added_here > 0:
+            logger.info(
+                "Expanded cluster #%d ('%s') from %d -> %d outlets.",
+                idx + 1,
+                queries.get(idx, ""),
+                len(cl),
+                len(capped),
+            )
+        capped.sort(key=lambda x: x.published_at, reverse=True)
+        updated.append(capped)
+
+    logger.info("Google News expansion added %d outlet article(s) across %d cluster(s).", total_added, len(updated))
+    updated.sort(
+        key=lambda cl: (len(cl), max(x.published_at for x in cl)),
+        reverse=True,
+    )
+    return updated
+
+
+def _dedupe_cluster_after_enrichment(
+    cluster_items: list[RawNewsItem],
+    *,
+    min_sources: int = 3,
+) -> list[RawNewsItem]:
+    """Collapse items whose decoded normalized URLs collide after gnewsdecoder."""
+    ranked = sorted(
+        cluster_items,
+        key=lambda it: (
+            "news.google.com/rss/articles" not in it.url,
+            len(it.lead),
+            it.published_at,
+        ),
+        reverse=True,
+    )
+    seen_urls: set[str] = set()
+    seen_sources: set[str] = set()
+    kept: list[RawNewsItem] = []
+    for it in ranked:
+        nu = normalize_url(it.url) if it.url else ""
+        if nu and nu in seen_urls:
+            continue
+        if it.source in seen_sources:
+            continue
+        if nu:
+            seen_urls.add(nu)
+        seen_sources.add(it.source)
+        kept.append(it)
+    kept.sort(key=lambda x: x.published_at, reverse=True)
+    return kept if len(kept) >= min_sources else []
 
 
 # ── Output & Archival Writer ──────────────────────────────────────────────────
@@ -1369,25 +1971,166 @@ def _is_same_day_duplicate(ev_a: dict[str, Any], ev_b: dict[str, Any]) -> bool:
     return False
 
 
+def _union_event_articles(
+    articles_a: Sequence[dict[str, Any]],
+    articles_b: Sequence[dict[str, Any]],
+    *,
+    lang: str = "zh",
+    max_outlets_per_event: int = 15,
+) -> list[dict[str, Any]]:
+    """Union article dicts from two same-day snapshots of the same event."""
+    normalized_all: list[dict[str, Any]] = []
+    for art in list(articles_a) + list(articles_b):
+        if not isinstance(art, dict):
+            continue
+        url = str(art.get("url") or "").strip()
+        title = str(art.get("title") or "").strip()
+        raw_src = str(art.get("source") or "").strip()
+        if not title or not url:
+            continue
+        src = normalize_source_name(raw_src, lang=lang)
+        copied = dict(art)
+        copied["source"] = src
+        copied["url"] = url
+        copied["title"] = title
+        copied["lead"] = str(art.get("lead") or "")
+        copied["published_at"] = str(art.get("published_at") or "")
+        normalized_all.append(copied)
+
+    # Deduplicate by normalized URL and by normalized source, preferring direct URL & longer lead
+    normalized_all.sort(
+        key=lambda a: (
+            "news.google.com/rss/articles" not in a["url"],
+            len(a["lead"]),
+            a["published_at"],
+        ),
+        reverse=True,
+    )
+    seen_urls: set[str] = set()
+    seen_sources: set[str] = set()
+    deduped: list[dict[str, Any]] = []
+    for art in normalized_all:
+        nu = normalize_url(art["url"])
+        src = art["source"]
+        if (nu and nu in seen_urls) or src in seen_sources:
+            continue
+        if nu:
+            seen_urls.add(nu)
+        seen_sources.add(src)
+        deduped.append(art)
+
+    # Filter verbatim portal reprints against non-portal articles
+    non_portals = [a for a in deduped if a["source"] not in _PORTAL_OUTLETS]
+    if non_portals:
+        np_bgs = [_event_bigrams(a["title"]) for a in non_portals]
+        np_norms = [re.sub(r"[\s\W_]+", "", a["title"].lower()) for a in non_portals]
+        kept_portals: list[dict[str, Any]] = []
+        for art in deduped:
+            if art["source"] not in _PORTAL_OUTLETS:
+                continue
+            p_bg = _event_bigrams(art["title"])
+            p_norm = re.sub(r"[\s\W_]+", "", art["title"].lower())
+            is_reprint = False
+            for np_bg, np_norm in zip(np_bgs, np_norms):
+                if p_norm and np_norm and (p_norm in np_norm or np_norm in p_norm):
+                    is_reprint = True
+                    break
+                if p_bg and np_bg and (len(p_bg & np_bg) / len(p_bg | np_bg)) >= 0.65:
+                    is_reprint = True
+                    break
+            if not is_reprint:
+                kept_portals.append(art)
+        filtered = non_portals + kept_portals
+    else:
+        filtered = deduped
+
+    filtered.sort(
+        key=lambda a: (a["source"] not in _PORTAL_OUTLETS, a["published_at"]),
+        reverse=True,
+    )
+    return filtered[:max_outlets_per_event]
+
+
 def _merge_day_events(
     existing_events: list[dict[str, Any]],
     new_events: list[dict[str, Any]],
+    *,
+    lang: str = "zh",
+    max_outlets_per_event: int = 15,
+    reanalyze_fn: Callable[[list[dict[str, Any]], dict[str, Any]], dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Merge same-day runs (e.g. morning 08:00 + evening 20:00) and collapse duplicates."""
-    # Process newer run first, then older events; keep the version with more outlets (tie-break newer)
-    combined = list(new_events) + list(existing_events)
-    combined.sort(
-        key=lambda ev: (int(ev.get("source_count", 0)), str(ev.get("updated_at", ""))),
-        reverse=True,
-    )
+    """Merge same-day runs by unioning distinct outlets and preserving published slugs."""
+    def _ev_rank(ev: dict[str, Any]) -> tuple[int, str]:
+        return (int(ev.get("source_count", 0)), str(ev.get("updated_at", "")))
+
+    # Each slot: [base_ev (preserves existing slug/event_id), best_ev, union_articles, max_single_count, dirty]
+    slots: list[list[Any]] = []
+
+    def _fold(ev: dict[str, Any], *, from_existing: bool) -> None:
+        if not ev.get("slug"):
+            return
+        for slot in slots:
+            base_ev, best_ev, union_arts, max_single, _ = slot
+            if _is_same_day_duplicate(ev, base_ev) or _is_same_day_duplicate(ev, best_ev):
+                merged_arts = _union_event_articles(
+                    union_arts,
+                    ev.get("articles") or [],
+                    lang=lang,
+                    max_outlets_per_event=max_outlets_per_event,
+                )
+                slot[2] = merged_arts
+                slot[3] = max(max_single, int(ev.get("source_count", 0)))
+                if _ev_rank(ev) > _ev_rank(best_ev):
+                    slot[1] = ev
+                slot[4] = True
+                return
+        ev_arts = _union_event_articles(
+            ev.get("articles") or [],
+            [],
+            lang=lang,
+            max_outlets_per_event=max_outlets_per_event,
+        )
+        slots.append([ev, ev, ev_arts, int(ev.get("source_count", 0)), False])
+
+    # Seed existing events first so already-published slugs/event_ids are preserved
+    for ev in sorted(existing_events, key=_ev_rank, reverse=True):
+        _fold(ev, from_existing=True)
+    for ev in sorted(new_events, key=_ev_rank, reverse=True):
+        _fold(ev, from_existing=False)
 
     merged: list[dict[str, Any]] = []
-    for ev in combined:
-        if not ev.get("slug"):
-            continue
-        if any(_is_same_day_duplicate(ev, kept) for kept in merged):
-            continue
-        merged.append(ev)
+    for base_ev, best_ev, union_arts, max_single, dirty in slots:
+        chosen = best_ev
+        if dirty and len(union_arts) > max_single and reanalyze_fn is not None:
+            try:
+                reanalyzed = reanalyze_fn(union_arts, base_ev)
+                reanalyzed = dict(reanalyzed)
+                reanalyzed["slug"] = base_ev["slug"]
+                if base_ev.get("event_id"):
+                    reanalyzed["event_id"] = base_ev["event_id"]
+                chosen = reanalyzed
+                logger.info(
+                    "Merged same-day event '%s': %d -> %d outlets.",
+                    base_ev.get("slug", ""),
+                    max_single,
+                    int(chosen.get("source_count", len(union_arts))),
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning(
+                    "Failed re-analyzing merged event '%s'; keeping higher-coverage snapshot: %s",
+                    base_ev.get("slug", ""),
+                    exc,
+                )
+                chosen = best_ev
+
+        if chosen is not base_ev and chosen.get("slug") != base_ev.get("slug"):
+            chosen = dict(chosen)
+            chosen["slug"] = base_ev["slug"]
+            if base_ev.get("event_id"):
+                chosen["event_id"] = base_ev["event_id"]
+        merged.append(chosen)
+
+    merged.sort(key=_ev_rank, reverse=True)
     return merged
 
 
@@ -1430,6 +2173,9 @@ def write_events_output(
     merge_existing: bool = True,
     retention_days: int = 365,
     feed_stats: dict[str, Any] | None = None,
+    lang: str = "zh",
+    max_outlets_per_event: int = 15,
+    reanalyze_fn: Callable[[list[dict[str, Any]], dict[str, Any]], dict[str, Any]] | None = None,
 ) -> Path | None:
     """Write ``events.json`` and ``archive/YYYY-MM-DD.json`` (merging same-day runs)."""
     taipei_now = datetime.now(_TAIPEI_TZ)
@@ -1458,7 +2204,13 @@ def write_events_output(
             prev_payload = json.loads(archive_path.read_text(encoding="utf-8"))
             prev_events = prev_payload.get("events", [])
             if isinstance(prev_events, list) and prev_events:
-                final_events = _merge_day_events(prev_events, final_events)
+                final_events = _merge_day_events(
+                    prev_events,
+                    final_events,
+                    lang=lang,
+                    max_outlets_per_event=max_outlets_per_event,
+                    reanalyze_fn=reanalyze_fn,
+                )
         except Exception as exc:  # noqa: BLE001
             logger.warning("Could not merge existing %s: %s", archive_path, exc)
 
@@ -1792,11 +2544,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--distance-threshold",
         type=float,
-        default=0.34,
+        default=0.36,
         help="Cosine distance threshold for AgglomerativeClustering.",
     )
     parser.add_argument("--entity-weight", type=float, default=0.25, help="Proper noun overlap weight [0, 1].")
-    parser.add_argument("--max-articles", type=int, default=800, help="Max articles to embed/cluster.")
+    parser.add_argument("--max-articles", type=int, default=1200, help="Max articles to embed/cluster.")
     parser.add_argument(
         "--max-events",
         type=int,
@@ -1810,6 +2562,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--retention-days", type=int, default=365, help="Delete archive files older than N days (<=0 disables).")
     parser.add_argument("--allow-empty", action="store_true", help="Allow overwriting with empty events list.")
     parser.add_argument("--replace-day", action="store_true", help="Overwrite same-day archive instead of merging morning/evening runs.")
+    parser.add_argument("--no-expand-clusters", action="store_true", help="Skip expanding clusters via Google News RSS search.")
+    parser.add_argument("--max-outlets-per-event", type=int, default=15, help="Maximum outlets kept per expanded event.")
     parser.add_argument("--seed-sample", action="store_true", help="Generate deterministic sample events offline.")
     args = parser.parse_args(argv)
 
@@ -1883,8 +2637,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     logger.info("Found %d hot event cluster(s) with >= %d outlets.", len(clusters), args.min_sources)
 
+    if not args.no_expand_clusters and clusters:
+        clusters = expand_clusters_via_google_news(
+            clusters,
+            hours=args.hours,
+            lang=lang,
+            max_outlets_per_event=args.max_outlets_per_event,
+        )
+
     if not args.no_fetch_pages and clusters:
         enrich_cluster_leads(clusters)
+        deduped_clusters: list[list[RawNewsItem]] = []
+        for cl in clusters:
+            cleaned_cl = _dedupe_cluster_after_enrichment(cl, min_sources=args.min_sources)
+            if cleaned_cl:
+                deduped_clusters.append(cleaned_cl)
+        clusters = deduped_clusters
 
     analyzed_events: list[dict[str, Any]] = []
     for idx, cluster_items in enumerate(clusters, start=1):
@@ -1918,6 +2686,29 @@ def main(argv: Sequence[str] | None = None) -> int:
         except Exception as exc:  # noqa: BLE001
             logger.exception("Failed analyzing cluster #%d: %s", idx, exc)
 
+    def _reanalyze_merged(
+        merged_articles: list[dict[str, Any]],
+        base_ev: dict[str, Any],
+    ) -> dict[str, Any]:
+        inputs = [
+            EventArticleInput(
+                title=str(a["title"]),
+                lead=str(a.get("lead") or ""),
+                source=str(a["source"]),
+                url=str(a["url"]),
+                published_at=str(a.get("published_at") or f"{taipei_date}T00:00:00+08:00"),
+                article_id=str(a["source"]),
+            )
+            for a in merged_articles
+        ]
+        return analyze_event_articles(
+            inputs,
+            event_id=str(base_ev.get("event_id") or base_ev["slug"]),
+            slug=str(base_ev["slug"]),
+            date=taipei_date,
+            lang=lang,
+        )
+
     write_events_output(
         analyzed_events,
         output_path=output_path,
@@ -1927,6 +2718,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         merge_existing=not args.replace_day,
         retention_days=args.retention_days,
         feed_stats=feed_stats,
+        lang=lang,
+        max_outlets_per_event=args.max_outlets_per_event,
+        reanalyze_fn=_reanalyze_merged,
     )
     return 0
 
